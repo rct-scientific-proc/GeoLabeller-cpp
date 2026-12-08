@@ -208,6 +208,15 @@ int run(const Options& options) {
                 const bool settled =
                     quiet_frames >= kSettledFrames ||
                     glfwGetTime() - step_started > kStepTimeout;
+                if (settled) {
+                    // A menu or an item the last step named, which nothing
+                    // drawn since answered to.
+                    const std::string left = ui->take_unanswered();
+                    if (!left.empty()) {
+                        std::fprintf(stderr, "Unknown step: %s\n", left.c_str());
+                        exit_code = 4;
+                    }
+                }
                 if (settled && next_command < options.commands.size()) {
                     const std::string& command = options.commands[next_command++];
                     if (!ui->run_command(command)) {

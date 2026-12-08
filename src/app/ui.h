@@ -83,11 +83,20 @@ public:
     // For a test picture: one step of a script ("show:all", "mode:cycle",
     // "dialog:about"...). False for a step it does not know.
     bool run_command(const std::string& command);
+    // What a step asked of a menu and no menu answered to since - no such
+    // menu was drawn, no such item was in it - and forgets it. Empty when
+    // every step was taken up.
+    std::string take_unanswered();
 
 private:
     using Then = std::function<void()>;
 
     // -- ui.cpp ------------------------------------------------------------------
+    // A menu, and an item of a right-click menu: ImGui's own, which a
+    // script may also open ("menu:View/Cycling") and pick ("pick:Unlink").
+    bool begin_menu(const char* label);
+    bool menu_item(const char* label, const char* shortcut = nullptr,
+                   bool selected = false, bool enabled = true);
     void menu_bar();
     void menu_file();
     void menu_edit();
@@ -264,6 +273,12 @@ private:
     bool map_held_[2] = {false, false};
     bool map_was_over_ = false;
     ImVec2 script_pointer_{-1e9f, -1e9f};
+    // What a script asked of the menus, taken up as they are drawn: the
+    // menus to leave open (outermost first), the item of a right-click
+    // menu to pick, the Layers row to right-click.
+    std::vector<std::string> script_menus_;
+    std::string script_pick_;
+    view::TreeNode* script_row_ = nullptr;
     // How wide the menu bar's right end came out, to place it next frame.
     float corner_width_ = 0.0f;
     // Frames left of bringing the Labeled Images tab to the front, after

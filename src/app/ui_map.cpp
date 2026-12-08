@@ -531,33 +531,33 @@ void Ui::label_menu() {
     ImGui::TextDisabled("#%lld  %s", static_cast<long long>(id),
                         label.class_name.c_str());
     ImGui::Separator();
-    if (ImGui::MenuItem("Link with...")) session_.begin_link(id);
-    if (ImGui::MenuItem("Link by Box...")) session_.begin_box_link(id);
+    if (menu_item("Link with...")) session_.begin_link(id);
+    if (menu_item("Link by Box...")) session_.begin_box_link(id);
     if (linked) {
-        if (ImGui::MenuItem("Unlink")) session_.unlink_label(id);
-        if (ImGui::MenuItem("Cycle This Object's Images", "Shift+O")) {
+        if (menu_item("Unlink")) session_.unlink_label(id);
+        if (menu_item("Cycle This Object's Images", "Shift+O")) {
             session_.start_object_cycle(id);
         }
     }
     ImGui::Separator();
-    if (ImGui::MenuItem("Move")) session_.begin_move(id);
-    if (ImGui::MenuItem("Description...")) {
+    if (menu_item("Move")) session_.begin_move(id);
+    if (menu_item("Description...")) {
         prompt("Label Description", "Describe this " + label.class_name + ":",
                label.description, true, [this, id](const std::string& text) {
                    session_.set_description(id, text);
                });
     }
-    if (ImGui::MenuItem("Group ID...")) {
+    if (menu_item("Group ID...")) {
         prompt("Group ID", "Shared name for this linked group:", label.group_id,
                false, [this, id](const std::string& text) {
                    session_.set_group_id(id, text);
                });
     }
-    if (ImGui::BeginMenu("Change Class")) {
+    if (begin_menu("Change Class")) {
         const std::string current = label.class_name;
         std::string chosen;
         for (const std::string& name : session_.project().classes) {
-            if (ImGui::MenuItem(name.c_str(), nullptr, name == current) &&
+            if (menu_item(name.c_str(), nullptr, name == current) &&
                 name != current) {
                 chosen = name;
             }
@@ -565,9 +565,9 @@ void Ui::label_menu() {
         ImGui::EndMenu();
         if (!chosen.empty()) session_.set_label_class(id, chosen);
     }
-    if (ImGui::MenuItem("Toggle Image Visibility")) session_.toggle_image_of(id);
+    if (menu_item("Toggle Image Visibility")) session_.toggle_image_of(id);
     ImGui::Separator();
-    if (ImGui::MenuItem("Remove Label")) session_.remove_label(id);
+    if (menu_item("Remove Label")) session_.remove_label(id);
     ImGui::EndPopup();
 }
 
@@ -580,9 +580,9 @@ void Ui::map_menu() {
     }
     const MenuRequest request = *menu_;
     if (request.in_pixel_zone) {
-        ImGui::MenuItem("Add waypoint here (needs a georeferenced location)",
+        menu_item("Add waypoint here (needs a georeferenced location)",
                         nullptr, false, false);
-    } else if (ImGui::MenuItem("Add waypoint here")) {
+    } else if (menu_item("Add waypoint here")) {
         double lon = 0.0, lat = 0.0;
         // A place past the map's east edge is the far side of a layer
         // across 180 degrees: one world width back.
@@ -592,21 +592,21 @@ void Ui::map_menu() {
         session_.add_waypoint(lat, lon);
     }
     ImGui::Separator();
-    if (ImGui::MenuItem("Select layers in view")) {
+    if (menu_item("Select layers in view")) {
         session_.select_layers_in_view(true);
     }
-    if (ImGui::MenuItem("Unselect layers outside view")) {
+    if (menu_item("Unselect layers outside view")) {
         session_.select_layers_in_view(false);
     }
     if (const view::Layer* layer = session_.scene().get(request.layer)) {
         ImGui::Separator();
         const std::string unselect = "Unselect layer  (" + layer->name + ")";
-        if (ImGui::MenuItem(unselect.c_str())) {
+        if (menu_item(unselect.c_str())) {
             session_.set_layer_visible(layer->id, false);
         }
         const ImageEntry* image = session_.project().image(layer->path);
         const std::string flag = "Hard negative source  (" + layer->name + ")";
-        if (ImGui::MenuItem(flag.c_str(), nullptr,
+        if (menu_item(flag.c_str(), nullptr,
                             image != nullptr && image->hard_negative_source)) {
             session_.toggle_hard_negative(request.layer);
         }
@@ -625,15 +625,15 @@ void Ui::waypoint_menu() {
     }
     ImGui::TextDisabled("%s", waypoint->name.c_str());
     ImGui::Separator();
-    if (ImGui::MenuItem("Go to Waypoint")) session_.go_to_waypoint(id);
-    if (ImGui::MenuItem("Rename Waypoint...")) {
+    if (menu_item("Go to Waypoint")) session_.go_to_waypoint(id);
+    if (menu_item("Rename Waypoint...")) {
         prompt("Rename Waypoint", "Name:", waypoint->name, false,
                [this, id](const std::string& name) {
                    session_.rename_waypoint(id, name);
                });
     }
     ImGui::Separator();
-    if (ImGui::MenuItem("Remove Waypoint")) session_.remove_waypoint(id);
+    if (menu_item("Remove Waypoint")) session_.remove_waypoint(id);
     ImGui::EndPopup();
 }
 
