@@ -103,7 +103,7 @@ try {
     Assert-LastExit "cmake --install failed"
     foreach ($needed in @("GeoLabeller.exe", "vcruntime140.dll", "msvcp140.dll",
                           "share\proj\proj.db", "share\gdal",
-                          "docs\RELEASE_NOTES.md",
+                          "docs\RELEASE_NOTES.md", "docs\GeoLabeller-HowTo.pdf",
                           "licenses\THIRD-PARTY-NOTICES.txt")) {
         if (-not (Test-Path (Join-Path $Stage $needed))) {
             throw "The layout is missing $needed."

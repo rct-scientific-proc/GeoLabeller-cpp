@@ -67,5 +67,5 @@ install(DIRECTORY "${GEOLABELLER_SHARE}/proj" "${GEOLABELLER_SHARE}/gdal"
         PATTERN "packages" EXCLUDE
         PATTERN "thirdparty" EXCLUDE
         PATTERN "3.20" EXCLUDE)
-install(DIRECTORY "$<TARGET_FILE_DIR:geolabeller>/docs" DESTINATION ".")
+install(FILES ${GEOLABELLER_DOCUMENTS} DESTINATION "docs")
 install(DIRECTORY "${GEOLABELLER_NOTICES}/" DESTINATION "licenses")

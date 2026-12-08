@@ -52,29 +52,29 @@ endfunction()
 # own release notes and How-To (docs/build_howto.py makes the guide from
 # pictures of the running program), and the ICD kept with the Python app,
 # when this tree sits beside it: the project file the ICD describes is the
-# same for both. Copied by a target of their own, on every build: a guide
-# rebuilt since the program was last linked still reaches the folder the
-# installer is made from.
+# same for both.
+set(GEOLABELLER_DOCUMENTS "${CMAKE_SOURCE_DIR}/docs/RELEASE_NOTES.md")
+foreach(name GeoLabeller-HowTo.pdf GeoLabeller-ICD.pdf)
+    set(document "${CMAKE_SOURCE_DIR}/docs/${name}")
+    if(NOT EXISTS "${document}")
+        set(document "${CMAKE_SOURCE_DIR}/../docs/${name}")
+    endif()
+    if(EXISTS "${document}")
+        list(APPEND GEOLABELLER_DOCUMENTS "${document}")
+    endif()
+endforeach()
+# Copied beside the executable by a target of their own that the program
+# waits for, on every build of it: a guide rebuilt since the program was
+# last linked is still the one Help > How-To opens. (The install takes the
+# documents from where they are kept, not from this copy.)
 function(geolabeller_documents target)
-    set(copies
+    add_custom_target(${target}_documents
         COMMAND ${CMAKE_COMMAND} -E make_directory
                 "$<TARGET_FILE_DIR:${target}>/docs"
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
-                "${CMAKE_SOURCE_DIR}/docs/RELEASE_NOTES.md"
-                "$<TARGET_FILE_DIR:${target}>/docs/RELEASE_NOTES.md")
-    foreach(name GeoLabeller-HowTo.pdf GeoLabeller-ICD.pdf)
-        set(document "${CMAKE_SOURCE_DIR}/docs/${name}")
-        if(NOT EXISTS "${document}")
-            set(document "${CMAKE_SOURCE_DIR}/../docs/${name}")
-        endif()
-        if(EXISTS "${document}")
-            list(APPEND copies
-                COMMAND ${CMAKE_COMMAND} -E copy_if_different
-                        "${document}" "$<TARGET_FILE_DIR:${target}>/docs/${name}")
-        endif()
-    endforeach()
-    add_custom_target(${target}_documents ALL ${copies} VERBATIM)
-    add_dependencies(${target}_documents ${target})
+                ${GEOLABELLER_DOCUMENTS} "$<TARGET_FILE_DIR:${target}>/docs"
+        VERBATIM)
+    add_dependencies(${target} ${target}_documents)
 endfunction()
 
 # The notices of the libraries linked in, in <exe folder>/licenses: gathered
