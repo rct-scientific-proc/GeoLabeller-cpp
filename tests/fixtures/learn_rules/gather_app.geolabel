@@ -1,0 +1,79 @@
+{
+  "version": "5.3",
+  "classes": [
+    "vessel",
+    "rock",
+    "shadow"
+  ],
+  "images": [
+    {
+      "path": "D:/survey/a.tif",
+      "name": "a",
+      "group": "survey",
+      "labels": [
+        {
+          "id": 2,
+          "unique_id": "00000000-0000-4000-8000-000000000003",
+          "class_name": "vessel",
+          "pixel_x": 0.0390625,
+          "pixel_y": 0.0390625,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000004"
+        },
+        {
+          "id": 3,
+          "unique_id": "00000000-0000-4000-8000-000000000005",
+          "class_name": "rock",
+          "pixel_x": 0.1953125,
+          "pixel_y": 0.1953125,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000006"
+        }
+      ],
+      "original_width": 512,
+      "original_height": 512,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "D:/survey/b.tif",
+      "name": "b",
+      "group": "survey",
+      "labels": [
+        {
+          "id": 1,
+          "unique_id": "00000000-0000-4000-8000-000000000001",
+          "class_name": "shadow",
+          "pixel_x": 0.51171875,
+          "pixel_y": 0.490234375,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000002",
+          "description": "model: vessel 0.80"
+        }
+      ],
+      "original_width": 512,
+      "original_height": 512,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "D:/survey/c.tif",
+      "name": "c",
+      "group": "survey",
+      "labels": [],
+      "original_width": 512,
+      "original_height": 512,
+      "reader": {
+        "tif": "default"
+      }
+    }
+  ],
+  "waypoints": [],
+  "_next_id": 4,
+  "_next_waypoint_id": 1
+}

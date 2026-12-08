@@ -1,0 +1,796 @@
+{
+ "features": 512,
+ "cases": [
+  {
+   "name": "two classes, a full batch",
+   "classes": 2,
+   "rows": 64,
+   "weight0": [
+    6156,
+    1024
+   ],
+   "bias0": [
+    7180,
+    2
+   ],
+   "class_weights": [
+    1.0099999904632568,
+    1.3799999952316284
+   ],
+   "steps": [
+    {
+     "x_salt": 10,
+     "labels": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "keep": "cffdf3fdfff7ffff9ff75e6dfbbfe67fff7f5fff93feff6bdefbf3f5e6ffbdfdbdcf7ebbfbbfefff7beff3ffefc77f7fff0fefeffcf7ffffffeee7f5df7d73fefbfff7cdfd598f9fffe7ecff7fdabf66fbf7fdfffeef6feefcfbef5ffbfddeef8fffff9ddfdfdf74e9ffadce6f3ef7f6ef2ffdfa7fffadf7feffb78fdbffbadefffbdf7f7f7a9fb96f9edefe5fcdfffefaf6bfedf5bfefb2dfbb7dffefefff5d7ffff3ff7ff9faffeb73ffdbfd9efd6fdfffeff5e33f7bfb9caffdfedef3becff77dfefefffebff9fff7bfffe79ff7dd91fbbe7bfeb95fcea9f6f6fbfbffdfeafb77fffdf23fcff7fff96cbbf9fffc7feb37fffefffdddff7b9d27a757f5fbfbbfafffffbfec73f9fbcf3e9fe3e7fdedcdf73bffdbfffbffffbecbef7b7e77fbbeffdedff7f7b9bc7ef77fd32fffafcf76d3e7efffbfbf57d4fc7fcd57c7fff4ffbe7ffcbfffabfeffffff7fbeef7f76ddeffefdbf8ffe7fbf7b7effffbef3eebafedffeef6fbc0ffeff61fcfbbbb5f77d7fbbffb55f9ffff73db5beeffef7bbbffb7eeffb8d6fffdfffbf8fffffbdad1dbcfbfdb7ff79eebeeffffdfd7fb1d7dbbdfe7ffeed7cdf7ffebfbfff7a7f5effb7df7db7fffbf7f2fffd3ddeedffebbfaf4e5d6ffaf3abf7ef6dbfe7f735aeebeebe79ffff727b1f7bebf6fffdeffffebcf4f4f77d7776f9ff7d7c73ddfffddffefc7f77fdfabbfbefff7eff7f27fff7f3bfeeedcfffe4b577bffbffdf337f971efddfde7fd2effcaf9f7dbdefd7fffea7dee7f6efbbfb9ff577ffdffafded7fd3effff7bcbffefffdedefbefbdbdfefe27ffded577fff6ff7bf7fbfffe9ffd6ff3ff3ffe37f3facff77ef7ffe77ffcfbef5ed7fbddf8fdbffe5fefebafe77ffb7ce7dffbfd5fdfd36fedf7bccdeedcbeedf77ffb7ef33f3fff7f5f4b3ffffffddbffb75fff9f7ffd8dfffd77bdbdd9fffa6ebffff27f7ff7b3fc3fffefff77ffceebffe77fc7fbb577fddca67ff7f77f9f5fefa7edf7aeeedbfcf77ae7f7eb23d5fff3ff7ebfb3f9fffff3efffee6bffb7ff5dffffdee77fffe6ff9e8ffeaffffdfdfffeef19fecfefd6f5ffea6fb7fb7f7e7efddffffdfbffadffebfdefbf63e7de27ffbffffd6ffbffbfe5fcaf1f93df7ffd97fbdcf7f617f7affffeffd77efbafff3f5dbdb976f6cfd774eeb7ffdb76ffe2fe9ddfff7afc7dd8cd5d5b5dff7f97ffdef5fbbdf95d7d9ede7fbb7ff0ec6b7f6fde5fff7b87dff7fed6efefcffc77ffffe9df76d7fdbcef3da3dd56b7bfff7eeffefcffdef7efffffffffbf7bfdbcedadf6fff7fb7f97bf7ffff5dfff7effdafff7fdefbff3bff5edf7ffcdfcdfedbdbdfeffe1bfefff79ffffffde5f7f3def97fbcffceefbfa7f7f7fbdfdf7ffffdbfbf5ebf1feafdf73f275f45fffff5bbd7fd7dfdd7b7fff6b73ffe6fb2effcefeebff7f7df73bdf477f7ffa227d5bbbffbf7ffeffbdf73be7ff7e15e7f2efffff73cefdff5dfbffedffb9feeffdf8fbdef7ffaf7ddf8fbffffbed6f73ff3f6feffd7ffd7dffbea8ffff77fd7f77377f7bfdde25dfffefe6fdfeeff6efa7af72bb76fff76fbffe5df7fe9d2e74ffd5a7f7f7db2ffffefb7bf5ffbfeffdffebbbc7fffeff5bfbff7ef1e5ffb5a3f7fef7ffefe5fbff9f77067fefc76fddff6bbfffa1de7ffffddffdf7ef5d96fcffd7bfcfbfff93fff7dfce97ffedfe7eff7ea2cfff3a7ffefffc73dfffff3f7bff5ff57f57d2eabd73fff7dbfdffeffbeef5f74fc9ffaffff5effff67d7fbdeef7edeaff75ffafe3fffd3fbfd9feffbbe7bf56fdff7eeff56efefe67faddfff1ffffedcffbfffbb7bfffe3ff6e8ffdffb4bfedfedef3fd76f3fffffbfbffffbfff6f3ffffbd1ebf7ee6bff7f3f3fd3bfff7f3fe7cdfbffbffe7ad5fdfdf5df5e9aff7b7eeddfb3bfbffedfdbbadabf3bfdfffdfc6fbfeff9cb37fe7feeebbb37fef3ffdadff93efbd7fefb5f777f6bf97bfeff5b9dfed77ffe7fffd53b6fdbd77eff7fcbf4fff3bdd7f7afffffdf5efffffdfeefa9bb66f3f97fffdbedefde7ff5ef6fe5d7fefff7ff7dfd5feff6f7bdb7cf7ebffffefb79e9f9fcdffefadc37dfbeff97eefd3fbde6fffbc97fffdf7fbdefa7eefff75fbcdf2edfffd94de77effb7fd7baa7fbfffefd7ffffeaefefbd7dffbfdfbfbb77ffffffffefa3dfcfb33afbbabffebb77bbfafde1dbffdddabfffdfdffdfffff77fcfdd7fdfbffbfef7bffffef6ebffe7fffffcdfddffeffdf7fffffb5bcfdfffefdfbeef3ff3f7f7fdfb2ffdbffdffffffddfeeffcdf7d3ffe9f7b3f5ed6ef75fdedfbfffadbfe9f5ffb7fe7eefdde7fbfffafce7bfeab7f18f3ffff7fbefeffb0edbc0dedf7ffbfbf97f5dff7befe77ff53fabdf9eaef37dbebedfaffefcb6eecf7d3add7f5ffffdefff7ff7f7ffaf9ffee9fbbf32bfefbdfbfbbdc5fef7abdddffbfd35d7dffed75fe47dfef1fceefeffefdbd3ffec7fbd9fcdb3b6ffebddfffefff7ff7ffaffdefbe2fffcff79fdae7effdfffffdf9effffffbdfdfff7dfdfd6fb9efbebf6fffff5de37fffb7b5ebfffcff6d7df9ffffdd2dffeffffbff5f7fe5efae7de6f9dc5afbff7fffd7fffffb77adf89fff7df997ad7bffafecff57fe7d6fefad3ef29f9ffeecf736dfbf6e7efef7bdbfbffdeffafd7f7e2fff9c8e7f9fd7f60fcfffdf3ef7fdf1fa5fb7bf7ebff77f2def5fff8ffbdd7f3ff9dbff9e7ef7fe7fffdab7dfff7feeb6efe8bfedbdffffd6fbff3f7fffff73df17fadbf8ef6ffffd7ebede9fdf7efd7b7bfff1fff77fdfe6eef7ffbfffffffff5ddb7779b21ff8feff9effe794f3f7eb8feffbf7effbffeaefbad775f7fbf47facff4db7d3f7efdff7df7e6ef7f379dddbf7bd7d9f1b0ffdf3f7ff67cdffffffbfb7ffdf5febf9f67dfe569efbdebeffffaf5dfddd7ff69ddeddf93fcedfefe7eefdfefc3f95dedf7f4afffddbcecebfebfff7f673fbddfd5e1be7fdffff3f6ef38fdf9ffe7fafd5ffdf7ddd5cdd9b7effbfdf5ffffff7ddcb6fe75e9fedffff7b8fffefe6dfddf75fbdfee3fff7feffbdfbff79c75feefffffad9effaffbfabfcff3ffffffbffeee7fbbef79de9cebbfbfffbe7d7ffb5fffc378e6bbddff7ffdfffcbfff9f7dffffff7fdfffde75bffb13fffbffffbfee7b77bffbdfb7d7ffcfffc6bfefeff954fbbe7ffe79eff9feeb8ff2b9fff7dbfbc59efd9bcb3bffff53cfcaff7fffd5f5fefffffebfb7ff8fff7bffcf97ef2fefdfdde7f67fffefe7cdd7ffdbdffdfdf7bbde7bffbfdfc7eff63f7ffbdebfffdffeee9dfde6f39cb47f5f3df7fffbfff7bed75bffcef7fffdfebfadfffbffdf7efff5cfb75ffd91eff6a61ffcafcf7fefdeecff7fdbfff5fff3d5f7fd7ff57b6c37bcdff81bfdfcbdffbfdffbc97b7ff7ffbf77ddbbecedeffbfdeaff6bff87f4bffbdf7f5dfef7fb9db5df3ffb57ddf5ffbfefebfffb7176ef7bffddff5ff9d5ffbf9df3efe9db8f31ff7cffffcfd7ffdebbe7f7fff7fefd7be7fffbf53f7effe9efafd7fffff5ff7bff3f7c6be5de99fb3f93f7aff2fb3fb7fd9df2eb7cfffdfefff641ffe5fbbfbfbfabfffedca7eefdfd7f7f9fffdffffecbfd9cf67b7ebdffdffdacf7afffdeffffbf5feffffeefef5fff66fff3ffefffbdd7acebdeeb7fffdc7fffdf1ffffbff5edcfffdd9ffffedffbefbeefbbdd77f5d7d6efe36fff9feff77fffe7f9faddbfbffbffff3bcfff7fe2f3feffebefbbefdcf3fedb77fcbf4ffdfd7ffdfde73ffbfef7f5df7dbd7fbfefdfffbfbffff7ebbfbbfff7fceff7bfdfe7bbfffb6fffdeefdffb3ffdf7ff6eeffffff7e3feff7fffbeffbff5d7eff9fe3b2fb8f7bfff7ffcd7fc373deffdffcdfbbbef7ef7ab3bffe472ffdfd7bffb777f97dfffffdffff57dff9ed70d3ff7757d777fec59ffffffffeffb7b7bb3ffdffdfdf67fffe777fbfbffcabebffbfaefbbffdfbaafab37fff9dee2fde4ffaf1fffc52fef38fffeff7dff796bfdfbbff1ffe2df5dfffb73eb5774efefff59fdedbeffcbebdfdffcbadbf5fffdff3bfef5ff3fe7fbfdffbff7ea3cffbdffbffefbfffdff4fffd7a7f6bf7bcfdf6ff5eaa3ff7bffffffffffbd72dfccdc7fffff71777fffffff7ffbfdebf5bfbffdfff5fff7d3b70f775dffdfd7f5effff97f7f5df7bbaef8e9ffed527fd6dfdfaf9fefffecbbf86ed7f79dffff551f7fbfbd3fb79dfbdfff6bfffffef3fd77f47feffdfefdfceebf74df3f57e75ffef9d7f7f7bf7d7ffbfefbfcff8755ffdf7f7f97ed76d8fdfdeffffaf04aeebedef7d7befdffed9ffbfbffffffdfbffef76f3edf3dcb55ffffbfbbb6fef7dbfd97f77bffabfff7f7d36cdffff7ffcfcff77eedebfffffffff7ef3df6d76bffaff7efb7ebffdf7bff9bef9dedfff6df7b2ff3d77ffee7afabfaffe7affedf4f7fefeddafbff7bfe2ffffffeef7ffaaffd715fffffff6ffdfffb39febf7c7dddfaaffdaade6bffbfbf5ffbffebfeb3e7ffcae70c7fffffebfffe7dfdfffdfffdff0fffdffdfef9dfffefddeffcfeff3faf6effffffaef7b7eddfdff3a7bcf7effde775edff9dad7fff1feffdad77f87dfdbfffbfeffdfff57aff3dfdfffbdb9f7ffb7bddcffe9ffdfefcefffe7fe7fbff5feeff7ff7fbcffd7bff5bfeff67f7e2eb6fdffdb7dffffff7bcffefde6f79ffef3dd6fe7f7dfeb7fefee76ede77dfee4dbefbe9effffff0ff6cfdf733fb5d7fffffbf7d4fdbddf6ffffbbffef3ffbdffffd7febe9fe4ffffefe7379d7effabfff7feb7fbfebcfff78f97fdfdadfef327bffdeffffdf66f97ee7dc47dfffbfd93dfefccf7b3fff75bffffbb7ff9f559fdfbfbfdfabbbd737bed3beffdff7fb7ef7ffddfbfeff7decfbffffdfddefbfdfef7e6f7f3f936ffc6ffbedffdf409fddfb6effbfd7bdf6debbffff77a3ffff6fdfff4fbffdffff791347fef7ffdffbdffb5aff7bfbffdbd79ebdffed2fcf3eddfefbdfb7ff79fdef67eec2ffef73bfffbfffef4f6ff7f7ebebfdf5febf6d7e3f7c3fed7ffbfbdfcfdffffd576eefefbbf7cffe7fbf4aaeee6bf57ffabf9ffbedef7f3fd7fffef75be7ddecfddb6d9fddefffffd77ffffb2c7ddf7bfeff93ff9effe7dda5f7effdaecfbe9fffff9f9ffefedfa7fbf9fbfd77ff78fff7efffc7fea57cfff9bfb79ffdffbefe7eae7b7ff7defb3efd3ff7fbfb3d7fef6af9b2f97c7ffefd1d57ffebba7e3f7f7ffd3df3fffd76fafdffef8fe7ff7cddfeffbf7f17fcebf2beef7eff6ffff3efdfdf6ffffffdb77eef3b77c5eafffaffff77feebfdffff72bcfeffbbfeb677f9ffdbfee3d357ff76da3ecfdddfceff3d7bffffefcff43e5f6fbbbfffd7dfefbff7aabbefffb95ffedff23df6fffffeeebffeffef5ff5f7f6bffffbb5b77ffef7fffffd7cdeffff7f7fbebf7faffffe3fff7eddffeb3fffff7febd9dedfbf7fffecb5fdffbef7fcffe77feeefdd95e7ebfbfafdbf7f9bffddfebba7dfdff6fff9e7e3dfffdfbdcffffc3ff8bfff9fcfedbfff9ffbecfffffff7fffefefefbede9f7bbb41739bfdb5ddcfb3bbd3dbbf7ff7a3cdbbffbfeefaefbf5fbe7ebe67ff6eff3ffffff3e3f7f7ef75fbf2ebcffbfff24f7c5b6faf7f9f6faffb6f6fb9fb6dff7ef7ff7b9ffff7dffee6fbffdedc7ffbdfd9bf9fffffefdff9877d7dbffb3fdffdf74eafefffedbddfbfbffabf7ff77edffafaf7dfffd6fd3ff5ebfbf5fffffcfefafffffbf7bffbfdabaeb2fff57fff37f4aff5dfef976ffaff3ffbfffffd16fdeff6fe3ff5ddfdfeffbffce77dfbfef9fefb7ffef676dedefffffdf7bdffffeff7b7bf7fdfdedfafbefeb",
+     "loss": 54.411109924316406,
+     "grad_weight": [
+      0,
+      1024
+     ],
+     "grad_bias": [
+      1024,
+      2
+     ],
+     "weight": [
+      1026,
+      1024
+     ],
+     "bias": [
+      2050,
+      2
+     ]
+    },
+    {
+     "x_salt": 11,
+     "labels": [
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1
+     ],
+     "keep": "dd5f6affebef7bfddff5e7737bdffeb5dde7fd636feeeff7ffbfdf5e7fbebbddfabb6f7fffdbdfcbddfefbaf36efffefab5ebd7ffebfbf7f9fbff7f5dfd7fdbbbdfffdbe6efffbe3b7fde5fbf7ffbf7fe9fdb7ffbebef6f7fef5d2fdcd9fff1fffdfbafbf64d35bbfe3fcaf77ff7fcf67fb7e77bf3e7f65b9dbf1ef6ffff6e7c5bf9fdfeffd79dee7a5edefffddffffdf9bbffbffffabfefffdbfdd5be6eff9ddb3fbbdbf7afbffafd759f7fff99ffef7c778fcefe7ffeffe75fffffff3fefbce7d7f77fffffffe7dffdbfdc77ffdffbbffb7dcdbdff7fb7e7f6ffcff4f7efdbfeff7f7e7fdfeff7bbbeedbfbf3fefdfe7eeeabffdeff8d7be4fff1ecbbf2fafeffffffdffff7b3f87fffbffffcfffdffffffe5eeb76fffffb3fdecfbdb385f7dffdfffffbf5eddd7eb5ff7f5bfffe7d3f7ff7ffbfecfdf7fdefeff7ff7f9ffdffdfefcfa7bffefeff7ffa3377fbf9f5f9ffffebdfffb4efbef6bfffbefeef7eff3f6efbffddbbf7edeafffaf7dfffffffefdfdafa5fe6bfc7fffff773ed6faf7fc4bedbffffcfdfff6fbf9d79ff6fef5ff8f9777777fdfbbfef6ecfdef79feace7bfbbeffffdfff78fbc5f7dfcffdffeef3bfffff7ff7f7bff3f7fefaf65fb7b3bff9feffd5df7f7efffbff7ebfbb6ff33eff7dd7fd9ffa7ffeffec7def7edf7fffff7ffb6f7eff3aebeffffffaffffdeefffffbdb775fb757dfdeeb3dcaff3fffb7fdf3fffffb7b75d7fdb77fffbf6fdf7ffcfffdbf7f7fbffdd76dfffffaffeffbedfebfbfdffffffb7fbbf07fdefffbdefdeeff78ef3ddb2f7f77b75ff7d7fefefbef72fdfeeeefc7f6fe7fdfffcbfffbefffefbbbbffebfff7cfddf9ffffaf4bfdbff7fcdf6e77fffbfe6a3bfffbff1ce7eeea7fcdf5fddff7bfe6efef9fffbe5ffffcbbff5be7fff7fbbf7deb36e977defff7ff3e7f7f7fff9ffd777ffbfefbbedf4bf8bff63fde5fffbf3f4cf7fc6bec6bffd3d76e6bfffe777ffbfffff9eff7ffcf6eff7ffff37bdffffebdf6ff97bbfff6f7e83fbfebdd7bfbbbbaffe7ffdddcf7ffe3fdf7bd7b7ef3fef7dd9ffd73dfbeff7ffffafff8fbef77fbd9dfb3b7ffde77effbf7ffffbbffcefffe7f4fe3effff5fdf5fffa777eb7f57bdaf5efb5f1ff7fb87ffffdbde77f9fdfaeb9bdefff8f5ffffeeedf7fbe77feb9effcdf9fb7fff77dbedd7ffbff7abfffb67ffdf7ff79b77ffd6df2ffc2fb9fdc75a7faf67be7f5777f7fdbfa7fb653fb3bee6ffdffedfff97b97fffffb7fdb78bffb3cbfdfdfffbfdbfd7ffb2bffef1fbdf7fdf9fe3b7b3ffafffdffef5dbf1dddfffffbfffd9ff7efff5f0cebfddf7f7dfdd9effdf6efd7eff37feffffff7eafe79ff5ffbffc6ffef6c7effff7fcfd7bffef7ef772c76dfefdffdf7cf5fff7ffefedffdbfffbbefff3f7ddfb7dfdbe3f7dfff2dffbffafff7bffb7fb6fff6edfeb7ddffdbfef7aff7faff7fdeeffff7f7eaffffbc6ffbfdbdbbfe55fd7ff27efffd7efbe7fb1efe56ff276ff6a4feffa7fbbffffbdbffa77fff3a7fb5f357efb7b7ffefafffffdbfccef7f7ebfbbb9f27be7fb7ffff6f7ffafffe7effebdffeffecefa29b469fbbfbfe78dbd7fe7d5ffedfbabbdff9fe7ff7befbffddbbfbebfffff665eaeffffde7fbf66f34cdbdb37ffddfb6dfffdfb7ef77eddfffdf5bf6b8df57fefbb7fdff6bffff9ff3ffbed4f4f9ee7effeff435be5ecfffbb77bffefffffff7dfafff66ffffffafedfb7f7cdeff97fffef75ef7efffeefebdf7fef7d7bf8a5fdbbffff6de6fffffbfddffeb3fdfffbf7fe97befafffffffdffffffbd5d7fbfaf3fdfbdfbfffff5ff1cfffbf4fcfd7fffffe63ffbfef7a557ffd7e7f5ebafffdffdff7fff6bf7ddb7fffa0f7e5ffdfeb9bfdf7ffef7f3f3db7aefede7fddffefbbcfc7ffbf7f71fff7eafbfdfaefd7ffcfff6f8fbfefadff76ffff62cffdfbefcff63d7fe37bce977bfdffeffb3fbebfd4fdbfabfe8dd7ffc7fffe87fffffeff7fd7ffb5ff7ffc5eb7effeffcb6ffb8fffcf3dfb37dfeffeff1f1be7e7dd5dbdfeff7b6dffef76f7e6bff9f699bf4ff67bfffebfb9bf6fdffffddffd65ffffa77f67fbef5f9ffe7ef7bdfffdffbbe57deffffdfeff5fd3eec7e7f7ffabfd7fafffedffb7d75bf1ebd9fddafffdffffbfff7febffdbff2ddfddff7b5ddf7eabfef75fff67b8fbfeeabfbbfff7d7ebff77bfffb5bff777ffdfd7b7efffedcb7ffae7ef9df95fbbdb10ffa7dff9f5f0edffef77dfbbfbb9c6ddb5ff7fdfe6df7ffffb779ff9f7befbbbffffdb6fdaa967b9ae7abfbfefbddfdfcfb77eff7fff7aeddfed5bf7b7ae7dffeadecef77f4effbbfef7fdebabb7f7fff7fffffff7ff73976bffbfdfa7df7fffdd7ebfbf2b6f7fffe7beff7f27ffffeedf77febc5efef1ff5d7f5effabfffbddfda7eff3fffbfcfdf7fefefffbafdcbfdabf9feb79dfdf77f7ff74fe5b7ff73f3fedfaffebfdfbf477febf7fffffeeff7fdff7df3efbfb74edbfff1fbaffddfbdffffeeff5beffd0affb37f1e72f4fdebfb9ffefdf73fbfff2cf7bffff97fd63febbf67fbfeabbbdffd9fff7ff6fdfdfcfbed77feff77bf77b7d7b7fffffdffdf7d77dee7deefbfd3fdeef3f16ff7bfee6bcffdbeef7dffffffff5f2fbcfdf6efeee7eff3fffcba7efdfbf6f3ffefffdf3dff76fbbf7d3fbbffefffbfbfeffdfdf7f4bebd7bbfa7ff7c5b1f57f7f679ef9fdbbbfabb7d6cf9bfd77bfefff5f47efee7addfdf3effef7fcbbf6becbdffedfbbc75ffffbf4fefffeff17ffffef7e7d7bc37debdfff6fedaadf3979ffd6bdfc7ffe7f3fdfba7effffdfbbfefeffff5ffefff397fbfff7b7faefafffffdeaeffd6f7fef9ffbfd5ffb9fd3ff33bddffcffefffeebefbefcf5dff97df1fbfdffbffbfedbf7fffffb3ff5ffd9fffdd9fdf5ded7edf3f3f3fdbbfddfedbd7ebdbf3fbafbaffbfff6fc5fbffbf7efdedffffdeff77bf84df9bfeabd77ff5feffd7d7f3edef69ffbeb17dffbf577fbe9fffffa4f7fcf6fb97ff2f9f6f2e7ffc7fdbf77ef5f7f5fff7fddb6c7f7f7bcf77fe7bbfd7f7dffbf9efbcffb5fdff3f7bbf7b4be43ff7dfbd7fffb77aedffbfff7beffd9fd7fffeabf7f1f1fbd77efebfffed7bffbfabdfffcceecbfdee7fbfffbbfbc8efae7ffffeff3f7f5db5ffedfff7f6f7fdfff7d9f17ca7ffe7e7effbfdfdf7b7ff6f5fd7dfffafffb7f9efdff7ff77ffff6efb7f7d9d3f7e8f1f6faff4affe7e7ffde9fffafaec7ffefffffffdecf7ff63eefbdfe7fefdffd77f3bdfecd66f2fffb8f7fffbbf7edef9f7bf7ffffdf92fe75ddfdf757fbfff7ffb36f777ff7fbdfd5f57ffbcefffddff6ef7fffdfbbe5fdfffdbefd4efeaff3bbbbffcfffe757fffcad5dfbeffe3df6fc9ffeffefffffefdfffb7bbebcbfd7fbed1f3effbffedffffcffb2ffefffbe477fbbfffffcedfff93bb5bffbece3b7beffefeb9ff73cffffbfdffdf9dbfffe93d4feffecdffffefbfdeffadcdffbfb7fafd74d6de6ddbe765f5bbfefedf5d7e75f3fdeabffbf6ffffdf7ffefe973f6fb9b9ffff777bf7fef1fffffffbfd9ff69edbfd6777f5edbbfd9a9ff68fdfd5fbf7ff77ff7efbeaaff7fbfdfd7edef79ffe9b6fbddfbbebb64b1eff7cb7ddfef4dfffeef5ddeffebeefeffbffbf7f1ff3f3fdfb97b3cf97fbdfeb5defffeffbbafdf997dfffdefffeff4f61fefff3f75feffff5e5fbff77bffffd5d7befefdfcffffffaffff7ffffff913ff55bdffff3f3dfbfdad7fff5ffffdfeeff43f8bb5afbd6f77ff67e93cfbff7dbfdddbbb67fb6b3ffcbd3ffeffbef7bffff9ff9f7f7bffe7f773febeff6bffeffcefad7ffeffaefef3ff7ff5f5c26f7ffedf7ff63ff2b7fb77ebe7eff7eefb7fbfbd5bded3f4f7ffdc1e4bdeef79e3feaefffef5fffe7ff7dfbbe8f7a75f7467fe99fbc7dfeeffff7fefcf7e55dff5fb6ffd973fbf6dbd7bfbff7b5d7dfedfffbf1eff7bfdf9fa97751eac3fefeefd7bf7dbbffffb7f7abbf7fdf6fffffeffb57bf1ffbefe5eaeff6e6eefbf7fdf9effedcd7fdfffddfdeb5baef2ffbbeb5fff7dfddfeddff77bf9e6ff5777edfd68ffffffebc3f7f9dfaff5fbfaf95fee7f7ffe3cfdd6fffbfefee4fffef7bbdf7c7efbf2fbddb3fff77dffdffffeffaffbfd6ff7fff76fbf5f7fafefffffeffbf7bbfefbbffdfbefbf73ffeff9dffffd2efffffef79eed8effefe5fb7dffe9a7f7ffffed9f7ffba33dbefbf75f7fffd37fffefff7d5effdffff5feddff9cdffddd7ffbfdfd6def7ffeeffaedeb9f5fdffeefdfeff75fe6fff27bfea766fd689fffdfffb5bfdbffffde6efff7e59a77bf3fff7d6feff7b7dfebf37cfbfdef5bbeffdefffe93fff3fff3edbfffd7ffdf5fd7de8bf7f7ffefd7ffffe7febc5fe5f7fffef6fbff973e6f9dfbbff33effff7fe9effdfeffabacdbfdffbf7173ebfffdecf7f3b8ffff7bbebffdacffc7ffff5ff3fb6fbfffdcfddfdcdffb9e7d978bffabd5cdbf36f7bffb3bfe2ebf7bfb9fcbfffffdd7a9e6fe3ff7fffbdfffffffafffbeeffffdf7ef9fbedfffeff7fe8fdbfd8bfbef6fcfff5bfdfff7fbf5ff77dbffaf75ea369f7edeffbfefffdfbbbfe57f5cd5befafbf67ff76ffd7ff677fff976fa7fffffffe77fffffff9ffdffff3defff7fff7ff7dcdf6beee7f5ffde5d17dffd7ed3bff377bfd6ffaffeff6b7fafe4efadf7ff9fdfbfeffff7bf6f7ffffebfbf7ffefcefefffdffb97defcffdf7afe79ff6ffbbbdfefd7dfbefdfd5ffcfa37ff46f77fbffafe5ffdadbf9ef55cf7cffdffeefff99ef17eff6dfebfeafffbfcfe77fbffeffbfff2fdfff7caa2ab5ffeffb656fd5fffdfdffae97feff5effb8fdbb7fdd6fadffbdf7d7fffa2bfdf7cd37edbf7cfbefebfcfff3ffd65edfff3febf3ef5bffafffdfe7fdf3aefede4fe9fefa7f9dfffff9bdffbeefef5bdf7fcbfeff5ebffff35fdfff9ff9bbdf6ffbf7fdff77bbbb7f1bffffdde79feb3dcffeff7ff76d8f97fc9f17fffd6ff37fbcbfffefb7efdffe9dfd0fcef6fffbfeffffdf1ff8bdef7dfffdfffffefea96ffff4f7fdf6fbffbdfff7dffffe2bfc5ffffef7fbbfb7f7bff5fffecfffbdbf7fbffbfff7ff9f7ddf45ae7bdf7fe37fd96bfff6fadb6927f2dfdfbeff7bf7ff7bbdf7ffff7bf6cbef75bff9dffffbedffbfddcbfff7fdfaac6fa7b7ff7fbffddf599cfe9e4bb9befbffff17fffdf7f7de5f97fff3aff2779d3f1bdfffef67f6e7e57fedfbfff2ffbffffd67fbbbbfeeedfe1fffeefbfb96bfeaeefeff7fffd7adfffebeedfff6b77b77e8effbf7f6bdfffd5fdffabf7f6eb7fbffff9fdfffdfeefaaefdefffdbff5ffbeff5fbabfefdbbfb2e4c9fdfffedbeffeb667eff7ff4bde7fffdbffbfffaa57f7b76ffef42ffebefedf97fedbffb87efff7fba9eedfffec7ffdfaf77defef2a7fff7ffddff3ffedeb1bfc9f77fedcfefcbf6f7bf5fe5ffafc7f73eefbe7eaeeed9edfefdfffefef2fffefbffffbfe7be97fff7fbfdefcfffdeffa7fffffffdefd7dffdf7dade3ffffdc3ff7ffbf7772bcffffcff567797fcfbfbb9ff957e7ff1d9bfbfdb27bbedfaf7fdfaef5dff975ffb9ae87f7e9edd7defff7efdfbbffd78ffdf77febffbb7f7a55fffefb7ffffbfb7e3efd6f6eceefffdf5ffff6fbffcfbbdbfffcd7b2afd7aedd5fbefefbf7feef7b6ef3dffdd3ff7ddb7ed6f7fff9ff581fdff77fffe7bf77fe7ffc5f63f3feaabd3ffacd7fffbe5efbf9fff3fddbfefd17f57fe6ffbe7f9dfbf76dfff4fd979a5b7fff96d7aefffffdddfbefefeffd4bf6d3ebdff7a7fbfd7fd7e",
+     "loss": 51.54722213745117,
+     "grad_weight": [
+      2052,
+      1024
+     ],
+     "grad_bias": [
+      3076,
+      2
+     ],
+     "weight": [
+      3078,
+      1024
+     ],
+     "bias": [
+      4102,
+      2
+     ]
+    },
+    {
+     "x_salt": 12,
+     "labels": [
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0,
+      1,
+      0
+     ],
+     "keep": "cffddbedff2eee7e7f7dffbfde96fd7f75ffdfb7fdecfffffdfeb3ffffffeefefeff79ffb77bfbd77f3ffcdff77ff7afffcffdedd1efde7dfdfff7f75efbdabffdffdfe8bfffbef7ffeff7bffb9cf7bf7ffede77eb9fbfdfd3fffbf7df33f2f278cefffb5dd7eeddf773bffef3bdfdef9ffedbf7ecdbffddd777fe7ee27ffefdff7fff6ff77e7ebeffffd71f37fd7ffeafdbfdfebfffeff6f7f377fed9fbbd9ffcfdf6dfbfffb8e97befbb7ff7ffefbeffbdefe77ebbdeb771f3fffe2fd7e7fbfbfeeefbfbffdfef77fffbbf38cdfffbafbf7fef59fffff7fff6fdcfdfb9d6fefffdff3da597fafdd5f7feffff7bdfffffdbef2fff7ffffbe973b7b7ffdfef6ff9ffe6ffbfff7fdfffedfdbef7fffded9ffdfbe9d7cf9fefffef7fe7fff67ff6fffdfbf779f5fba777fffffc6efd7fcfeffff9df7bddf7bfb3d7bebfbbdfbde79ff7dfdeeffdffeb7fbfbfbd7aff7b76bf7ff76fff774f7ffabfb5fdf3bf6dfa7ffaebffffffebff39ffdef7f7ffffd5bffbf8ef7bfdbefbd3fff9f4aff1ff7fffffe7ff21f1effffb9f70bd2feff7abfff37fdffdf7edbbf7fdfc7effc77f75fd57f6ffbbbfee7eb3f7f5efddf6dc9ef3f9dff7bfb8fffce3d5fdf76f64fd7ffdffffffafffdbeffeefeeffffebefebf2cf73dffffe7eef57be7ff7bf7ffafffbf77f6fb77f2fbfddffffd1a6bfdfecffdebb9bff7deedd7f3bf9ffffffffa59ffb3f9df7f7a19adf7fbdfeefaffdffd75dff29defdf9ff3eece8ffff2bffffffffbf6ff9f9bdfacfb56fffdfffeeffdef9a7ffcdffdddddffedfdfdafdcf77df7c8ff979ffe97fc75ffce3fffbeffffe9bdfe4ffff3eeef72fbfffffdfefe7dfe7fee6bfb9f6f7fffffecfffc2ff6f96effb9fffd6edbbf5ed76dfdfbdf7ffe79fff39fbadbfcff77fffe9dfbedf77dfae9ff65fffffff55fdfb4fdeffff2cbefebfffebf5ff6ed7feefaefefc3cd3fffef7cfff7fbff9df7f31cbefe7f3ffffbdeffe29affedf776f7fffffbffdbf3fefbffbf5dc77eedfddf7deffff5ffffcffe76eafed617fff3ef3e6bffcffdbf15dcfdf7cb3ffffffd6fefffbb5fcafcfebfefbf5fdfcfffff7bfdcffa7fffc7f3c3dafbfeefe97ef9ffff76bdbfff7becf3f52ade1fff7fbb6efbe9fd5f7bbbcebeff797ff37ffebfd3f7feff3fd6b77f5fce7ff3777ff5faffefaedfecf57fbbdffabbd475bebabe39ffef5edfb9dff7ffff777ebff9d5ffffbf63c07feebfeffefffd07edfbdfef7ffda9bd8dfffaffdefcded2e3f7ff5f7eecfffffff7f73fb7cbed3e31fffdeffff7fffebaf7d9fe5ff7ffeb7beadbffffee7dfffeffffdbbfbbfe7f7fffff7ef3bafffb7fff37ffff39ffde7ffdf97fcd77f17bdf7baf2f7fffee9dec69fff6fbfffffbbbff1ec6ef9a6ff3dbdffdd3ddbffff36f7dbe5bdbfeafe737fbbdeffeeb6ff6fffdfff3f727fe367afdf7eff79ff79fe77f7ff3757eef7ff776ed9fdf7e3bfdf5f36fffdfbbff7dff9ff3beff3f7dbef56bfbd32ffbfc7fefe9ff4f97fff2f7e2d77ffdb7fba66ffffee9fd77d3bfffdf7f55bb7fbff7dff7d6bc776fbfeffeff7d0ffefce0e7fff7fffb9fdedd6dfffddfec67fdbb7ffffbfffbefc7f7fefdfffdff7dffbbfff6d2feed5ff3ef7d8f65f5dd6fd7ffeffa72ffeded7feff7e5effcbebff72e7f97fcfff3df77fbf9fe7bdbe7e7fbfbe3bafbff337ffdfddfffb775ee79ffe7f7dddfffffd7ffffb9ff6ffdebf7ef77f53fffbbffdf79fefb7f9beff7f1ffd6fdbffdfdbffefff7feffbef7dd7ffbaf3ff7feb77ff76cbaf7feff0ffff9b7f73fffadedfffb7fefffebfff7fdf5fffecf7afef7fdffafeebb7ff7fd2fee76debbfafdfd7fffebeeebc8efcba67ffbad7ab7fdfff675face7bfff0ddff7ef6fd7f57d67f6eef7277f7fdf7d7dfdff57bf2effbac7eff57bfffffffff5dfefffdfffffffe6feebb6ffdf1fff5fededf9ff3fffbffefffbb9737bbffbffdfebfaf7fdff977f7ebffdfbddb7eff8fcfbfdd5f3b5bf9bfbfff9ef4fedfbfbfd7b97bf6f5d77f57fffffe9f53edeffd9bfffbbbfdbffdf2ffebbff6eeffcf63f3fefeff6edfffdd77f91fc77dff7bb99f7ffa7ebff7afefff945ddfedffcbfadfcfeefffff7a7bbeeebf7fb9f3afdbcdebdfbff7bb8ffbfffffffff3dfdc5fdf7fe7f1bef73fe289fffedfdffbe372ffbeffff8f5d9bfffc76fbffecdf7af5bfb67bff63fdbcaf2efdfd727fdef74fbbf3faf7c37dbfdedbffd5afffdff3bffd2b76793fddc94efffcb6fffdf7edf7683cffbeedfcb77faf97ef79f53bffff6fda75eff7df8fcffebefffbdfbfbdbefde7ea7bdfff5fbfffffef2effeff7dfebedfef277dedfcffdf7fd9ffdb7df7ffebfff7fdfffebeffeff53dfdf7f7fa59f7d7fffbe7f4ddfd7ff9fcfeffdeefc6f6ffbbf5bf5db7ffffbdfffb3dcf8693febfffffff1fecffdff7fbff6f7deefffffbf9dcdf7d7df8f7fffffffff6d7efdfbbcfbb6f7effebd7aebfcfffbdffffeffffdebdffff7ffe6e5fd7bfffefffff3f3fedf3f5eb7f3ffdffff9bcfedd7ffefdfda77ddf7ff7fdef7f3ddfeeffa3ff9f7efb37f975fdfff9f7f7ffeffff5cffb3f5ff77eedaff7fffedfeed6ff7dddb7ffebabefbd2adff37dd7cf9f2d7fffeff3f7ff3fffff27b5efd777fbee9bffeabfeb77bdf76abfd9f93fffa6fbddfebe9ffdb4ffef6e3bf7fadeedffb3efdf3ff6f3ff63f6dffeffdf7f5faef75ff6dd37ffb5f565f2f4b9777f6edfdf5bbe6ffff6effd5b7e7bfd76cbdffefff47fdef7ffff5bff6afeeebf9fbf7effdc7b3f77ef9df7fffadffdbe777fac9f7fefbfef7fdd6bb7fdd9edbfbfc27fbefef7fbf9d3b7d59bffd7fbd7fdbbfff5fb3bfb6bf7fff77de7ddf7cebf667abf7effee27affffffb7bea7de7cebdae7feffaafafbff5bbfffffde697eeefbfb7ebf3fde7deff35f9bffffffff7dfbbe3f1ff9fbefbffcb5f3df7ef7f76eedfdffe74cbffeffebf5edfeaffe7fd7f7ffd3f76ebfdeefffdff7dfffffeefe5dfbeefced3fffbe6bbfe9fafefdb7e27fffdefffff75fd7bfddfe3c786fdeff7ffdbf37fff7ff7f7fffbeea7ee9f7fbdff7efefb5f5ffbef7fff76ffbf3ff7efbfeffedff63fdfdebd7f5dffffefb7fa72fffffeec77f9efffafeefbffff7e3c7bfbf3f35bfb4fff77f7ef7e5ffe9cff97bedff6abbffcd6b92effbff57feffb99fbdda77dd6fffd73fff38fdcb9fffffbfeffbf59afcdbf37ef3efdfebfca7fffe75fb3bbf6dfbfdfcfebaed77bfbfbfb7aaddbfb6dfde9bbff769feddc67d34fdfb5fffe6ff6dcfff73fffdafff7eff7776efdfeff72ffe7ffbdbf7fbf3fbffffbff9ff9fb3fdbac97efdf7eebfafcdcbfddfffbfd31fadffe7befb3fcffeffffff7bf7fcbfff7ffdfbdffdef5fddbebfffffdebf57dfeb5bfdfffff7eba7f7ebfdffdefdef3dbb5f7bd7f7dff5dfdffef7deffdd47fffcffbe9f396cff7f7fffefbe6e1efe7fdf7fefefff3bedf5ef7f6bfdfffdfff7defdffb7fdeafbffe339be7bffbfdfbdbfefbbf8d7f7ffbe976bfdbdfbdf5de7c7f7fb7fffde7feff2f7e5bede7fdcff779ea7f7a3fdf9bfffeddffffffbf7ddbf2b9f6ffb79afbb7a3fff3bfefffff73eefddff77f42907fffff579ffbf7ffddf97ef7defc9effffdfd5bdb7f7ff7ffbff7fbbdffffee7b4be5fffefbf3ffaceff3ff5ddeebde37baccf7fff4ffbf73fdb43fbf7eb7daffafe7ff7b7d5ffff7f7ff6eed97fbf7ebeeaecfffebb9ff5ffbdabedf6f9ffe5c5fef7ffcf1fbf7dcdafffffaff5dae5efcfecdbf7a73f66de9dfffb2d7ddff7defdb9fbfb5f9f6ffff2ffbdff6cffbff7fa6efbfd9fbdfefeffffbbffcd7fff8befd9fdffffefdff069edfe8dbe8dffed97ef7abef7113fa7d6ffdfff7fbbb7effa7eefefefbfffbbfffbf75affb77f7fcffbf5ffefa95ef7fa7bcffffef7fe7ffbfefaefffbfcbfdfff5f7fffbffeffff7f7fffdfefffffffbf56efbfbfdeffffeb56befffff9dafdbff7bfffffeffcdfbcdfbbfbfffbdf7dff7ffefcf7bfbdf7fcedecefadfedfeee7f4f5fefff62afbf7fefdfffffffffecfbfcfffff3b7fe6efbb8ddffdeff7f3b5bfbffdd77fe9dfaebeaff7f6efff4fa7fbaeeddeeef75d7e7f3fffda7f7eeb7fdfec7df72fdff67effbfbd27fefdffffffffdfffb37fff5f8e7ffeff7dff9f79e60fffffdfbdfd7ff76e7eb7ebdfbfffefea67f6ff3febffbffefeff7ff7ffe7bf7fb7ed7ddfe7977f29efc7deeffcbff77b7773f3bfdaffffc37bbffbddeff7b37bfeddc5fefffffb5effeffcffddfffb7fffebffeffffffe7edfa7ecfcffff7bbafdffffffef95f2effffe7fb6fb57f2f4dee5ebfdcbcffbffbe7a7fffdff96fecbfb17cbf6fffdbfbfd3fffaddfdaffabf5bdbff6fdf7fbbe7ff879efefdebe7f5fdffdeb9fffbb9bfdcfffffdf856f7fffefcbfffff94dfdf7ffcb7edfff7e77eff7db9afb7befb8787e3effed7febf4fffeffdeefffffb7b7ff9dcf7fdfffbbffb15efffffeff8fdd7bfbff7ffbf6efb5defef9fdfdfdff6ffbafbde77effbff3fbedfdfffeafbffeeb5ee7fddfbedff7fffdf67ffef9febdf76f7fffffd7df7ef7ffffebcdff9fdbfa2f372bf9dcbf7757ff3ffdb2feffdbfff7effea19fff9feed9f3b7ff3effb7dfbdef7ff3fbfd7efbcf53dffff5bdf2eb3fffbdfdb7b25fbaffffbe65fac7cfbfedfeffbfffaffebff77fbf3fffbff7ffdfffd673bf7dffd7cecfffffd9fcfe6735f95ddfef6ffff6ffcffebfd5ff7ff7fdfbfbaddcdbf5deffbff499ffefebcef7fb7ffddff97dfdb79bfed6fceebedfaff7f7ffbbdbf8efdaf3ffeffff9fbffffaffddbf27f3bfbfffff7e7ff7ff7efffe1ffffbfe3e56ffa3fdfef35ffff5fd77dbccff9767d9ffefffffffbfffe7afbbffeebf6ffef5f7f7e745b2aed7fdffbdfbfdc8f86fa7ebfdcd1fffeffdde1fbffe6bffef7ffffbdffdfbdb2bfddd9fefbffe73f7bbd95ff9fff7d7fcdffffdf7fb5fffbdf6ffddefcffffefdff7b7ffffbffdafffbb7ffffbfd4fdfdbfaf76deffba5ddffbfef7fff7ffe3f7fffffbe7fffff9f7fcf57fefbf7ff6dfefff79fecfbecf7ff9bc7e76ded79bfff3dfffdf4ffdcff777abefbfef667f76beffffddbf8bbdcfffafcf7ff26ff75ef73f7dbfceff7ffbe5ff757feffffbcfeeff7f7f9fddffa7df7fdd7cd7ffafbeff77dffffbf53fdff73f7aafef0ff77f7a1e8fedffcf5fdbefffffdde7dff7bffebbf57f7fb7efc73fdf7dfbe9dded7f7ff7bfefcf7ffbbdffbffc7ce5e47fd7fbe5f7f7efbadeff7fce799db5effffdf6fff6eedf6edf55fbbdfff73fb7fbcff7feffafbfbfae6fbfe3f7b7bffcfffebfffe91fffb61ffe5fefcf752adeedfbf6f78fe78f7ffffcfadffffe397befffd9ef1dffedfff7f7d9fef8f7ef37fffffe9feffecbffefbceb6ffddd3b6ff6ffd7fb3fedfdcfdaabcbfaff5f8f79efabfff7ff7b5f5fb3dbaff7ffc7fdb7e6ff7dddf77fcfffb77fbbfeffcf7bdffe7afc79397ffdaf7feffbc3edccdeffdfff7fff7dfdceefefead7e7f6f9cefbbbffedd9ffefb57e7eeb7fff5f3fef57fffee5d9afbf7ed7ff49ffff7f6feeefff7f76ffef7fb9f79f7bffebf3bfbfffadbfffffbefadfd9bcfdfd3fdfafa973a7fdf1bb677779f6fbbeffefcd3c7fdbfeb7ddbffee6f7ffeffeffdff3b7febffdfffffbfdfa66fff6bdd7ff07daeaffbdfe7bbfefdfeffeadeffc67dcefff6fb3ffbffef8deedbe5cfef7feffdff6f7dfdfffedffbffeddffeefbcfebd7fca7cdf",
+     "loss": 57.383941650390625,
+     "grad_weight": [
+      4104,
+      1024
+     ],
+     "grad_bias": [
+      5128,
+      2
+     ],
+     "weight": [
+      5130,
+      1024
+     ],
+     "bias": [
+      6154,
+      2
+     ]
+    }
+   ]
+  },
+  {
+   "name": "three classes, a short batch",
+   "classes": 3,
+   "rows": 17,
+   "weight0": [
+    16416,
+    1536
+   ],
+   "bias0": [
+    17952,
+    3
+   ],
+   "class_weights": [
+    1.0199999809265137,
+    1.3899999856948853,
+    1.7599999904632568
+   ],
+   "steps": [
+    {
+     "x_salt": 20,
+     "labels": [
+      2,
+      1,
+      0,
+      2,
+      1,
+      0,
+      2,
+      1,
+      0,
+      2,
+      1,
+      0,
+      2,
+      1,
+      0,
+      2,
+      1
+     ],
+     "keep": "cffdf3fdfff7ffff9ff75e6dfbbfe67fff7f5fff93feff6bdefbf3f5e6ffbdfdbdcf7ebbfbbfefff7beff3ffefc77f7fff0fefeffcf7ffffffeee7f5df7d73fefbfff7cdfd598f9fffe7ecff7fdabf66fbf7fdfffeef6feefcfbef5ffbfddeef8fffff9ddfdfdf74e9ffadce6f3ef7f6ef2ffdfa7fffadf7feffb78fdbffbadefffbdf7f7f7a9fb96f9edefe5fcdfffefaf6bfedf5bfefb2dfbb7dffefefff5d7ffff3ff7ff9faffeb73ffdbfd9efd6fdfffeff5e33f7bfb9caffdfedef3becff77dfefefffebff9fff7bfffe79ff7dd91fbbe7bfeb95fceadf6f6fbfbffdfeafb77fffdf23fcff7fff96cbbf9fffc7feb37fffefffdddff7b9d27a757f5fbfbbfafffffbfec73f9fbcf3e9fe3e7fdedcdf73bffdbfffbffffbecbef7b7e77fbbeffdedff7f7b9bc7ef77fd32fffafcf76d3e7efffbfbf57d4fc7fcd57c7fff4ffbe7ffcbfffabfeffffff7fbeef7f76ddeffefdbf8ffe7fbf7b7effffbef3eebafedffeef6fbc0ffeff61fcfbbbb5f77d7fbbffb55f9ffff73db5beeffef7bbbffb7eeffb8d6fffdfffbf8fffffbdad1dbcfbfdb7ff79eebeeffffdfd7fb1d7dbbdfe7ffeed7cdf7ffebfbfff7a7f5effb7df7db7fffbf7f2fffd3ddeedffebbfaf4e5d6ffaf3abf7ef6dbfe7f735aeebeebe79ffff727b1f7bebf6fffdeffffebcf4f4f77d7776f9ff7d7c73ddfffddffefc7f77fdfabbfbefff7eff7f27fff7f3bfeeedcfffe4b577bffbffdf337f971efddfde7fd2effcaf9f7dbdefd7fffea7dee7f6efbbfb9ff577ffdffafded7fd3effff7bcbffefffdedefbefbdbdfefe27ffded577fff6ff7bf7fbfffe9ffd6ff3ff3ffe37f3facff77ef7ffe77ffcfbef5ed7fbddf8fdbffe5fefebafe77ffb7ce7dffbfd5fdfd36fedf7bccdeedcbeedf77ffb7ef33f3fff7f5f4b3ffffffddbffb7dfff9f7ffd8dfffd77bdbdd9fffa6ebffff27f7ff7b3fc3fffefff77ffceebffe77fc7fbb577fddca67ff7f77f9f5fefa7edf7aeeedbfcf77ae7f7eb23d5fff3ff7ebfb3f9fffff3effffe6bffb7ff5dffffdee77fffe6ff9e8ffeaffffdfdfffeef19fecfefd6f5ffea6fb7fb7f7e7efddffffdfbffadffebfdefbf63e7de27ffbffffd6ffbffbfe5fcaf1f93df7ffd97fbdcf7f617f7affffeffd77efbafff3f5dbdb976f6cfd774eeb7ffdb76ffe2fe9ddfff7afc7dd8cd5d5b5dff7f97ffdef5fbbdf95d7d9ede7fbb7ff0ec6b7f6fde5fff7b87dff7fed6efefcffc77ffffe9df76d7fdbcef3da3dd56b7bfff7eeffefcffdef7efffffffffbf7bfdbcedadf6fff7fb7f97bf7ffff5dfff7effdafff7fdefbff3bff5edf7ffcdfcdfedbdbdfeffe1bfefff79ffffffde5f7f3def97fbcffceefbfa7f7f7fbdfdf7ffffdbfbf5ebf1feafdf73f275f45fffff5bbd7fd7dfdd7b7fff6b73ffe6fb2effcefeebff7f7df73bdf477f7ffa227d5bbbffbf7ffeffbdf73be7ff7e15e7f2efffff73cefdff5dfbffedffb9feeffdf8fbdef7ffaf7ddf8fbffffbed6f73ff3f6feffd7ffd7dffbea8ffff77fd7",
+     "loss": 132.62429809570312,
+     "grad_weight": [
+      7182,
+      1536
+     ],
+     "grad_bias": [
+      8718,
+      3
+     ],
+     "weight": [
+      8721,
+      1536
+     ],
+     "bias": [
+      10257,
+      3
+     ]
+    },
+    {
+     "x_salt": 21,
+     "labels": [
+      0,
+      2,
+      1,
+      0,
+      2,
+      1,
+      0,
+      2,
+      1,
+      0,
+      2,
+      1,
+      0,
+      2,
+      1,
+      0,
+      2
+     ],
+     "keep": "dd5f6affebef7bfddff5e7737bdffeb5dde7fd636feeeff7ffbfdf5e7fbebbddfabb6f7fffdbdfcbddfefbaf36efffefab5ebd7ffebfbf7f9fbff7f5dfd7fdbbbdfffdbe6efffbe3b7fde5fbf7ffbf7fe9fdb7ffbebef6f7fef5d2fdcd9fff1fffdfbafbf64d35bbfe3fcaf77ff7fcf67fb7e77bf3e7f65b9dbf1ef6ffff6e7c5bf9fdfeffd79dee7a5edefffddffffdf9bbffbffffabfefffdbfdd5be6eff9ddb3fbbdbf7afbffafd759f7fff99ffef7c778fcefe7ffeffe75fffffff3fefbce7d7f77fffffffe7dffdbfdc77ffdffbbffb7dcdbdff7fb7e7f6ffcff4f7efdbfeff7f7e7fdfeff7bbbeedbfbf3fefdfe7eeeabffdeff8d7be4fff1ecbbf2fafeffffffdffff7b3f87fffbffffcfffdffffffe5eeb76fffffb3fdecfbdb385f7dffdfffffbf5eddd7eb5ff7f5bfffe7d3f7ff7ffbfecfdf7fdefeff7ff7f9ffdffdfefcfa7bffefeff7ffa3377fbf9f5f9ffffebdfffb4efbef6bfffbefeef7eff3f6efbffddbbf7edeafffaf7dfffffffefdfdafa5fe6bfc7fffff773ed6faf7fc4bedbffffcfdfff6fbf9d79ff6fef5ff8f9777777fdfbbfef6ecfdef79feace7bfbbeffffdfff78fbc5f7dfcffdffeef3bfffff7ff7f7bff3f7fefaf65fb7b3bff9feffd5df7f7efffbff6ebfbb6ff33eff7dd7fd9ffa7ffeffec7def7edf7fffff7ffb6f7eff3aebeffffffaffffdeefffffbdb775fb757dfdeeb3dcaff3fffb7fdf3fffffb7b75d7fdb77fffbf6fdffffcfffdbf7f7fbffdd76dfffffaffeffbedfebfbfdffffffb7fbbf07fdefffbdefdeeff78ef3ddb2f7f77b75ff7d7fefefbef72fdfeeeefc7f6fe7fdfffcbfffbefffefbbbbffebfff7cfddf9ffffaf4bfdbff7fcdf6e77fffbfe6a3bfffbff1ce7eeea7fcdf5fddff7bfe6efef9fffbe5ffffcbbff5be7fff7fbbf7deb36e977defff7ff3e7f7f7fff9ffd777ffbfefbbedf4bf8bff63fde5fffbf3f4cf7fc6bec6bffd3d76e6bfffe777ffbfffff9eff7ffcf6eff7ffff37bdffffebdf6ff97bbfff6f7e83fbfebdd7bfbbbbaffe7ffdddcf7ffe3fdf7bd7b7ef3fef7dd9ffd73dfbeff7ffffafff8fbef77fbd9dfb3b7ffde77effbf7ffffbbffcefffe7f4fe3effff5fdf5fffa777eb7f57bdaf5efb5f1ff7fb87ffffdbde77f9fdfaeb9bdefff8f5ffffeeedf7fbe77feb9effcdf9fb7fff77dbedd7ffbff7abfffb67ffdf7ff79b77ffd6df2ffc2fb9fdc75a7faf67be7f5777f7fdbfa7fb653fb3bee6ffdffedfff97b97fffffb7fdb78bffb3cbfdfdfffbfdbfd7ffb2bffef1fbdf7fdf9fe3b7b3ffafffdffef5dbf1dddfffffbfffd9ff7efff5f0cebfddf7f7dfdd9effdf6efd7eff37feffffff7eafe79ff5ffbffc6ffef6c7effff7fcfd7bffef7ef772c76dfefdffdf7cf5fff7ffefedffdbfffbbefff3f7ddfb7dfdbe3f7dfff2dffbffafff7bffb7fb6fff6edfeb7ddffdbfef7aff7faff7fdeeffff7f7eaffffbc6ffbfdbdbbfe55fd7ff27efffd7efbe7fb1efe56ff276ff6a4feffa7fbbffffbdbffa77fff3a7fb5f357efb",
+     "loss": 112.78195190429688,
+     "grad_weight": [
+      10260,
+      1536
+     ],
+     "grad_bias": [
+      11796,
+      3
+     ],
+     "weight": [
+      11799,
+      1536
+     ],
+     "bias": [
+      13335,
+      3
+     ]
+    },
+    {
+     "x_salt": 22,
+     "labels": [
+      1,
+      0,
+      2,
+      1,
+      0,
+      2,
+      1,
+      0,
+      2,
+      1,
+      0,
+      2,
+      1,
+      0,
+      2,
+      1,
+      0
+     ],
+     "keep": "cffddbedff2eee7e7f7dffbfde96fd7f75ffdfb7fdecfffffdfeb3ffffffeefefeff79ffb77bfbd77f3ffcdff77ff7afffcffdedd1efde7dfdfff7f75efbdabffdffdfe8bfffbef7ffeff7bffb9cf7bf7ffede77eb9fbfdfd3fffbf7df33f2f278cefffb5dd7eeddf773bffef3bdfdef9ffedbf7ecdbffddd777fe7ee27ffefdff7fff6ff77e7ebeffffd71f37fd7ffeafdbfdfebfffeff6f7f377fed9fbbd9ffcfdf6dfbfffb8e97befbb7ff7ffefbeffbdefe77ebbdeb771f3fffe2fd7e7fbfbfeeefbfbffdfef77fffbbf38cdfffbafbf7fef59fffff7fff6fdcfdfb9d6fefffdff3da597fafdd5f7feffff7bdfffffdbef2fff7ffffbe973b7b7ffdfef6ff9ffe6ffbfff7fdfffedfdbef7fffded9ffdfbe9d7cf9fefffef7fe7fff67ff6fffdfbf779f5fba777fffffc6efd7fcfeffff9df7bddf7bfb3d7bebfbbdfbde79ff7dfdeeffdffeb7fbfbfbd7aff7b76bf7ff76fff774f7ffabfb5fdf3bf6dfa7ffaebffffffebff39ffdef7f7ffffd5bffbf8ef7bfdbefbd3fff9f4aff1ff7fffffe7ff21f1effffb9f70bd2feff7abfff37fdffdf7edbbf7fdfc7effc77f75fd57f6ffbbbfee7eb3f7f5efddf6dc9ef3f9dff7bfb87ffce3d5fdf76f64fd7ffdffffffafffdbeffeefeeffffebefebf2cf73dffffe7eef57be7ff7bf7ffafffbf77f6fb77f2fbfddffffd1a6bfdfecffdebb9bff7deedd7f3bf9ffffffffa59ffb3f9df7f7a19adf7fbdfeefaffdffd75dff29defdf9ff3eece8ffff2bffffffffbf6ff9f9bdfacfb56fffdfffeeffdef9a7ffcdffdddddffedfdfdafdcf77df7c8ff979ffe97fc75ffce3fffbeffffe9bdfe4ffff3eeef72fbfffffdfefe7dfe7fee6bfb9f6f7fffffecfffc2ff6f96effb9fffd6edbbf5ed76dfdfbdf7ffe79fff39fbadbfcff77fffe9dfbedf77dfae9ff65fffffff55fdfb4fdeffff2cbefebfffebf5ff6ed7feefaefefc3cd3fffef7cfff7fbff9df7f31cbefe7f3ffffbdeffe29affedf776f7fffffbffdbf3fefbffbf5dc77eedfddf7deffff5ffffcffe76eafed617fff3ef3e6bffcffdbf15dcfdf7cb3ffffffd6fefffbb5fcafcfebfefbf5fdfcfffff7bfdcffa7fffc7f3c3dafbfeefe97ef9ffff76bdbfff7becf3f52ade1fff7fbb6efbe9fd5f7bbbcebeff797ff37ffebfd3f7feff3fd6b77f5fce7ff3777ff5faffefaedfecf57fbbdffabbd475bebabe39ffef5edfb9dff7ffff777ebff9d5ffffbf63c07feebfeffffffd07edfbdfef7ffda9bd8dfffaffdefcded2e3f7ff5f7eecfffffff7f73fb7cbed3e31fffdeffff7fffebaf7d9fe5ff7ffeb7beadbffffee7dfffeffffdbbfbbfe7f7fffff7ef3bafffb7fff37ffff39ffde7ffdf97fcd77f17bdf7baf2f7fffee9dec69fff6fbfffffbbbff1ec6ef9a6ff3dbdffdd3ddbffff36f7dbe5bdbfeafe737fbbdeffeeb6ff6fffdfff3f727fe367afdf7eff79ff79fe77f7ff3757eef7ff776ed9fdf7e3bfdf5f36fffdfbbff7dff9ff3beff3f7dbef56bfbd32ffbfc7fefe9ff4f97fff2f7e2d77",
+     "loss": 107.85316467285156,
+     "grad_weight": [
+      13338,
+      1536
+     ],
+     "grad_bias": [
+      14874,
+      3
+     ],
+     "weight": [
+      14877,
+      1536
+     ],
+     "bias": [
+      16413,
+      3
+     ]
+    }
+   ]
+  },
+  {
+   "name": "six classes",
+   "classes": 6,
+   "rows": 40,
+   "weight0": [
+    36423,
+    3072
+   ],
+   "bias0": [
+    39495,
+    6
+   ],
+   "class_weights": [
+    1.0299999713897705,
+    1.399999976158142,
+    1.7699999809265137,
+    2.140000104904175,
+    2.509999990463257,
+    2.880000114440918
+   ],
+   "steps": [
+    {
+     "x_salt": 30,
+     "labels": [
+      3,
+      2,
+      1,
+      0,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0
+     ],
+     "keep": "cffdf3fdfff7ffff9ff75e6dfbbfe67fff7f5fff93feff6bdefbf3f5e6ffbdfdbdcf7ebbfbbfefff7beff3ffefc77f7fff0fefeffcf7ffffffeee7f5df7d73fefbfff7cdfd598f9fffe7ecff7fdabf76fbf7fdfffeef6feefcfbef5ffbfddeef8fffff9ddfdfdf74e9ffadce6f3ef7f6ef2ffdfa7fffadf7feffb78fdbffbadefffbdf7f7f7a9fb96f9edefe5fcdfffefaf6bfedf5bfefb2dfbb7dffefefff5d7ffff3ff7ff9faffeb73ffdbfd9efd6fdfffeff5e33f7bfb9caffdfedef3becff77dfefefffebff9fff7bfffe79ff7dd91fbbe7bfeb95fcea9f6f6fbfbffdfeafb77fffdf23fcff7fff96cbbf9fffc7feb37fffefffdddff7b9d27a757f5fbfbbfafffffbfec73f9fbcf3e9fe3e7fdedcdf73bffdbfffbffffbecbef7b7e77fbbeffdedff7f7b9bc7ef77fd32fffafcf76d3e7efffbfbf57d4fc7fcd57c7fff4ffbe7ffcbfffabfeffffff7fbeef7f76ddeffefdbf8ffe7fbf7b7effffbef3eebafedffeef6fbc0ffeff61fcfbbbb5f77d7fbbffb55f9ffff73db5beeffef7bbbffb7eeffb8d6fffdfffbf8fffffbdad1dbcfbfdb7ff79eebeeffffdfd7fb1d7dbbdfe7ffeed7cdf7ffebfbfff7a7f5effb7df7db7fffbf7f2fffd3ddeedffebbfaf4e5d6ffaf3abf7ef6dbfe7f735aeebeebe79ffff727b1f7bebf6fffdeffffebcf4f4f77d7776f9ff7d7c73ddfffddffefc7f77fdfabbfbefff7eff7f27fff7f3bfeeedcfffe4b577bffbffdf337f971efddfde7fd2effcaf9f7dbdefd7fffea7dee7f6efbbfb9ff577ffdffafded7fd3effff7bcbffefffdedefbefbdbdfefe27ffded577fff6ff7bf7fbfffe9ffd6ff3ff3ffe37f3facff77ef7ffe7fffcfbef5ed7fbddf8fdbffe5fefebafe77ffb7ce7dffbfd5fdfd36fedf7bccdeedcbeedf77ffb7ef33f3fff7f5f4b3ffffffddbffb75fff9f7ffd8dfffd77bdbdd9fffa6ebffff27f7ff7b3fc3fffefff77ffceebffe77fc7fbb577fddca67ff7f77f9f5fefa7edf7aeeedbfcf77ae7f7eb23d5fff3ff7ebfb3f9fffff3efffee6bffb7ff5dffffdee77fffe6ff9e8ffeaffffdfdfffeef19fecfefd6f5ffea6fb7fb7f7e7efddffffdfbffadffebfdefbf63e7de27ffbffffd6ffbffbfe5fcaf1f93df7ffd97fbdcf7f617f7affffeffd77efbafff3f5dbdb976f6cfd774eeb7ffdb76ffe2fe9ddfff7afc7dd8cd5d5b5dff7f97ffdef5fbbdf95d7d9ede7fbb7ff0ec6b7f6fde5fff7b87dff7fed6efefcffc77ffffe9df76d7fdbcef3da3dd56b7bfff7eeffefcffdef7efffffffffbf7bfdbcedadf6fff7fb7f97bf7ffff5dfff7effdafff7fdefbff3bff5edf7ffcdfcdfedbdbdfeffe1bfefff79ffffffde5f7f3def97fbcffceefbfa7f7f7fbdfdf7ffffdbfbf5ebf1feafdf73f275f45fffff5bbd7fd7dfdd7b7fff6b73ffe6fb2effcefeebff7f7df73bdf477f7ffa227d5bbbffbf7ffeffbdf73be7ff7e15e7f2efffff73cefdff5dfbffedffb9feeffdf8fbdef7ffaf7ddf8fbffffbed6f73ff3f6feffd7ffd7dffbea8ffff77fd7f77377f7bfdde25dfffefe6fdfeeff6efa7af72bb76fff76fbffe5df7fe9d2e74ffd5a7f7f7db2ffffefb7bf5ffbfeffdffebbbc7fffeff5bfbff7ef1e5ffb5a3f7fef7ffefe5fbff9f77067fefc76fddff6bbfffa1de7ffffddffdf7ef5d96fcffd7bfcfbfff93fff7dfce97ffedfe7eff7ea2cfff3a7ffefffc73dfffff3f7bff5ff57f57d2eabd73fff7dbfdffeffbeef5f74fc9ffaffff5effff67d7fbdeef7edeaff75ffafe3fffd3fbfd9feffbbe7bf56fdff7eeff56efefe67faddfff1ffffedcffbfffbb7bfffe3ff6e8ffdffb4bfedfedef3fd76f3fffffbfbffffbfff6f3ffffbd1ebf7ee6bff7f3f3fd3bfff7f3fe7cdfbffbffe7ad5fdfdf5df5e9aff7b7eeddfb3bfbffedfdbbadabf3bfdfffdfc6fbfeff9cb37fe7feeebbb37fef3ffdadff93efbd7fefb5f777f6bf97bfeff5b9dfed77ffe7fffd53b6fdbd77eff7fcbf4fff3bdd7f7afffffdf5efffffdfeefa9bb66f3f97fffdbedefde7ff5ef6fe5d7fefff7ff7dfd5feff6f7bdb7cf7ebffffefb79e9f9fcdffefadc37dfbeff97eefd3fbde6fffbc97fffdf7fbdefa7eefff75fbcdf2edfffd94de77effb7fd7baa7fbfffefd7ffffeaefefbd7dffbfdfbfbb77ffffffffefa3dfcfb33afbbabffebb77bbfafde1dbffdddabfffdfdffdfffff77fcfdd7fdfbffbfef7bffffef6ebffe7fffffcdfddffeffdf7fffffb5bcfdfffefdfbeef3ff3f7f7fdfb2ffdbffdffffffddfeeffcdf7d3ffe9f7b3f5ed6ef75fdedfbfffadbfe9f5ffb7fe7eefdde7fbfffafce7bfeab7f18f3ffff7fbefeffb0edbc0dedf7ffbfbf97f5dff7befe77ff53fabdf9eaef37dbebedfaffefcb6eecf7d3add7f5ffffdefff7ff7f7ffaf9ffee9fbbf32bfefbdfbfbbdc5fef7abdddffbfd35d7dffed75fe47dfef1fceefeffefdbd3ffec7fbd9fcdb3b6ffebddfffefff7ff7ffaffdefbe2fffcff79fdae7effdfffffdf9effffffbdfdfff7dfdfd6fb9efbebf6fffff5de37fffb7b5ebfffcff6d7df9ffffdd2dffeffffbff5f7fe5efae7de6f9dc5afbff7fffd7fffffb77adf89fff7df997ad7bffafecff57fe7d6fefad3ef29f9ffeecf736dfbf6e7efef7bdbfbffdeffafd7f7e2fff9c8e7f9fd7f60fcfffdf3ef7fdf1fa5fb7bf7ebff77f2def5fff8ffbdd7f3ff9dbff9e7ef7fe7fffdab7dfff7feeb6efe8bfedbdffffd6fbff3f7fffff73df17fadbf8ef6ffffd7ebede9fdf7efd7b7bfff1fff77fdfe6eef7ffbfffffffff5ddb7779b21ff8feff9effe794f3f7eb8feffbf7effbffeaefbad775f7fbf47facff4db7d3f7efdff7df7e6ef7f379dddbf7bd7d9f1b0ffdf3f7ff67cdffffffbfb7ffdf5febf9f67dfe569efbdebeffffaf5dfddd7ff69ddeddf93fcedfefe7eefdfefc3f95dedf7f4afffddbcecebfebfff7f673fbddfd5e1be7fdffff3f6ef38fdf9ffe7fafd5ffdf7ddd5cdd9b7effbfdf5ffffff7ddcb6fe75e9fedffff7b8fffefe6dfddf75fbdfee3fff7feffbdfbff79c75feefffffad9effaffbfabfcff3ffffffbffeee7fbbef79de9cebbfbfffbe7d7ffb5fffc378e6bbddff7ffdfffcbfff9f7dffffff7fdfffde75bffb13fffbffffbfee7b77bffbdfb7d7ffcfffc6bfefeff954fbbe7ffe79eff9feeb8ff2b9fff7dbfbc59efd9bcb3bffff53cfcaff7fffd5f5fefffffebfb7ff8fff7bffcf97ef2fefdfdde7f67fffefe7cdd7ffdbdffdfdf7bbde7bffbfdfc7eff63f7ffbdebfffdffeee9dfde6f39cb47f5f3df7fffbfff7bed75bffcef7fffdfebfadfffbffdf7efff5cfb75ffd91eff6a61ffcafcf7fefdeecff7fdbfff5fff3d5f7fd7ff57b6c37bcdff81bfdfcbdffbfdffbc97b7ff7ffbf77ddbbecedeffbfdeaff6bff87f4bffbdf7f5dfef7fb9db5df3ffb57ddf5ffbfefebfffb7176ef7bffddff5ff9d5ffbf9df3efe9db8f31ff7cffffcfd7ffdebbe7f7fff7fefd7be7fffbf53f7effe9efafd7fffff5ff7bff3f7c6be5de99fb3f93f7aff2fb3fb7fd9df2eb7cfffdfefff641ffe5fbbfbfbfabfffedca7eefdfd7f7f9fffdffffecbfd9cf67b7ebdffdffdacf7afffdeffffbf5feffffeefef5fff66",
+     "loss": 142.7000732421875,
+     "grad_weight": [
+      17955,
+      3072
+     ],
+     "grad_bias": [
+      21027,
+      6
+     ],
+     "weight": [
+      21033,
+      3072
+     ],
+     "bias": [
+      24105,
+      6
+     ]
+    },
+    {
+     "x_salt": 31,
+     "labels": [
+      4,
+      3,
+      2,
+      1,
+      0,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0,
+      5,
+      4,
+      3,
+      2,
+      1
+     ],
+     "keep": "dd5f6affebef7bfddff5e7737bdffeb5dde7fd636feeeff7ffbfdf5e7fbebbddfabb6f7fffdbdfcbddfefbaf36efffefab5ebd7ffebfbf7f9fbff7f5dfd7fdbbbdfffdbe6efffbe3b7fde5fbf7ffbf7fe9fdb7ffbebef6f7fef5d2fdcd9fff1fffdfbafbf64d35bbfe3fcaf77ff7fcf67fb7e77bf3e7f65b9dbf1ef6ffff6e7c5bf9fdfeffd79dee7a5edefffddffffdf9bbffbffffabfefffdbfdd5be6eff9ddb3fbbdbf7afbffafd759f7fff99ffef7c778fcefe7ffeffe75fffffff3fefbce7d7f77fffffffe7dffdbfdc77ffdffbbffb7dcdbdff7fb7e7f6ffcff4f7efdbfeff7f7e7fdfeff7bbbeedbfbf3fefdfe7eeeabffdeff8d7be4fff1ecbbf2fafeffffffdffff7b3f87fffbffffcfffdffffffe5eeb76fffffb3fdecfbdb385f7dffdfffffbf5eddd7eb5ff7f5bfffe7d3f7ff7ffbfecfdf7fdefeff7ff7f9ffdffdfefcfa7bffefeff7ffa3377fbf9f5f9ffffebdfffb4efbef6bfffbefeef7eff3f6efbffddbbf7edeafffaf7dfffffffefdfdafa5fe6bfc7fffff773ed6faf7fc4bedbffffcfdfff6fbf9d79ff6fef5ff8f9777777fdfbbfef6ecfdef79feace7bfbbeffffdfff78fbc5f7dfcffdffeef3bfffff7ff7f7bff3f7fefaf65fb7b3bff9feffd5df7f7efffbff6ebfbb6ff33eff7dd7fd9ffa7ffeffec7def7edf7fffff7ffb6f7eff3aebeffffffaffffdeefffffbdb775fb757dfdeeb3dcaff3fffb7fdf3fffffb7b75d7fdb77fffbf6fdf7ffcfffdbf7f7fbffdd76dfffffaffeffbedfebfbfdffffffb7fbbf07fdefffbdefdeeff78efbddb2f7f77b75ff7d7fefefbef72fdfeeeefc7f6fe7fdfffcbfffbefffefbbbbffebfff7cfddf9ffffaf4bfdbff7fcdf6e77fffbfe6a3bfffbff1ce7eeea7fcdf5fddff7bfe6efef9fffbe5ffffcbbff5be7fff7fbbf7deb36e977defff7ff3e7f7f7fff9ffd777ffbfefbbedf4bf8bff63fde5fffbf3f4cf7fc6bec6bffd3d76e6bfffe777ffbfffff9eff7ffcf6eff7ffff37bdffffebdf6ff97bbfff6f7e83fbfebdd7bfbbbbaffe7ffdddcf7ffe3fdf7bd7b7ef3fef7dd9ffd73dfbeff7ffffafff8fbef77fbd9dfb3b7ffde77effbf7ffffbbffcefffe7f4fe3effff5fdf5fffa777eb7f57bdaf5efb5f1ff7fb87ffffdbde77f9fdfaeb9bdefff8f5ffffeeedf7fbe77feb9effcdf9fb7fff77dbedd7ffbff7abfffb67ffdf7ff79b77ffd6df2ffc2fb9fdc75a7faf67be7f5777f7fdbfa7fb653fb3bee6ffdffedfff97b97fffffb7fdb78bffb3cbfdfdfffbfdbfd7ffb2bffef1fbdf7fdf9fe3b7b3ffafffdffef5dbf1dddfffffbfffd9ff7efff5f0cebfddf7f7dfdd9effdf6efd7eff37feffffff7eafe79ff5ffbffc6ffef6c7effff7fcfd7bffef7ef772c76dfefdffdf7cf5fff7ffefedffdbfffbbefff3f7ddfb7dfdbe3f7dfff2dffbffafff7bffb7fb6fff6edfeb7ddffdbfef7aff7faff7fdeeffff7f7eaffffbc6ffbfdbdbbfe55fd7ff27efffd7efbe7fb1efe56ff276ff6a4feffa7fbbffffbdbffa77fff3a7fb5f357efb7b7ffefafffffdbfccef7f7ebfbbb9f27be7fb7ffff6f7ffafffe7effebdffeffecefa29b469fbbfbfe78dbd7fe7d5ffedfbabbdff9fe7ff7befbffddbbfbebfffff665eaeffffde7fbf66f34cdbdb37ffddfb6dfffdfb7ef77eddfffdf5bf6b8df57fefbb7fdff6bffff9ff3ffbed4f4f9ee7effeff425be5ecfffbb77bffefffffff7dfafff66ffffffafedfb7f7cdeff97fffef75ef7efffeefebdf7fef7d7bf8a5fdbbffff6de6fffffbfddffeb3fdfffbf7fe97befafffffffdffffffbd5d7fbfaf3fdfbdfbfffff5ff1cfffbf4fcfd7fffffe63ffbfef7a557ffd7e7f5ebafffdffdff7fff6bf7ddb7fffa0f7e5ffdfeb9bfdf7ffef7f3f3db7aefede7fddffefbbcfc7ffbf7f71fff7eafbfdfaefd7ffcfff6f8fbfefadff76ffff62cffdfbefcff63d7fe37bce977bfdffeffb3fbebfd4fdbfabfe8dd7ffc7fffe87fffffeff7fd7ffb5ff7ffc5eb7effeffcb6ffb8fffcf3dfb37dfeffeff1f1be7e7dd5dbdfeff7b6dffef76f7e6bff9f699bf4ff67bfffebfb9bf6fdffffddffd65ffffa77f67fbef5f9ffe7ef7bdfffdffbbe57deffffdfeff5fd3eec7e7f7ffabfd7fafffedffb7d75bf1ebd9fddafffdffffbfff7febffdbff2ddfddff7b5ddf7eabfef75fff67b8fbfeeabfbbfff7d7ebff77bfffb5bff777ffdfd7b7efffedcb7ffae7ef9df95fbbdb10ffa7dff9f5f0edffef77dfbbfbb9c6ddb5ff7fdfe6df7ffffb779ff9f7befbbbffffdb6fdaa967b9ae7abfbfefbddfdfcfb77eff7fff7aeddfed5bf7b7ae7dffeadecef77f4effbbfef7fdebabb7f7fff7fffffff7ff73976bffbfdfa7df7fffdd7ebfbf2b6f7fffe7beff7f27ffffeedf77febc5efef1ff5d7f5effabfffbddfda7eff3fffbfcfdf7fefefffbafdcbfdabf9feb79dfdf77f7ff74fe5b7ff73f3fedfaffebfdfbf477febf7fffffeeff7fdff7df3efbfb74edbfff1fbaffddfbdffffeeff5beffd0affb37f1e72f4fdebfb9ffefdf73fbfff2cf7bffff97fd63febbf67fbfeabbbdffd9fff7ff6fdfdfcfbed77feff77bf77b7d7b7fffffdffdf7d77dee7deefbfd3fdeef3f16ff7bfee6bcffdbeef7dffffffff5f2fbcfdf6efeee7eff2fffcba7efdfbf6f3ffefffdf3dff76fbbf7d3fbbffefffbfbfeffdfdf7f4bebd7bbfa7ff7c5b1f57f7f679ef9fdbbbfabb7d6cf9bfd77bfefff5f47efee7addfdf3effef7fcbbf6becbdffedfbbc75ffffbf4fefffeff17ffffef7e7d7bc37debdfff6fedaadf3979ffd6bdfc7ffe7f3fdfba7effffdfbbfefeffff5ffefff397fbfff7b7faefafffffdeaeffd6f7fef9ffbfd5ffb9fd3ff33bddffcffefffeebefbefcf5dff97df1fbfdffbffbfedbf7fffffb3ff5ffd9fffdd9fdf5ded7edf3f3f3fdbbfddfedbd7ebdbf3fbafbaffbfff6fc5fbffbf7efdedffffdeff77bf84df9bfeabd77ff5feffd7d7f3edef69ffbeb17dffbf577fbe9fffffa4f7fcf6fb97ff2f9f6f2e7ffc7fdbf77ef5f7f5fff7fddb6c7f7f7bcf77fe7bbfd7f7dffbf9efbcffb5fdff3f7bbf7b4be43ff7dfbd7fffb77aedffbfff7beffd9fd7fffeabf7f1f1fbd77efebfffed7bffbfabdfffcceecbfdee7fbfffbbfbc8efae7ffffeff3f7f5db5ffedfff7f6f7fdfff7d9f17ca7ffe7e7effbfdfdf7b7ff6f5fd7dfffafffb7f9efdff7ff77ffff6efb7f7d9d3f7e8f1f6faff4affe7e7ffde9fffafaec7ffefffffffdecf7ff63eefbdfe7fefdffd77f3bdfecd66f2fffb8f7fffbbf7edef9f7bf7ffffdf92fe75ddfdf757fbfff7ffb36f777ff7fbdfd5f57ffbcefffddff6ef7fffdfbbe5fdfffdbefd4efeaff3bbbbffcfffe757fffcad5dfbeffe3df6fc9ffeffefffffefdfffb7bbebcbfd7fbed1f3effbffedffffcffb2ffefffbe477fbbfffffcedfff93bb5bffbece3b7beffefeb9ff73cffffbfdffdf9dbfffe93d4feffecdffffefbfdeffadcdffbfb7fafd74d6de6ddbe765f5bbfefedf5d7e75f3fdeabffbf6ffffdf7ffefe973f6fb9b9ffff777bf7fef1fffffffbfd9ff69edbfd6777f5edbbfd9a9ff68fdfd5fbf7ff77ff7efbeaaff7fbfdfd7edef79ffe9b6fbddfbbebb64b1ef",
+     "loss": 166.60848999023438,
+     "grad_weight": [
+      24111,
+      3072
+     ],
+     "grad_bias": [
+      27183,
+      6
+     ],
+     "weight": [
+      27189,
+      3072
+     ],
+     "bias": [
+      30261,
+      6
+     ]
+    },
+    {
+     "x_salt": 32,
+     "labels": [
+      5,
+      4,
+      3,
+      2,
+      1,
+      0,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0,
+      5,
+      4,
+      3,
+      2,
+      1,
+      0,
+      5,
+      4,
+      3,
+      2
+     ],
+     "keep": "cffddbedff2eee7e7f7dffbfde96fd7f75ffdfb7fdecfffffdfeb3ffffffeefefeff79ffb77bfbd77f3ffcdff77ff7afffcffdedd1efde7dfdfff7f75efbdabffdffdfe8bfffbef7ffeff7bffb9cf7bf7ffede77eb9fbfdfd3fffbf7df33f2f278cefffb5dd7eeddf773bffef3bdfdef9ffedbf7ecdbffddd777fe7ee27ffefdff7fff6ff77e7ebeffffd71f37fd7ffeafdbfdfebfffeff6f7f377fed9fbbd9ffcfdf6dfbfffb8e97befbb7ff7ffefbeffbdefe77ebbdeb771f3fffe2fd7e7fbfbfeeefbfbffdfef77fffbbf38cdfffbafbf7fef59fffff7fff6fdcfdfb9d6fefffdff3da597fafdd5f7feffff7bdfffffdbef2fff7ffffbe973b7b7ffdfef6ff9ffe6ffbfff7fdfffedfdbef7fffded9ffdfbe9d7cf9fefffef7fe7fff67ff6fffdfbf779f5fba777fffffc6efd7fcfeffff9df7bddf7bfb3d7bebfbbdfbde79ff7dfdeeffdffeb7fbfbfbd7aff7b76bf7ff76fff774f7ffabfb5fdf3bf6dfa7ffaebffffffebff39ffdef7f7ffffd5bffbf8ef7bfdbefbd3fff9f4aff1ff7fffffe7ff21f1effffb9f70bd2feff7abfff37fdffdf7edbbf7fdfc7effc77f75fd57f6ffbbbfee7eb3f7f5efddf6dc9ef3f9dff7bfb87ffce3d5fdf76f64fd7ffdffffffafffdbeffeefeeffffebefebf2cf73dffffe7eef57be7ff7bf7ffafffbf77f6fb77f2fbfddffffd1a6bfdfecffdebb9bff7deedd7f3bf9ffffffffa59ffb3f9df7f7a19adf7fbdfeefaffdffd75dff29defdf9ff3eece8ffff2bffffffffbf6ff9f9bdfacfb56fffdfffeeffdef9a7ffcdffdddddffedfdfdafdcf77df7c8ff979ffe97fc75ffce3fffbeffffe9bdfe4ffff3eeef72fbfffffdfefe7dfe7fee6bfb9f6f7fffffecfffc2ff6f96effb9fffd6edbbf5ed76dfdfbdf7ffe79fff39fbadbfcff77fffe9dfbedf77dfae9ff65fffffff55fdfb4fdeffff2cbefebfffebf5ff6ed7feefaefefc3cd3fffef7cfff7fbff9df7f31cbefe7f3ffffbdeffe29affedf776f7fffffbffdbf3fefbffbf5dc77eedfddf7deffff5ffffcffe76eafed617fff3ef3e6bffcffdbf15dcfdf7cb3ffffffd6fefffbb5fcafcfebfefbf5fdfcfffff7bfdcffa7fffc7f3c3dafbfeefe97ef9ffff76bdbfff7becf3f52ade1fff7fbb6efbe9fd5f7bbbcebeff797ff37ffebfd3f7feff3fd6b77f5fce7ff3777ff5faffefaedfecf57fbbdffabbd475bebabe39ffef5edfb9dff7ffff777ebff9d5ffffbf63c07feebfeffefffd07edfbdfef7ffda9bd8dfffaffdefcded2e3f7ff5f7eecfffffff7f73fb7cbed3e31fffdeffff7fffebaf7d9fe5ff7ffeb7beadbffffee7dfffeffffdbbfbbfe7f7fffff7ef3bafffb7fff37ffff39ffde7ffdf97fcd77f17bdf7baf2f7fffee9dec69fff6fbfffffbbbff1ec6ef9a6ff3dbdffdd3ddbffff36f7dbe5bdbfeafe737fbbdeffeeb6ff6fffdfff3f727fe367afdf7eff79ff79fe77f7ff3757eef7ff776ed9fdf7e3bfdf5f36fffdfbbff7dff9ff3beff3f7dbef56bfbd32ffbfc7fefe9ff4f97fff2f7e2d77ffdb7fba66ffffee9fd77d3bfffdf7f55bb7fbff7dff7d6bc776fbfeffeff7d0ffefce0e7fff7fffb9fdedd6dfffddfec67fdbb7ffffbfffbefc7f7fefdfffdff7dffbbfff6d2feed5ff3ef7d8f65f5dd6fd7ffeffa72ffeded7feff7e5effcbebff72e7f97fcfff3df77fbf9fe7bdbe7e7fbfbe3bafbff337ffdfddfffb775ee79ffe7f7dddfffffd7ffffb9ff6ffdebf7ef77f53fffbbffdf79fefb7f9beff7f1ffd6fdbffdfdbffefff7feffbef7dd7ffbaf3ff7feb77ff76cbaf7feff0ffff9b7f73fffadedfffb7fefffebfff7fdf5fffecf7afef7fdffafeebb7ff7fd2fee76debbfafdfd7fffebeeebc8efcba67ffbad7ab7fdfff675face7bfff0ddff7ef6fd7f57d67f6eef7277f7fdf7d7dfdff57bf2effbac7eff57bfffffffff5dfefffdfffffffe6feebb6ffdf1fff5fededf9ff3fffbffefffbb9737bbffbffdfebfaf7fdff97ff7ebffdfbddb7eff8fcfbfdd5f3b5bf9bfbfff9ef4fedfbfbfd7b97bf6f5d77f57fffffe9f53edeffd9bfffbbbfdbffdf2ffebbff6eeffcf63f3fefeff6edfffdd77f91fc77dff7bb99f7ffb7ebff7afefff945ddfedffcbfadfcfeefffff7a7bbeeebf7fb9f3afdbcdebdfbff7bb8ffbfffffffff3dfdc5fdf7fe7f1bef73fe289fffedfdffbe372ffbeffff8f5d9bfffc76fbffecdf7af5bfb67bff63fdbcaf2efdfd727fdef74fbbf3faf7c37dbfdedbffd5afffdff3bffd2b76793fddc94efffcb6fffdf7edf7683cffbeedfcb77faf97ef79f53bffff6fda75eff7df8fcffebefffbdfbfbdbefde7ea7bdfff5fbfffffef2effeff7dfebedfef277dedfcffdf7fd9ffdb7df7ffebfff7fdfffebeffeff53dfdf7f7fa59f7d7fffbe7f4ddfd7ff9fcfeffdeefc6f6ffbbf5bf5db7ffffbdfffb3dcf8693febfffffff1fecffdff7fbff6f7deefffffbf9dcdf7d7df8f7fffffffff6d7efdfbbcfbb6f7effebd7aebfcfffbdffffeffffdebdff7f7ffe6e5fd7bfffefffff3f3fedf3f5eb7f3ffdffff9bcfedd7ffefdfda77ddf7ff7fdef7f3ddfeeffa3ff9f7efb37f975fdfff9f7f7ffeffff5cffb3f5ff77eedaff7fffedfeed6ff7dddb7ffebabefbd2adff37dd7cf9f2d7fffeff3f7ff3fffff27b5efd777fbee9bffeabfeb77bdf76abfd9f93fffa6fbddfebe9ffdb4ffef6e3bf7fadeedffb3efdf3ff6f3ff63f6dffeffdf7f5faef75ff6dd37ffb5f565f2f4b9777f6edfdf5bbe6ffff6effd5b7e7bfd76cbdffefff47fdef7ffff5bff6afeeebf9fbf7effdc7b3f77ef9df7fffadffdbe777fac9f7fefbfef7fdd6bb7fdd9edbfbfc27fbefef7fbf9d3b7d59bffd7fbd7fdbbfff5fb3bfb6bf7fff77de7ddf7cebf667abf7effee27affffffb7bea7de7cebdae7feffaafafbff5bbfffffde697eeefbfb7ebf3fde7deff35f9bffffffff7dfbbe3f1ff9fbefbffcb5f3df7ef7f76eedfdffe74cbffeffebf5edfeaffe7fd7f7ffd3f76ebfdeefffdff7dfffffeefe5dfbeefced3fffbe6bbfe9fafefdb7e27fffdefffff75fd7bfddfe3c786fdeff7ffdbf37fff7ff7f7fffbeea7ee9f7fbdff7efefb5f5ffbef7fff76ffbf3ff7efbfeffedff63fdfdebd7f5dffffefb7fa72fffffeec77f9efffafeefbffff7e3c7bfbf3f35bfb4fff77f7ef7e5ffe9cff97bedff6abbffcd6b92effbff57feffb99fbdda77dd6fffd73fff38fdcb9fffffbfeffbf59afcdbf37ef3efdfebfca7fffe75fb3bbf6dfbfdfcfebaed77bfbfbfb7aaddbfb6dfde9bbff769feddc67d34fdfb5fffe6ff6dcfff73fffdafff7eff7776efdfeff72ffe7ffbdbf7fbf3fbffffbff9ff9fb3fdbac97efdf7eebfafcdcbfddfffbfd31fadffe7befb3fcffeffffff7bf7fcbfff7ffdfbdffdef5fddbebfffffdebf57dfeb5bfdfffff7eba7f7ebfdffdefdef3dbb5f7bd7f7dff5dfdffef7deffdd47fffcffbe9f396cff7f7fffefbe6e1efe7fdf7fefefff3bedf5ef7f6bfdfffdfff7defdffb7fdeafbffe339be7bffbfdfbdbfefbbf8d7f7ffbe976bfdbdfbdf5de7c7f7fb7fffde7feff2f7e5bede7fdcff779ea7f7a3fdf9bfffeddffffffbf7ddbf2b9f6ffb79afbb7a3fff",
+     "loss": 132.1980438232422,
+     "grad_weight": [
+      30267,
+      3072
+     ],
+     "grad_bias": [
+      33339,
+      6
+     ],
+     "weight": [
+      33345,
+      3072
+     ],
+     "bias": [
+      36417,
+      6
+     ]
+    }
+   ]
+  },
+  {
+   "name": "no dropout",
+   "classes": 4,
+   "rows": 23,
+   "weight0": [
+    51813,
+    2048
+   ],
+   "bias0": [
+    53861,
+    4
+   ],
+   "class_weights": [
+    1.0399999618530273,
+    1.409999966621399,
+    1.7799999713897705,
+    2.1500000953674316
+   ],
+   "steps": [
+    {
+     "x_salt": 40,
+     "labels": [
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2
+     ],
+     "keep": null,
+     "loss": 73.70092010498047,
+     "grad_weight": [
+      39501,
+      2048
+     ],
+     "grad_bias": [
+      41549,
+      4
+     ],
+     "weight": [
+      41553,
+      2048
+     ],
+     "bias": [
+      43601,
+      4
+     ]
+    },
+    {
+     "x_salt": 41,
+     "labels": [
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3
+     ],
+     "keep": null,
+     "loss": 66.48877716064453,
+     "grad_weight": [
+      43605,
+      2048
+     ],
+     "grad_bias": [
+      45653,
+      4
+     ],
+     "weight": [
+      45657,
+      2048
+     ],
+     "bias": [
+      47705,
+      4
+     ]
+    },
+    {
+     "x_salt": 42,
+     "labels": [
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0,
+      1,
+      2,
+      3,
+      0
+     ],
+     "keep": null,
+     "loss": 94.55177307128906,
+     "grad_weight": [
+      47709,
+      2048
+     ],
+     "grad_bias": [
+      49757,
+      4
+     ],
+     "weight": [
+      49761,
+      2048
+     ],
+     "bias": [
+      51809,
+      4
+     ]
+    }
+   ]
+  }
+ ]
+}

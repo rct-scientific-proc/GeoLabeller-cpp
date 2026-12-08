@@ -1,0 +1,106 @@
+{
+  "version": "5.3",
+  "classes": [
+    "vessel",
+    "rock"
+  ],
+  "images": [
+    {
+      "path": "D:/survey/a.tif",
+      "name": "a",
+      "group": "survey",
+      "labels": [],
+      "original_width": 512,
+      "original_height": 512,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "D:/survey/b.tif",
+      "name": "b",
+      "group": "survey",
+      "labels": [
+        {
+          "id": 1,
+          "unique_id": "00000000-0000-4000-8000-000000000009",
+          "class_name": "rock",
+          "pixel_x": 0.05859375,
+          "pixel_y": 0.05859375,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000010"
+        },
+        {
+          "id": 2,
+          "unique_id": "00000000-0000-4000-8000-000000000011",
+          "class_name": "rock",
+          "pixel_x": 0.13671875,
+          "pixel_y": 0.05859375,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000012"
+        },
+        {
+          "id": 3,
+          "unique_id": "00000000-0000-4000-8000-000000000013",
+          "class_name": "rock",
+          "pixel_x": 0.21484375,
+          "pixel_y": 0.05859375,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000014"
+        },
+        {
+          "id": 4,
+          "unique_id": "00000000-0000-4000-8000-000000000015",
+          "class_name": "rock",
+          "pixel_x": 0.29296875,
+          "pixel_y": 0.05859375,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000016"
+        },
+        {
+          "id": 5,
+          "unique_id": "00000000-0000-4000-8000-000000000017",
+          "class_name": "rock",
+          "pixel_x": 0.37109375,
+          "pixel_y": 0.05859375,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000018"
+        },
+        {
+          "id": 6,
+          "unique_id": "00000000-0000-4000-8000-000000000019",
+          "class_name": "rock",
+          "pixel_x": 0.44921875,
+          "pixel_y": 0.05859375,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000020"
+        }
+      ],
+      "original_width": 512,
+      "original_height": 512,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "D:/survey/c.tif",
+      "name": "c",
+      "group": "survey",
+      "labels": [],
+      "original_width": 512,
+      "original_height": 512,
+      "reader": {
+        "tif": "default"
+      }
+    }
+  ],
+  "waypoints": [],
+  "_next_id": 7,
+  "_next_waypoint_id": 1
+}

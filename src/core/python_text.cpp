@@ -358,6 +358,23 @@ std::string python_fixed(double value, int digits) {
     return text;
 }
 
+std::string python_grouped(std::int64_t value) {
+    const std::string digits = std::to_string(value);
+    const size_t start = digits.front() == '-' ? 1 : 0;
+    std::string out = digits.substr(0, start);
+    const size_t count = digits.size() - start;
+    for (size_t i = 0; i < count; ++i) {
+        if (i != 0 && (count - i) % 3 == 0) out += ',';
+        out += digits[start + i];
+    }
+    return out;
+}
+
+std::string python_percent(double value, int digits) {
+    // Python multiplies by 100 in floating point, then formats as "f".
+    return python_fixed(value * 100.0, digits) + "%";
+}
+
 std::string python_float_repr(double value) {
     if (std::isnan(value)) return "nan";
     if (std::isinf(value)) return value < 0 ? "-inf" : "inf";

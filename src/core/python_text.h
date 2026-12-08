@@ -63,6 +63,12 @@ std::string python_float_repr(double value);
 // a tie to the even digit; "nan", "inf" and "-inf" as Python spells them.
 std::string python_fixed(double value, int digits);
 
+// f"{value:,}" of a whole number: "4,800", "-1,234,567".
+std::string python_grouped(std::int64_t value);
+
+// f"{value:.{digits}%}": the value times 100, as python_fixed, then "%".
+std::string python_percent(double value, int digits);
+
 // -- values read from JSON ---------------------------------------------------
 
 // bool(value): false for null, false, zero, "" and an empty list or
