@@ -1345,6 +1345,31 @@ TEST_CASE("Settings a group would inherit anyway are not kept as its own",
     // A window's Cancel puts back exactly what was there.
     b.session.set_group_display("g/sub", bright, true);
     REQUIRE(kept.count("g/sub") == 1);
+
+    // What is there already is no edit: the window opened and OK pressed
+    // leaves the project as saved as it was.
+    const std::uint64_t serial = b.session.edit_serial();
+    b.session.set_group_display("g", bright);
+    b.session.set_group_display("g/sub", bright, true);
+    b.session.set_group_display("elsewhere", DisplaySettings{});
+    b.session.set_group_display("elsewhere", std::nullopt);
+    REQUIRE(b.session.edit_serial() == serial);
+    b.session.set_group_display("g/sub", std::nullopt);
+    REQUIRE(b.session.edit_serial() != serial);
+}
+
+TEST_CASE("Display Settings reads one of the group's images that is there",
+          "[session]") {
+    Bench b;
+    const LayerId a = b.add("a", "g/sub", 10.0, 50.0);
+    b.add("m", "g", 10.1, 50.0);
+    b.add("z", "h", 10.2, 50.0);
+    REQUIRE(b.session.group_reference("g/sub") == b.layer(a).path);
+    REQUIRE_FALSE(b.session.group_reference("g").empty());
+    REQUIRE(b.session.group_reference("h") != b.session.group_reference("g"));
+    // Not a group whose name only begins the same, and not one with nothing.
+    REQUIRE(b.session.group_reference("g/su").empty());
+    REQUIRE(b.session.group_reference("nowhere").empty());
 }
 
 TEST_CASE("A removed group takes its display settings with it", "[session]") {

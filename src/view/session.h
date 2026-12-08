@@ -268,6 +268,9 @@ public:
                    std::optional<size_t> position = std::nullopt);
     void set_group_location(TreeNode* group, std::string_view location);
     const DisplaySettings& display_of(const Layer& layer) const;
+    // One of the group's images that is there to read, for the Display
+    // Settings window's band count and histograms; empty when it has none.
+    std::string group_reference(std::string_view group_path) const;
     // A group's own settings: none (nullopt), or these - which, when they
     // are simply what the group would inherit, are no entry of its own
     // either. ``as_given`` keeps them whatever the group would inherit: a

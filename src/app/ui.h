@@ -24,6 +24,7 @@
 #include <optional>
 #include <set>
 #include <string>
+#include <tuple>
 #include <unordered_map>
 #include <unordered_set>
 #include <utility>
@@ -38,9 +39,11 @@
 #include "core/notices.h"
 #include "core/release_notes.h"
 #include "core/settings.h"
+#include "raster/display_read.h"
 #include "raster/hover_snippet.h"
 #include "raster/optimize_export.h"
 #include "raster/snippet_read.h"
+#include "raster/stretch.h"
 #include "raster/subimage_export.h"
 #include "raster/tile_loader.h"
 #include "raster/value_probe.h"
@@ -187,6 +190,57 @@ private:
     void draw_rename_class();
     void draw_goto();
     void draw_display();
+    // -- ui_display.cpp ---------------------------------------------------------
+    // Display Settings (ui_display.cpp): one group's, edited live.
+    struct Display {
+        std::string group;
+        std::uint64_t epoch = 0;            // the project it edits
+        std::uint64_t ticket = 0;           // reads for another are dropped
+        std::optional<DisplaySettings> own; // the group's entry when opened
+        DisplaySettings original;           // what it was drawn with then
+        // One of the group's images, and what a worker read of it.
+        std::string reference;
+        bool reading = false;
+        int band_count = 3;
+        std::vector<int> palette_bands;     // bands with a colour table
+        std::vector<raster::LegendEntry> legend;
+        std::optional<raster::SampledValues> values;
+        // What the controls say.
+        bool single = false;
+        int band = 1;
+        std::array<int, 3> rgb{1, 2, 3};
+        std::array<ChannelAdjust, 3> adjust{};
+        bool palette = true;                // the colour-table tick
+        bool by_range = false;
+        // The stretch's boxes: the numbers in them, and the numbers in
+        // use - which follow once a box is left.
+        std::array<double, 2> percentiles{2.0, 98.0};
+        std::array<double, 2> range{0.0, 1.0};
+        std::array<double, 2> percentiles_shown{2.0, 98.0};
+        std::array<double, 2> range_shown{0.0, 1.0};
+        Stretch stretch;                    // the last that was a window
+        // Display values of a band through a stretch, as they are read.
+        struct Histogram {
+            bool ready = false;
+            bool read = false;
+            std::array<double, 256> counts{};
+        };
+        using HistogramKey = std::tuple<int, int, double, double>;
+        std::map<HistogramKey, Histogram> histograms;
+    };
+    bool display_reading() const;
+    std::pair<double, double> display_suggested_range() const;
+    void display_load(const DisplaySettings& settings);
+    Stretch display_stretch();
+    bool display_palette_in_use() const;
+    DisplaySettings display_now();
+    const Display::Histogram* display_histogram(int band);
+    void display_auto(int index);
+    void display_auto_all();
+    // OK keeps what shows; anything else puts back what the group had.
+    void display_finish(bool keep);
+    bool draw_display_channel(int index, float width);
+    bool display_command(const std::string& rest);
     void draw_move_question();
     void draw_about();
 
@@ -432,14 +486,8 @@ private:
     };
     std::optional<GoTo> goto_;
     std::string goto_last_text_;
-    struct Display {
-        std::string group;
-        DisplaySettings settings;
-        DisplaySettings before;
-        bool had_own = false;
-        bool fresh = true;
-    };
     std::optional<Display> display_;
+    std::uint64_t display_tickets_ = 0;
     struct MoveQuestion {
         view::MovePlan plan;
         bool keep_warning = true;

@@ -908,21 +908,24 @@ void Session::set_group_display(
         }
     }
     const std::string key(group_path);
-    if (!settings) {
-        project_.display_settings.erase(key);
-    } else if (as_given) {
-        project_.display_settings[key] = *settings;
-    } else {
+    std::optional<DisplaySettings> after = settings;
+    if (after && !as_given) {
         // Simply what the group would inherit - from a group above it, or
         // the default - is no entry of its own. The default under a group
         // with settings is said outright: it does not inherit them.
         DisplayByGroup others = project_.display_settings;
         others.erase(key);
-        if (*settings == resolve(others, group_path)) {
-            project_.display_settings.erase(key);
-        } else {
-            project_.display_settings[key] = *settings;
-        }
+        if (*after == resolve(others, group_path)) after.reset();
+    }
+    const auto own = project_.display_settings.find(key);
+    const bool had = own != project_.display_settings.end();
+    // Nothing to change is no edit: a look at the window and OK leaves the
+    // project as saved as it was.
+    if (had ? (after && *after == own->second) : !after) return;
+    if (after) {
+        project_.display_settings[key] = *after;
+    } else {
+        project_.display_settings.erase(key);
     }
     for (const auto& [id, was] : before) {
         const Layer* layer = scene_.get(id);
@@ -931,6 +934,17 @@ void Session::set_group_display(
     }
     changed_outside_history_ = true;
     edited();
+}
+
+std::string Session::group_reference(std::string_view group_path) const {
+    for (const LayerId id : scene_.order()) {
+        const Layer* layer = scene_.get(id);
+        if (layer != nullptr && !layer->missing &&
+            at_or_under(layer->group, group_path)) {
+            return layer->path;
+        }
+    }
+    return {};
 }
 
 std::vector<std::string> Session::missing_images() const {

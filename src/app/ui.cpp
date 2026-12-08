@@ -283,7 +283,8 @@ bool Ui::animating() const {
            renderer_.waiting() || !loader_.idle() || !deferred_.empty() ||
            map_held_[0] || map_held_[1] || probe_in_flight_ ||
            corner_moved_ || reseat_running_ || (locate_ && locate_->search) ||
-           export_run_ || hover_.timing || hover_.reading || cleaner_reading();
+           export_run_ || hover_.timing || hover_.reading || cleaner_reading() ||
+           display_reading();
 }
 
 bool Ui::loading() const {
@@ -291,7 +292,7 @@ bool Ui::loading() const {
            !loader_.idle() || !deferred_.empty() || probe_in_flight_ ||
            reseat_running_ || (locate_ && locate_->search) ||
            (export_run_ && !export_run_->hold) || hover_.timing ||
-           hover_.reading || cleaner_reading();
+           hover_.reading || cleaner_reading() || display_reading();
 }
 
 void Ui::files_dropped(std::vector<std::string> paths) {
@@ -1216,6 +1217,12 @@ bool Ui::run_command(const std::string& command) {
     if (verb == "locateapply") {
         apply_located();
         return true;
+    }
+    if (verb == "display") {
+        // Display Settings, worked as its controls work it: single, rgb,
+        // band:n, bands:r,g,b, auto, resetall, sampled, percentiles:l,h,
+        // values:l,h, palette:on|off, adjust:c,b,c,g, hide:c, ok, cancel.
+        return display_command(rest);
     }
     if (verb == "spinner") {
         script_spinner_ = rest == "on";
