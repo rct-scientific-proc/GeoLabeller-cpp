@@ -104,6 +104,11 @@ out\build\bin\RelWithDebInfo\GeoLabeller.exe --about --screenshot about.png
 - `--screenshot` draws a few frames, saves the window as a PNG and exits. It
   reads and writes none of the user's settings. It is how drawing is checked
   without a person at the screen.
+  A picture is of the main window alone: every menu and window is kept
+  inside it. `--viewports` lets windows go outside it as in a normal run
+  (ImGui's viewports: the Snippet Editor and Model Review are windows of
+  their own), to check that way of drawing; the picture is still of the
+  main window.
 - `--about` starts with Help > About open, so a screenshot can show the
   versions of GDAL, PROJ, ImGui, GLFW and the machine's OpenGL.
 - `--learn-check` loads the network Model Review learns on, runs it on a

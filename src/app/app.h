@@ -24,6 +24,10 @@ struct Options {
     // With a picture: how long each step took to settle and what its
     // frames cost, written to stderr. For measuring a large project.
     bool timing = false;
+    // With a picture: windows of their own as in a normal run (ImGui's
+    // viewports). Without it a picture is of one window, every menu and
+    // window inside it, so that the picture shows them.
+    bool viewports = false;
 };
 
 // Run the window until it is closed. The process exit code.

@@ -6,7 +6,9 @@
 //   GeoLabeller.exe --version
 //   GeoLabeller.exe [file] --screenshot out.png [--do "step;step"]
 //                   [--size 1600x900]           draw, run the steps, save
-//                                               the window, exit
+//                   [--viewports]               the window, exit (with
+//                                               --viewports, windows of
+//                                               their own as in a normal run)
 //   GeoLabeller.exe --about                     start with Help > About open
 //   GeoLabeller.exe --resave in.geolabel out.geolabel
 //                                               load a project and save it:
@@ -184,6 +186,8 @@ int main() {
             options.show_about = true;
         } else if (arg == "--timing") {
             options.timing = true;
+        } else if (arg == "--viewports") {
+            options.viewports = true;
         } else if (arg == "--do" && has_value) {
             // Steps for a test picture, separated by semicolons.
             // The spaces round a step are not part of it.

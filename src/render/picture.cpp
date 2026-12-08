@@ -46,6 +46,28 @@ void Picture::set_rgb(int width, int height, const std::uint8_t* rgb) {
     height_ = height;
 }
 
+unsigned upload_rgb_texture(const raster::RgbImage& picture) {
+    if (picture.width <= 0 || picture.height <= 0 || picture.rgb.empty()) {
+        return 0;
+    }
+    Picture made;
+    made.set_rgb(picture.width, picture.height, picture.rgb.data());
+    // The texture is the cache's now, not the Picture's.
+    const unsigned texture = made.texture();
+    made.release();
+    return texture;
+}
+
+void release_texture(unsigned texture) {
+    if (texture != 0) glDeleteTextures(1, &texture);
+}
+
+unsigned Picture::release() {
+    width_ = 0;
+    height_ = 0;
+    return std::exchange(texture_, 0u);
+}
+
 void Picture::clear() {
     if (texture_ != 0) glDeleteTextures(1, &texture_);
     texture_ = 0;

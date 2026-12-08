@@ -31,6 +31,11 @@ inline constexpr const char* kReviewAccepted = "accepted";
 inline constexpr const char* kReviewRejected = "rejected";
 inline constexpr const char* kReviewRecheck = "recheck";
 
+// The attribution key of a rating accepted from Suggest Confidence
+// Ratings and not corrected: {"by": "model", "at": ...}. A rating given
+// by hand takes it away.
+inline constexpr const char* kSuggestedKey = "confidence_suggested";
+
 // ``value`` if it is a rating (a whole number 1-5), else 0: unset.
 int valid_confidence(const Json& value);
 // ``value`` if it is a review status, else "": unreviewed.
