@@ -703,12 +703,10 @@ void ConfidenceWindow::accept_row() {
     ImGui::SetItemTooltip("%s", kAcceptSureTip);
     ImGui::SameLine();
     ImGui::SetNextItemWidth(spin);
-    if (!ImGui::IsItemActive()) {
-        // Unless it is being typed in, the box says what holds.
-    }
     if (ImGui::InputDouble("##threshold", &threshold_edit_, 0.05, 0.05, "%.2f")) {
         model_.set_accept_threshold(threshold_edit_);
     }
+    // Unless it is being typed in, the box says what holds.
     if (!ImGui::IsItemActive()) threshold_edit_ = model_.accept_threshold();
 }
 
