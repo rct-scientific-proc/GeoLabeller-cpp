@@ -304,6 +304,7 @@ void Ui::frame() {
     confidence_->frame();
     draw_release_notes();
     draw_notices();
+    draw_licence();
     draw_debug_console();
 
     {
@@ -406,8 +407,11 @@ void Ui::housekeeping() {
         session_.autosave();
     }
 
-    const std::string title = session_.title() + " - GeoLabeller (C++ draft " +
-                              geolabeller::version() + ")";
+    // The draft puts the project first; released, it is the Python app's
+    // "GeoLabeller v2.11.7 - project.geolabel".
+    const std::string title = geolabeller::is_release_build()
+                                  ? geolabeller::app_title() + " - " + session_.title()
+                                  : session_.title() + " - " + geolabeller::app_title();
     if (title != shown_title_) {
         glfwSetWindowTitle(window_, title.c_str());
         shown_title_ = title;
@@ -1911,6 +1915,8 @@ bool Ui::run_command(const std::string& command) {
             show_release_notes();
         } else if (rest == "notices") {
             show_notices();
+        } else if (rest == "licence") {
+            show_licence();
         } else if (rest == "debug") {
             show_debug_console();
         } else if (rest == "howto") {

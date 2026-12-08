@@ -108,6 +108,12 @@ void Settings::remove(std::string_view key) {
     if (values_.erase(std::string(key)) != 0) save();
 }
 
+void Settings::merge(const Json& values) {
+    if (!values.is_object() || values.empty()) return;
+    for (const auto& [key, value] : values.items()) values_[key] = value;
+    save();
+}
+
 std::vector<std::string> recent_projects(const Settings& settings) {
     return settings.strings(kRecentKey);
 }

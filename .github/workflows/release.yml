@@ -1,0 +1,227 @@
+# Build the C++ GeoLabeller's installer and, only when asked, attach it to
+# the public repository's release (PLAN-SNIPPETS-AND-REVIEW.md, section 8
+# item 5; decision 8).
+#
+# This repository is private. The public one (rct-scientific-proc/
+# GeoLabeller) cannot see the C++ code, so the installer is built here and
+# uploaded there. The two are checked out side by side, as on the
+# development machine: cpp/ is this repository, python/ the Python app at
+# the tag given. Its VERSION is the version; CMakeLists.txt must say the
+# same (CMake warns and packaging/build_msi.ps1 refuses otherwise), and
+# docs/RELEASE_NOTES.md must have its heading.
+#
+# Run by hand only (Actions > Release > Run workflow). By default it builds
+# the draft and keeps the MSI as a build artifact for 30 days: nothing
+# is published. Two switches change that:
+#
+#   take_over  builds the release that takes the Python app's place
+#              (build_msi.ps1 -TakeOver: the name "GeoLabeller", the Python
+#              MSI's UpgradeCode, folder and registry key, the licence page).
+#   publish    attaches the MSI and its .sha256 to the public repository's
+#              release of python_ref, which must be a vX.Y.Z tag whose
+#              release already exists (the Python repository's own
+#              workflow makes it when the tag is pushed). An asset of the
+#              same name there - the Python MSI is GeoLabeller-X.Y.Z-
+#              win64.msi too - stops it, unless replace is set as well.
+#
+# The upload needs a secret of this repository, PUBLIC_RELEASE_TOKEN: a
+# fine-grained token for rct-scientific-proc/GeoLabeller alone, with
+# "Contents: read and write" and nothing else. GITHUB_TOKEN cannot write to
+# another repository.
+#
+# Cost: a private repository pays for Actions minutes, and a Windows minute
+# counts as two. The first run builds GDAL, PROJ and ONNX Runtime from
+# source (~1 h); later runs restore them from the vcpkg binary cache, which
+# is saved as soon as the configure step has built them, so a failing test
+# does not throw that hour away.
+name: Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      python_ref:
+        description: "The Python app's tag (or branch, when not publishing) to build beside, e.g. v2.11.7"
+        required: true
+      take_over:
+        description: "Build the release that takes the Python app's place (-TakeOver). Off: the draft, installed beside it."
+        type: boolean
+        default: false
+      publish:
+        description: "Attach the MSI to the public release of python_ref. Off: a build artifact only."
+        type: boolean
+        default: false
+      replace:
+        description: "With publish: replace an asset of the same name (the Python MSI) on that release."
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+env:
+  PUBLIC_REPOSITORY: rct-scientific-proc/GeoLabeller
+  # vcpkg.json's builtin-baseline: the ports the draft is built and tested with.
+  VCPKG_COMMIT: a06f181f28277b10436c3d239af078d6d0c1bc32
+
+jobs:
+  windows-msi:
+    name: Windows MSI
+    runs-on: windows-latest
+    timeout-minutes: 300
+
+    steps:
+      - name: Check out the C++ app
+        uses: actions/checkout@v4
+        with:
+          path: cpp
+
+      - name: Check out the Python app beside it
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.PUBLIC_REPOSITORY }}
+          ref: ${{ inputs.python_ref }}
+          path: python
+
+      - name: Check the version
+        id: version
+        shell: pwsh
+        run: |
+          $version = (Get-Content python/VERSION -Raw).Trim() -replace '^v', ''
+          if ($version -notmatch '^\d+\.\d+\.\d+$') {
+            throw "python/VERSION says '$version', not X.Y.Z."
+          }
+          $cmake = Get-Content cpp/CMakeLists.txt -Raw
+          if ($cmake -notmatch 'project\(\s*GeoLabeller\s+VERSION\s+(\d+\.\d+\.\d+)') {
+            throw "Could not read the version from cpp/CMakeLists.txt."
+          }
+          if ($Matches[1] -ne $version) {
+            throw ("The C++ app is $($Matches[1]) but the Python app at " +
+                   "${{ inputs.python_ref }} is $version. Set project(GeoLabeller " +
+                   "VERSION ...) in CMakeLists.txt to match and commit.")
+          }
+          # Help > Release Notes shows docs/RELEASE_NOTES.md; it must name
+          # the version it ships with (tests/test_release_notes.cpp too).
+          $notes = Get-Content cpp/docs/RELEASE_NOTES.md -Raw
+          if ($notes -notmatch ("(?m)^## " + [regex]::Escape($version) + " \(")) {
+            throw "cpp/docs/RELEASE_NOTES.md has no entry for $version."
+          }
+          if ('${{ inputs.publish }}' -eq 'true' -and
+              '${{ inputs.python_ref }}' -ne "v$version") {
+            throw ("Publishing needs python_ref to be the release's tag, " +
+                   "v$version (got '${{ inputs.python_ref }}').")
+          }
+          "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
+          Write-Host "GeoLabeller $version (take_over: ${{ inputs.take_over }})"
+
+      # vcpkg at the manifest's baseline, in full: a baseline is looked up
+      # in its git history.
+      - name: Set up vcpkg
+        shell: pwsh
+        run: |
+          $root = Join-Path $env:RUNNER_TEMP "vcpkg"
+          git clone --quiet https://github.com/microsoft/vcpkg $root
+          git -C $root checkout --quiet $env:VCPKG_COMMIT
+          if ($LASTEXITCODE -ne 0) { throw "vcpkg $env:VCPKG_COMMIT not found" }
+          & (Join-Path $root "bootstrap-vcpkg.bat") -disableMetrics
+          if ($LASTEXITCODE -ne 0) { throw "vcpkg bootstrap failed" }
+          $cache = Join-Path $env:RUNNER_TEMP "vcpkg-binary-cache"
+          New-Item -ItemType Directory -Force -Path $cache | Out-Null
+          "VCPKG_ROOT=$root" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          "VCPKG_BINARY_SOURCES=clear;files,$cache,readwrite" |
+            Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+
+      - name: Restore the built libraries
+        id: vcpkg-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ runner.temp }}/vcpkg-binary-cache
+          key: vcpkg-${{ env.VCPKG_COMMIT }}-${{ hashFiles('cpp/vcpkg.json', 'cpp/triplets/**') }}
+          restore-keys: vcpkg-${{ env.VCPKG_COMMIT }}-
+
+      # The configure step is where vcpkg builds (or restores) every library.
+      - name: Configure
+        working-directory: cpp
+        shell: pwsh
+        run: |
+          $release = if ('${{ inputs.take_over }}' -eq 'true') { 'ON' } else { 'OFF' }
+          cmake --preset windows "-DGEOLABELLER_RELEASE=$release"
+          if ($LASTEXITCODE -ne 0) { throw "cmake configure failed" }
+
+      - name: Keep the built libraries
+        if: steps.vcpkg-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ runner.temp }}/vcpkg-binary-cache
+          key: vcpkg-${{ env.VCPKG_COMMIT }}-${{ hashFiles('cpp/vcpkg.json', 'cpp/triplets/**') }}
+
+      # The tests as they are run at the desk (RelWithDebInfo), first: no
+      # installer from a build that fails them.
+      - name: Test
+        working-directory: cpp
+        shell: pwsh
+        run: |
+          cmake --build --preset dev --target geolabeller_tests
+          if ($LASTEXITCODE -ne 0) { throw "the tests did not build" }
+          & out/build/bin/RelWithDebInfo/geolabeller_tests.exe
+          if ($LASTEXITCODE -ne 0) { throw "the tests failed" }
+
+      - name: Build the MSI
+        working-directory: cpp
+        shell: pwsh
+        run: |
+          Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
+          $take = @()
+          if ('${{ inputs.take_over }}' -eq 'true') { $take = @('-TakeOver') }
+          ./packaging/build_msi.ps1 @take -AboutUrl "https://github.com/$env:PUBLIC_REPOSITORY"
+          if (-not $?) { throw "build_msi.ps1 failed" }
+          # The checksum beside it, as the Python build writes its own.
+          $msi = @(Get-ChildItem out/package/*.msi)
+          if ($msi.Count -ne 1) { throw "Expected one MSI in out/package, found $($msi.Count)" }
+          $hash = Get-FileHash -Algorithm SHA256 $msi[0].FullName
+          "$($hash.Hash)  $($msi[0].Name)" |
+            Out-File -Encoding ascii "$($msi[0].FullName).sha256"
+          "{0}  ({1:N1} MB)  SHA-256 {2}" -f $msi[0].Name, ($msi[0].Length / 1MB), $hash.Hash |
+            Write-Host
+
+      - name: Keep the installer as a build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GeoLabeller-cpp-${{ steps.version.outputs.version }}-${{ inputs.take_over && 'release' || 'draft' }}-msi
+          path: |
+            cpp/out/package/*.msi
+            cpp/out/package/*.msi.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Attach it to the public release
+        if: inputs.publish
+        working-directory: cpp
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.PUBLIC_RELEASE_TOKEN }}
+        run: |
+          if (-not $env:GH_TOKEN) { throw "The secret PUBLIC_RELEASE_TOKEN is not set." }
+          $tag = '${{ inputs.python_ref }}'
+          $existing = gh release view $tag --repo $env:PUBLIC_REPOSITORY --json assets --jq '.assets[].name'
+          if ($LASTEXITCODE -ne 0) {
+            throw "No release $tag in $env:PUBLIC_REPOSITORY: push the tag there first."
+          }
+          $files = @(Get-ChildItem out/package/*.msi, out/package/*.msi.sha256 |
+                     ForEach-Object { $_.FullName })
+          $clash = @($files | ForEach-Object { Split-Path -Leaf $_ } |
+                     Where-Object { $existing -contains $_ })
+          $clobber = @()
+          if ($clash.Count -gt 0) {
+            if ('${{ inputs.replace }}' -ne 'true') {
+              throw ("The release already has $($clash -join ', '). Run again " +
+                     "with replace to put this build in its place.")
+            }
+            $clobber = @('--clobber')
+          }
+          gh release upload $tag $files --repo $env:PUBLIC_REPOSITORY @clobber
+          if ($LASTEXITCODE -ne 0) { throw "gh release upload failed" }
+          Write-Host "Attached to https://github.com/$env:PUBLIC_REPOSITORY/releases/tag/$tag"

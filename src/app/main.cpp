@@ -175,7 +175,7 @@ int main() {
         const bool has_value = i + 1 < args.size();
         if (arg == "--version") {
             use_parent_console();
-            std::printf("GeoLabeller C++ draft %s\n", geolabeller::version());
+            std::printf("%s\n", geolabeller::app_title().c_str());
             return 0;
         } else if (arg == "--probe" && has_value) {
             want_probe = true;

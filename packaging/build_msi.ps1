@@ -37,6 +37,16 @@
 .PARAMETER AllowVersionMismatch
     Package a draft whose version is not the Python app's (one that has
     not caught up with a newer Python release yet), saying so.
+
+.PARAMETER TakeOver
+    Build the release that takes the Python app's place (decision 7): the
+    app calls itself "GeoLabeller vX.Y.Z" (CMake's GEOLABELLER_RELEASE), and
+    the installer is the Python app's product - its name, UpgradeCode,
+    folder and registry key - so installing it replaces the Python app.
+    It shows the licence (LICENSE.txt, unless -LicenseRtf gives another),
+    and is named GeoLabeller-<version>-win64.msi as the Python one is.
+    Without it: the draft, installed beside the Python app. Never install
+    a -TakeOver build on a machine whose Python app is still wanted.
 #>
 param(
     [string]$Manufacturer = "RCT Scientific Processing",
@@ -44,7 +54,8 @@ param(
     [string]$LicenseRtf = "",
     [switch]$SkipBuild,
     [string]$PythonDir = "",
-    [switch]$AllowVersionMismatch
+    [switch]$AllowVersionMismatch,
+    [switch]$TakeOver
 )
 
 $ErrorActionPreference = "Stop"
@@ -116,15 +127,61 @@ function Initialize-WixToolset {
     return $wixExe
 }
 
+# A plain-text licence as the RTF the installer's licence page shows: the
+# Python app's build (build/build_windows.ps1, New-LicenseRtf) does the
+# same with its LICENSE. Lines run together into paragraphs; a blank line
+# ends one; a line indented ten spaces or more is centred on its own.
+function New-LicenseRtf([string]$SourcePath, [string]$OutPath) {
+    if (-not (Test-Path $SourcePath)) {
+        throw "No licence at $SourcePath - the installer needs licence text."
+    }
+    $escaped = (Get-Content $SourcePath -Raw) `
+        -replace '\\', '\\' -replace '\{', '\{' -replace '\}', '\}'
+    $paragraphs = New-Object System.Collections.Generic.List[string]
+    $running = ""
+    foreach ($line in ($escaped -split "`r?`n")) {
+        $words = $line.Trim()
+        if ($words -and $line -notmatch '^ {10,}') {
+            $running = if ($running) { "$running $words" } else { $words }
+            continue
+        }
+        if ($running) { $paragraphs.Add("$running\par"); $running = "" }
+        if ($words) { $paragraphs.Add("\pard\qc $words\par\pard") }
+        else { $paragraphs.Add("\par") }
+    }
+    if ($running) { $paragraphs.Add("$running\par") }
+    $body = $paragraphs -join "`r`n"
+    $rtf = "{\rtf1\ansi\ansicpg1252\deff0{\fonttbl{\f0\fswiss\fcharset0 Tahoma;}}`r`n" +
+           "\viewkind4\uc1\pard\f0\fs18 $body`r`n}"
+    Set-Content -Path $OutPath -Value $rtf -Encoding ascii
+    return $OutPath
+}
+
 Push-Location $Root
 try {
+    if ($TakeOver) {
+        Write-Host "  The release build: it takes the Python app's place (-TakeOver)." -ForegroundColor Cyan
+    }
+    # Set on every build, either way, so a cache never keeps the other one.
+    $release = if ($TakeOver) { "ON" } else { "OFF" }
     if (-not $SkipBuild) {
         if (-not $env:VCPKG_ROOT) { throw "VCPKG_ROOT is not set (see README.md)." }
         Write-Host "Building (Release)..." -ForegroundColor Yellow
-        & cmake --preset windows | Out-Host
+        & cmake --preset windows "-DGEOLABELLER_RELEASE=$release" | Out-Host
         Assert-LastExit "cmake configure failed"
         & cmake --build --preset release --target geolabeller | Out-Host
         Assert-LastExit "the build failed"
+    }
+
+    # What is packaged must be the build asked for: a draft's executable in
+    # the released product, or the other way round, says the wrong name.
+    $cache = Join-Path $BuildDir "CMakeCache.txt"
+    $built = if ((Test-Path $cache) -and
+                 ((Get-Content $cache -Raw) -match 'GEOLABELLER_RELEASE:BOOL=(ON|TRUE|1)\b')) {
+        "ON" } else { "OFF" }
+    if ($built -ne $release) {
+        throw "out\build was configured with GEOLABELLER_RELEASE=$built, but this " +
+              "package wants $release. Build again without -SkipBuild."
     }
 
     Write-Host "Laying the application out..." -ForegroundColor Yellow
@@ -135,6 +192,7 @@ try {
     foreach ($needed in @("GeoLabeller.exe", "vcruntime140.dll", "msvcp140.dll",
                           "share\proj\proj.db", "share\gdal",
                           "docs\RELEASE_NOTES.md", "docs\GeoLabeller-HowTo.pdf",
+                          "docs\LICENSE.txt",
                           "licenses\THIRD-PARTY-NOTICES.txt")) {
         if (-not (Test-Path (Join-Path $Stage $needed))) {
             throw "The layout is missing $needed."
@@ -143,7 +201,8 @@ try {
 
     Write-Host "Building the MSI..." -ForegroundColor Yellow
     $wixExe = Initialize-WixToolset
-    $msi = Join-Path $PackageDir "GeoLabeller-Cpp-$Version-win64.msi"
+    $msiName = if ($TakeOver) { "GeoLabeller-$Version-win64.msi" } else { "GeoLabeller-Cpp-$Version-win64.msi" }
+    $msi = Join-Path $PackageDir $msiName
     # Each -d is quoted whole: the publisher's name has spaces in it.
     $defines = @(
         "-d", "Version=$Version",
@@ -151,9 +210,14 @@ try {
         "-d", "Manufacturer=$Manufacturer",
         "-d", "IconFile=$(Join-Path $Packaging 'geolabel_icon.ico')"
     )
+    if ($TakeOver) { $defines += @("-d", "TakeOver=1") }
     if ($AboutUrl) { $defines += @("-d", "AboutUrl=$AboutUrl") }
     if ($LicenseRtf) {
         $defines += @("-d", "LicenseRtf=$((Resolve-Path $LicenseRtf).Path)")
+    } elseif ($TakeOver) {
+        # The release asks for its licence to be accepted.
+        $rtf = New-LicenseRtf (Join-Path $Root "LICENSE.txt") (Join-Path $PackageDir "License.rtf")
+        $defines += @("-d", "LicenseRtf=$rtf")
     }
     & $wixExe build -arch x64 -ext WixToolset.UI.wixext @defines `
         -o $msi (Join-Path $Packaging "GeoLabeller.wxs")
@@ -169,5 +233,11 @@ try {
     $size = [math]::Round((Get-Item $msi).Length / 1MB, 1)
     Write-Host "Built $msi ($size MB, $files files)" -ForegroundColor Green
 } finally {
+    if ($TakeOver -and -not $SkipBuild) {
+        # out\build is the development build's too: back to the draft, so
+        # the next build there does not call itself the release (one file
+        # is built again: the switch is on core\version.cpp alone).
+        & cmake --preset windows "-DGEOLABELLER_RELEASE=OFF" | Out-Null
+    }
     Pop-Location
 }

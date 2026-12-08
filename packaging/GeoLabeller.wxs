@@ -17,10 +17,19 @@
   LicenseRtf (the licence the installer asks to be accepted; without it
   the flow has no licence page).
 
-  This is its own product, beside the Python app and not instead of it:
-  its own name, UpgradeCode, folder and registry key. The Python app still
-  holds the Snippet Editor, Model Review and the HDF5 export, and both
-  work on the same project files, so both must be installable together.
+  Which product it is depends on one switch. Without it, the draft: its
+  own product, beside the Python app and not instead of it - its own name,
+  UpgradeCode, folder and registry key - so the two can be installed and
+  compared side by side on the same project files.
+
+  With -d TakeOver=1 (build_msi.ps1 -TakeOver, for the release that swaps
+  the C++ app in: Ryan, 2026-12-08, decision 7) it is the Python app's
+  product: the name "GeoLabeller", the Python installer's UpgradeCode
+  (build/wix/GeoLabeller.wxs in the Python repository), its folder name and
+  its registry key. Installing it then replaces the Python app as a newer
+  version of the Python app would - same scope, same folder (the folder the
+  Python install was put in is read from that key), and a downgrade is
+  refused.
 
   The dialog flow is the Python app's installer's (build/wix/
   GeoLabeller.wxs, where the reasons for each choice are written down):
@@ -38,8 +47,19 @@
 -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
 
+  <?ifdef TakeOver ?>
+  <?define ProductName = "GeoLabeller" ?>
+  <?define RegistryKey = "Software\$(var.Manufacturer)\GeoLabeller" ?>
+  <?define FolderName = "GeoLabeller" ?>
+  <?define ProductUpgradeCode = "A1B2C3D4-E5F6-7890-ABCD-EF1234567890" ?>
+  <?define ProductDescription = "GeoLabeller - geospatial image labeling" ?>
+  <?else?>
   <?define ProductName = "GeoLabeller (C++ draft)" ?>
   <?define RegistryKey = "Software\$(var.Manufacturer)\GeoLabellerCpp" ?>
+  <?define FolderName = "GeoLabeller-Cpp" ?>
+  <?define ProductUpgradeCode = "E2671D65-9C40-47D6-9911-D70C1CE9761E" ?>
+  <?define ProductDescription = "GeoLabeller - geospatial image labeling (C++ draft)" ?>
+  <?endif?>
 
   <Package
       Name="$(var.ProductName)"
@@ -48,15 +68,16 @@
       Language="1033"
       Compressed="yes"
       Scope="perUserOrMachine"
-      UpgradeCode="E2671D65-9C40-47D6-9911-D70C1CE9761E">
+      UpgradeCode="$(var.ProductUpgradeCode)">
 
     <!--
       This GUID is what lets Windows Installer recognise an existing install
-      of this product and replace it. It is NOT the Python app's: the two
-      are different products. Changing it strands every existing install.
+      of this product and replace it. The draft's is its own; the released
+      one's is the Python app's, carried over verbatim (see the switch
+      above). Changing either strands every existing install of it.
     -->
 
-    <SummaryInformation Description="GeoLabeller - geospatial image labeling (C++ draft)" />
+    <SummaryInformation Description="$(var.ProductDescription)" />
 
     <!--
       Upgrade, or stop: no two installs of this product side by side, and
@@ -119,7 +140,7 @@
       WIXUI_INSTALLDIR names, and InstallScopeDlg shows its radio buttons
       only when both scopes are declared supported.
     -->
-    <Property Id="ApplicationFolderName" Value="GeoLabeller-Cpp" />
+    <Property Id="ApplicationFolderName" Value="$(var.FolderName)" />
     <Property Id="WIXUI_INSTALLDIR" Value="APPLICATIONFOLDER" />
     <WixVariable Id="WixUISupportPerUser" Value="1" />
     <WixVariable Id="WixUISupportPerMachine" Value="1" />
@@ -461,7 +482,7 @@ Continuing will replace it with version [ProductVersion]. The existing version i
       dependencies.
     -->
     <StandardDirectory Id="ProgramFiles6432Folder">
-      <Directory Id="APPLICATIONFOLDER" Name="GeoLabeller-Cpp" />
+      <Directory Id="APPLICATIONFOLDER" Name="$(var.FolderName)" />
     </StandardDirectory>
 
     <ComponentGroup Id="ApplicationFiles" Directory="APPLICATIONFOLDER">
@@ -496,7 +517,7 @@ Continuing will replace it with version [ProductVersion]. The existing version i
       <Component Id="StartMenuShortcutComponent" Guid="0E8FA12B-EBDB-4EFB-B7D0-ED6F899E0F22">
         <Shortcut Id="StartMenuShortcut"
                   Name="$(var.ProductName)"
-                  Description="GeoLabeller - geospatial image labeling (C++ draft)"
+                  Description="$(var.ProductDescription)"
                   Target="[APPLICATIONFOLDER]GeoLabeller.exe"
                   WorkingDirectory="APPLICATIONFOLDER" />
         <RegistryValue Root="HKMU"
@@ -510,7 +531,7 @@ Continuing will replace it with version [ProductVersion]. The existing version i
       <Component Id="DesktopShortcutComponent" Guid="44B89BDD-85B2-4944-B6CE-1E44E1899B91">
         <Shortcut Id="DesktopShortcut"
                   Name="$(var.ProductName)"
-                  Description="GeoLabeller - geospatial image labeling (C++ draft)"
+                  Description="$(var.ProductDescription)"
                   Target="[APPLICATIONFOLDER]GeoLabeller.exe"
                   WorkingDirectory="APPLICATIONFOLDER" />
         <RegistryValue Root="HKMU"
