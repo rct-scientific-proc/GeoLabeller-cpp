@@ -21,6 +21,9 @@ struct Options {
     std::vector<std::string> commands;
     int width = 1280;
     int height = 800;
+    // With a picture: how long each step took to settle and what its
+    // frames cost, written to stderr. For measuring a large project.
+    bool timing = false;
 };
 
 // Run the window until it is closed. The process exit code.

@@ -94,6 +94,10 @@ out\build\bin\RelWithDebInfo\GeoLabeller.exe --about --screenshot about.png
   without a person at the screen.
 - `--about` starts with Help > About open, so a screenshot can show the
   versions of GDAL, PROJ, ImGui, GLFW and the machine's OpenGL.
+- `--timing`, with `--screenshot` and `--do "step;step"`, writes to stderr
+  how long the open took, how long each step took to settle, and what the
+  parts of its frames cost in milliseconds. It is how a large project is
+  measured ([docs/SIGNOFF.md](docs/SIGNOFF.md) has the figures).
 
 The window's panel layout is remembered in
 `%LOCALAPPDATA%\GeoLabellerCpp\layout.ini`. Set `GEOLABELLER_SETTINGS_DIR`

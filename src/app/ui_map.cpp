@@ -28,6 +28,30 @@ constexpr ImU32 kCrosshair = IM_COL32(0, 200, 255, 255);
 constexpr ImU32 kWaypoint = IM_COL32(255, 170, 0, 255);
 constexpr ImU32 kShadow = IM_COL32(0, 0, 0, 200);
 constexpr size_t kCaptionLimit = 1500;     // more markers in view: no text
+constexpr int kCrowdSides = 8;             // and each drawn with this many sides
+
+// A filled eight-sided disc written straight into the list: no path, no
+// smoothed edge. A crowd of markers is made of these.
+void crowd_disc(ImDrawList* draw, const ImVec2& at, float r, ImU32 colour) {
+    static const float kUnit[kCrowdSides][2] = {
+        {1.0f, 0.0f},        {0.7071068f, 0.7071068f},
+        {0.0f, 1.0f},        {-0.7071068f, 0.7071068f},
+        {-1.0f, 0.0f},       {-0.7071068f, -0.7071068f},
+        {0.0f, -1.0f},       {0.7071068f, -0.7071068f}};
+    const ImVec2 white = ImGui::GetFontTexUvWhitePixel();
+    draw->PrimReserve((kCrowdSides - 2) * 3, kCrowdSides);
+    // After the reserve: a list past 65,535 vertices starts a new run.
+    const unsigned int first = draw->_VtxCurrentIdx;
+    for (const auto& unit : kUnit) {
+        draw->PrimWriteVtx(ImVec2(at.x + unit[0] * r, at.y + unit[1] * r),
+                           white, colour);
+    }
+    for (int i = 2; i < kCrowdSides; ++i) {
+        draw->PrimWriteIdx(static_cast<ImDrawIdx>(first));
+        draw->PrimWriteIdx(static_cast<ImDrawIdx>(first + i - 1));
+        draw->PrimWriteIdx(static_cast<ImDrawIdx>(first + i));
+    }
+}
 
 ImU32 with_alpha(const view::Colour& colour, float alpha) {
     return IM_COL32(colour.r, colour.g, colour.b,
@@ -363,6 +387,11 @@ void Ui::map_overlays() {
         if (seen.contains(marker.at.x, marker.at.y)) ++in_view;
     }
     const bool captions = in_view <= kCaptionLimit;
+    // A crowd is drawn plainly: each marker as eight-sided discs laid one
+    // on another, halo, outline, colour. Twenty thousand markers in view
+    // are a texture, not shapes anyone reads, and as smoothed circles they
+    // cost more than a frame.
+    const bool crowd = !captions;
     for (const Marker& marker : markers) {
         if (!seen.contains(marker.at.x, marker.at.y)) continue;
         const ImVec2 at = on_screen(marker.at);
@@ -371,6 +400,24 @@ void Ui::map_overlays() {
                             ? radius * static_cast<float>(view::Session::kDotFactor)
                             : radius;
         const bool lit = marker.id == highlighted || chain.count(marker.id) != 0;
+        if (crowd && !lit && !marker.projection && !marker.on_active) {
+            if (marker.ring && !marker.dot) {
+                crowd_disc(draw, at,
+                           radius * static_cast<float>(
+                                        view::Session::kRingFactor) +
+                               static_cast<float>(view::Session::kMarkerPixels) /
+                                   8.0f,
+                           with_alpha(*marker.ring, alpha));
+            }
+            crowd_disc(draw, at, r + pen / 2.0f,
+                       marker.measured
+                           ? (kMeasured & 0x00FFFFFF) |
+                                 (with_alpha({}, alpha) & 0xFF000000)
+                           : with_alpha(darker(marker.colour), alpha));
+            crowd_disc(draw, at, r - pen / 2.0f,
+                       with_alpha(marker.colour, alpha * 0.8f));
+            continue;
+        }
         if (marker.ring && !marker.dot) {
             // Linked: its object's halo.
             draw->AddCircle(

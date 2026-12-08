@@ -133,6 +133,8 @@ int main() {
             options.screenshot_path = args[++i];
         } else if (arg == "--about") {
             options.show_about = true;
+        } else if (arg == "--timing") {
+            options.timing = true;
         } else if (arg == "--do" && has_value) {
             // Steps for a test picture, separated by semicolons.
             const std::string& steps = args[++i];

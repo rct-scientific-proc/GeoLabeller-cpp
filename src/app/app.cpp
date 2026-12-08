@@ -1,5 +1,6 @@
 #include "app/app.h"
 
+#include <algorithm>
 #include <cstdio>
 #include <filesystem>
 #include <memory>
@@ -15,6 +16,7 @@
 #include <nfd.h>
 
 #include "app/screenshot.h"
+#include "app/timing.h"
 #include "app/ui.h"
 #include "core/paths.h"
 #include "core/settings.h"
@@ -55,6 +57,7 @@ void files_dropped(GLFWwindow* window, int count, const char** paths) {
 
 int run(const Options& options) {
     const bool for_picture = options.screenshot_path.has_value();
+    if (options.timing) timing::enable();
 
     glfwSetErrorCallback(glfw_error);
     if (!glfwInit()) return 2;
@@ -149,7 +152,14 @@ int run(const Options& options) {
         glfwSetWindowCloseCallback(window, close_asked);
         glfwSetDropCallback(window, files_dropped);
 
-        if (options.open_path) ui->open_at_start(*options.open_path);
+        if (options.open_path) {
+            const double open_started = glfwGetTime();
+            ui->open_at_start(*options.open_path);
+            if (options.timing) {
+                std::fprintf(stderr, "%-28s took       %8.0f ms\n", "open",
+                             (glfwGetTime() - open_started) * 1000.0);
+            }
+        }
         if (!for_picture) {
             // Said at once, not at the first edit lost.
             if (!no_settings_folder.empty()) {
@@ -174,6 +184,24 @@ int run(const Options& options) {
         int quiet_frames = 0;
         double step_started = glfwGetTime();
         bool picture_taken = false;
+        // What the frames of the step being waited on cost (--timing).
+        struct Cost {
+            std::string step = "start";
+            int frames = 0;
+            double total = 0.0;
+            double worst = 0.0;
+        } cost;
+        const auto report_cost = [&](double settled_after) {
+            if (!options.timing) return;
+            std::fprintf(stderr,
+                         "%-28s settled in %8.0f ms, %4d frames, mean %7.2f "
+                         "ms, worst %8.2f ms\n",
+                         cost.step.c_str(), settled_after * 1000.0,
+                         cost.frames,
+                         cost.frames > 0 ? cost.total * 1000.0 / cost.frames
+                                         : 0.0,
+                         cost.worst * 1000.0);
+        };
         while (!ui->quit() && !picture_taken) {
             if (for_picture || frames_owed > 0 || ui->animating()) {
                 glfwPollEvents();
@@ -183,6 +211,7 @@ int run(const Options& options) {
                 frames_owed = 2;
             }
 
+            const double frame_started = glfwGetTime();
             ImGui_ImplOpenGL3_NewFrame();
             ImGui_ImplGlfw_NewFrame();
             if (for_picture) {
@@ -194,7 +223,10 @@ int run(const Options& options) {
             }
             ImGui::NewFrame();
             ui->frame();
-            ImGui::Render();
+            {
+                const timing::Scope part("imgui");
+                ImGui::Render();
+            }
 
             int width = 0;
             int height = 0;
@@ -205,13 +237,27 @@ int run(const Options& options) {
                 glClear(GL_COLOR_BUFFER_BIT);
                 // The imagery first, where the panels leave the map room;
                 // everything of ImGui's over it.
-                renderer->draw(session->scene(), session->camera(), settings_of,
-                               ui->map_viewport(height), session->warm_layers(),
-                               session->held_layers());
+                {
+                    const timing::Scope part("imagery");
+                    renderer->draw(session->scene(), session->camera(),
+                                   settings_of, ui->map_viewport(height),
+                                   session->warm_layers(),
+                                   session->held_layers());
+                }
                 glViewport(0, 0, width, height);
+                const timing::Scope part("gpu");
                 ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+                // What was asked of the graphics card counts as the
+                // frame's.
+                if (options.timing) glFinish();
             }
 
+            if (options.timing) {
+                const double took = glfwGetTime() - frame_started;
+                ++cost.frames;
+                cost.total += took;
+                cost.worst = std::max(cost.worst, took);
+            }
             if (for_picture && width > 0 && height > 0) {
                 // A script step, then quiet, then the next; the picture
                 // after the last.
@@ -219,8 +265,14 @@ int run(const Options& options) {
                 const bool settled =
                     quiet_frames >= kSettledFrames ||
                     glfwGetTime() - step_started > kStepTimeout;
+                if (settled) {
+                    report_cost(glfwGetTime() - step_started);
+                    timing::report(stderr, cost.frames);
+                }
                 if (settled && next_command < options.commands.size()) {
                     const std::string& command = options.commands[next_command++];
+                    cost = Cost{};
+                    cost.step = command;
                     if (!ui->run_command(command)) {
                         std::fprintf(stderr, "Unknown step: %s\n",
                                      command.c_str());

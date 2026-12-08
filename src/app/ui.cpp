@@ -13,6 +13,7 @@
 #include <imgui_internal.h>     // DockBuilder, side bars, the modal on top
 
 #include "app/file_dialogs.h"
+#include "app/timing.h"
 #include "core/kml_export.h"
 #include "core/paths.h"
 #include "core/tool_settings.h"
@@ -166,11 +167,16 @@ void Ui::offer_recovery() {
 // -- the frame ----------------------------------------------------------------------
 
 void Ui::frame() {
-    session_.tick(ImGui::GetTime());
-    housekeeping();
-
-    menu_bar();
-    status_bar();
+    {
+        const timing::Scope part("tick");
+        session_.tick(ImGui::GetTime());
+        housekeeping();
+    }
+    {
+        const timing::Scope part("bars");
+        menu_bar();
+        status_bar();
+    }
 
     const ImGuiID dockspace = ImGui::GetID("GeoLabellerDock");
     if (reset_layout_) {
@@ -186,10 +192,19 @@ void Ui::frame() {
                                      ImGuiDockNodeFlags_NoDockingOverCentralNode);
     map_area(dockspace);
 
-    layers_panel();
-    labeled_panel();
-    waypoints_panel();
-    hard_negatives_panel();
+    {
+        const timing::Scope part("layers");
+        layers_panel();
+    }
+    {
+        const timing::Scope part("labeled");
+        labeled_panel();
+    }
+    {
+        const timing::Scope part("lists");
+        waypoints_panel();
+        hard_negatives_panel();
+    }
     if (front_tab_frames_ > 0 && --front_tab_frames_ == 0) {
         // In front, and then no panel holding the keyboard.
         ImGui::SetWindowFocus(nullptr);
@@ -199,14 +214,21 @@ void Ui::frame() {
     draw_notices();
     draw_debug_console();
 
-    keys();
-    map_input();
-    map_menus();
-    map_overlays();
+    {
+        const timing::Scope part("input");
+        keys();
+        map_input();
+        map_menus();
+    }
+    {
+        const timing::Scope part("overlays");
+        map_overlays();
+    }
     dialogs();
     draw_hover_snippet();
 
     // The edits of one frame are one gesture: one undo step.
+    const timing::Scope part("turn");
     session_.end_turn();
 }
 
