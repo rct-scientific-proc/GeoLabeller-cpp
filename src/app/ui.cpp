@@ -33,6 +33,7 @@ constexpr const char* kPixelValuesKey = "view/pixel_values";
 constexpr double kAutosaveQuiet = 5.0;      // seconds after the last edit
 constexpr double kAutosaveLatest = 60.0;    // ...and never later than this
 constexpr size_t kRecoveryKept = 5;         // declined copies set aside
+constexpr int kStartFrames = 3;             // before a file given at start opens
 
 std::string folder_of(const std::string& path) {
     return to_utf8(from_utf8(path).parent_path());
@@ -82,14 +83,31 @@ Ui::Ui(GLFWwindow* window, Settings& settings, raster::TileLoader& loader,
 }
 
 void Ui::open_at_start(const std::string& path) {
+    // Not yet: the view an open fits is the map's, and until the panels
+    // have their places the map has no size of its own. Opened at once,
+    // an image was fitted to the whole window and shown with its edges
+    // cut off.
+    start_path_ = path;
+    start_frames_ = 0;
+}
+
+void Ui::open_start_file() {
+    const std::string path = *std::exchange(start_path_, std::nullopt);
+    const auto started = std::chrono::steady_clock::now();
     if (has_extension(path, ".geolabel") || has_extension(path, ".json")) {
         open_project_file(path);
-        return;
+    } else {
+        std::vector<std::string> errors;
+        session_.add_images({path}, "", true, &errors);
+        if (!errors.empty()) message("Add Image", errors.front());
+        autosave_serial_ = session_.edit_serial();
     }
-    std::vector<std::string> errors;
-    session_.add_images({path}, "", true, &errors);
-    if (!errors.empty()) message("Add Image", errors.front());
-    autosave_serial_ = session_.edit_serial();
+    if (timing::enabled()) {
+        const std::chrono::duration<double, std::milli> took =
+            std::chrono::steady_clock::now() - started;
+        std::fprintf(stderr, "%-28s took       %8.0f ms\n", "open",
+                     took.count());
+    }
 }
 
 void Ui::offer_recovery() {
@@ -191,6 +209,7 @@ void Ui::frame() {
                                  ImGuiDockNodeFlags_PassthruCentralNode |
                                      ImGuiDockNodeFlags_NoDockingOverCentralNode);
     map_area(dockspace);
+    if (start_path_ && ++start_frames_ >= kStartFrames) open_start_file();
 
     {
         const timing::Scope part("layers");
@@ -323,7 +342,8 @@ void Ui::housekeeping() {
 }
 
 bool Ui::animating() const {
-    return session_.notice_age() < 3.0 || session_.scan_progress().has_value() ||
+    return start_path_.has_value() || session_.notice_age() < 3.0 ||
+           session_.scan_progress().has_value() ||
            renderer_.waiting() || !loader_.idle() || !deferred_.empty() ||
            map_held_[0] || map_held_[1] || probe_in_flight_ ||
            corner_moved_ || reseat_running_ || (locate_ && locate_->search) ||
@@ -332,7 +352,8 @@ bool Ui::animating() const {
 }
 
 bool Ui::loading() const {
-    return session_.scan_progress().has_value() || renderer_.waiting() ||
+    return start_path_.has_value() || session_.scan_progress().has_value() ||
+           renderer_.waiting() ||
            !loader_.idle() || !deferred_.empty() || probe_in_flight_ ||
            reseat_running_ || (locate_ && locate_->search) ||
            (export_run_ && !export_run_->hold) || hover_.timing ||

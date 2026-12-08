@@ -63,6 +63,7 @@ public:
 
     // A project (.geolabel) or an image, from the command line.
     void open_at_start(const std::string& path);
+    void open_start_file();
     // The recovery copy a crash left, offered once at start.
     void offer_recovery();
     // What the map's rulers are lettered in; none: the window's own font.
@@ -374,6 +375,10 @@ private:
     // Frames left of bringing the Labeled Images tab to the front, after
     // the first layout.
     int front_tab_frames_ = 0;
+    // A project or an image given when the program started, until the
+    // panels have their places and it is opened.
+    std::optional<std::string> start_path_;
+    int start_frames_ = 0;
     bool corner_moved_ = false;
     ImVec2 map_last_mouse_{-1e9f, -1e9f};
     std::optional<view::MenuRequest> menu_;     // the one open now

@@ -152,14 +152,7 @@ int run(const Options& options) {
         glfwSetWindowCloseCallback(window, close_asked);
         glfwSetDropCallback(window, files_dropped);
 
-        if (options.open_path) {
-            const double open_started = glfwGetTime();
-            ui->open_at_start(*options.open_path);
-            if (options.timing) {
-                std::fprintf(stderr, "%-28s took       %8.0f ms\n", "open",
-                             (glfwGetTime() - open_started) * 1000.0);
-            }
-        }
+        if (options.open_path) ui->open_at_start(*options.open_path);
         if (!for_picture) {
             // Said at once, not at the first edit lost.
             if (!no_settings_folder.empty()) {
