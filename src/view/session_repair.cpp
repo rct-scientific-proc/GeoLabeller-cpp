@@ -271,11 +271,11 @@ std::vector<ImageEntry> Session::records_of(
     return records;
 }
 
-void Session::apply_reseat_plans(const std::vector<ReseatPlan>& plans) {
-    std::vector<const ReseatPlan*> applying;
+void Session::apply_reseat_plans(std::vector<ReseatPlan>& plans) {
+    std::vector<ReseatPlan*> applying;
     std::vector<std::string> images;
     std::vector<LabelId> labels;
-    for (const ReseatPlan& plan : plans) {
+    for (ReseatPlan& plan : plans) {
         const ImageEntry* image = project_.image(plan.path);
         if (!plan.changes() || image == nullptr) continue;
         applying.push_back(&plan);
@@ -284,14 +284,16 @@ void Session::apply_reseat_plans(const std::vector<ReseatPlan>& plans) {
     }
     if (!applying.empty()) {
         const auto change = [&] {
-            for (const ReseatPlan* plan : applying) {
-                apply_reseat(project_, *plan);
+            for (ReseatPlan* plan : applying) {
+                plan->memory_moved += apply_reseat(project_, *plan);
             }
         };
         if (!labels.empty()) {
             EditScope scope;
             scope.labels = labels;
             scope.images = images;
+            // The old review memory moves with the images (apply_reseat).
+            scope.lists = {ProjectList::ModelReview};
             record("Re-seat labels", scope, change);
         } else {
             // Records only - unlabelled images brought up to date with

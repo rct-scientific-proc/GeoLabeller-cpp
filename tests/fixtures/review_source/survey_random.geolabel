@@ -1,0 +1,113 @@
+{
+  "version": "5.3",
+  "classes": [
+    "vessel",
+    "buoy",
+    "rock",
+    "\u00e9pave"
+  ],
+  "images": [
+    {
+      "path": "D:/survey/a/scene_01.tif",
+      "name": "scene_01.tif",
+      "group": "north",
+      "labels": [],
+      "original_width": 1000,
+      "original_height": 800,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "D:/survey/b/Scene_01.TIF",
+      "name": "Scene_01.TIF",
+      "group": "south",
+      "labels": [],
+      "original_width": 1000,
+      "original_height": 800,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "D:/survey/c/Other.TIF",
+      "name": "Other.TIF",
+      "group": "",
+      "labels": [],
+      "original_width": 0,
+      "original_height": 0,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "D:/survey/d/unread.tif",
+      "name": "unread.tif",
+      "group": "east",
+      "labels": [],
+      "original_width": 0,
+      "original_height": 0,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "D:/survey/e/half.tif",
+      "name": "half.tif",
+      "group": "west",
+      "labels": [],
+      "original_width": 500,
+      "original_height": 400,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "D:/x/a/twin.tif",
+      "name": "twin.tif",
+      "group": "",
+      "labels": [],
+      "original_width": 300,
+      "original_height": 300,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "D:/y/a/twin.tif",
+      "name": "twin.tif",
+      "group": "",
+      "labels": [],
+      "original_width": 300,
+      "original_height": 300,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "D:/survey/f/\u00c9t\u00e9.tif",
+      "name": "\u00c9t\u00e9.tif",
+      "group": "",
+      "labels": [],
+      "original_width": 640,
+      "original_height": 480,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "D:/survey/g/wide.tif",
+      "name": "wide.tif",
+      "group": "",
+      "labels": [],
+      "original_width": 0,
+      "original_height": 900,
+      "reader": {
+        "tif": "default"
+      }
+    }
+  ],
+  "waypoints": [],
+  "_next_id": 1,
+  "_next_waypoint_id": 1
+}

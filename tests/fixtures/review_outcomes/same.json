@@ -1,0 +1,3026 @@
+[
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  null,
+  null,
+  true
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  null,
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  null,
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  null,
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  null,
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  null,
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  null,
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "a.tif",
+  null,
+  true
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "a.tif",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "a.tif",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "a.tif",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "a.tif",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "A.TIF",
+  null,
+  true
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "A.TIF",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "A.TIF",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "b.tif",
+  null,
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "b.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "b.tif",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "b.tif",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "b.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "b.tif",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "b.tif",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "x/a.tif",
+  null,
+  true
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "x/a.tif",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "x/a.tif",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "",
+  null,
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"v\"}",
+  "",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  null,
+  null,
+  true
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  null,
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  null,
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  null,
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  null,
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  null,
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  null,
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "a.tif",
+  null,
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "a.tif",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "a.tif",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "a.tif",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "a.tif",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "A.TIF",
+  null,
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "A.TIF",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "A.TIF",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "b.tif",
+  null,
+  true
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "b.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "b.tif",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "b.tif",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "b.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "b.tif",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "b.tif",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "x/a.tif",
+  null,
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "x/a.tif",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "x/a.tif",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "",
+  null,
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": 5, \"file\": \"B.TIF\", \"x\": 1, \"y\": 2, \"predicted\": \" v \"}",
+  "",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  null,
+  null,
+  true
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  null,
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  null,
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  null,
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  null,
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  true
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  null,
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  null,
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "a.tif",
+  null,
+  true
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "a.tif",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "a.tif",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  true
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "a.tif",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "a.tif",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "A.TIF",
+  null,
+  true
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  true
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "A.TIF",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "A.TIF",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "b.tif",
+  null,
+  false
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "b.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "b.tif",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "b.tif",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "b.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "b.tif",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "b.tif",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "x/a.tif",
+  null,
+  true
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  true
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "x/a.tif",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "x/a.tif",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "",
+  null,
+  false
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"path\": \"C:\\\\d\\\\a.tif\", \"col\": \"1.5\", \"row\": 2, \"class\": 5}",
+  "",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  null,
+  null,
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  null,
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  null,
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  null,
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  null,
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  null,
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  null,
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "a.tif",
+  null,
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "a.tif",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "a.tif",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "a.tif",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "a.tif",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "A.TIF",
+  null,
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "A.TIF",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "A.TIF",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "b.tif",
+  null,
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "b.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "b.tif",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "b.tif",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "b.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "b.tif",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "b.tif",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "x/a.tif",
+  null,
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "x/a.tif",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "x/a.tif",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "",
+  null,
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  true
+ ],
+ [
+  "{\"x\": 1, \"y\": 2}",
+  "",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  null,
+  null,
+  true
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  null,
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  null,
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  null,
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  null,
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  null,
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  null,
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "a.tif",
+  null,
+  true
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "a.tif",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "a.tif",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "a.tif",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "a.tif",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "A.TIF",
+  null,
+  true
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "A.TIF",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "A.TIF",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "b.tif",
+  null,
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "b.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "b.tif",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "b.tif",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "b.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "b.tif",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "b.tif",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "x/a.tif",
+  null,
+  true
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "x/a.tif",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "x/a.tif",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "",
+  null,
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": \"nan\", \"y\": 2, \"class\": \"v\"}",
+  "",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  null,
+  null,
+  true
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  null,
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  null,
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  null,
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  null,
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  null,
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  null,
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "a.tif",
+  null,
+  true
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "a.tif",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "a.tif",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "a.tif",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "a.tif",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "A.TIF",
+  null,
+  true
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "A.TIF",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "A.TIF",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "b.tif",
+  null,
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "b.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "b.tif",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "b.tif",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "b.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "b.tif",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "b.tif",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "x/a.tif",
+  null,
+  true
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "x/a.tif",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "x/a.tif",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "",
+  null,
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": \"a.tif\", \"x\": 1, \"class\": \"v\"}",
+  "",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  null,
+  null,
+  true
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  null,
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  null,
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  null,
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  null,
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  true
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  null,
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  true
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  null,
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "a.tif",
+  null,
+  true
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "a.tif",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "a.tif",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  true
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "a.tif",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  true
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "a.tif",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "A.TIF",
+  null,
+  true
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "A.TIF",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  true
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "A.TIF",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  true
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "A.TIF",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "b.tif",
+  null,
+  false
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "b.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "b.tif",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "b.tif",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "b.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "b.tif",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "b.tif",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "x/a.tif",
+  null,
+  true
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  true
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "x/a.tif",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  true
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "x/a.tif",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  true
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "x/a.tif",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "",
+  null,
+  false
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "",
+  [
+   "a.tif",
+   1.5,
+   2.5,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "",
+  [
+   "a.tif",
+   1.51,
+   2.0,
+   "v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "",
+  [
+   "a.tif",
+   1.0,
+   2.0,
+   "w"
+  ],
+  false
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "",
+  [
+   "a.tif",
+   0.5,
+   1.5,
+   " v"
+  ],
+  false
+ ],
+ [
+  "{\"image\": null, \"filename\": null, \"path\": \"a.tif\", \"x\": 1, \"y\": 2}",
+  "",
+  [
+   "q",
+   2.0,
+   2.0,
+   "v"
+  ],
+  false
+ ]
+]

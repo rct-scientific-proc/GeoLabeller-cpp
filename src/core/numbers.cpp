@@ -25,4 +25,16 @@ std::string general(double value) {
     return text;
 }
 
+double python_floordiv(double a, double b) {
+    double mod = std::fmod(a, b);
+    double div = (a - mod) / b;
+    if (mod != 0.0 && (b < 0.0) != (mod < 0.0)) div -= 1.0;
+    if (div != 0.0) {
+        double whole = std::floor(div);
+        if (div - whole > 0.5) whole += 1.0;
+        return whole;
+    }
+    return std::copysign(0.0, a / b);
+}
+
 }  // namespace geolabeller

@@ -11,6 +11,8 @@
 #include "core/identity.h"
 #include "core/numbers.h"
 #include "core/paths.h"
+#include "core/python_text.h"
+#include "core/review_ledger.h"
 #include "core/sha256.h"
 #include "core/waypoint_io.h"
 
@@ -613,6 +615,18 @@ Project project_from_json(const Json& data) {
                                "a mask name preset");
     project.display_settings =
         display_settings_from_json(get(data, "display_settings"));
+    // Model Review's memory, formats 5.0 to 5.2: read to be moved into the
+    // review file it belongs to (Python 2.9.4), never written again. Records
+    // that cannot be read are left out; what gets past that - a label id
+    // that is an infinite number - is a value of the wrong kind, as Python's
+    // load says it.
+    try {
+        project.model_review =
+            verdicts_from_project_data(get(data, "model_review"));
+    } catch (const PythonOverflowError&) {
+        throw ProjectFileError(top +
+                               ": model_review holds a value of the wrong kind.");
+    }
 
     const Json& next_id = get(data, "_next_id");
     project.next_id = (next_id.is_null() || is_missing(next_id))
@@ -821,6 +835,16 @@ Project combine_projects(const Project& first, const Project& second) {
     combined.display_settings = second.display_settings;
     for (const auto& [group, settings] : first.display_settings) {
         combined.display_settings[group] = settings;
+    }
+    // Both projects' review memories: every verdict either gave. The
+    // second's entries name the labels they made by id, and those ids were
+    // shifted above: left as written, a later re-review of such a chip
+    // would edit whichever of the first project's labels carried the
+    // number (Python 2.8.14).
+    combined.model_review = first.model_review;
+    for (Verdict verdict : second.model_review) {
+        if (verdict.label_id) *verdict.label_id += offset;
+        combined.model_review.push_back(std::move(verdict));
     }
     // Both projects number waypoints from 1: renumber, keeping the names.
     // The second project's waypoints that the first holds already - every

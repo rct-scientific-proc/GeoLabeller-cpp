@@ -972,7 +972,8 @@ int Session::rename_class(std::string_view old_name, std::string_view new_name) 
             if (label.class_name == from) scope.labels.push_back(label.id);
         }
     }
-    scope.lists = {ProjectList::Classes};
+    // What the old review memory says a chip became is renamed too.
+    scope.lists = {ProjectList::Classes, ProjectList::ModelReview};
     const bool was_current = current_class_ == from;
     int count = 0;
     record("Rename class", scope,

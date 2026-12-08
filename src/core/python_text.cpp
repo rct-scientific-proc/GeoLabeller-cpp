@@ -439,4 +439,106 @@ std::string python_str(const Json& value) {
     return {};
 }
 
+std::string python_repr(std::string_view text) {
+    return quoted(std::string(text));
+}
+
+std::optional<double> python_float_of(const Json& value) {
+    if (value.is_boolean()) return value.get<bool>() ? 1.0 : 0.0;
+    if (value.is_number_float()) return value.get<double>();
+    if (value.is_number_unsigned()) {
+        return static_cast<double>(value.get<std::uint64_t>());
+    }
+    if (value.is_number_integer()) {
+        return static_cast<double>(value.get<std::int64_t>());
+    }
+    if (value.is_string()) {
+        return python_float(value.get_ref<const std::string&>());
+    }
+    return std::nullopt;
+}
+
+namespace {
+
+// int(text) in base 10, as Python reads it; nullopt for no whole number
+// and for one beyond 64 bits.
+std::optional<std::int64_t> python_int_text(std::string_view text) {
+    const std::string s = python_number_text(text);
+    size_t at = 0;
+    size_t end = s.size();
+    while (at < end && ascii_space(s[at])) ++at;
+    while (end > at && ascii_space(s[end - 1])) --end;
+    bool negative = false;
+    if (at < end && (s[at] == '+' || s[at] == '-')) {
+        negative = s[at] == '-';
+        ++at;
+    }
+    if (at == end) return std::nullopt;
+    // Digits, a single underscore allowed between two of them.
+    unsigned long long magnitude = 0;
+    bool overflow = false;
+    char previous = '\0';
+    for (size_t i = at; i < end; ++i) {
+        const char c = s[i];
+        if (c == '_') {
+            if (!ascii_digit(previous)) return std::nullopt;
+        } else if (ascii_digit(c)) {
+            const unsigned long long digit = static_cast<unsigned long long>(c - '0');
+            if (magnitude > (~0ull - digit) / 10) {
+                overflow = true;
+            } else {
+                magnitude = magnitude * 10 + digit;
+            }
+        } else {
+            return std::nullopt;
+        }
+        previous = c;
+    }
+    if (previous == '_' || overflow) return std::nullopt;
+    constexpr unsigned long long kMaxPositive = 9223372036854775807ull;
+    if (negative) {
+        if (magnitude > kMaxPositive + 1) return std::nullopt;
+        if (magnitude == kMaxPositive + 1) {
+            return std::numeric_limits<std::int64_t>::min();
+        }
+        return -static_cast<std::int64_t>(magnitude);
+    }
+    if (magnitude > kMaxPositive) return std::nullopt;
+    return static_cast<std::int64_t>(magnitude);
+}
+
+}  // namespace
+
+std::optional<std::int64_t> python_int_of(const Json& value) {
+    if (value.is_boolean()) return value.get<bool>() ? 1 : 0;
+    if (value.is_number_integer() && !value.is_number_unsigned()) {
+        return value.get<std::int64_t>();
+    }
+    if (value.is_number_unsigned()) {
+        const std::uint64_t n = value.get<std::uint64_t>();
+        if (n > static_cast<std::uint64_t>(
+                    std::numeric_limits<std::int64_t>::max())) {
+            return std::nullopt;
+        }
+        return static_cast<std::int64_t>(n);
+    }
+    if (value.is_number_float()) {
+        const double n = value.get<double>();
+        if (std::isnan(n)) return std::nullopt;
+        if (std::isinf(n)) {
+            throw PythonOverflowError("cannot convert float infinity to integer");
+        }
+        const double whole = std::trunc(n);
+        // Within 64 bits: below 2^63, and at least -2^63.
+        if (whole >= 9223372036854775808.0 || whole < -9223372036854775808.0) {
+            return std::nullopt;
+        }
+        return static_cast<std::int64_t>(whole);
+    }
+    if (value.is_string()) {
+        return python_int_text(value.get_ref<const std::string&>());
+    }
+    return std::nullopt;
+}
+
 }  // namespace geolabeller

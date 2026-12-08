@@ -400,6 +400,10 @@ std::string ReseatPlan::describe() const {
                 counted(static_cast<std::int64_t>(dropped.size()), "label") +
                 " off the image dropped";
     }
+    if (memory_moved != 0) {
+        text += "; " + std::to_string(memory_moved) + " review memory entr" +
+                (memory_moved == 1 ? "y" : "ies") + " moved";
+    }
     return text + ".";
 }
 
@@ -466,10 +470,33 @@ bool is_cropped_version(const ImageEntry& image, const FileHeader& header) {
            offset->dy + header.height <= image.original_height + 1;
 }
 
-void apply_reseat(Project& project, const ReseatPlan& plan) {
+std::int64_t apply_reseat(Project& project, const ReseatPlan& plan) {
     ImageEntry* image = project.image(plan.path);
-    if (image == nullptr || !plan.changes() || !plan.header) return;
+    if (image == nullptr || !plan.changes() || !plan.header) return 0;
     const FileHeader& header = *plan.header;
+    // The Model Review memory remembers chips by pixel centre on the image:
+    // they move with it (Python 2.8.9), by the offset or through the old
+    // and new georeferencing. A new transform that cannot be turned round
+    // leaves the entries where they are (in Python it raises).
+    std::int64_t memory_moved = 0;
+    const std::string name = image_key(image->path);
+    const std::optional<Affine> back =
+        header.affine ? inverse(*header.affine) : std::nullopt;
+    for (Verdict& entry : project.model_review) {
+        if (image_key(entry.image) != name) continue;
+        if (plan.kind == ReseatKind::Shift) {
+            entry.pixel_x -= static_cast<double>(plan.dx);
+            entry.pixel_y -= static_cast<double>(plan.dy);
+        } else if (image->affine && back) {
+            const auto [gx, gy] = apply(*image->affine, entry.pixel_x, entry.pixel_y);
+            const auto [x, y] = apply(*back, gx, gy);
+            entry.pixel_x = x;
+            entry.pixel_y = y;
+        } else {
+            continue;
+        }
+        ++memory_moved;
+    }
     for (const LabelId id : plan.dropped) project.remove_label(id);
 
     std::unordered_map<LabelId, const ReseatMove*> moves;
@@ -496,6 +523,7 @@ void apply_reseat(Project& project, const ReseatPlan& plan) {
         image->crs_epsg = header.crs.epsg;
         image->crs_wkt = header.crs.epsg ? std::string() : header.crs.wkt;
     }
+    return memory_moved;
 }
 
 std::string reseat_offer_question(size_t count, size_t labelled,
