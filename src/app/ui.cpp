@@ -1477,7 +1477,20 @@ bool Ui::run_command(const std::string& command) {
         return true;
     }
     if (verb == "select") {
-        session_.tree().select_only(session_.tree().ensure_group(rest));
+        // A group that is there: a name mistyped must not make one.
+        view::TreeNode* group = &session_.tree().root();
+        for (size_t at = 0; group != nullptr && at <= rest.size();) {
+            const size_t end = std::min(rest.find('/', at), rest.size());
+            const std::string part = rest.substr(at, end - at);
+            view::TreeNode* found = nullptr;
+            for (const auto& child : group->children) {
+                if (child->is_group && child->name == part) found = child.get();
+            }
+            group = found;
+            at = end + 1;
+        }
+        if (group == nullptr) return false;
+        session_.tree().select_only(group);
         return true;
     }
     if (verb == "zoomlayer") {

@@ -269,7 +269,10 @@ int run(const Options& options) {
                         exit_code = 4;
                     }
                 }
-                if (settled && next_command < options.commands.size()) {
+                // A script that has gone wrong stops there, and leaves no
+                // picture to pass for the one that was wanted.
+                if (settled && exit_code == 0 &&
+                    next_command < options.commands.size()) {
                     const std::string& command = options.commands[next_command++];
                     cost = Cost{};
                     cost.step = command;
@@ -281,14 +284,16 @@ int run(const Options& options) {
                     quiet_frames = 0;
                     step_started = glfwGetTime();
                 } else if (settled) {
-                    if (!save_back_buffer_png(*options.screenshot_path, width,
-                                              height)) {
-                        exit_code = 3;
+                    if (exit_code == 0) {
+                        if (!save_back_buffer_png(*options.screenshot_path,
+                                                  width, height)) {
+                            exit_code = 3;
+                        }
+                        // Where each window lies in the picture, for
+                        // whoever asked for it.
+                        std::fputs(ui->drawn_windows().c_str(), stdout);
+                        std::fflush(stdout);
                     }
-                    // Where each window lies in the picture, for whoever
-                    // asked for it.
-                    std::fputs(ui->drawn_windows().c_str(), stdout);
-                    std::fflush(stdout);
                     picture_taken = true;
                 }
             }

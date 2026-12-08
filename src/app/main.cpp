@@ -15,7 +15,9 @@
 #include <algorithm>
 #include <cstdio>
 #include <cstdlib>
+#include <filesystem>
 #include <string>
+#include <system_error>
 #include <vector>
 
 #include <windows.h>
@@ -137,13 +139,18 @@ int main() {
             options.timing = true;
         } else if (arg == "--do" && has_value) {
             // Steps for a test picture, separated by semicolons.
+            // The spaces round a step are not part of it.
             const std::string& steps = args[++i];
             size_t at = 0;
             while (at <= steps.size()) {
                 size_t end = steps.find(';', at);
                 if (end == std::string::npos) end = steps.size();
-                if (end > at) {
-                    options.commands.push_back(steps.substr(at, end - at));
+                size_t from = at;
+                size_t to = end;
+                while (from < to && steps[from] == ' ') ++from;
+                while (to > from && steps[to - 1] == ' ') --to;
+                if (to > from) {
+                    options.commands.push_back(steps.substr(from, to - from));
                 }
                 at = end + 1;
             }
@@ -173,6 +180,16 @@ int main() {
     if (want_probe) {
         use_parent_console();
         return probe(probe_path);
+    }
+    // A picture of the window that says a file could not be opened would
+    // pass for the picture that was wanted.
+    std::error_code ignored;
+    if (options.screenshot_path && options.open_path &&
+        !std::filesystem::exists(geolabeller::from_utf8(*options.open_path),
+                                 ignored)) {
+        use_parent_console();
+        std::fprintf(stderr, "No such file: %s\n", options.open_path->c_str());
+        return 66;
     }
     return geolabeller::app::run(options);
 }

@@ -83,9 +83,11 @@ void Ui::edit_import_options() {
 void Ui::draw_import_options() {
     if (!begin_dialog("Import Options")) return;
     DuplicateOptions& options = import_options_->options;
-    wrapped("A label brought in - by Import Ground Truth, Combine Projects or "
-            "a Model Review import - may land on an object already labelled "
-            "here. When it does, within the distance below on the same image:",
+    // The Python app's words, less its Model Review import, which the
+    // draft has not.
+    wrapped("A label brought in - by Import Ground Truth or Combine Projects "
+            "- may land on an object already labelled here. When it does, "
+            "within the distance below on the same image:",
             32.0f);
     ImGui::Spacing();
     for (const DuplicatePolicy& policy : kDuplicatePolicies) {
