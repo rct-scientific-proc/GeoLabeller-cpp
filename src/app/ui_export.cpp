@@ -65,6 +65,7 @@ void form_label(const char* text) {
 void Ui::closing() {
     snippet_editor_->closing();
     snippet_panel_->closing();
+    confidence_->closing();
     if (export_run_) {
         export_run_->cancel = true;
         export_run_->hold = false;

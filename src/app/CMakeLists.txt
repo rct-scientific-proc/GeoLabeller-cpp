@@ -6,7 +6,7 @@ list(FILTER APP_SOURCES EXCLUDE REGEX "/main[.]cpp$")
 add_library(applib STATIC ${APP_SOURCES})
 target_include_directories(applib PRIVATE "${Stb_INCLUDE_DIR}")
 target_link_libraries(applib PUBLIC
-    core raster view render
+    core raster view render learn
     glfw glad::glad imgui::imgui nfd::nfd nlohmann_json::nlohmann_json)
 
 # The icon and the file's version, as Windows shows them.

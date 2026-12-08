@@ -2434,13 +2434,15 @@ void SnippetEditor::confidence_panel() {
         "mouse.\nClearing with 0, and the buttons, stay on the snippet.");
     hint("Keys 1-5 rate the snippet in hand; 0 clears. Unrated labels export as 0.");
     ImGui::EndDisabled();
-    // Suggest Confidence Ratings comes with the learning windows.
-    ImGui::BeginDisabled(true);
-    ImGui::Button("Suggest ratings...");
+    // Greyed, saying why, once the model has been looked for and not found.
+    const std::optional<std::string> why = suggest_why ? suggest_why() : std::nullopt;
+    ImGui::BeginDisabled(!on_suggest || why.has_value());
+    if (ImGui::Button("Suggest ratings...") && on_suggest) on_suggest();
     ImGui::EndDisabled();
     ImGui::SetItemTooltip(
-        "Train on the ratings given so far and suggest a rating for every label "
-        "without one - to look over, correct and accept.\nNot in this build yet.");
+        "%s", why ? why->c_str()
+                  : "Train on the ratings given so far and suggest a rating for "
+                    "every label without one - to look over, correct and accept.");
 }
 
 void SnippetEditor::review_panel() {

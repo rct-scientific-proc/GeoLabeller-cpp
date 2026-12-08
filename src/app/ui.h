@@ -50,6 +50,8 @@
 #include "render/map_renderer.h"
 #include "render/picture.h"
 #include "view/session.h"
+#include "app/confidence_window.h"
+#include "app/learning.h"
 #include "app/snippet_editor.h"
 #include "app/snippet_panel_window.h"
 
@@ -159,6 +161,9 @@ private:
     // Ask to save first when there is something to lose; ``then`` runs
     // when it is safe to drop the open project.
     void confirm_unsaved(const std::string& action, Then then);
+    // The unsaved-changes question alone (confirm_unsaved, past the
+    // suggested ratings).
+    void confirm_saved(const std::string& action, Then then);
     std::string selected_display_group() const;
 
     // -- ui_map.cpp --------------------------------------------------------------
@@ -734,6 +739,11 @@ private:
     std::unique_ptr<SnippetEditor> snippet_editor_;
     // View > Snippet Panel: a window of the dock space.
     std::unique_ptr<SnippetPanelWindow> snippet_panel_;
+    // The network the learning windows train on, loaded when first asked
+    // for; it outlives them.
+    std::unique_ptr<Learning> learning_;
+    // Labels > Suggest Confidence Ratings...: a window of its own.
+    std::unique_ptr<ConfidenceWindow> confidence_;
 };
 
 }  // namespace geolabeller::app

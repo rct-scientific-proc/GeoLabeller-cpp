@@ -109,6 +109,11 @@ Ui::Ui(GLFWwindow* window, Settings& settings, raster::TileLoader& loader,
         session_.reveal_label(id);
         raise_main_window();
     };
+    learning_ = std::make_unique<Learning>();
+    confidence_ = std::make_unique<ConfidenceWindow>(
+        session_, settings_, *learning_, for_picture_, [] { glfwPostEmptyEvent(); });
+    editor.on_suggest = [this] { confidence_->open(); };
+    editor.suggest_why = [this] { return learning_->why_not(); };
 }
 
 std::pair<std::string, bool> Ui::editor_save_state() const {
@@ -295,6 +300,8 @@ void Ui::frame() {
     }
     draw_cleaner();
     snippet_editor_->frame();
+    learning_->poll();
+    confidence_->frame();
     draw_release_notes();
     draw_notices();
     draw_debug_console();
@@ -415,7 +422,8 @@ bool Ui::animating() const {
            corner_moved_ || reseat_running_ || (locate_ && locate_->search) ||
            export_run_ || hover_.timing || hover_.reading || cleaner_reading() ||
            display_reading() || snippet_editor_->animating() ||
-           snippet_editor_->loading() || snippet_panel_->loading();
+           snippet_editor_->loading() || snippet_panel_->loading() ||
+           confidence_->loading() || learning_->probing();
 }
 
 bool Ui::loading() const {
@@ -425,7 +433,8 @@ bool Ui::loading() const {
            reseat_running_ || (locate_ && locate_->search) ||
            (export_run_ && !export_run_->hold) || hover_.timing ||
            hover_.reading || cleaner_reading() || display_reading() ||
-           snippet_editor_->loading() || snippet_panel_->loading();
+           snippet_editor_->loading() || snippet_panel_->loading() ||
+           confidence_->loading() || learning_->probing();
 }
 
 void Ui::files_dropped(std::vector<std::string> paths) {
@@ -674,6 +683,12 @@ void Ui::menu_labels() {
     ImGui::SetItemTooltip(
         "Look at every two labels within a distance of each other on one "
         "image, side by side, and remove one, both or neither");
+    // A model per class learned from the ratings people gave, to suggest
+    // one for the labels nobody rated.
+    if (ImGui::MenuItem("Suggest Confidence Ratings...")) confidence_->open();
+    ImGui::SetItemTooltip(
+        "Train on the confidence ratings given so far and suggest a rating for "
+        "every label without one - to correct, then accept");
     ImGui::Separator();
     if (ImGui::MenuItem("Clear All Labels")) {
         const int count = static_cast<int>(session_.project().label_count());
@@ -1057,6 +1072,7 @@ void Ui::keys() {
     // window of its own, while it is the one in front.
     if (ImGui::GetTopMostPopupModal() != nullptr) return;
     if (snippet_editor_->focused()) return;
+    if (confidence_->focused()) return;
 
     const ImGuiInputFlags global = ImGuiInputFlags_RouteGlobal;
     if (ImGui::Shortcut(ImGuiMod_Ctrl | ImGuiKey_N, global)) new_project();
@@ -1146,6 +1162,19 @@ void Ui::keys() {
 // -- files ------------------------------------------------------------------------------
 
 void Ui::confirm_unsaved(const std::string& action, Then then) {
+    // The suggested-ratings window's corrections first: not in the project
+    // until accepted, and once saved, in the project the question below
+    // asks about (MainWindow._confirm_unsaved, 2.11.1).
+    if (confidence_->pending() > 0) {
+        confidence_->settle([this, action, then = std::move(then)]() mutable {
+            confirm_saved(action, std::move(then));
+        });
+        return;
+    }
+    confirm_saved(action, std::move(then));
+}
+
+void Ui::confirm_saved(const std::string& action, Then then) {
     if (!session_.has_unsaved_changes()) {
         then();
         return;
@@ -1974,6 +2003,12 @@ bool Ui::run_command(const std::string& command) {
     }
     if (verb == "editor") return snippet_editor_->run_command(rest);
     if (verb == "snippets") return snippet_panel_->run_command(rest);
+    if (verb == "suggest") return confidence_->run_command(rest);
+    if (verb == "newproject") {
+        // File > New Project, with its questions.
+        new_project();
+        return true;
+    }
     if (verb == "clean") {
         // Clean Close Labels, worked as its buttons work it.
         if (!cleaner_) clean_close_labels();
