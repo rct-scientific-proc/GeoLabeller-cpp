@@ -25,6 +25,7 @@
 #include "core/python_lower.h"
 #include "core/relocate.h"
 #include "json_compare.h"
+#include "scratch.h"
 
 using namespace geolabeller;
 using namespace geolabeller::testing;
@@ -87,8 +88,7 @@ public:
     // meet.
     static std::filesystem::path home() {
         return std::filesystem::temp_directory_path() /
-               ("geolabeller-tests-relocate-" +
-                std::to_string(GetCurrentProcessId()));
+               ("geolabeller-tests-relocate-" + run_token());
     }
 
     Scenario(const Json& written, size_t number) {

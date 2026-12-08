@@ -1,4 +1,5 @@
 #include "raster_fixture.h"
+#include "scratch.h"
 
 #include <algorithm>
 #include <cmath>
@@ -405,10 +406,9 @@ std::string work_folder(const std::string& name) {
     if (g_root.empty()) {
         // A folder of this process's own: CTest runs each test case as a
         // process, several at once, and one must not clear another's files.
-        g_root =
-            std::filesystem::temp_directory_path() /
-            from_utf8("geolabeller-exports-\xc3\xa9t\xc3\xa9-\xe8\x88\xb9-" +
-                      std::to_string(CPLGetCurrentProcessID()));
+        // (run_token: a process's number alone was found again.)
+        g_root = std::filesystem::temp_directory_path() /
+                 from_utf8("geolabeller-exports-\xc3\xa9t\xc3\xa9-\xe8\x88\xb9-" + run_token());
         std::error_code ignored;
         std::filesystem::remove_all(g_root, ignored);
     }

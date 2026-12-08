@@ -23,6 +23,7 @@
 #include "raster/gdal_env.h"
 #include "raster/image_header.h"
 #include "raster/preview.h"
+#include "scratch.h"
 
 using namespace geolabeller;
 using Catch::Matchers::WithinAbs;
@@ -44,7 +45,7 @@ public:
         // must not clear each other's images away.
         g_folder = std::filesystem::temp_directory_path() /
                    from_utf8("geolabeller-tests-\xc3\xa9t\xc3\xa9-\xe8\x88\xb9-" +
-                             std::to_string(_getpid()));
+                             testing::run_token());
         std::error_code ignored;
         std::filesystem::remove_all(g_folder, ignored);
         std::filesystem::create_directories(g_folder);
