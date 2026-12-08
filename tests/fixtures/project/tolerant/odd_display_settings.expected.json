@@ -1,0 +1,147 @@
+{
+  "version": "5.3",
+  "classes": [
+    "vessel"
+  ],
+  "images": [
+    {
+      "path": "D:/gt/a.tif",
+      "name": "a",
+      "group": "gt",
+      "labels": [
+        {
+          "id": 1,
+          "unique_id": "u-1",
+          "class_name": "vessel",
+          "pixel_x": 0.25,
+          "pixel_y": 0.5,
+          "lon": 15.0,
+          "lat": 41.99,
+          "object_id": "o-1",
+          "geodesic_distance": 985.457
+        }
+      ],
+      "original_width": 1000,
+      "original_height": 500,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4649776.0
+      ],
+      "crs_epsg": 32633,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 41.99999797512836,
+          "lon": 14.999999999999982
+        },
+        "top_right": {
+          "lat": 41.99999781636889,
+          "lon": 15.006037362279589
+        },
+        "bottom_right": {
+          "lat": 41.99774614900244,
+          "lon": 15.006037149451997
+        },
+        "bottom_left": {
+          "lat": 41.997746307749445,
+          "lon": 14.999999999999982
+        }
+      },
+      "geodesic_width_m": 500.2,
+      "geodesic_height_m": 250.1
+    }
+  ],
+  "waypoints": [],
+  "_next_id": 2,
+  "_next_waypoint_id": 1,
+  "display_settings": {
+    "a": {
+      "mode": "single",
+      "band": 3,
+      "channels": [
+        {
+          "brightness": 100,
+          "contrast": -30,
+          "gamma": 5.0
+        }
+      ]
+    },
+    "b": {
+      "mode": "rgb",
+      "bands": [
+        5,
+        4,
+        1
+      ],
+      "channels": [
+        {
+          "brightness": 0,
+          "contrast": 0,
+          "gamma": 1.23
+        },
+        {
+          "brightness": 0,
+          "contrast": 0,
+          "gamma": 1.0
+        },
+        {
+          "brightness": 0,
+          "contrast": 0,
+          "gamma": 1.0
+        }
+      ],
+      "stretch": {
+        "kind": "percentile",
+        "low": 5.5,
+        "high": 100.0
+      },
+      "palette": false
+    },
+    "c": {
+      "mode": "rgb",
+      "channels": [
+        {
+          "brightness": 0,
+          "contrast": 0,
+          "gamma": 1.0
+        },
+        {
+          "brightness": 0,
+          "contrast": 0,
+          "gamma": 1.0
+        },
+        {
+          "brightness": 0,
+          "contrast": 0,
+          "gamma": 1.0
+        }
+      ]
+    },
+    "d": {
+      "mode": "rgb",
+      "channels": [
+        {
+          "brightness": 0,
+          "contrast": 0,
+          "gamma": 1.0
+        },
+        {
+          "brightness": 0,
+          "contrast": 0,
+          "gamma": 1.0
+        },
+        {
+          "brightness": 0,
+          "contrast": 0,
+          "gamma": 1.0
+        }
+      ]
+    }
+  }
+}

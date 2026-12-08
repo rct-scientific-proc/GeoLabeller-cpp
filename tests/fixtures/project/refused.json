@@ -1,0 +1,582 @@
+[
+  {
+    "name": "not an object",
+    "file": [
+      1,
+      2,
+      3
+    ],
+    "sentence": "The file is not a GeoLabeller project: it holds a list where a project's fields belong."
+  },
+  {
+    "name": "class as an index",
+    "file": {
+      "version": "5.3",
+      "classes": [
+        "vessel"
+      ],
+      "images": [
+        {
+          "path": "D:/gt/a.tif",
+          "name": "a",
+          "group": "gt",
+          "original_width": 1000,
+          "original_height": 500,
+          "affine_coeffs": [
+            0.5,
+            0.0,
+            500000.0,
+            0.0,
+            -0.5,
+            4649776.0
+          ],
+          "crs_epsg": 32633,
+          "labels": [
+            {
+              "id": 1,
+              "class_name": 2,
+              "pixel_x": 0.25,
+              "pixel_y": 0.5,
+              "lon": 15.0,
+              "lat": 41.99,
+              "unique_id": "u-1",
+              "object_id": "o-1"
+            }
+          ]
+        }
+      ]
+    },
+    "sentence": "Label 1 on image a: class_name is the number 2, not text."
+  },
+  {
+    "name": "id is text that is no number",
+    "file": {
+      "version": "5.3",
+      "classes": [
+        "vessel"
+      ],
+      "images": [
+        {
+          "path": "D:/gt/a.tif",
+          "name": "a",
+          "group": "gt",
+          "original_width": 1000,
+          "original_height": 500,
+          "affine_coeffs": [
+            0.5,
+            0.0,
+            500000.0,
+            0.0,
+            -0.5,
+            4649776.0
+          ],
+          "crs_epsg": 32633,
+          "labels": [
+            {
+              "id": "seven",
+              "class_name": "vessel",
+              "pixel_x": 0.25,
+              "pixel_y": 0.5,
+              "lon": 15.0,
+              "lat": 41.99,
+              "unique_id": "u-1",
+              "object_id": "o-1"
+            }
+          ]
+        }
+      ]
+    },
+    "sentence": "A label on image a: id is the text 'seven', not a whole number."
+  },
+  {
+    "name": "id missing",
+    "file": {
+      "version": "5.3",
+      "classes": [
+        "vessel"
+      ],
+      "images": [
+        {
+          "path": "D:/gt/a.tif",
+          "name": "a",
+          "group": "gt",
+          "original_width": 1000,
+          "original_height": 500,
+          "affine_coeffs": [
+            0.5,
+            0.0,
+            500000.0,
+            0.0,
+            -0.5,
+            4649776.0
+          ],
+          "crs_epsg": 32633,
+          "labels": [
+            {
+              "class_name": "vessel",
+              "pixel_x": 0.25,
+              "pixel_y": 0.5,
+              "lon": 15.0,
+              "lat": 41.99,
+              "unique_id": "u-1",
+              "object_id": "o-1"
+            }
+          ]
+        }
+      ]
+    },
+    "sentence": "A label on image a: id is missing, not a whole number."
+  },
+  {
+    "name": "pixel is null",
+    "file": {
+      "version": "5.3",
+      "classes": [
+        "vessel"
+      ],
+      "images": [
+        {
+          "path": "D:/gt/a.tif",
+          "name": "a",
+          "group": "gt",
+          "original_width": 1000,
+          "original_height": 500,
+          "affine_coeffs": [
+            0.5,
+            0.0,
+            500000.0,
+            0.0,
+            -0.5,
+            4649776.0
+          ],
+          "crs_epsg": 32633,
+          "labels": [
+            {
+              "id": 1,
+              "class_name": "vessel",
+              "pixel_x": null,
+              "pixel_y": 0.5,
+              "lon": 15.0,
+              "lat": 41.99,
+              "unique_id": "u-1",
+              "object_id": "o-1"
+            }
+          ]
+        }
+      ]
+    },
+    "sentence": "Label 1 on image a: pixel_x is null, not a number."
+  },
+  {
+    "name": "pixel is a bool",
+    "file": {
+      "version": "5.3",
+      "classes": [
+        "vessel"
+      ],
+      "images": [
+        {
+          "path": "D:/gt/a.tif",
+          "name": "a",
+          "group": "gt",
+          "original_width": 1000,
+          "original_height": 500,
+          "affine_coeffs": [
+            0.5,
+            0.0,
+            500000.0,
+            0.0,
+            -0.5,
+            4649776.0
+          ],
+          "crs_epsg": 32633,
+          "labels": [
+            {
+              "id": 1,
+              "class_name": "vessel",
+              "pixel_x": 0.25,
+              "pixel_y": true,
+              "lon": 15.0,
+              "lat": 41.99,
+              "unique_id": "u-1",
+              "object_id": "o-1"
+            }
+          ]
+        }
+      ]
+    },
+    "sentence": "Label 1 on image a: pixel_y is true, not a number."
+  },
+  {
+    "name": "pixel is a list",
+    "file": {
+      "version": "5.3",
+      "classes": [
+        "vessel"
+      ],
+      "images": [
+        {
+          "path": "D:/gt/a.tif",
+          "name": "a",
+          "group": "gt",
+          "original_width": 1000,
+          "original_height": 500,
+          "affine_coeffs": [
+            0.5,
+            0.0,
+            500000.0,
+            0.0,
+            -0.5,
+            4649776.0
+          ],
+          "crs_epsg": 32633,
+          "labels": [
+            {
+              "id": 1,
+              "class_name": "vessel",
+              "pixel_x": [
+                1
+              ],
+              "pixel_y": 0.5,
+              "lon": 15.0,
+              "lat": 41.99,
+              "unique_id": "u-1",
+              "object_id": "o-1"
+            }
+          ]
+        }
+      ]
+    },
+    "sentence": "Label 1 on image a: pixel_x is a list, not a number."
+  },
+  {
+    "name": "masks not a list",
+    "file": {
+      "version": "5.3",
+      "classes": [
+        "vessel"
+      ],
+      "images": [
+        {
+          "path": "D:/gt/a.tif",
+          "name": "a",
+          "group": "gt",
+          "original_width": 1000,
+          "original_height": 500,
+          "affine_coeffs": [
+            0.5,
+            0.0,
+            500000.0,
+            0.0,
+            -0.5,
+            4649776.0
+          ],
+          "crs_epsg": 32633,
+          "labels": [
+            {
+              "id": 1,
+              "class_name": "vessel",
+              "pixel_x": 0.25,
+              "pixel_y": 0.5,
+              "lon": 15.0,
+              "lat": 41.99,
+              "unique_id": "u-1",
+              "object_id": "o-1",
+              "masks": "hull"
+            }
+          ]
+        }
+      ]
+    },
+    "sentence": "Label 1 on image a: masks is the text 'hull', not a list."
+  },
+  {
+    "name": "mask rle a number",
+    "file": {
+      "version": "5.3",
+      "classes": [
+        "vessel"
+      ],
+      "images": [
+        {
+          "path": "D:/gt/a.tif",
+          "name": "a",
+          "group": "gt",
+          "original_width": 1000,
+          "original_height": 500,
+          "affine_coeffs": [
+            0.5,
+            0.0,
+            500000.0,
+            0.0,
+            -0.5,
+            4649776.0
+          ],
+          "crs_epsg": 32633,
+          "labels": [
+            {
+              "id": 1,
+              "class_name": "vessel",
+              "pixel_x": 0.25,
+              "pixel_y": 0.5,
+              "lon": 15.0,
+              "lat": 41.99,
+              "unique_id": "u-1",
+              "object_id": "o-1",
+              "masks": [
+                {
+                  "name": "hull",
+                  "x0": 0,
+                  "y0": 0,
+                  "width": 1000,
+                  "height": 500,
+                  "rle": 5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "sentence": "Label 1 on image a: a mask's rle is the number 5, not text."
+  },
+  {
+    "name": "label not an object",
+    "file": {
+      "version": "5.3",
+      "classes": [],
+      "images": [
+        {
+          "path": "D:/gt/a.tif",
+          "name": "a",
+          "group": "gt",
+          "original_width": 1000,
+          "original_height": 500,
+          "affine_coeffs": [
+            0.5,
+            0.0,
+            500000.0,
+            0.0,
+            -0.5,
+            4649776.0
+          ],
+          "crs_epsg": 32633,
+          "labels": [
+            "label"
+          ]
+        }
+      ]
+    },
+    "sentence": "Image a: label number 1 is the text 'label', not a set of fields."
+  },
+  {
+    "name": "image path missing",
+    "file": {
+      "version": "5.3",
+      "classes": [],
+      "images": [
+        {
+          "name": "a",
+          "labels": []
+        }
+      ]
+    },
+    "sentence": "Image a: path is missing, not text."
+  },
+  {
+    "name": "image name null",
+    "file": {
+      "version": "5.3",
+      "classes": [],
+      "images": [
+        {
+          "path": "D:/a.tif",
+          "name": null,
+          "labels": []
+        }
+      ]
+    },
+    "sentence": "Image a.tif: name is null, not text."
+  },
+  {
+    "name": "affine too short",
+    "file": {
+      "version": "5.3",
+      "classes": [],
+      "images": [
+        {
+          "path": "D:/gt/a.tif",
+          "name": "a",
+          "group": "gt",
+          "original_width": 1000,
+          "original_height": 500,
+          "affine_coeffs": [
+            1,
+            2,
+            3
+          ],
+          "crs_epsg": 32633,
+          "labels": []
+        }
+      ]
+    },
+    "sentence": "Image a: affine_coeffs is a list, not six numbers."
+  },
+  {
+    "name": "affine holds text",
+    "file": {
+      "version": "5.3",
+      "classes": [],
+      "images": [
+        {
+          "path": "D:/gt/a.tif",
+          "name": "a",
+          "group": "gt",
+          "original_width": 1000,
+          "original_height": 500,
+          "affine_coeffs": [
+            1,
+            0,
+            "x",
+            0,
+            1,
+            0
+          ],
+          "crs_epsg": 32633,
+          "labels": []
+        }
+      ]
+    },
+    "sentence": "Image a: a coefficient of affine_coeffs is the text 'x', not a number."
+  },
+  {
+    "name": "width is a fraction",
+    "file": {
+      "version": "5.3",
+      "classes": [],
+      "images": [
+        {
+          "path": "D:/gt/a.tif",
+          "name": "a",
+          "group": "gt",
+          "original_width": 10.5,
+          "original_height": 500,
+          "affine_coeffs": [
+            0.5,
+            0.0,
+            500000.0,
+            0.0,
+            -0.5,
+            4649776.0
+          ],
+          "crs_epsg": 32633,
+          "labels": []
+        }
+      ]
+    },
+    "sentence": "Image a: original_width is the number 10.5, not a whole number."
+  },
+  {
+    "name": "labels not a list",
+    "file": {
+      "version": "5.3",
+      "classes": [],
+      "images": [
+        {
+          "path": "D:/gt/a.tif",
+          "name": "a",
+          "group": "gt",
+          "original_width": 1000,
+          "original_height": 500,
+          "affine_coeffs": [
+            0.5,
+            0.0,
+            500000.0,
+            0.0,
+            -0.5,
+            4649776.0
+          ],
+          "crs_epsg": 32633,
+          "labels": {
+            "a": 1
+          }
+        }
+      ]
+    },
+    "sentence": "Image a: labels is a set of fields, not a list."
+  },
+  {
+    "name": "class name a number",
+    "file": {
+      "version": "5.3",
+      "classes": [
+        "a",
+        2
+      ],
+      "images": []
+    },
+    "sentence": "The project: a class name is the number 2, not text."
+  },
+  {
+    "name": "classes not a list",
+    "file": {
+      "version": "5.3",
+      "classes": "vessel",
+      "images": []
+    },
+    "sentence": "The project: classes is the text 'vessel', not a list."
+  },
+  {
+    "name": "waypoint off the globe",
+    "file": {
+      "version": "5.3",
+      "classes": [],
+      "images": [],
+      "waypoints": [
+        {
+          "id": 1,
+          "name": "x",
+          "lat": 91.0,
+          "lon": 0.0
+        }
+      ]
+    },
+    "sentence": "Waypoint 'x': lat is the number 91.0, not a latitude."
+  },
+  {
+    "name": "waypoint latitude text",
+    "file": {
+      "version": "5.3",
+      "classes": [],
+      "images": [],
+      "waypoints": [
+        {
+          "id": 1,
+          "name": "x",
+          "lat": "north",
+          "lon": 0.0
+        }
+      ]
+    },
+    "sentence": "Waypoint 'x': lat is the text 'north', not a number."
+  },
+  {
+    "name": "version a number",
+    "file": {
+      "version": 5.3,
+      "classes": [],
+      "images": []
+    },
+    "sentence": "The project: version is the number 5.3, not text such as \"5.3\"."
+  },
+  {
+    "name": "next id is text",
+    "file": {
+      "version": "5.3",
+      "classes": [],
+      "images": [],
+      "_next_id": "soon"
+    },
+    "sentence": "The project: _next_id is the text 'soon', not a whole number."
+  }
+]

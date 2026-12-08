@@ -8,6 +8,7 @@
 #include <ogr_srs_api.h>
 #include <proj.h>
 
+#include "core/geo.h"
 #include "core/paths.h"
 
 namespace geolabeller::raster {
@@ -19,6 +20,7 @@ void init(const std::filesystem::path& share_dir) {
         const std::string gdal_dir = to_utf8(share_dir / "gdal");
         const char* const proj_paths[] = {proj_dir.c_str(), nullptr};
         OSRSetPROJSearchPaths(proj_paths);
+        set_proj_data_dir(share_dir / "proj");     // core's own transforms
         CPLSetConfigOption("GDAL_DATA", gdal_dir.c_str());
         // Errors are returned to the caller (CPLGetLastErrorMsg), not
         // printed: a windowed app has nowhere to print them.

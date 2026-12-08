@@ -1,0 +1,78 @@
+{
+  "version": "5.3",
+  "classes": [
+    "vessel"
+  ],
+  "images": [
+    {
+      "path": "D:/gt/a.tif",
+      "name": "a",
+      "group": "gt",
+      "original_width": 1000,
+      "original_height": 500,
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4649776.0
+      ],
+      "crs_epsg": 32633,
+      "labels": [
+        {
+          "id": 1,
+          "class_name": "vessel",
+          "pixel_x": 0.25,
+          "pixel_y": 0.5,
+          "lon": 15.0,
+          "lat": 41.99,
+          "unique_id": "u-1",
+          "object_id": "o-1"
+        }
+      ]
+    }
+  ],
+  "display_settings": {
+    "a": {
+      "mode": "single",
+      "band": "3",
+      "channels": [
+        {
+          "brightness": 250,
+          "contrast": "-30.4",
+          "gamma": 9,
+          "hidden": true
+        }
+      ]
+    },
+    "b": {
+      "mode": "nonsense",
+      "bands": [
+        5,
+        "4",
+        0
+      ],
+      "channels": [
+        {
+          "gamma": 1.234
+        },
+        7
+      ],
+      "stretch": {
+        "kind": "percentile",
+        "low": 5.55,
+        "high": 250
+      },
+      "palette": 0
+    },
+    "c": {
+      "stretch": {
+        "kind": "range",
+        "low": 5,
+        "high": 1
+      }
+    },
+    "d": 12
+  }
+}

@@ -1,0 +1,265 @@
+#pragma once
+
+// The project: images, the labels on them, classes, waypoints and display
+// settings. The C++ counterpart of the Python app's app/labels.py, and it
+// holds every field that file format 5.3 carries - also the ones only the
+// Snippet Editor edits (masks, headings, sizes, ratings, reviews), so a
+// project opened and saved here loses nothing the Python app wrote.
+
+#include <array>
+#include <cstdint>
+#include <memory>
+#include <optional>
+#include <string>
+#include <string_view>
+#include <unordered_map>
+#include <unordered_set>
+#include <vector>
+
+#include "core/display_settings.h"
+#include "core/geo.h"
+#include "core/json.h"
+
+namespace geolabeller {
+
+using LabelId = std::int64_t;
+
+// A label's review, from the Snippet Editor. Rejected labels stay in the
+// project and are left out of the exports.
+inline constexpr const char* kReviewAccepted = "accepted";
+inline constexpr const char* kReviewRejected = "rejected";
+inline constexpr const char* kReviewRecheck = "recheck";
+
+// ``value`` if it is a rating (a whole number 1-5), else 0: unset.
+int valid_confidence(const Json& value);
+// ``value`` if it is a review status, else "": unreviewed.
+std::string valid_review(const Json& value);
+
+struct Label {
+    LabelId id = 0;
+    std::string class_name;
+
+    // Where it is on its image, in pixels: column and row, fractions
+    // allowed, (0, 0) the image's top-left corner.
+    double pixel_x = 0.0;
+    double pixel_y = 0.0;
+
+    // Where it is on the ground. Both unset for a label whose file gave it
+    // no ground position; ImageEntry::ground_of then answers from the
+    // image's georeferencing.
+    std::optional<double> lon;
+    std::optional<double> lat;
+
+    std::string unique_id;      // this label alone
+    std::string object_id;      // shared by the labels linked as one object
+
+    std::optional<double> length_m;
+    std::optional<double> width_m;
+
+    // Free text about this view of the object. Per label, never copied
+    // across a linked object.
+    std::string description;
+
+    // The heading drawn in the Snippet Editor: the drawn vector's angle in
+    // stored-pixel space (radians), and as a true-north heading (degrees
+    // clockwise); derived = propagated from a linked label, not drawn.
+    std::optional<double> orientation_px_rad;
+    std::optional<double> orientation_deg;
+    bool orientation_derived = false;
+
+    int confidence = 0;         // 1-5, or 0 until someone rates it
+    std::string review;         // "", accepted, rejected, recheck
+
+    // Who did what: {field: {"by", "at"}}.
+    Json attribution = Json::object();
+
+    // The masks painted in the Snippet Editor. Not edited here; kept as
+    // read and written back untouched.
+    Json masks = Json::array();
+
+    // The readable name of the linked object. Always the same on every
+    // label sharing an object_id: only Project::set_group_id changes it.
+    std::string group_id;
+};
+
+struct Waypoint {
+    std::int64_t id = 0;
+    std::string name;
+    double lat = 0.0;
+    double lon = 0.0;
+    bool operator==(const Waypoint&) const = default;
+};
+
+// One image and the labels on it.
+struct ImageEntry {
+    std::string path;           // canonical (canonical_path.h)
+    std::string name;           // file name without extension
+    std::string group;          // "folder/subfolder"
+    std::vector<Label> labels;
+
+    int original_width = 0;
+    int original_height = 0;
+
+    // {extension: reader name}, e.g. {"tif": "default"}. Empty = default.
+    Json reader = Json::object();
+
+    // Pixel -> CRS coordinates: x = a*col + b*row + c, y = d*col + e*row + f.
+    std::optional<std::array<double, 6>> affine;
+    std::optional<int> crs_epsg;
+    std::string crs_wkt;        // only when the CRS has no EPSG code
+
+    bool hard_negative_source = false;
+    std::string location;       // free-text tag, e.g. "New York Area"
+
+    CrsKey crs_key() const;
+    // True when a pixel can be given a place on the ground.
+    bool georeferenced() const;
+
+    // nullopt without georeferencing, or for a pixel that is nowhere on
+    // the ground.
+    std::optional<LatLon> pixel_to_latlon(double pixel_x, double pixel_y) const;
+    // (column, row), fractions allowed; nullopt without georeferencing.
+    std::optional<std::array<double, 2>> latlon_to_pixel(double lat,
+                                                         double lon) const;
+    // A label's place on the ground: its own when it has one, else where
+    // its pixel falls by this image's georeferencing, else nullopt.
+    // Whoever needs a label's ground place asks here.
+    std::optional<LatLon> ground_of(const Label& label) const;
+
+    struct Corners {
+        LatLon top_left, top_right, bottom_right, bottom_left;
+    };
+    std::optional<Corners> corners() const;
+
+    Label* find(LabelId id);
+    const Label* find(LabelId id) const;
+};
+
+class Project {
+public:
+    Project() = default;
+    Project(const Project&) = delete;
+    Project& operator=(const Project&) = delete;
+    Project(Project&&) = default;
+    Project& operator=(Project&&) = default;
+
+    std::vector<std::string> classes;
+    std::vector<std::string> descriptions;      // presets for new labels
+    std::vector<std::string> mask_names;        // presets, Snippet Editor
+    std::vector<Waypoint> waypoints;
+    DisplayByGroup display_settings;
+    LabelId next_id = 1;
+    std::int64_t next_waypoint_id = 1;
+
+    // -- images, in the order they were added -------------------------------
+    const std::vector<std::unique_ptr<ImageEntry>>& images() const {
+        return images_;
+    }
+    size_t image_count() const { return images_.size(); }
+    ImageEntry* image(std::string_view path);
+    const ImageEntry* image(std::string_view path) const;
+    bool has_image(std::string_view path) const {
+        return image(path) != nullptr;
+    }
+
+    // The entry for ``path``, made if it is not there yet. The transform
+    // is taken only when the entry has none.
+    ImageEntry& add_image(std::string_view path, std::string_view name,
+                          std::string_view group = {}, int width = 0,
+                          int height = 0);
+    // Put a whole entry in (a load, an undo); ``position`` = where in the
+    // order, or at the end. Replaces nothing: false if the path is taken.
+    bool insert_image(std::unique_ptr<ImageEntry> entry,
+                      std::optional<size_t> position = std::nullopt);
+    // Take an image and all its labels out. The entry, or null.
+    std::unique_ptr<ImageEntry> remove_image(std::string_view path);
+    // Where ``path`` sits in the order; image_count() when it is not there.
+    size_t image_position(std::string_view path) const;
+    // Re-key an image to a new path, labels riding along. False when the
+    // entry is unknown or the new path is another image's.
+    bool relocate_image(std::string_view old_path, std::string_view new_path);
+    void update_image_group(std::string_view path, std::string_view group);
+    void set_hard_negative_source(std::string_view path, bool flagged);
+
+    // -- classes ------------------------------------------------------------------
+    bool add_class(std::string_view name);
+    // The class and every label of it.
+    void remove_class(std::string_view name);
+    // ``old_name`` becomes ``new_name`` on the list and on every label; a
+    // name already on the list merges the two. How many labels changed.
+    int rename_class(std::string_view old_name, std::string_view new_name);
+
+    // -- labels -------------------------------------------------------------------
+    struct Found {
+        ImageEntry* image = nullptr;
+        Label* label = nullptr;
+        explicit operator bool() const { return label != nullptr; }
+    };
+    Found find_label(LabelId id);
+    size_t label_count() const;
+
+    // A new label on ``image_path`` (the image is added if need be).
+    // The reference holds until the image's labels next change.
+    Label& add_label(std::string_view class_name, double pixel_x,
+                     double pixel_y, std::optional<double> lon,
+                     std::optional<double> lat, std::string_view image_name,
+                     std::string_view image_group, std::string_view image_path,
+                     std::string_view description = {});
+    // Put a whole label on an image as it is (an import, an undo): its id
+    // is kept, and the counter moves past it.
+    Label& put_label(std::string_view image_path, Label label);
+    // Somewhere else on its own image, or - given another image's path -
+    // onto that image. False when there is no such label.
+    bool move_label(LabelId id, double pixel_x, double pixel_y,
+                    std::optional<double> lon, std::optional<double> lat,
+                    std::string_view image_path = {},
+                    std::string_view image_name = {},
+                    std::string_view image_group = {});
+    void remove_label(LabelId id);
+    // Every label gone; images, classes and the id counter stay.
+    void clear_labels();
+
+    // -- linked objects --------------------------------------------------------
+    // The two labels become one object. The object_id used; "" when either
+    // label is not there.
+    std::string link_labels(LabelId first, LabelId second);
+    // Out of its object: a new object_id of its own, and no group name.
+    void unlink_label(LabelId id);
+    // The group name on the label's whole object. The ids changed.
+    std::vector<LabelId> set_group_id(LabelId id, std::string_view group_id);
+    // Every label of the same object as ``id`` (itself included), when
+    // there are two or more; else none.
+    std::vector<Found> linked_labels(LabelId id);
+    // The ids of the labels sharing ``object_id``, ascending.
+    std::vector<LabelId> object_label_ids(const std::string& object_id) const;
+    // How many labels share the object of label ``id`` (1 = not linked).
+    size_t object_size(const std::string& object_id) const;
+
+    // -- waypoints ----------------------------------------------------------------
+    Waypoint& add_waypoint(double lat, double lon, std::string_view name = {});
+    Waypoint* waypoint(std::int64_t id);
+    bool remove_waypoint(std::int64_t id);
+    bool rename_waypoint(std::int64_t id, std::string_view name);
+
+    // After the images or their labels were changed from outside (a load,
+    // an undo): bring the lookups up to date.
+    void rebuild_index();
+
+private:
+    void index_label(const Label& label, const std::string& image_path);
+    void unindex_label(const Label& label);
+    void index_object(const Label& label);
+    void unindex_object(const Label& label);
+    void apply_group_id(const std::string& object_id,
+                        const std::string& group_id);
+
+    std::vector<std::unique_ptr<ImageEntry>> images_;
+    std::unordered_map<std::string, ImageEntry*> by_path_;
+    std::unordered_map<LabelId, std::string> label_image_;
+    std::unordered_map<std::string, std::unordered_set<LabelId>> by_object_;
+};
+
+// Every mask name actually painted in the project, first seen first.
+std::vector<std::string> mask_names_in_use(const Project& project);
+
+}  // namespace geolabeller

@@ -1,0 +1,181 @@
+{
+  "version": "5.3",
+  "classes": [
+    "buoy",
+    "wreck"
+  ],
+  "images": [
+    {
+      "path": "D:/survey/north/tile_014.tif",
+      "name": "tile_014",
+      "group": "survey/north",
+      "labels": [
+        {
+          "id": 1,
+          "unique_id": "00000000-0000-4000-8000-000000000019",
+          "class_name": "wreck",
+          "pixel_x": 0.732421875,
+          "pixel_y": 0.6510416666666666,
+          "lon": -74.00647174444354,
+          "lat": 40.70405908469522,
+          "object_id": "00000000-0000-4000-8000-000000000020",
+          "geodesic_distance": 930.292
+        }
+      ],
+      "original_width": 4096,
+      "original_height": 3072,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.31,
+        0.0,
+        583000.5,
+        0.0,
+        -0.31,
+        4507000.25
+      ],
+      "crs_epsg": 32618,
+      "location": "Hudson",
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 40.709737869151034,
+          "lon": -74.01739699587522
+        },
+        "top_right": {
+          "lat": 40.70960894784753,
+          "lon": -74.00236707026515
+        },
+        "bottom_right": {
+          "lat": 40.70103108505885,
+          "lon": -74.0024950712496
+        },
+        "bottom_left": {
+          "lat": 40.70115996758439,
+          "lon": -74.0175230692116
+        }
+      },
+      "geodesic_width_m": 1270.159,
+      "geodesic_height_m": 952.62
+    },
+    {
+      "path": "D:/survey/south/tile_200.tif",
+      "name": "tile_200",
+      "group": "survey/south",
+      "labels": [
+        {
+          "id": 2,
+          "unique_id": "00000000-0000-4000-8000-000000000021",
+          "class_name": "buoy",
+          "pixel_x": 0.048828125,
+          "pixel_y": 0.09765625,
+          "lon": -74.99941637470096,
+          "lat": 39.74900649830402,
+          "object_id": "00000000-0000-4000-8000-000000000022",
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 3,
+          "unique_id": "00000000-0000-4000-8000-000000000023",
+          "class_name": "buoy",
+          "pixel_x": 0.146484375,
+          "pixel_y": 0.1953125,
+          "lon": -74.99824914691067,
+          "lat": 39.74810546709346,
+          "object_id": "00000000-0000-4000-8000-000000000022",
+          "geodesic_distance": 150.06
+        }
+      ],
+      "original_width": 2048,
+      "original_height": 2048,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4400000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 39.74990751910464,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 39.7499069037161,
+          "lon": -74.98804719829147
+        },
+        "bottom_right": {
+          "lat": 39.74068045930521,
+          "lon": -74.98804879238976
+        },
+        "bottom_left": {
+          "lat": 39.7406810744935,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 1024.41,
+      "geodesic_height_m": 1024.41
+    }
+  ],
+  "waypoints": [
+    {
+      "id": 1,
+      "name": "WP 1",
+      "lat": 40.0,
+      "lon": -74.0
+    }
+  ],
+  "_next_id": 4,
+  "_next_waypoint_id": 2,
+  "descriptions": [
+    "spring pass",
+    "autumn pass"
+  ],
+  "mask_names": [
+    "shadow",
+    "wake"
+  ],
+  "display_settings": {
+    "survey": {
+      "mode": "single",
+      "band": 1,
+      "channels": [
+        {
+          "brightness": 0,
+          "contrast": 0,
+          "gamma": 1.0
+        }
+      ]
+    },
+    "survey/south": {
+      "mode": "rgb",
+      "bands": [
+        3,
+        2,
+        1
+      ],
+      "channels": [
+        {
+          "brightness": 0,
+          "contrast": 0,
+          "gamma": 1.0
+        },
+        {
+          "brightness": 0,
+          "contrast": 0,
+          "gamma": 1.0
+        },
+        {
+          "brightness": 0,
+          "contrast": 0,
+          "gamma": 1.0
+        }
+      ]
+    }
+  }
+}

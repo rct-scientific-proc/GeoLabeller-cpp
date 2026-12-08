@@ -1,0 +1,63 @@
+{
+  "version": "5.3",
+  "classes": [
+    "vessel"
+  ],
+  "images": [
+    {
+      "path": "D:/gt/a.tif",
+      "name": "a",
+      "group": "gt",
+      "labels": [
+        {
+          "id": 1,
+          "unique_id": "u-1",
+          "class_name": "vessel",
+          "pixel_x": 0.0,
+          "pixel_y": 1.0,
+          "lon": 15,
+          "lat": 42,
+          "object_id": "o-1",
+          "geodesic_distance": 500.425
+        }
+      ],
+      "original_width": 1000,
+      "original_height": 500,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        1,
+        0,
+        500000,
+        0,
+        -1,
+        4649776
+      ],
+      "crs_epsg": 32633,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 41.99999797512836,
+          "lon": 14.999999999999982
+        },
+        "top_right": {
+          "lat": 41.999997340090495,
+          "lon": 15.012074724462009
+        },
+        "bottom_right": {
+          "lat": 41.99549400454601,
+          "lon": 15.012073873200247
+        },
+        "bottom_left": {
+          "lat": 41.99549463948418,
+          "lon": 14.999999999999982
+        }
+      },
+      "geodesic_width_m": 1000.4,
+      "geodesic_height_m": 500.2
+    }
+  ],
+  "waypoints": [],
+  "_next_id": 2,
+  "_next_waypoint_id": 1
+}

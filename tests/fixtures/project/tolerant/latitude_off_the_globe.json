@@ -1,0 +1,36 @@
+{
+  "version": "5.3",
+  "classes": [
+    "vessel"
+  ],
+  "images": [
+    {
+      "path": "D:/gt/a.tif",
+      "name": "a",
+      "group": "gt",
+      "original_width": 1000,
+      "original_height": 500,
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4649776.0
+      ],
+      "crs_epsg": 32633,
+      "labels": [
+        {
+          "id": 1,
+          "class_name": "vessel",
+          "pixel_x": 0.25,
+          "pixel_y": 0.5,
+          "lon": 15.0,
+          "lat": 123.0,
+          "unique_id": "u-1",
+          "object_id": "o-1"
+        }
+      ]
+    }
+  ]
+}

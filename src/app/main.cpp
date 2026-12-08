@@ -6,6 +6,10 @@
 //   GeoLabeller.exe [image.tif] --screenshot out.png
 //                                               draw, save the window, exit
 //   GeoLabeller.exe --about                     start with Help > About open
+//   GeoLabeller.exe --resave in.geolabel out.geolabel
+//                                               load a project and save it:
+//                                               how the reading and writing
+//                                               are checked against Python
 #include <cstdio>
 #include <string>
 #include <vector>
@@ -16,6 +20,7 @@
 
 #include "app/app.h"
 #include "core/paths.h"
+#include "core/project_io.h"
 #include "core/version.h"
 #include "raster/gdal_env.h"
 #include "raster/image_header.h"
@@ -90,6 +95,18 @@ int probe(const std::string& path) {
     return header ? 0 : 1;
 }
 
+int resave(const std::string& from, const std::string& to) {
+    try {
+        const geolabeller::Project project =
+            geolabeller::load_project(geolabeller::from_utf8(from));
+        geolabeller::save_project(project, geolabeller::from_utf8(to));
+    } catch (const std::exception& error) {
+        std::fprintf(stderr, "Failed to open project: %s\n", error.what());
+        return 1;
+    }
+    return 0;
+}
+
 }  // namespace
 
 int main() {
@@ -112,6 +129,10 @@ int main() {
             options.screenshot_path = args[++i];
         } else if (arg == "--about") {
             options.show_about = true;
+        } else if (arg == "--resave" && i + 2 < args.size()) {
+            geolabeller::raster::init_beside_executable();
+            use_parent_console();
+            return resave(args[i + 1], args[i + 2]);
         } else if (!arg.empty() && arg[0] != '-') {
             options.open_path = arg;
         } else {
