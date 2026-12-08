@@ -86,61 +86,6 @@ std::int64_t floor_div(std::int64_t a, std::int64_t b) {
     return (a % b != 0 && ((a < 0) != (b < 0))) ? quotient - 1 : quotient;
 }
 
-// Whole-image runs built from spans of 1s that arrive in reading order:
-// (row, first column, one past the last column), in image coordinates.
-// Parts outside the image are clipped, and spans that touch become one
-// run.
-class FullImageRuns {
-public:
-    FullImageRuns(std::int64_t width, std::int64_t height)
-        : width_(width), height_(height) {}
-
-    // False when a span starts before the end of the one before it.
-    bool add(std::int64_t row, std::int64_t c0, std::int64_t c1) {
-        if (row < 0 || row >= height_) return true;
-        c0 = std::max<std::int64_t>(0, c0);
-        c1 = std::min(width_, c1);
-        if (c1 <= c0) return true;
-        const std::int64_t start = row * width_ + c0;
-        const std::int64_t length = c1 - c0;
-        const std::int64_t gap = start - position_;
-        if (gap < 0) return false;
-        if (gap == 0 && !runs_.empty()) {
-            runs_.back() += length;
-        } else {
-            runs_.push_back(gap);
-            runs_.push_back(length);
-        }
-        position_ = start + length;
-        return true;
-    }
-
-    Json entry(const Json& name) {
-        const std::int64_t tail = width_ * height_ - position_;
-        if (tail != 0) runs_.push_back(tail);
-        if (runs_.empty()) runs_.push_back(width_ * height_);
-        std::string text;
-        for (const std::int64_t run : runs_) {
-            if (!text.empty()) text += ',';
-            text += std::to_string(run);
-        }
-        Json out = Json::object();
-        out["name"] = name;
-        out["x0"] = 0;
-        out["y0"] = 0;
-        out["width"] = width_;
-        out["height"] = height_;
-        out["rle"] = std::move(text);
-        return out;
-    }
-
-private:
-    std::int64_t width_;
-    std::int64_t height_;
-    std::int64_t position_ = 0;
-    std::vector<std::int64_t> runs_;
-};
-
 // The entry's 1s as spans in image coordinates, moved by (-dx, -dy) and
 // handed to ``runs`` in reading order. False when the entry cannot be
 // read, or lies about its window; nothing has been handed over then.
@@ -186,6 +131,50 @@ bool move_spans(const Json& entry, std::int64_t dx, std::int64_t dy,
 }
 
 }  // namespace
+
+bool FullImageRuns::add(std::int64_t row, std::int64_t c0, std::int64_t c1) {
+    if (row < 0 || row >= height_) return true;
+    c0 = std::max<std::int64_t>(0, c0);
+    c1 = std::min(width_, c1);
+    if (c1 <= c0) return true;
+    const std::int64_t start = row * width_ + c0;
+    const std::int64_t length = c1 - c0;
+    const std::int64_t gap = start - position_;
+    if (gap < 0) return false;
+    if (gap == 0 && !runs_.empty()) {
+        runs_.back() += length;
+    } else {
+        runs_.push_back(gap);
+        runs_.push_back(length);
+    }
+    position_ = start + length;
+    return true;
+}
+
+Json FullImageRuns::entry(const Json& name) {
+    const std::int64_t tail = width_ * height_ - position_;
+    if (tail != 0) runs_.push_back(tail);
+    if (runs_.empty()) runs_.push_back(width_ * height_);
+    std::string text;
+    for (const std::int64_t run : runs_) {
+        if (!text.empty()) text += ',';
+        text += std::to_string(run);
+    }
+    Json out = Json::object();
+    out["name"] = name;
+    out["x0"] = 0;
+    out["y0"] = 0;
+    out["width"] = width_;
+    out["height"] = height_;
+    out["rle"] = std::move(text);
+    return out;
+}
+
+std::optional<std::int64_t> entry_window_number(const Json& entry,
+                                                const char* key) {
+    if (!entry.is_object()) return std::nullopt;
+    return window_number(entry, key);
+}
 
 std::optional<std::vector<std::int64_t>> entry_runs(const Json& entry) {
     if (!entry.is_object()) return std::nullopt;

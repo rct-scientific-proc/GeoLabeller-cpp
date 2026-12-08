@@ -30,6 +30,40 @@ namespace geolabeller {
 // number. The runs are not checked against the window here.
 std::optional<std::vector<std::int64_t>> entry_runs(const Json& entry);
 
+// One of the four numbers of an entry's window ("x0", "y0", "width" or
+// "height"), read as the Python app's int() reads it: a number cut
+// towards zero, a bool as 0 or 1, text as a whole number. nullopt when it
+// is missing, is none of those, or lies outside what an int holds: an
+// image is never wider or taller than that, so neither is a window worth
+// reading. core/masks.cpp reads windows by the same rule.
+std::optional<std::int64_t> entry_window_number(const Json& entry,
+                                                const char* key);
+
+// Whole-image runs built from spans of 1s that arrive in reading order:
+// (row, first column, one past the last column), in image coordinates.
+// Parts outside the image are clipped, and spans that touch become one
+// run. The Python app's _spans_to_entry, which shifting, anchoring and
+// merging all end in.
+class FullImageRuns {
+public:
+    FullImageRuns(std::int64_t width, std::int64_t height)
+        : width_(width), height_(height) {}
+
+    // False when a span starts before the end of the one before it (the
+    // Python app raises "mask spans out of order").
+    bool add(std::int64_t row, std::int64_t c0, std::int64_t c1);
+
+    // The entry the spans make: name, x0 = 0, y0 = 0, width, height and
+    // the runs as text, in that order.
+    Json entry(const Json& name);
+
+private:
+    std::int64_t width_;
+    std::int64_t height_;
+    std::int64_t position_ = 0;
+    std::vector<std::int64_t> runs_;
+};
+
 // The entry anchored to the whole image, ``image_width`` by
 // ``image_height``: an entry that already is comes back as it is, every
 // field kept; a windowed one (format 3.9) has its runs worked out again
