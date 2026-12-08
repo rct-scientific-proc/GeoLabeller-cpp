@@ -17,6 +17,7 @@
 #include "core/project.h"
 #include "core/project_io.h"
 #include "json_compare.h"
+#include "scratch.h"
 
 using namespace geolabeller;
 using namespace geolabeller::testing;
@@ -29,7 +30,7 @@ const std::string kFixtures = std::string(GEOLABELLER_FIXTURES) + "/project/";
 
 std::filesystem::path scratch_file(const std::string& name) {
     const std::filesystem::path folder =
-        std::filesystem::temp_directory_path() / "geolabeller-tests-project";
+        scratch_root() / "project";
     std::filesystem::create_directories(folder);
     return folder / from_utf8(name);
 }

@@ -19,6 +19,8 @@
 #include "core/settings.h"
 #include "view/session.h"
 
+#include "scratch.h"
+
 using namespace geolabeller;
 using namespace geolabeller::view;
 using Catch::Approx;
@@ -155,7 +157,7 @@ struct Bench {
 
 std::filesystem::path scratch_dir(const char* name) {
     const std::filesystem::path dir =
-        std::filesystem::temp_directory_path() / "geolabeller_tests" / name;
+        testing::scratch_root() / name;
     std::error_code ignored;
     std::filesystem::remove_all(dir, ignored);
     std::filesystem::create_directories(dir);

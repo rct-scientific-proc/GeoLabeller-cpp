@@ -6,22 +6,18 @@
 #include <fstream>
 #include <string>
 
-#include <process.h>
-
 #include <catch2/catch_test_macros.hpp>
 
 #include "core/file_seen.h"
+
+#include "scratch.h"
 
 using namespace geolabeller;
 
 namespace {
 
-// A folder of this process's own: two runs at once do not clear each
-// other's files.
 std::filesystem::path scratch() {
-    const std::filesystem::path dir =
-        std::filesystem::temp_directory_path() / "geolabeller_tests" /
-        ("file_seen_" + std::to_string(_getpid()));
+    const std::filesystem::path dir = testing::scratch_root() / "file_seen";
     std::error_code ignored;
     std::filesystem::remove_all(dir, ignored);
     std::filesystem::create_directories(dir);

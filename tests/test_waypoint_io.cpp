@@ -14,6 +14,7 @@
 #include "core/version.h"
 #include "core/waypoint_io.h"
 #include "fixture_values.h"
+#include "scratch.h"
 
 using namespace geolabeller;
 using namespace geolabeller::testing;
@@ -25,7 +26,7 @@ const std::string kFixtures =
 
 std::filesystem::path scratch_file(const std::string& name) {
     const std::filesystem::path folder =
-        std::filesystem::temp_directory_path() / "geolabeller-tests-waypoints";
+        scratch_root() / "waypoints";
     std::filesystem::create_directories(folder);
     return folder / from_utf8(name);
 }

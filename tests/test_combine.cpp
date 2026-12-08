@@ -25,6 +25,7 @@
 #include "core/project.h"
 #include "core/project_io.h"
 #include "json_compare.h"
+#include "scratch.h"
 
 using namespace geolabeller;
 using namespace geolabeller::testing;
@@ -142,7 +143,7 @@ AskDuplicates asker(const Json& answers, Json& asked) {
 
 std::filesystem::path scratch_folder(const std::string& name) {
     const std::filesystem::path folder =
-        std::filesystem::temp_directory_path() / "geolabeller-tests-combine" /
+        scratch_root() / "combine" /
         from_utf8(name);
     std::filesystem::remove_all(folder);
     std::filesystem::create_directories(folder);

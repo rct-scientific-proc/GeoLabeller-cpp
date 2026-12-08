@@ -16,6 +16,7 @@
 #include "core/project_io.h"
 #include "core/version.h"
 #include "fixture_values.h"
+#include "scratch.h"
 
 using namespace geolabeller;
 using namespace geolabeller::testing;
@@ -31,7 +32,7 @@ const Json& fixture() {
 
 std::filesystem::path scratch_file(const std::string& name) {
     const std::filesystem::path folder =
-        std::filesystem::temp_directory_path() / "geolabeller-tests-kml";
+        scratch_root() / "kml";
     std::filesystem::create_directories(folder);
     return folder / from_utf8(name);
 }

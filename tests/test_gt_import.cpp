@@ -32,6 +32,7 @@
 #include "core/project_io.h"
 #include "exactly.h"
 #include "json_compare.h"
+#include "scratch.h"
 
 using namespace geolabeller;
 using namespace geolabeller::testing;
@@ -342,7 +343,7 @@ Json record_json(const ImageEntry& image) {
 
 std::filesystem::path scratch_file(const std::string& name) {
     const std::filesystem::path folder =
-        std::filesystem::temp_directory_path() / "geolabeller-tests-gt-import";
+        scratch_root() / "gt-import";
     std::filesystem::create_directories(folder);
     return folder / from_utf8(name);
 }

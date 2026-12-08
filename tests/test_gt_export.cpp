@@ -23,6 +23,7 @@
 #include "core/project.h"
 #include "core/project_io.h"
 #include "json_compare.h"
+#include "scratch.h"
 
 using namespace geolabeller;
 using namespace geolabeller::testing;
@@ -63,7 +64,7 @@ std::string file_text(const Json& data) {
 
 std::string scratch_file(const std::string& name) {
     const std::filesystem::path folder =
-        std::filesystem::temp_directory_path() / "geolabeller-tests-gt-export";
+        scratch_root() / "gt-export";
     std::filesystem::create_directories(folder);
     return to_utf8(folder / from_utf8(name));
 }
