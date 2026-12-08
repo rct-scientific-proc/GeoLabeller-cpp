@@ -14,6 +14,7 @@
 #include <string_view>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 #include <vector>
 
 #include "core/display_settings.h"
@@ -80,6 +81,10 @@ struct Label {
     // The readable name of the linked object. Always the same on every
     // label sharing an object_id: only Project::set_group_id changes it.
     std::string group_id;
+
+    // Every field the same. The edit history asks, to tell whether an
+    // edit changed a label.
+    bool operator==(const Label&) const = default;
 };
 
 struct Waypoint {
@@ -133,6 +138,9 @@ struct ImageEntry {
 
     Label* find(LabelId id);
     const Label* find(LabelId id) const;
+
+    // Every field the same, the labels included.
+    bool operator==(const ImageEntry&) const = default;
 };
 
 class Project {
@@ -178,6 +186,9 @@ public:
     // Re-key an image to a new path, labels riding along. False when the
     // entry is unknown or the new path is another image's.
     bool relocate_image(std::string_view old_path, std::string_view new_path);
+    // Put the images in ``order`` (an undo returns a restored entry to its
+    // place); any not named keep their relative order after those that are.
+    void reorder_images(const std::vector<std::string>& order);
     void update_image_group(std::string_view path, std::string_view group);
     void set_hard_negative_source(std::string_view path, bool flagged);
 
@@ -196,6 +207,9 @@ public:
         explicit operator bool() const { return label != nullptr; }
     };
     Found find_label(LabelId id);
+    // The image a label is on, or null. The lookup alone: find_label goes
+    // on to walk that image's list for the label itself.
+    const ImageEntry* image_of_label(LabelId id) const;
     size_t label_count() const;
 
     // A new label on ``image_path`` (the image is added if need be).
@@ -216,6 +230,16 @@ public:
                     std::string_view image_name = {},
                     std::string_view image_group = {});
     void remove_label(LabelId id);
+    // Many labels at once: each image's list is rebuilt once, however many
+    // of its labels go. Ids the project does not have are passed over.
+    void remove_labels(const std::vector<LabelId>& ids);
+    // Put whole labels onto an image at places in its list (an undo):
+    // {place, label} in ascending order of place, none of them a label the
+    // project already has. Each lands at its place, or at the end of the
+    // list when the list is shorter; two given one place keep the order
+    // they are given in. False, and nothing put, without such an image.
+    bool insert_labels(std::string_view image_path,
+                       std::vector<std::pair<size_t, Label>> labels);
     // Every label gone; images, classes and the id counter stay.
     void clear_labels();
 

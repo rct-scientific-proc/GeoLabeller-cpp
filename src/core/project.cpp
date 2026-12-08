@@ -218,6 +218,27 @@ bool Project::relocate_image(std::string_view old_path,
     return true;
 }
 
+void Project::reorder_images(const std::vector<std::string>& order) {
+    std::unordered_map<const ImageEntry*, size_t> position;
+    position.reserve(images_.size());
+    for (size_t i = 0; i < images_.size(); ++i) {
+        position[images_[i].get()] = i;
+    }
+    std::vector<std::unique_ptr<ImageEntry>> placed;
+    placed.reserve(images_.size());
+    for (const std::string& path : order) {
+        const auto found = by_path_.find(canonical_path(path));
+        if (found == by_path_.end()) continue;
+        std::unique_ptr<ImageEntry>& entry = images_[position[found->second]];
+        // A path named twice keeps its first place.
+        if (entry) placed.push_back(std::move(entry));
+    }
+    for (std::unique_ptr<ImageEntry>& entry : images_) {
+        if (entry) placed.push_back(std::move(entry));
+    }
+    images_ = std::move(placed);
+}
+
 void Project::update_image_group(std::string_view path,
                                  std::string_view group) {
     if (ImageEntry* entry = image(path)) entry->group = std::string(group);
@@ -320,6 +341,13 @@ Project::Found Project::find_label(LabelId id) {
     return {entry->second, label};
 }
 
+const ImageEntry* Project::image_of_label(LabelId id) const {
+    const auto found = label_image_.find(id);
+    if (found == label_image_.end()) return nullptr;
+    const auto entry = by_path_.find(found->second);
+    return entry == by_path_.end() ? nullptr : entry->second;
+}
+
 size_t Project::label_count() const {
     size_t count = 0;
     for (const auto& entry : images_) count += entry->labels.size();
@@ -388,6 +416,55 @@ void Project::remove_label(LabelId id) {
     unindex_label(*found.label);
     std::erase_if(found.image->labels,
                   [id](const Label& other) { return other.id == id; });
+}
+
+void Project::remove_labels(const std::vector<LabelId>& ids) {
+    // Which labels leave which image, then one pass along each image.
+    std::unordered_map<ImageEntry*, std::vector<LabelId>> leaving;
+    for (const LabelId id : ids) {
+        const auto found = label_image_.find(id);
+        if (found == label_image_.end()) continue;
+        const auto entry = by_path_.find(found->second);
+        if (entry != by_path_.end()) leaving[entry->second].push_back(id);
+    }
+    for (auto& [entry, gone] : leaving) {
+        std::sort(gone.begin(), gone.end());
+        std::vector<Label>& labels = entry->labels;
+        size_t kept = 0;
+        for (size_t i = 0; i < labels.size(); ++i) {
+            if (std::binary_search(gone.begin(), gone.end(), labels[i].id)) {
+                unindex_label(labels[i]);
+                continue;
+            }
+            if (kept != i) labels[kept] = std::move(labels[i]);
+            ++kept;
+        }
+        labels.erase(labels.begin() + static_cast<std::ptrdiff_t>(kept),
+                     labels.end());
+    }
+}
+
+bool Project::insert_labels(std::string_view image_path,
+                            std::vector<std::pair<size_t, Label>> labels) {
+    ImageEntry* entry = image(image_path);
+    if (entry == nullptr) return false;
+    std::vector<Label>& existing = entry->labels;
+    std::vector<Label> merged;
+    merged.reserve(existing.size() + labels.size());
+    size_t next = 0;
+    for (auto& [place, label] : labels) {
+        while (merged.size() < place && next < existing.size()) {
+            merged.push_back(std::move(existing[next++]));
+        }
+        index_label(label, entry->path);
+        next_id = std::max(next_id, label.id + 1);
+        merged.push_back(std::move(label));
+    }
+    while (next < existing.size()) {
+        merged.push_back(std::move(existing[next++]));
+    }
+    existing = std::move(merged);
+    return true;
 }
 
 void Project::clear_labels() {
