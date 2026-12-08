@@ -1,0 +1,244 @@
+#pragma once
+
+// Labels > Model Review...: the Python app's ModelReviewWindow
+// (app/model_review/window.py), a window of its own on the desktop. The
+// model team's file of mistakes, a chip per mistake, in a grid a page at
+// a time: a click gives a chip the active label - a class, or Ignore -
+// the keys do the same without the mouse, and Import to project makes the
+// labels as one undo step (Session::import_model_review, through the
+// host) and writes what each chip became into the file itself.
+//
+// What the grid lists, in what order, picked and labelled, the window's
+// own undo, the captions, the status line and the keys are
+// view::ReviewGrid. This is the window: the File, Labelling and View rows
+// and the Settings fold, the Labels panel, the grid of pictures (read a
+// page at a time, the rows in view first), Previous / Next and Import,
+// the questions, and the file - read and matched on Open, its notes
+// written back after an import, a rename, or an open that moved notes in.
+//
+// Closing hides it, asking first about verdicts not imported: the file
+// and its verdicts are there again when it is shown, as in Python.
+// Another project takes it down for good (its chips were matched onto the
+// old one), without asking: the host asked already (settle).
+
+#include <array>
+#include <cstdint>
+#include <functional>
+#include <memory>
+#include <optional>
+#include <string>
+#include <unordered_map>
+#include <vector>
+
+#include <imgui.h>
+
+#include "core/display_settings.h"
+#include "core/review_import.h"
+#include "core/review_outcomes.h"
+#include "core/review_source.h"
+#include "core/settings.h"
+#include "raster/snippet_loader.h"
+#include "view/review_grid.h"
+#include "view/session.h"
+#include "view/texture_cache.h"
+
+namespace geolabeller::app {
+
+class ReviewWindow {
+public:
+    static constexpr const char* kTitle = "Model Review";
+
+    // ``wake`` is called on a reader's thread when a picture is ready.
+    ReviewWindow(view::Session& session, Settings& settings, bool for_picture,
+                 std::function<void()> wake);
+    ~ReviewWindow();
+    ReviewWindow(const ReviewWindow&) = delete;
+    ReviewWindow& operator=(const ReviewWindow&) = delete;
+
+    // -- told by the window ---------------------------------------------------------
+    // The Open dialog, which the host runs between frames; it calls
+    // open_file with what was picked.
+    std::function<void()> on_open_dialog;
+    // The verdicts to make labels of (MainWindow._import_model_review);
+    // the host calls imported() when it is done.
+    std::function<void(std::vector<Chip>, std::string)> on_import;
+    // Ctrl+S, and Ctrl+Z / Ctrl+Y with nothing to take back here.
+    std::function<void()> on_save;
+    std::function<void()> on_undo;
+    std::function<void()> on_redo;
+
+    // Shown and brought forward (Labels > Model Review...).
+    void open();
+    bool is_open() const { return open_; }
+    // Once a frame, between ImGui::NewFrame() and ImGui::Render().
+    void frame();
+    // Has the keyboard: the map's keys are not the map's while it does.
+    bool focused() const { return open_ && focused_; }
+    // Pictures for the page are being read.
+    bool loading() const;
+    // A rest on a cell or a scroll being timed: frames wanted meanwhile.
+    bool animating() const;
+    // The program is going (after settle): settings kept, reads stopped.
+    void closing();
+    // Verdicts given and not yet imported.
+    int pending() const;
+    // Before the project is replaced or the program closes (the host's
+    // _confirm_unsaved, first): verdicts not imported are asked about -
+    // "<Action> anyway?" - and ``then`` runs on Yes. At once when there
+    // are none.
+    void settle(const std::string& action, std::function<void()> then);
+    // A class renamed in the project (Rename Class, before it is made):
+    // the verdicts and the file's notes follow the name.
+    void rename_verdicts(const std::string& old_name, const std::string& new_name);
+
+    // Read and match a file of chips (open_file); false, having said why,
+    // when nothing in it could be shown. ``ask``: verdicts not imported
+    // are asked about first (and the open waits for the answer).
+    void open_file(const std::string& path, bool ask);
+    // The import the host made: the chips take their notes, the file is
+    // written, and the window says so ("Imported: <summary>.").
+    void imported(const VerdictImport& result, const std::string& summary);
+
+    // A picture's steps, "review:<what>": "open", "close", "file:<path>",
+    // "page:next|prev", "click:<key>[,ctrl|,shift]", "right:<key>",
+    // "double:<key>[,<x>,<y>]", "hover:<key>", "key:<name>" (a letter, a
+    // digit, Enter, Escape, Delete, Left/Right/Up/Down, Home, End,
+    // PageUp/PageDown, Space; "ctrl+" or "shift+" before it), "active:<n>"
+    // (the New label box's entry; -1 Ignore), "predicted:<n>", "show:<n>",
+    // "score:<value>", "chip:<px>", "columns:<n>", "per_page:<n>",
+    // "reviewed:on|off", "labelled:on|off", "labelled_px:<n>",
+    // "mark:on|off", "labels:on|off", "settings:on|off", "filter:<text>",
+    // "panel:<row>", "addclass:<name>", "auto", "ignore_rest", "import",
+    // "answer:yes|no|ok" (the question showing), "select:<key>,...".
+    bool run_command(const std::string& command);
+
+    const view::ReviewGrid& model() const { return *model_; }
+
+private:
+    // A chip's picture, and the frame of the image it shows.
+    struct Tile {
+        raster::Picture picture;
+        int x0 = 0;                 // the source pixel at its top left
+        int y0 = 0;
+        bool failed = false;
+        bool fresh = false;         // for the chip's centre as it is now
+    };
+    // A question the window waits on: an information box (OK), or Yes / No.
+    struct Question {
+        std::string title;
+        std::string text;
+        bool yes_no = false;
+        bool yes_default = false;
+        std::function<void()> on_yes;
+        std::function<void()> on_no;
+    };
+
+    void restore_settings();
+    void save_settings();
+    void make_model();
+    void hide();
+    void ask_close();
+    void follow();
+    void sync_classes();
+    void say(const std::string& text);
+    void ask(Question question);
+
+    // -- the file ----------------------------------------------------------------------
+    void read_file(const std::string& path);
+    bool write_notes(ReviewNotes& notes, bool quiet);
+    void note_places(const std::vector<std::pair<std::int64_t, Verdict>>& moved,
+                     const std::unordered_map<std::int64_t,
+                                              std::pair<std::optional<double>,
+                                                        std::optional<double>>>& places);
+    void start_import();
+    // Open file... / Ctrl+O: verdicts not imported asked about first.
+    void open_dialog();
+
+    // -- the page's pictures ------------------------------------------------------------
+    DisplaySettings display_for(const std::string& image_path) const;
+    int cell_px() const;
+    void sync_tiles();
+    void request_page();
+    void take_pictures();
+    std::optional<std::array<double, 2>> centre_on(const Chip& chip, const Tile& tile) const;
+    view::ReviewCentreFound find_centre_of(const Chip& chip) const;
+
+    // -- drawing --------------------------------------------------------------------------
+    float titled(const char* title);   // where the row's controls start
+    void file_row();
+    void labelling_row();
+    void view_row();
+    void settings_row();
+    void labels_panel(float height);
+    void grid(float height);
+    void cell(const view::ReviewCell& cell, ImVec2 corner, float px);
+    void bottom_row();
+    void question();
+    void keys();
+    void add_class_box();
+
+    view::Session& session_;
+    Settings& settings_;
+    bool for_picture_ = false;
+    std::unique_ptr<view::ReviewGrid> model_;
+    raster::SnippetLoader loader_;
+    view::TextureCache textures_;
+
+    bool open_ = false;
+    bool raise_ = false;
+    bool focused_ = false;
+    std::uint64_t seen_serial_ = 0;
+    std::uint64_t seen_epoch_ = 0;
+    std::uint64_t seen_labels_ = 0;     // labels_fingerprint
+    std::vector<std::string> seen_classes_;
+    std::vector<view::Colour> seen_colours_;
+
+    // The file.
+    std::string path_;                  // where its notes are written
+    std::string file_text_ = "No file open";
+    std::string title_ = kTitle;
+    bool write_failed_ = false;         // said once a file
+    bool misplaced_said_ = false;       // likewise
+    bool quiet_write_ = false;          // the write an open makes
+    // Handed to the host and not yet imported(): the project changes
+    // under the chips, which wait for their notes before looking again.
+    bool importing_ = false;
+
+    // The settings the model does not hold.
+    bool mark_ = true;
+    bool labels_panel_ = true;
+    bool more_ = false;
+    int tolerance_ = 8;
+
+    // The grid.
+    std::uint64_t seen_rebuilds_ = 0;
+    int requested_px_ = 0;              // the chip size the page was read at
+    std::unordered_map<view::ChipKey, Tile> tiles_;
+    float scroll_y_ = 0.0f;
+    float view_width_ = 0.0f;
+    float view_height_ = 0.0f;
+    float cell_pitch_ = 0.0f;
+    double scrolled_at_ = -1.0;         // a scroll settles before a re-order
+    bool to_top_ = false;
+    std::optional<view::ChipKey> scroll_to_;
+    std::optional<view::ChipKey> pressed_;     // and how it was pressed
+    bool press_right_ = false;
+    bool press_ctrl_ = false;
+    bool press_shift_ = false;
+    std::optional<view::ChipKey> hover_key_;
+    double hover_since_ = 0.0;
+    bool hover_told_ = false;
+    bool parked_ = false;               // a fresh page under a resting pointer
+
+    // The questions, the first showing.
+    std::vector<Question> questions_;
+    bool question_open_ = false;
+    int script_answer_ = 0;             // 1 yes / OK, 2 no
+    // The Add class box.
+    bool add_class_open_ = false;
+    bool add_class_focus_ = false;
+    std::string add_class_text_;
+    std::string panel_filter_edit_;
+};
+
+}  // namespace geolabeller::app

@@ -31,6 +31,7 @@ namespace {
 constexpr const char* kProjectDirKey = "recent/project_dir";
 constexpr const char* kImageDirKey = "recent/image_dir";
 constexpr const char* kExportDirKey = "recent/export_dir";
+constexpr const char* kReviewDirKey = "recent/review_dir";
 constexpr const char* kPixelValuesKey = "view/pixel_values";
 constexpr double kAutosaveQuiet = 5.0;      // seconds after the last edit
 constexpr double kAutosaveLatest = 60.0;    // ...and never later than this
@@ -114,6 +115,20 @@ Ui::Ui(GLFWwindow* window, Settings& settings, raster::TileLoader& loader,
         session_, settings_, *learning_, for_picture_, [] { glfwPostEmptyEvent(); });
     editor.on_suggest = [this] { confidence_->open(); };
     editor.suggest_why = [this] { return learning_->why_not(); };
+    review_ = std::make_unique<ReviewWindow>(session_, settings_, for_picture_,
+                                             [] { glfwPostEmptyEvent(); });
+    review_->on_open_dialog = [this] { open_review_dialog(); };
+    review_->on_import = [this](std::vector<Chip> chips, std::string source) {
+        import_model_review(std::move(chips), std::move(source));
+    };
+    review_->on_save = [this] { save_project(); };
+    review_->on_undo = [this] { session_.undo(); };
+    review_->on_redo = [this] { session_.redo(); };
+    // A class renamed, or a rename undone: the window's verdicts follow.
+    session_.on_class_renamed = [this](const std::string& old_name,
+                                       const std::string& new_name) {
+        review_->rename_verdicts(old_name, new_name);
+    };
 }
 
 std::pair<std::string, bool> Ui::editor_save_state() const {
@@ -302,6 +317,7 @@ void Ui::frame() {
     snippet_editor_->frame();
     learning_->poll();
     confidence_->frame();
+    review_->frame();
     draw_release_notes();
     draw_notices();
     draw_licence();
@@ -427,7 +443,8 @@ bool Ui::animating() const {
            export_run_ || hover_.timing || hover_.reading || cleaner_reading() ||
            display_reading() || snippet_editor_->animating() ||
            snippet_editor_->loading() || snippet_panel_->loading() ||
-           confidence_->loading() || learning_->probing();
+           confidence_->loading() || review_->loading() || review_->animating() ||
+           learning_->probing();
 }
 
 bool Ui::loading() const {
@@ -438,7 +455,7 @@ bool Ui::loading() const {
            (export_run_ && !export_run_->hold) || hover_.timing ||
            hover_.reading || cleaner_reading() || display_reading() ||
            snippet_editor_->loading() || snippet_panel_->loading() ||
-           confidence_->loading() || learning_->probing();
+           confidence_->loading() || review_->loading() || learning_->probing();
 }
 
 void Ui::files_dropped(std::vector<std::string> paths) {
@@ -674,6 +691,10 @@ void Ui::menu_labels() {
     ImGui::SetItemTooltip(
         "Orient snippets and paint their masks - one window for everything "
         "recorded per snippet");
+    if (ImGui::MenuItem("Model Review...")) review_->open();
+    ImGui::SetItemTooltip(
+        "The model team's mistakes, looked at and labelled: chips from a JSON "
+        "file, imported as labels");
     ImGui::Separator();
     bool warn = session_.warn_before_cross_image_move();
     if (ImGui::MenuItem("Warn Before Moving a Label to Another Image", nullptr,
@@ -1077,6 +1098,7 @@ void Ui::keys() {
     if (ImGui::GetTopMostPopupModal() != nullptr) return;
     if (snippet_editor_->focused()) return;
     if (confidence_->focused()) return;
+    if (review_->focused()) return;
 
     const ImGuiInputFlags global = ImGuiInputFlags_RouteGlobal;
     if (ImGui::Shortcut(ImGuiMod_Ctrl | ImGuiKey_N, global)) new_project();
@@ -1169,6 +1191,18 @@ void Ui::confirm_unsaved(const std::string& action, Then then) {
     // The suggested-ratings window's corrections first: not in the project
     // until accepted, and once saved, in the project the question below
     // asks about (MainWindow._confirm_unsaved, 2.11.1).
+    // The Model Review window's verdicts before that: they never dirty
+    // the project (MainWindow._confirm_unsaved, 2.9.11).
+    if (review_->pending() > 0) {
+        review_->settle(action, [this, action, then = std::move(then)]() mutable {
+            confirm_suggestions(action, std::move(then));
+        });
+        return;
+    }
+    confirm_suggestions(action, std::move(then));
+}
+
+void Ui::confirm_suggestions(const std::string& action, Then then) {
     if (confidence_->pending() > 0) {
         confidence_->settle([this, action, then = std::move(then)]() mutable {
             confirm_saved(action, std::move(then));
@@ -1201,6 +1235,18 @@ void Ui::open_project() {
                 settings_.text(kProjectDirKey));
             if (path) open_project_file(*path);
         });
+    });
+}
+
+void Ui::open_review_dialog() {
+    // ModelReviewWindow.open_dialog: the window asked about its verdicts
+    // already.
+    defer([this] {
+        const auto path = ask_open_file(window_, {{"JSON", "json"}},
+                                        settings_.text(kReviewDirKey));
+        if (!path) return;
+        settings_.set_text(kReviewDirKey, folder_of(*path));
+        review_->open_file(*path, false);
     });
 }
 
@@ -2010,6 +2056,7 @@ bool Ui::run_command(const std::string& command) {
     if (verb == "editor") return snippet_editor_->run_command(rest);
     if (verb == "snippets") return snippet_panel_->run_command(rest);
     if (verb == "suggest") return confidence_->run_command(rest);
+    if (verb == "review") return review_->run_command(rest);
     if (verb == "newproject") {
         // File > New Project, with its questions.
         new_project();

@@ -382,6 +382,13 @@ public:
     // The class becomes another name; an existing name merges. How many
     // labels changed.
     int rename_class(std::string_view old_name, std::string_view new_name);
+    // A class renamed: before Rename Class makes the change, and after an
+    // undo or redo that renamed one class in place
+    // (MainWindow._rename_verdicts_after). The Model Review window's
+    // verdicts follow the name before it would take them back as a class
+    // the project lost.
+    std::function<void(const std::string& old_name, const std::string& new_name)>
+        on_class_renamed;
     void set_descriptions(const std::vector<std::string>& descriptions);
     // The presets, with the names painted in the project's masks.
     std::vector<std::string> mask_name_presets() const;

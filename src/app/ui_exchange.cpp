@@ -307,6 +307,42 @@ void Ui::run_gt_import() {
         });
 }
 
+// Model Review's Import: MainWindow._import_model_review. The labels as
+// one undo step; the new ones on labels already here settled as File >
+// Import Options... says, or in a window of its own; then the review
+// window takes its notes and says what was done, and so does the status
+// bar.
+void Ui::import_model_review(std::vector<Chip> chips, std::string source) {
+    const DuplicateOptions options = geolabeller::import_options(settings_);
+    view::Session::ReviewImported done =
+        session_.import_model_review(chips, source, options);
+    debug("model review imported from " + source + ": " +
+          std::to_string(done.result.label_ids.size()) + " labels made or changed, " +
+          std::to_string(done.asked.size()) + " pairs to decide");
+    const auto finish = [this, result = done.result, source](const std::string& clause) {
+        const std::string summary = result.summary(source) + clause;
+        review_->imported(result, summary);
+        session_.say("Model review: " + summary, 12000);
+    };
+    if (done.asked.empty()) {
+        finish(done.settled.clause);
+        return;
+    }
+    review_duplicates(
+        session_.project(), std::move(done.asked), "Already here", source,
+        options.distance_px,
+        [this, finish, both_kept = done.settled.clause,
+         step = done.step](bool answered, const std::vector<Overlap>& overlaps) {
+            if (!answered) {
+                finish(both_kept);
+                return;
+            }
+            const SettledDuplicates settled =
+                session_.settle_imported(overlaps, step, kReviewImportStepName);
+            finish(settled.clause);
+        });
+}
+
 // -- Possible duplicate labels ----------------------------------------------------
 
 // ``project`` still holds both labels of every pair; ``then`` is told

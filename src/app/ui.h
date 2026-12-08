@@ -51,6 +51,7 @@
 #include "render/picture.h"
 #include "view/session.h"
 #include "app/confidence_window.h"
+#include "app/review_window.h"
 #include "app/learning.h"
 #include "app/snippet_editor.h"
 #include "app/snippet_panel_window.h"
@@ -163,6 +164,7 @@ private:
     void confirm_unsaved(const std::string& action, Then then);
     // The unsaved-changes question alone (confirm_unsaved, past the
     // suggested ratings).
+    void confirm_suggestions(const std::string& action, Then then);
     void confirm_saved(const std::string& action, Then then);
     std::string selected_display_group() const;
 
@@ -294,6 +296,12 @@ private:
     bool write_gpx_file(const std::string& path);
     void import_ground_truth();
     void import_ground_truth_file(const std::string& path);
+    // Model Review's Import (MainWindow._import_model_review): the labels
+    // as one undo step, pairs on labels already here settled by the
+    // Import Options or asked about, then the window told.
+    void import_model_review(std::vector<Chip> chips, std::string source);
+    // The window's Open file...: the system's dialog, between frames.
+    void open_review_dialog();
     void draw_gt_preview();
     void run_gt_import();
     using DuplicatesDecided =
@@ -754,6 +762,7 @@ private:
     std::unique_ptr<Learning> learning_;
     // Labels > Suggest Confidence Ratings...: a window of its own.
     std::unique_ptr<ConfidenceWindow> confidence_;
+    std::unique_ptr<ReviewWindow> review_;
 };
 
 }  // namespace geolabeller::app
