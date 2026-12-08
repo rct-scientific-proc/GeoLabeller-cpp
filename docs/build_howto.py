@@ -251,6 +251,8 @@ def prepare(work: Path):
     """)
     # A copy another window is about to save over.
     shutil.copyfile(work / "full.geolabel", work / "shared.geolabel")
+    # The model team's first file of mistakes, for Model Review.
+    write_review_file(work / "round1.json")
     # The project as a machine that keeps its imagery elsewhere recorded it,
     # in a folder with no imagery beside it.
     project = json.loads((work / "full.geolabel").read_text(encoding="utf-8"))
@@ -288,6 +290,67 @@ def prepare(work: Path):
         "editor:close",
         "save:ratings.geolabel",
     ]))
+
+
+def write_review_file(path: Path):
+    """A file of a model's mistakes, as the team that trains it would send
+    it for Model Review, on passes 1 and 2 of the harbour: wakes it took for
+    vessels, barges and buoys it called vessels (some labelled in the
+    project already, some not), sheds on the quay, and specks of water. A
+    chip's place in the list is its key in the steps (review:click:<key>)."""
+    import random
+
+    import make_demo
+    size = (1200, 900)
+    chips = [
+        # Pass 1, where every object is labelled in the project.
+        ("pass_1", 800, 500, "vessel", 0.98,
+         "A bright streak with nothing at its head: a wake, or a hull seen "
+         "end-on?"),                                    # the ferry's wake
+        ("pass_1", 302, 668, "vessel", 0.96, None),     # the lighter, a barge
+        ("pass_1", 858, 272, "vessel", 0.71, None),     # the fairway buoy
+        ("pass_1", 612, 180, "vessel", 0.95, None),     # the coaster's wake
+        ("pass_1", 1068, 370, "vessel", 0.90,
+         "Thin line on open water, about 40 m long."),  # the trawler's wake
+        # Pass 2.
+        ("pass_2", 540, 420, "vessel", 0.94, None),     # the fairway buoy
+        ("pass_2", 120, 560, "vessel", 0.87, None),     # the north cardinal
+        ("pass_2", 831, 758, "vessel", 0.93, None),     # the hopper, a barge
+        ("pass_2", 1150, 260, "vessel", 0.97, None),    # the tanker's wake
+        ("pass_2", 465, 650, "vessel", 0.92, None),     # the ferry's wake
+        ("pass_2", 180, 62, "vessel", 0.89,
+         "Dark oblong with square ends, on the quay."),  # a shed
+        ("pass_2", 370, 62, "vessel", 0.84, None),      # a shed
+    ]
+    # Specks of water the model called something, away from every object
+    # (keys 12 to 19 on pass 1, 20 to 27 on pass 2).
+    rng = random.Random(3)
+    for name in ("pass_1", "pass_2"):
+        (_n, x0, y0, _w, _h, turn) = next(p for p in make_demo.PASSES
+                                          if p[0] == name)
+        near = [make_demo.scene_to_pass(x0, y0, turn, cx, cy)
+                for (_o, _k, cx, cy, _l, _b, _c) in make_demo.OBJECTS]
+        near += [(chip[1], chip[2]) for chip in chips if chip[0] == name]
+        placed = 0
+        while placed < 8:
+            x = rng.uniform(80, size[0] - 80)
+            y = rng.uniform(200, size[1] - 80)
+            if any((x - a) ** 2 + (y - b) ** 2 < 130 ** 2 for a, b in near):
+                continue
+            chips.append((name, round(x, 1), round(y, 1),
+                          rng.choice(["vessel", "buoy"]),
+                          round(rng.uniform(0.52, 0.82), 2), None))
+            near.append((chips[-1][1], chips[-1][2]))
+            placed += 1
+    records = []
+    for (name, x, y, predicted, score, description) in chips:
+        record = {"image": name + ".tif", "image_width": size[0],
+                  "image_height": size[1], "x": x, "y": y,
+                  "class": predicted, "score": score}
+        if description:
+            record["description"] = description
+        records.append(record)
+    path.write_text(json.dumps(records, indent=1), encoding="utf-8")
 
 
 def pixel_of(lat: float, lon: float) -> str:
@@ -513,10 +576,7 @@ EDITOR = (1600, 1000)
 # What the Python app has that this draft does not have yet, each with what
 # it is for. "What this draft is" lists them, and "Every menu" points there
 # for their items: take one out when its chapter is written.
-NOT_YET = {
-    "Model Review": """the window that goes through a model's confident
-        mistakes, a chip at a time, and turns the verdicts into labels""",
-}
+NOT_YET: dict[str, str] = {}
 
 
 def not_yet(name: str) -> str:
@@ -537,7 +597,9 @@ def _draft(g):
         and ways of working through a group of images one at a time. It has
         the Snippet Editor, where masks, headings, sizes, ratings and review
         marks are given one label at a time ({ref("editor")}), Suggest
-        Confidence Ratings ({ref("suggest")}), and the files that go to and
+        Confidence Ratings ({ref("suggest")}), Model Review, which turns a
+        model's mistakes into labels ({ref("review")}), and the files that
+        go to and
         from other people, the HDF5 training dataset among them
         ({ref("exporting")}).""")
     g.body("""It reads and writes the same project files (.geolabel) as the
@@ -554,16 +616,18 @@ def _draft(g):
         opened and saved once in the Python app first.""",
         "Imagery is read from GeoTIFF files (.tif, .tiff).",
         """It installs as a program of its own, GeoLabeller (C++ draft),
-        beside the Python app. Neither replaces the other, and each keeps
-        its own settings: the user name, the list of recent projects and the
-        switches in the menus are set in each.""",
+        beside the Python app, and neither replaces the other. Each keeps its
+        own settings. The first time the draft starts, it takes what the
+        Python app knows - the user name, the recent projects, the folders,
+        the switches in the menus - and from then on each keeps its own.""",
     ])
     g.h2("About this guide")
     g.body("""Every picture was taken from the running program by the script
         that builds the guide, so the pictures show the version named on the
         cover. The imagery in them is invented: a harbour seen on four
-        passes, a radar scene, a land-cover chart and a picture without
-        georeferencing. The person labelling is called Alex.""")
+        passes, a radar scene, a land-cover chart, a picture without
+        georeferencing and a field of moorings. The person labelling is
+        called Alex.""")
     g.body("""Menu items are written **File > Save Project**, keys
         **Ctrl+S**. What the status bar says is quoted as it appears.""")
 
@@ -2221,6 +2285,313 @@ def _suggest(g):
 
 
 # -----------------------------------------------------------------------------
+part("Model Review")
+# -----------------------------------------------------------------------------
+
+# Model Review's window is drawn inside the main one in a picture, at its
+# first size (1100 x 760), so these pictures are of a larger main window.
+REVIEW = dict(size=(1600, 1000), **FULL)
+REVIEW_WINDOW = around("Model Review - round1.json", margin=0)
+# round1.json open, five chips to a row so that the captions can be read.
+ROUND1 = ALEX + "; review:file:round1.json; review:columns:5"
+# Verdicts given: a class added for the wakes, two buoys, six specks of
+# water ignored. The keys are the chips' places in the file (prepare).
+VERDICTS = """
+    review:addclass:wake
+    review:click:0; review:click:8; review:click:3; review:click:9; review:click:4
+    review:active:2; review:click:5; review:click:6
+    review:active:-1; review:click:12; review:click:13; review:click:14
+    review:click:15; review:click:16; review:click:17
+"""
+# Details, in the window, with its column dragged wider and taller
+# ("review:dividers:400,0.9").
+DETAILS = (936, 296, 1346, 676)
+
+shot("review_grid", ROUND1 + "; review:key:Right", crop=REVIEW_WINDOW, **REVIEW)
+shot("review_settings", ROUND1 + "; review:settings:on",
+     crop=(250, 120, 1350, 322), **REVIEW)
+shot("review_verdicts", ROUND1 + ";" + VERDICTS + "; review:hover:17",
+     crop=REVIEW_WINDOW, **REVIEW)
+shot("review_labelled", ROUND1 + "; review:key:Right; review:key:Right; "
+     "review:key:Right", crop=(482, 296, 1346, 666), **REVIEW)
+
+
+@chapter("review", "Model Review: the model's mistakes")
+def _review(g):
+    g.body("""A team that trains a model on the project's labels runs it over
+        the imagery and writes out the chips it was surest of and wrong
+        about: a wake it took for a vessel, a shed on the quay, a speck of
+        water. **Labels > Model Review...** opens a window of its own that
+        shows those chips, the surest first, to be given their real class -
+        often a new one, so that the model can learn the clutter - or to
+        be ignored. One click makes labels of the verdicts. The team trains
+        again and sends the next file; what was looked at before stays out
+        of the way.""")
+    g.h2("Opening the file")
+    g.body("""**Open file...** (Ctrl+O) reads the team's JSON file. Each
+        record in it names an image, the image's size, the chip's centre,
+        the class the model gave it and its score, and may carry a
+        description. Images are matched by file name, so the team's copy of
+        the imagery can be anywhere. The line beside the button says what
+        came of it: chips on images the project does not have are left out
+        and counted, as are chips of a class the project does not have.""")
+    g.figure("review_grid", """round1.json open on the finished project:
+        28 chips, the surest top left. The cursor (dashed) is on the first,
+        and Details at the right shows it larger, with its surroundings and
+        what is known of it.""")
+    g.h2("The window")
+    g.body("""Three rows at the top: **File**, **Labelling** (the verdicts)
+        and **View** (what the grid shows). **Settings** and **Learn** fold
+        out from the View row (Learn is in """ + ref("review_learning") +
+           """). Under them, the Labels
+        panel, the grid, and the Details column; under the grid, the status
+        line, the pages and **Import to project**.""")
+    g.table([
+        ("Predicted", """One of the model's classes, or all of them, each
+            with its count. The grid runs from the chip the model was surest
+            of to the one it was least sure of."""),
+        ("Show", """All the chips; the ones still to look at; the labelled
+            (all, or one class); the ignored. Reviewed before, Changed and
+            Already in project list those chips whatever else is set, so
+            the chips of an earlier round are one pick away."""),
+        ("Score at least", """Leaves out the chips the model scored lower:
+            0.95 to take its surest mistakes first."""),
+        ("Centre mark", """The mark on each chip where its label will
+            go."""),
+        ("Details, Labels", """The Details column, and the Labels panel.
+            Unticked, the grid takes the room."""),
+    ], first=40)
+    g.figure("review_settings", """Settings, folded out under the View
+        row.""")
+    g.table([
+        ("Chip size", """How much of the image each chip shows, in its
+            pixels. The file gives only the centres."""),
+        ("Columns, Per page", """How many chips to a row, and on a page.
+            Next and Previous, or PageDown and PageUp, turn the pages."""),
+        ("Show reviewed", """Chips the file notes as imported or ignored in
+            an earlier round (below), shaded."""),
+        ("Show already in project, Labelled within", """Chips with a label
+            of the project within that many pixels on their image
+            (below)."""),
+        ("Same chip within", """For a project that kept its review notes
+            itself (the Python app before 2.9.4): how near a chip must lie to
+            one of those notes to take it."""),
+    ], first=58)
+    g.h2("Giving verdicts")
+    g.bullets([
+        """A class is picked in the Labels panel on the left, in the New
+        label box, or by its key: 1 to 9, then Shift+1 to Shift+9 for the
+        tenth to the eighteenth. A click on a chip gives it that class.
+        Shift+click gives it to every chip from the last one clicked.""",
+        """Typing in the panel's box shortens the list, and Enter takes the
+        first one left. A class dragged up or down the panel goes under
+        another key; Ignore stays on top. The order is kept from then on;
+        the project's own list is left as it is.""",
+        """Ctrl+click picks chips without labelling them, and a key then
+        labels all of them. Ctrl+A picks the whole page, Escape none.""",
+        """**Add class...** makes a class the project does not have yet -
+        wake, shadow, rock - and makes it the active label.""",
+        """0, or **Ignore (0)**, is the verdict for a chip with nothing to
+        label: looked at, and no label made.""",
+        """A right-click, or Delete on picked chips, takes a verdict back.
+        Ctrl+Z takes back the last thing done in the window - a verdict, a
+        run of them, a centre moved - and only then reaches the project's
+        own undo.""",
+    ])
+    g.figure("review_verdicts", """A class "wake" added and given to five
+        chips, two buoys the model called vessels, and six specks of water
+        ignored. The Labels panel counts what an import would give each
+        class.""")
+    g.h2("From the keyboard")
+    g.body("""The arrow keys move the cursor from chip to chip, Home and End
+        go to the first and last of the page, and going past either end
+        turns the page. A number key labels the chip under the cursor and
+        moves on; Enter gives it the active label and moves on; Space moves
+        on and leaves it; 0 ignores it. **I** ignores every chip of the page
+        still without a verdict and turns the page.""")
+    g.h2("Already in the project")
+    g.body("""A chip whose centre is within **Labelled within** pixels of a
+        label the project already has on that image is framed in blue, and
+        its caption says so. Details marks the label on its picture and
+        lists it with its class and how far off it is. A class given to
+        such a chip goes onto that label, which takes the class; Ignore
+        leaves the label as it is. When it is two objects close together,
+        tick **Add as a new label here** in Details first: the verdict then
+        makes a label of its own beside the one there.""")
+    g.figure("review_labelled", """The lighter: the model called it a
+        vessel, and the project has it as a barge, 3 pixels away.""")
+    g.body("""Unticking **Show already in project** takes these chips off
+        the grid; the status line counts them either way. They are worked
+        out again whenever the project's labels change.""")
+
+
+shot("review_measure", ROUND1 + "; review:dividers:400,0.9; "
+     "review:key:Right; review:measure; "
+     "review:measure_at:162,336; review:measure_at:296,336",
+     crop=DETAILS, **REVIEW)
+shot("review_image", ROUND1 + "; review:key:Right; review:image",
+     crop=around("Show on image", margin=0), **REVIEW)
+shot("review_popup", ROUND1 + "; review:popup:4",
+     crop=(600, 400, 1100, 600), **REVIEW)
+
+
+@chapter("review_closer", "Model Review: looking closer")
+def _review_closer(g):
+    g.body("""A doubt about a small square usually clears with more of the
+        picture round it.""")
+    g.h2("Details")
+    g.body("""The Details column shows the chip in hand - the one under the
+        cursor, the one last clicked, or the one the mouse rests on - read
+        again at **Context** times the chip size, with a box where the chip
+        is and the mark where the label will go. Under the picture is what
+        is known of it: the image and the place, latitude and longitude,
+        the model's call, the verdict, an earlier round's verdict, the
+        labels already there, and the file's description.""")
+    g.body("""**Measure (R)** makes the picture a ruler: two clicks give the
+        length between them, in metres by the image's georeferencing and in
+        pixels (pixels alone without it). A right-click clears the line,
+        and R again puts the ruler away.""")
+    g.figure("review_measure", """The first chip, measured: the hull beside
+        it is 134 m long. The chip is the ferry's wake.""", width=80)
+    g.h2("Reference")
+    g.body("""Under Details, **Reference** shows chips already given a class
+        - this session's verdicts, the newest first, then earlier rounds
+        and the project's own labels of it - to hold up against the chip in
+        hand. The box at its head picks the class, and the number beside it
+        how many chips share a row.""")
+    g.h2("Show on image")
+    g.body("""**Show on image (M)** opens the chip's whole image in a window
+        of its own, with a box the size of the chip and the mark at its
+        centre. The wheel zooms about the pointer, a drag pans, F fits the
+        image again and Escape closes the window. M again follows the chip
+        in hand, keeping the zoom while it is on the same image.""")
+    g.figure("review_image", """The first chip on pass 1: the ferry's
+        stern is in the box, its wake under the mark.""")
+    g.h2("A chip's description")
+    g.body("""When the file gives a chip a description, it appears beside
+        the pointer when the mouse rests on the chip, under the image and
+        the model's call. A click, the wheel or a key takes it down.""")
+    g.figure("review_popup", "The description the team wrote for one chip.",
+             width=90)
+    g.h2("Putting the centre on the object")
+    g.body("""The model's centre is where its window sat, which is often
+        beside the thing rather than on it, and the label would go there. A
+        double-click on the object moves the centre there without
+        labelling the chip: the chip is read again round the new centre,
+        and its mark turns cyan. **Auto-center** makes a first guess for the
+        picked chips, or the whole page with none picked: each centre moves
+        onto the nearest patch that stands out from what is round it. A
+        right-click puts the centre back, with the verdict.""")
+
+
+shot("review_learn", ROUND1 + ";" + VERDICTS + "; review:learn:on; review:train; "
+     "review:results:close", crop=REVIEW_WINDOW, **REVIEW)
+shot("review_results", ROUND1 + ";" + VERDICTS + "; review:learn:on; "
+     "review:train", crop=around("Model Review - training", margin=0),
+     **REVIEW)
+
+
+@chapter("review_learning", "Model Review: learning from the verdicts")
+def _review_learning(g):
+    g.body("""Once a few verdicts are in, a model can learn from them and
+        suggest a class for the chips that are left. **Learn**, at the end
+        of the View row, folds out two rows.""")
+    g.table([
+        ("Train on verdicts", """Teaches a model what has been decided: the
+            verdicts on the grid, the earlier rounds' notes and the
+            project's own labels of those classes. It needs five chips of
+            each of two classes; Ignore counts as a class."""),
+        ("Suggest", """Runs the model again without training: after a
+            change of chip size, or on the next round's file."""),
+        ("Stop", "Stops the training or the suggesting."),
+        ("Save snippets", """Reads every chip of the file ahead of time.
+            Chips are read from the imagery once, made small and kept under
+            the system's temporary folder, so training reads them and not
+            the GeoTIFFs."""),
+        ("Clear", "Deletes the kept chips."),
+        ("Results...", "Brings back the training window."),
+    ], first=40)
+    g.body("""The model is ResNet18, trained on ImageNet, with a layer of its
+        own learned on top. It comes with the program and runs on the
+        processor: there is nothing to install. While it trains, a window
+        shows the phase, a bar and **Stop**; after, the report. From 30
+        chips on, a fifth of them is held back from the training, and the
+        accuracy on those is the number to trust.""")
+    g.figure("review_results", """The training window after a run on the
+        eleven verdicts: what it learned from, the table per class, the
+        confusion matrix, the curves, and how many suggestions the Accept
+        threshold would take.""", width=110)
+    g.body("""Every chip still to look at then shows the suggestion in its
+        caption - "wake? 0.98" - and the grid is put in the order of the
+        suggestions, the surest first (**Order by**). **Suggested** narrows
+        the grid to one suggested class. **S**, or **Accept (S)**, gives the
+        chip under the cursor, or the picked chips, its suggested class;
+        **Accept the page at or above** takes every suggestion on the page
+        at least as sure as the number beside it, as one step to take
+        back.""")
+    g.figure("review_learn", """After training on five wakes and six
+        specks: the specks left are suggested Ignore, but two sheds on the
+        quay are suggested wake. A model trained on eleven chips is only a
+        first sort: look before accepting.""")
+    g.body("""Training again at any time learns from everything decided by
+        then.""")
+
+
+shot("review_import_ask", ROUND1 + ";" + VERDICTS + "; review:import",
+     crop=around("Import to project", margin=60), **REVIEW)
+# This one writes its notes into round1.json: it is the last picture to
+# open the file, so that no other is taken of a file already imported.
+shot("review_imported", ROUND1 + ";" + VERDICTS + "; review:import; "
+     "review:answer:yes; review:reviewed:on; review:hover:0",
+     crop=REVIEW_WINDOW, **REVIEW)
+
+
+@chapter("review_import", "Model Review: importing, and what the file keeps")
+def _review_import(g):
+    g.body("""**Import N to project**, at the bottom right, or Ctrl+Enter,
+        says first what it is about to do, and asks.""")
+    g.figure("review_import_ask", "Before the import.", width=90)
+    g.body("""It then makes a label for each chip given a class, on its
+        image at the chip's centre, with its latitude and longitude, the
+        user's name and a description of what the model said - for example
+        "model: vessel 0.98, round1.json". A chip whose verdict went onto a
+        label already there changes that label instead. Ignored chips make
+        no label. The whole import is one step of **Edit > Undo**, and
+        **File > Import Options...** says what happens to a label that
+        lands on one already there.""")
+    g.body("""Verdicts not yet imported are work the project does not hold:
+        **File > New Project**, **Open Project...**, closing the program and
+        closing the window ask first. The window only hides when closed:
+        shown again, it has the file and its verdicts as they were.""")
+    g.h2("What the file keeps")
+    g.body("""The import writes a note on each chip's own record in the
+        file - what it became, the label it made or took over, who and
+        when - and nothing into the project but the labels. Opened again,
+        tomorrow or on another computer with the project, those chips are
+        reviewed: off the grid, or shaded with what they became when **Show
+        reviewed** is ticked.""")
+    g.figure("review_imported", """After the import, with Show reviewed
+        ticked: the chips dealt with are shaded, and Details says what the
+        one under the pointer became.""")
+    g.bullets([
+        """The labels are what counts. A reviewed chip whose label has
+        since been removed, given another class or undone is plain again,
+        and comes back to be looked at. An ignored chip stays ignored.""",
+        """A reviewed chip can be given a new verdict, or its centre moved:
+        the next import changes the label it made, moves it, removes it
+        (Ignore), or makes one for a chip ignored before.""",
+        """**Labels > Rename Class...** renames the class in the file's
+        notes too.""",
+        """The team's next file is a new file: its chips on objects
+        labelled in this round are already in the project.""",
+    ])
+    g.tip("""The notes are in the review file, so keep it with the project.
+        A file that cannot be written - read-only, or on a share without
+        the right to write - is said once, and its notes are kept for the
+        session.""")
+
+
+# -----------------------------------------------------------------------------
 part("Projects and files")
 # -----------------------------------------------------------------------------
 
@@ -2742,7 +3113,7 @@ def _menus(g):
         ("Edit Classes..., Rename Class..., Edit Descriptions..., Edit Mask "
          "Names...", ref("classes").capitalize() + "."),
         ("Snippet Editor...", ref("editor").capitalize() + "."),
-        ("Model Review...", not_yet("Model Review")),
+        ("Model Review...", ref("review").capitalize() + "."),
         ("Warn Before Moving a Label to Another Image, Clear All Labels",
          ref("placing").capitalize() + "."),
         ("Clean Close Labels...", ref("tidy").capitalize() + "."),
@@ -2817,8 +3188,12 @@ def _menus(g):
         open them.""", "Note")
 
 
-shot("shortcuts", "dialog:shortcuts", size=(1600, 1200),
+# The window as large as the screen it is taken on allows (2560 x 1440):
+# four columns, and still a little to scroll.
+shot("shortcuts", "dialog:shortcuts", size=(2000, 1400),
      crop=around("Keyboard Shortcuts", margin=12))
+shot("shortcuts_end", "dialog:shortcuts:end", size=(2000, 1400),
+     crop=(70, 1012, 1930, 1294))
 
 
 @chapter("keys", "Keyboard shortcuts")
@@ -2829,7 +3204,11 @@ def _keys(g):
         a window that is asking a question has the keyboard to itself. The
         Snippet Editor's keys work in its own window; they are explained in
         {ref("editorkeys")}.""")
-    g.figure("shortcuts", "The Keyboard Shortcuts window.", width=174.0)
+    g.figure("shortcuts", """The Keyboard Shortcuts window, in four
+        columns on a wide screen.""", width=174.0)
+    g.figure("shortcuts_end", """Its last lines, scrolled to the end: the
+        rest of Model Review's keys (explained from """ + ref("review") +
+             """ on), and the tips.""", width=174.0)
 
 
 # =============================================================================
