@@ -340,7 +340,6 @@ public:
     // ``size_m`` across on the ground; ``layer`` when the place is on one.
     void zoom_to_point(double lon, double lat, double size_m = 10.0,
                        LayerId layer = kNoLayer);
-    void zoom_to_everything();
     // A layer's data rectangle was measured: frame it, if a zoom to that
     // layer is waiting on it and nothing has moved the view since.
     void layer_framed(LayerId id);

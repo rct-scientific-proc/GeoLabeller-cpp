@@ -425,7 +425,7 @@ TEST_CASE("Move: on its own image at once, onto another after a question",
     b.session.set_classes({"vessel"});
     const LabelId id = b.label(a, 200.0, 200.0);
     b.session.set_mode(Mode::Label);
-    b.session.zoom_to_everything();
+    b.session.zoom_to_world(b.layer(a).bounds.united(b.layer(c).bounds));
 
     b.session.begin_move(id);
     REQUIRE(b.session.move_pending());
@@ -1540,6 +1540,53 @@ TEST_CASE("A project saved is opened as it was left", "[session]") {
     std::filesystem::remove_all(dir, ignored);
 }
 
+TEST_CASE("A project opens on its first image", "[session]") {
+    // The Python app's canvas fits the view to the first layer it is
+    // given, shown or not, and to no other: a project opens on its first
+    // image, not on everything it holds - which, with a plain picture in
+    // it, is most of the world.
+    const std::filesystem::path dir = scratch_dir("session_first_image");
+    const std::filesystem::path file = dir / "survey.geolabel";
+    const auto on = [](Bench& b, const Layer& layer) {
+        const Camera& camera = b.session.camera();
+        const Point centre = layer.bounds.centre();
+        REQUIRE(camera.centre().x == Approx(centre.x));
+        REQUIRE(camera.centre().y == Approx(centre.y));
+        REQUIRE(camera.scale() ==
+                Approx(std::max(layer.bounds.width() / camera.width(),
+                                layer.bounds.height() / camera.height())));
+    };
+    std::string first_path;
+    {
+        Bench b;
+        // The first on an empty map, though it comes in switched off.
+        const LayerId a = b.add("a", "g", 10.0, 50.0, false);
+        on(b, b.layer(a));
+        // No other moves the view.
+        b.add("m", "g", 30.0, 20.0, false);
+        b.add_plain("p", "g", false);
+        on(b, b.layer(a));
+        first_path = b.layer(a).path;
+        std::string error;
+        REQUIRE(b.session.save_as(file, &error));
+    }
+    Bench b;
+    std::string error;
+    REQUIRE(b.session.open_project(file, &error));
+    REQUIRE(b.session.scene().size() == 3);
+    const Layer* first = b.session.scene().by_path(first_path);
+    REQUIRE(first != nullptr);
+    REQUIRE(b.session.scene().order().front() == first->id);
+    on(b, *first);
+
+    // A second project, the same: the map was emptied for it.
+    b.session.zoom_to_point(20.0, 5.0, 100.0);
+    REQUIRE(b.session.open_project(file, &error));
+    on(b, *b.session.scene().by_path(first_path));
+    std::error_code ignored;
+    std::filesystem::remove_all(dir, ignored);
+}
+
 TEST_CASE("A project file saved from elsewhere is noticed before it is "
           "replaced",
           "[session]") {
@@ -1685,6 +1732,14 @@ TEST_CASE("A folder's images are added under groups named as its folders",
     REQUIRE(groups["a"] == root + "/pass1");
     REQUIRE(groups["b"] == root + "/pass1");
     REQUIRE(groups["c"] == root + "/pass2/north");
+    // The map was empty: the view is on the first of them.
+    {
+        const Layer* first =
+            session.scene().get(session.scene().order().front());
+        const Point centre = first->bounds.centre();
+        REQUIRE(session.camera().centre().x == Approx(centre.x));
+        REQUIRE(session.camera().centre().y == Approx(centre.y));
+    }
 
     Settings empty_settings;
     Session empty(empty_settings, {});

@@ -289,6 +289,9 @@ Layer* Session::add_layer_for(ImageEntry& image, bool visible) {
     Layer& layer = scene_.add(image.path, image.name, image.group,
                               header_of(image), visible);
     tree_.add_layer(layer.id, image.name, image.group, !layer.placeable);
+    // The first image on an empty map: the view goes to it, shown or
+    // not. A project opens on its first image, as in the Python app.
+    if (scene_.size() == 1) zoom_to_world(layer.bounds);
     return &layer;
 }
 
@@ -363,7 +366,6 @@ bool Session::open_project(const std::filesystem::path& file,
     reset_for_project();
     file_seen_ = std::move(seen);
     layers_from_project();
-    zoom_to_everything();
     remember_project(settings_, to_utf8(file));
     char text[512];
     std::snprintf(text, sizeof text, "Opened %s: %d images, %d labels",
@@ -496,7 +498,6 @@ bool Session::open_recovery(const std::filesystem::path& file,
     file_ = original;
     reset_for_project();
     layers_from_project();
-    zoom_to_everything();
     recovered_ = true;      // not what is on disk until it is saved
     edited();
     say("Recovered the unsaved work - save it to keep it", 8000);
@@ -658,9 +659,6 @@ int Session::add_directory(const std::filesystem::path& folder) {
                     }
                     say(text, scan->plain > 0 ? 10000 : 5000);
                     if (scan_ == scan) scan_.reset();
-                    if (scan->added > 0 && scene_.visible_count() == 0) {
-                        zoom_to_everything();
-                    }
                 }
             });
         };
@@ -1043,13 +1041,6 @@ void Session::zoom_to_point(double lon, double lat, double size_m,
     const double radians = lat * 3.14159265358979323846 / 180.0;
     const double half = size_m / std::max(std::cos(radians), 1e-6) / 2.0;
     zoom_to_world({x - half, y - half, x + half, y + half});
-}
-
-void Session::zoom_to_everything() {
-    const auto box = scene_.extent(scene_.visible_count() > 0);
-    if (!box) return;
-    const double margin = std::max(box->width(), box->height()) * 0.05;
-    zoom_to_world(box->grown(margin));
 }
 
 // -- the user ---------------------------------------------------------------------
