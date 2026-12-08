@@ -26,6 +26,10 @@ public:
     // else each pixel a square (a snippet zoomed in to be painted on).
     void set_rgb(int width, int height, const std::uint8_t* rgb,
                  bool smooth = true);
+    // Four bytes a pixel, the fourth how opaque (not premultiplied): a
+    // layer drawn over another, such as a snippet's masks.
+    void set_rgba(int width, int height, const std::uint8_t* rgba,
+                  bool smooth = true);
     void clear();
     // Give up the texture without deleting it: its name, now the caller's.
     unsigned release();
@@ -37,6 +41,9 @@ public:
     int height() const { return height_; }
 
 private:
+    void upload(int width, int height, const std::uint8_t* pixels, bool alpha,
+                bool smooth);
+
     unsigned texture_ = 0;
     int width_ = 0;
     int height_ = 0;

@@ -33,7 +33,6 @@ constexpr const char* kOnePerObjectKey = "snippet_editor/one_per_object";
 constexpr const char* kContextKey = "snippet_editor/context_on";
 constexpr const char* kContextFactorKey = "snippet_editor/context_factor";
 constexpr const char* kPointKey = "snippet_editor/label_point";
-constexpr const char* kToleranceKey = "snippet_editor/wand_tolerance";
 constexpr const char* kSizeLinkedKey = "snippet_editor/size_linked";
 constexpr const char* kAdvanceRatingKey = "snippet_editor/advance_after_rating";
 constexpr const char* kRemoveTitle = "Remove Label";
@@ -44,8 +43,6 @@ constexpr const char* kToolPaint = "paint";
 constexpr const char* kToolOrient = "orient";
 constexpr const char* kToolMeasure = "measure";
 
-constexpr int kDefaultBrushPx = 12;
-constexpr int kDefaultTolerance = 16;
 constexpr float kMinDragPx = 6.0f;      // shorter is a click, not a drag
 
 // The sections, in the column's order, and their headers.
@@ -291,6 +288,7 @@ SnippetEditor::SnippetEditor(view::Session& session, Settings& settings,
         if (strip_.select(id)) set_view(true);
     };
     wire_sections();
+    wire_masks();
     for (const SectionName& section : kSections) sections_shown_[section.key] = true;
     restore_settings();
 }
@@ -392,6 +390,13 @@ void SnippetEditor::reseat() {
     strip_.set_shown_image(shown);
     strip_.set_labels(view::snippet_entries(project));
     show_class();
+    // The names the Masks section offers: given again when the project's
+    // change (another project, Mask Names edited on the map's side).
+    std::vector<std::string> presets = session_.mask_name_presets();
+    if (!mask_presets_ || *mask_presets_ != presets) {
+        masks_.set_mask_names(presets);
+        mask_presets_ = std::move(presets);
+    }
     // The Grid's pictures asked for again: a cell can be the same label
     // moved, or under other Display Settings. The cache serves the rest.
     cells_asked_.clear();
@@ -519,6 +524,24 @@ void SnippetEditor::remove_in_hand() {
     remove_open_ = true;
 }
 
+void SnippetEditor::wire_masks() {
+    // A label's whole new list of masks: onto its entry, which the next
+    // show() is given, and to the Session as one step (the Python main
+    // window's _on_masks_changed).
+    masks_.on_masks_changed = [this](LabelId id, const Json& masks) {
+        if (view::SnippetEntry* entry = strip_.entry(id)) entry->masks = masks;
+        in_place([&] { session_.set_label_masks(id, masks); });
+    };
+    masks_.on_mask_names_changed = [this](const std::vector<std::string>& names) {
+        in_place([&] { session_.add_mask_name(names); });
+        mask_presets_ = session_.mask_name_presets();
+    };
+    masks_.on_message = [this](const std::string& title, const std::string& text) {
+        mask_box_ = std::make_pair(title, text);
+        mask_box_open_ = true;
+    };
+}
+
 bool SnippetEditor::section_key(char letter, bool delete_key) {
     switch (sections_.key(letter, delete_key, section_on("size"),
                           section_on("confidence"), section_on("review"))) {
@@ -559,6 +582,8 @@ void SnippetEditor::show_entry(const view::SnippetEntry* entry) {
     const std::uint64_t ticket = ++tickets_;
     shown_.ticket = ticket;
     line_start_.reset();
+    // A stroke under way stays on the snippet it was painted on.
+    masks_.finish_stroke();
     // The sections show it too - after a note still being typed is stored
     // on the snippet it was typed on - whenever the snippet is shown again
     // (another size, the context window), as the Python window's.
@@ -572,6 +597,7 @@ void SnippetEditor::show_entry(const view::SnippetEntry* entry) {
         shown_.source.reset();
         shown_.picture.clear();
         view_.set_snippet(snippet_size_, snippet_size_, std::nullopt);
+        masks_.show(nullptr);
         return;
     }
     // The window read and shown: the snippet, or the context window
@@ -587,12 +613,18 @@ void SnippetEditor::show_entry(const view::SnippetEntry* entry) {
             raster::Window window;
             std::optional<raster::Window> frame;
             std::optional<raster::RgbImage> picture;
+            // For the masks' statistics: the raw values and no-data.
+            std::optional<RawWindow> raw;
+            std::optional<double> nodata;
+            std::optional<std::array<int, 2>> dims;
         };
         auto read = std::make_shared<Read>();
         std::optional<std::array<int, 2>> dims = recorded;
         if (const auto raw = raster::read_label_window_raw(path, px, py, shown)) {
             read->readable = true;
             read->window = raw->frame;
+            read->raw = view::raw_window_of(*raw);
+            read->nodata = raw->nodata;
         }
         if (!dims) {
             if (const auto header = raster::read_header(path)) {
@@ -610,13 +642,14 @@ void SnippetEditor::show_entry(const view::SnippetEntry* entry) {
             read->frame = view::frame_in_window(px, py, size, (*dims)[0],
                                                 (*dims)[1], read->window);
         }
+        read->dims = dims;
         raster::RgbImage picture;
         if (read->readable &&
             raster::read_label_snippet(path, px, py, shown, settings, picture) ==
                 raster::ReadResult::Drawn) {
             read->picture = std::move(picture);
         }
-        session_.deliver([this, ticket, id, px, py, read] {
+        session_.deliver([this, ticket, id, px, py, path, read] {
             if (ticket != shown_.ticket) return;    // another since
             shown_.reading = false;
             shown_.id = id;
@@ -634,21 +667,39 @@ void SnippetEditor::show_entry(const view::SnippetEntry* entry) {
                 view_.centre_on(read->frame->x + read->frame->width / 2.0,
                                 read->frame->y + read->frame->height / 2.0);
             }
-            apply_adjust();
+            // The masks of the label as its entry holds them now, over the
+            // window read.
+            view::MaskSnippet snippet;
+            snippet.label_id = id;
+            snippet.image_path = path;
+            if (const view::SnippetEntry* entry = strip_.entry(id)) {
+                snippet.masks = entry->masks;
+            }
+            snippet.window = read->window;
+            snippet.frame = read->frame;
+            snippet.readable = read->readable;
+            snippet.image_size = read->dims;
+            snippet.raw = std::move(read->raw);
+            snippet.nodata = read->nodata;
+            snippet.shown = apply_adjust(false);
+            masks_.show(&snippet);
             session_.touch();
         });
     });
 }
 
-void SnippetEditor::apply_adjust() {
+std::optional<raster::RgbImage> SnippetEditor::apply_adjust(bool tell_masks) {
     if (!shown_.source) {
         shown_.picture.clear();
-        return;
+        return std::nullopt;
     }
-    const raster::RgbImage adjusted =
+    raster::RgbImage adjusted =
         view::apply_display_adjust(*shown_.source, brightness_, contrast_);
     shown_.picture.set_rgb(adjusted.width, adjusted.height, adjusted.rgb.data(),
                            false);
+    // The Wand judges by the snippet as it is shown.
+    if (tell_masks) masks_.set_shown_pixels(adjusted);
+    return adjusted;
 }
 
 bool SnippetEditor::context_on() const {
@@ -717,6 +768,7 @@ bool SnippetEditor::tool_enabled(const Tool& tool) const {
 
 void SnippetEditor::set_tool(const std::string& tool) {
     tool_ = tool;
+    masks_.set_tool(tool);
     pan_from_.reset();
     line_start_.reset();
 }
@@ -745,6 +797,7 @@ void SnippetEditor::apply_sections() {
     grid_.set_orientation_shown(shown("orientation"));
     grid_.set_review_shown(shown("review"));
     sections_.size.shown = shown("size");
+    masks_.set_section_shown(shown("masks"));
     // Each tool goes with its section; with the one in hand gone, the
     // first section tool left - never Move label unasked.
     const Tool* in_hand = nullptr;
@@ -850,10 +903,7 @@ void SnippetEditor::restore_settings() {
                           ? factor
                           : view::kDefaultContextFactor;
     point_shown_ = settings_.flag(kPointKey, true);
-    tolerance_ = std::max(
-        0, std::min(255, static_cast<int>(settings_.number(kToleranceKey,
-                                                           kDefaultTolerance))));
-    brush_px_ = kDefaultBrushPx;
+    masks_.restore_settings(settings_);
     sections_.size.share_with_linked = settings_.flag(kSizeLinkedKey, false);
     sections_.confidence.advance = settings_.flag(kAdvanceRatingKey, false);
     apply_sections();
@@ -880,7 +930,7 @@ void SnippetEditor::save_settings() {
     settings_.set_flag(kContextKey, context_);
     settings_.set_number(kContextFactorKey, context_factor_);
     settings_.set_flag(kPointKey, point_shown_);
-    settings_.set_number(kToleranceKey, tolerance_);
+    masks_.save_settings(settings_);
     settings_.set_flag(kAdvanceRatingKey, sections_.confidence.advance);
 }
 
@@ -981,7 +1031,10 @@ void SnippetEditor::frame() {
         kTitle, &open,
         ImGuiWindowFlags_NoDocking | ImGuiWindowFlags_NoCollapse |
             ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
+    const bool was_focused = focused_;
     focused_ = shown && ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows);
+    // H held to look under the masks ends with the keyboard gone.
+    if (was_focused && !focused_) masks_.set_peek(false);
     if (shown) {
         text_active_ = false;
         number_active_ = false;
@@ -1283,8 +1336,9 @@ void SnippetEditor::tool_row() {
     ImGui::TextUnformatted("Brush:");
     ImGui::SameLine();
     ImGui::SetNextItemWidth(em * 6.0f);
-    if (ImGui::InputInt("##brush", &brush_px_)) {
-        brush_px_ = std::max(1, std::min(64, brush_px_));
+    int brush = masks_.brush();
+    if (ImGui::InputInt("##brush", &brush)) {
+        masks_.set_brush(std::max(view::kBrushMinPx, std::min(view::kBrushMaxPx, brush)));
     }
     number_active_ = number_active_ || ImGui::IsItemActive();
     ImGui::SetItemTooltip("Brush diameter in source pixels ([ smaller, ] larger).");
@@ -1292,8 +1346,9 @@ void SnippetEditor::tool_row() {
     ImGui::TextUnformatted("Tolerance:");
     ImGui::SameLine();
     ImGui::SetNextItemWidth(em * 6.0f);
-    if (ImGui::InputInt("##tolerance", &tolerance_)) {
-        tolerance_ = std::max(0, std::min(255, tolerance_));
+    int tolerance = masks_.tolerance();
+    if (ImGui::InputInt("##tolerance", &tolerance)) {
+        masks_.set_tolerance(std::max(0, std::min(255, tolerance)));
     }
     number_active_ = number_active_ || ImGui::IsItemActive();
     ImGui::SetItemTooltip(
@@ -1420,6 +1475,7 @@ void SnippetEditor::canvas_area(float width, float height) {
                        origin, far);
     }
     const float scale = static_cast<float>(view_.scale());
+    draw_masks(draw, origin, scale);
     if (const auto& frame = view_.frame()) {
         // The surround dimmed and the snippet's own frame outlined.
         const ImVec2 a(origin.x + frame->x * scale, origin.y + frame->y * scale);
@@ -1430,6 +1486,7 @@ void SnippetEditor::canvas_area(float width, float height) {
         draw->AddRectFilled(ImVec2(b.x, a.y), ImVec2(far.x, b.y), kSurroundShade);
         draw->AddRect(a, b, kFrameLine, 0.0f, 0, 2.0f);
     }
+    draw_polygon(draw, origin, scale);
     canvas_overlays(draw, origin, scale);
     if (point_shown_ && view_.focus()) {
         // A ring and four ticks, open in the middle: dark under light, to
@@ -1506,6 +1563,7 @@ void SnippetEditor::canvas_area(float width, float height) {
             }
         }
     }
+    mask_pointer(on_canvas, ready, origin, view_.scale());
     if (line_start_ && !ready) line_start_.reset();
     if (line_start_) {
         const double s = view_.scale();
@@ -1587,6 +1645,166 @@ void SnippetEditor::canvas_area(float width, float height) {
     scroll_bar(0);
     scroll_bar(1);
     ImGui::EndChild();
+}
+
+void SnippetEditor::mask_pointer(bool on_canvas, bool ready, ImVec2 origin,
+                                 double scale) {
+    // Every pointer event over the canvas goes to the masks' tools, in the
+    // snippet's pixels (the canvas point over the scale), as the Python
+    // canvas's own handlers have them; the model takes those of its own
+    // tools. Pressed on the canvas, a button is followed until let go
+    // wherever the pointer is, as Qt's grab follows it.
+    const ImGuiIO& io = ImGui::GetIO();
+    const auto pointer = [&](view::MaskButton button) {
+        view::MaskPointer at;
+        at.x = std::floor(io.MousePos.x - origin.x) / scale;
+        at.y = std::floor(io.MousePos.y - origin.y) / scale;
+        at.scale = scale;
+        at.button = button;
+        at.shift = io.KeyShift;
+        return at;
+    };
+    constexpr std::pair<ImGuiMouseButton, view::MaskButton> kButtons[] = {
+        {ImGuiMouseButton_Left, view::MaskButton::Left},
+        {ImGuiMouseButton_Right, view::MaskButton::Right},
+        {ImGuiMouseButton_Middle, view::MaskButton::Middle}};
+    // A press on the snippet in hand as read, not on the last one's
+    // picture still up while the next is read.
+    for (const auto& [imgui, button] : kButtons) {
+        if (!on_canvas || !ready || !ImGui::IsMouseClicked(imgui)) continue;
+        mask_held_[static_cast<size_t>(imgui)] = true;
+        if (ImGui::IsMouseDoubleClicked(imgui)) {
+            masks_.double_click(pointer(button));
+        } else {
+            masks_.press(pointer(button));
+        }
+    }
+    const bool held = mask_held_[0] || mask_held_[1] || mask_held_[2];
+    if ((on_canvas || held) && (io.MouseDelta.x != 0.0f || io.MouseDelta.y != 0.0f)) {
+        masks_.move(pointer(view::MaskButton::None));
+    }
+    for (const auto& [imgui, button] : kButtons) {
+        bool& down = mask_held_[static_cast<size_t>(imgui)];
+        if (down && !ImGui::IsMouseDown(imgui)) {
+            down = false;
+            masks_.release(pointer(button));
+        }
+    }
+    const bool still_held = mask_held_[0] || mask_held_[1] || mask_held_[2];
+    if (mask_over_ && !on_canvas && !still_held) masks_.left();
+    mask_over_ = on_canvas || still_held;
+    // No tool takes on an image that could not be read.
+    if (on_canvas && masks_.read_only() &&
+        (tool_ == view::kMaskToolPaint || tool_ == view::kMaskToolPolygon ||
+         tool_ == view::kMaskToolWand)) {
+        ImGui::SetMouseCursor(ImGuiMouseCursor_NotAllowed);
+    }
+}
+
+void SnippetEditor::draw_masks(ImDrawList* draw, ImVec2 origin, float scale) {
+    // The masks and the Wand's preview, one picture over the window, its
+    // pixels squares: made again only when it changes.
+    const raster::Window& window = masks_.window();
+    if (masks_.current() && window.width > 0 && window.height > 0) {
+        if (masks_.revision() != mask_revision_) {
+            mask_revision_ = masks_.revision();
+            const std::vector<std::uint8_t> rgba = masks_.overlay_rgba();
+            if (rgba.size() == static_cast<size_t>(window.width) * window.height * 4) {
+                mask_overlay_.set_rgba(window.width, window.height, rgba.data(), false);
+            } else {
+                mask_overlay_.clear();
+            }
+        }
+        if (mask_overlay_) {
+            draw->AddImage(ImTextureRef(static_cast<ImTextureID>(mask_overlay_.texture())),
+                           origin,
+                           ImVec2(origin.x + static_cast<float>(window.width) * scale,
+                                  origin.y + static_cast<float>(window.height) * scale));
+        }
+    } else if (mask_overlay_) {
+        mask_overlay_.clear();
+        mask_revision_ = ~std::uint64_t{0};
+    }
+    // The exact pixels the next stamp of the brush would paint: a dark
+    // line under a light one, to read on any imagery.
+    const std::vector<view::MaskSegment> outline = masks_.brush_outline();
+    if (outline.empty()) return;
+    const std::pair<ImU32, float> passes[] = {
+        {IM_COL32(0, 0, 0, 200), 3.0f}, {IM_COL32(255, 255, 255, 230), 1.0f}};
+    for (const auto& [colour, thickness] : passes) {
+        for (const view::MaskSegment& line : outline) {
+            draw->AddLine(ImVec2(origin.x + static_cast<float>(line.x1) * scale,
+                                 origin.y + static_cast<float>(line.y1) * scale),
+                          ImVec2(origin.x + static_cast<float>(line.x2) * scale,
+                                 origin.y + static_cast<float>(line.y2) * scale),
+                          colour, thickness);
+        }
+    }
+}
+
+void SnippetEditor::draw_polygon(ImDrawList* draw, ImVec2 origin, float scale) {
+    // The shape so far, out to the pointer: filled faintly with the colour
+    // it will be painted in (dark for a cut), crossing lines as Qt's
+    // odd-even rule fills them; its corners marked; and with three corners
+    // a ring round the first, where a click closes it.
+    if (!masks_.has_polygon()) return;
+    const auto at = [&](const PolygonPoint& point) {
+        return ImVec2(origin.x + static_cast<float>(point.x) * scale,
+                      origin.y + static_cast<float>(point.y) * scale);
+    };
+    std::vector<ImVec2> trail;
+    for (const PolygonPoint& corner : masks_.polygon()) trail.push_back(at(corner));
+    const size_t corners = trail.size();
+    if (masks_.polygon_cursor()) trail.push_back(at(*masks_.polygon_cursor()));
+    if (trail.size() >= 3) {
+        const std::array<std::uint8_t, 4> fill = masks_.polygon_fill();
+        const ImU32 colour = IM_COL32(fill[0], fill[1], fill[2], fill[3]);
+        float top = trail[0].y;
+        float bottom = trail[0].y;
+        for (const ImVec2& point : trail) {
+            top = std::min(top, point.y);
+            bottom = std::max(bottom, point.y);
+        }
+        // Row by row on the screen, through each row's middle.
+        const ImVec2 clip_min = draw->GetClipRectMin();
+        const ImVec2 clip_max = draw->GetClipRectMax();
+        const int first = static_cast<int>(std::floor(std::max(top, clip_min.y)));
+        const int last = static_cast<int>(std::ceil(std::min(bottom, clip_max.y)));
+        std::vector<float> crossings;
+        for (int row = first; row < last; ++row) {
+            const float y = static_cast<float>(row) + 0.5f;
+            crossings.clear();
+            for (size_t i = 0; i < trail.size(); ++i) {
+                const ImVec2& a = trail[i];
+                const ImVec2& b = trail[(i + 1) % trail.size()];
+                if ((a.y <= y) != (b.y <= y)) {
+                    crossings.push_back(a.x + (y - a.y) * (b.x - a.x) / (b.y - a.y));
+                }
+            }
+            std::sort(crossings.begin(), crossings.end());
+            for (size_t i = 0; i + 1 < crossings.size(); i += 2) {
+                draw->AddRectFilled(ImVec2(crossings[i], static_cast<float>(row)),
+                                    ImVec2(crossings[i + 1], static_cast<float>(row + 1)),
+                                    colour);
+            }
+        }
+    }
+    const std::pair<ImU32, float> passes[] = {
+        {IM_COL32(0, 0, 0, 200), 3.0f}, {IM_COL32(255, 255, 255, 235), 1.0f}};
+    for (const auto& [colour, thickness] : passes) {
+        draw->AddPolyline(trail.data(), static_cast<int>(trail.size()), colour,
+                          ImDrawFlags_None, thickness);
+        for (size_t i = 0; i < corners; ++i) {
+            const ImVec2 corner(std::floor(trail[i].x), std::floor(trail[i].y));
+            draw->AddRect(ImVec2(corner.x - 2.0f, corner.y - 2.0f),
+                          ImVec2(corner.x + 2.0f, corner.y + 2.0f), colour, 0.0f, 0,
+                          thickness);
+        }
+        if (corners >= 3) {
+            draw->AddCircle(trail[0], static_cast<float>(view::kPolygonClosePx), colour, 0,
+                            thickness);
+        }
+    }
 }
 
 void SnippetEditor::canvas_overlays(ImDrawList* draw, ImVec2 origin, float scale) {
@@ -2025,6 +2243,7 @@ void SnippetEditor::section_column(float width, float height) {
     }
     ImGui::EndChild();
     remove_dialog();
+    mask_message();
 }
 
 namespace {
@@ -2062,6 +2281,8 @@ void SnippetEditor::section_panel(const std::string& key) {
         confidence_panel();
     } else if (key == "review") {
         review_panel();
+    } else if (key == "masks") {
+        masks_panel();
     }
 }
 
@@ -2266,6 +2487,155 @@ void SnippetEditor::review_panel() {
     ImGui::EndDisabled();
 }
 
+void SnippetEditor::masks_panel() {
+    // Masks are painted in the Single view: the Grid shows no masks.
+    ImGui::BeginDisabled(!single_);
+    const float em = ImGui::GetFontSize();
+    const bool editable = masks_.editable();
+    ImGui::TextUnformatted("Masks on this snippet:");
+    const std::vector<view::MaskRow> rows = masks_.rows();
+    ImGui::BeginChild("##mask_list",
+                      ImVec2(-FLT_MIN, ImGui::GetTextLineHeightWithSpacing() * 5.0f +
+                                           ImGui::GetStyle().WindowPadding.y * 2.0f),
+                      ImGuiChildFlags_Borders);
+    for (size_t i = 0; i < rows.size(); ++i) {
+        const view::MaskRow& row = rows[i];
+        ImGui::PushID(static_cast<int>(i));
+        // A swatch of the mask's colour, then its name.
+        const ImVec2 corner = ImGui::GetCursorScreenPos();
+        const float swatch = std::round(em * 0.75f);
+        const float line = ImGui::GetTextLineHeight();
+        if (row.unreadable) {
+            ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(150 / 255.0f, 150 / 255.0f,
+                                                        150 / 255.0f, 1.0f));
+        }
+        const std::string text = "      " + row.name;
+        if (ImGui::Selectable(text.c_str(), row.current) && !row.current) {
+            masks_.pick_mask(static_cast<int>(i));
+        }
+        if (row.unreadable) {
+            ImGui::PopStyleColor();
+            ImGui::SetItemTooltip(
+                "This mask's encoding could not be read. It is kept exactly as "
+                "stored and cannot be edited.");
+        }
+        ImGui::GetWindowDrawList()->AddRectFilled(
+            ImVec2(corner.x + 2.0f, corner.y + (line - swatch) / 2.0f),
+            ImVec2(corner.x + 2.0f + swatch, corner.y + (line + swatch) / 2.0f),
+            IM_COL32(row.colour[0], row.colour[1], row.colour[2], 255));
+        ImGui::PopID();
+    }
+    ImGui::EndChild();
+
+    // The name the next Add Mask gives: typed, or picked from the
+    // project's names.
+    ImGui::TextUnformatted("Mask name to add:");
+    const float arrow = ImGui::GetFrameHeight();
+    ImGui::SetNextItemWidth(std::max(em * 4.0f, ImGui::GetContentRegionAvail().x - arrow));
+    std::string name = masks_.mask_name_text();
+    if (ImGui::InputText("##mask_name", &name)) masks_.set_mask_name_text(name);
+    text_active_ = text_active_ || ImGui::IsItemActive() || ImGui::IsItemDeactivated();
+    const char* name_tip =
+        "The name Add Mask gives the next mask. Type a new one, or\npick a name "
+        "already used in this project; choosing a name\nthis snippet already has "
+        "selects that mask to paint.";
+    ImGui::SetItemTooltip("%s", name_tip);
+    ImGui::SameLine(0.0f, 0.0f);
+    if (ImGui::ArrowButton("##mask_names", ImGuiDir_Down)) ImGui::OpenPopup("##names");
+    ImGui::SetItemTooltip("%s", name_tip);
+    if (ImGui::BeginPopup("##names")) {
+        for (const std::string& each : masks_.mask_names()) {
+            if (ImGui::Selectable(each.c_str(), each == masks_.mask_name_text())) {
+                masks_.choose_mask_name(each);
+            }
+        }
+        ImGui::EndPopup();
+    }
+    if (!masks_.name_note().empty()) {
+        ImGui::PushStyleColor(ImGuiCol_Text, kNoteInk);
+        ImGui::TextWrapped("%s", masks_.name_note().c_str());
+        ImGui::PopStyleColor();
+    }
+
+    const char* read_only = view::SnippetMasks::read_only_tip();
+    ImGui::BeginDisabled(!editable);
+    if (ImGui::Button("Add Mask")) masks_.add_mask();
+    ImGui::SetItemTooltip("%s", editable ? "Add a mask with the name above and start "
+                                           "painting it."
+                                         : read_only);
+    flow(button_width("Delete"));
+    if (ImGui::Button("Delete##mask")) masks_.delete_mask();
+    if (!editable) ImGui::SetItemTooltip("%s", read_only);
+    if (ImGui::Button("Fill Enclosed")) masks_.fill_enclosed();
+    ImGui::SetItemTooltip(
+        "Draw a closed outline with a thin brush, then fill its\ninside in one "
+        "click. Refused when the outline has a gap\n(nothing is actually "
+        "enclosed).");
+    ImGui::EndDisabled();
+    flow(button_width("Allow Overlap"));
+    if (toggle_button("Allow Overlap", masks_.allow_overlap())) {
+        masks_.set_allow_overlap(!masks_.allow_overlap());
+    }
+    ImGui::SetItemTooltip(
+        "On: masks may be painted over each other.\nOff: a stroke stops at other "
+        "masks' pixels, and Fill\nEnclosed treats them as edges - draw the shadow "
+        "up to the\nhull and the hull closes it.");
+    ImGui::BeginDisabled(!editable);
+    if (ImGui::Button("Grow")) masks_.grow();
+    ImGui::SetItemTooltip(
+        "Make the active mask one pixel wider all round. It stops at\nother masks "
+        "unless Allow Overlap is on.");
+    flow(button_width("Shrink"));
+    if (ImGui::Button("Shrink")) masks_.shrink();
+    ImGui::SetItemTooltip("Make the active mask one pixel narrower all round.");
+    if (ImGui::Button("Remove Specks")) masks_.remove_specks();
+    ImGui::SetItemTooltip(
+        "Remove the separate pieces of the active mask that are\nsmaller than the "
+        "brush - specks a wand click or a stroke left\nbehind. The brush size says "
+        "how small; the largest piece\nalways stays.");
+    ImGui::EndDisabled();
+    if (!masks_.tidy_note().empty()) {
+        ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
+        ImGui::TextWrapped("%s", masks_.tidy_note().c_str());
+        ImGui::PopStyleColor();
+    }
+    ImGui::TextUnformatted("Object vs background (raw values):");
+    ImGui::TextWrapped("%s", masks_.stats_text().c_str());
+    ImGui::EndDisabled();
+}
+
+void SnippetEditor::mask_message() {
+    // Fill Enclosed found nothing enclosed: said in a box, as the Python
+    // app's QMessageBox.information.
+    if (mask_box_open_ && mask_box_) {
+        ImGui::OpenPopup(mask_box_->first.c_str());
+        mask_box_open_ = false;
+    }
+    if (!mask_box_) return;
+    ImGui::SetNextWindowPos(ImGui::GetWindowViewport()->GetCenter(), ImGuiCond_Appearing,
+                            ImVec2(0.5f, 0.5f));
+    if (!ImGui::BeginPopupModal(mask_box_->first.c_str(), nullptr,
+                                ImGuiWindowFlags_AlwaysAutoResize |
+                                    ImGuiWindowFlags_NoSavedSettings)) {
+        if (!ImGui::IsPopupOpen(mask_box_->first.c_str())) mask_box_.reset();
+        return;
+    }
+    ImGui::PushTextWrapPos(ImGui::GetFontSize() * 28.0f);
+    ImGui::TextUnformatted(mask_box_->second.c_str());
+    ImGui::PopTextWrapPos();
+    ImGui::Spacing();
+    if (ImGui::IsWindowAppearing()) ImGui::SetKeyboardFocusHere();
+    if (ImGui::Button("OK", ImVec2(ImGui::GetFontSize() * 5.0f, 0.0f)) ||
+        ImGui::IsKeyPressed(ImGuiKey_Escape, false) ||
+        ImGui::IsKeyPressed(ImGuiKey_Enter, false)) {
+        ImGui::CloseCurrentPopup();
+        ImGui::EndPopup();
+        mask_box_.reset();
+        return;
+    }
+    ImGui::EndPopup();
+}
+
 void SnippetEditor::remove_dialog() {
     // A label with something a glance might miss - painted masks, a linked
     // object - is asked about first; No is the default.
@@ -2428,7 +2798,7 @@ void SnippetEditor::keys() {
                     : number_active_ ? view::KeyFocus::Number
                                      : view::KeyFocus::Window;
     context.single_view = single_;
-    context.polygon_open = false;       // the Polygon tool: next phase
+    context.polygon_open = masks_.has_polygon();
     for (const Tool& tool : tools()) {
         if (tool_enabled(tool)) context.tool_letters += tool.letter;
     }
@@ -2451,8 +2821,10 @@ void SnippetEditor::keys() {
             case Kind::Swallowed:
                 break;
             case Kind::Sections:
-                // In the sections' order; the Masks section's keys come
-                // with its tools.
+                // In the sections' order: the Masks section's keys (a shape's
+                // Enter, Backspace and Escape, [ and ], H) before Size's,
+                // Confidence's and Review's.
+                if (section_on("masks") && masks_.key_pressed(key, character)) break;
                 section_key(key == view::SnippetKey::Character ? character : '\0',
                             key == view::SnippetKey::Delete);
                 break;
@@ -2500,6 +2872,15 @@ void SnippetEditor::keys() {
     for (int i = 0; i < 10; ++i) {
         take(view::SnippetKey::Character, static_cast<char>('0' + i),
              static_cast<ImGuiKey>(ImGuiKey_0 + i));
+    }
+    // Every key let go, for the masks: H held ends the look under them.
+    for (const KeyName& name : kKeys) {
+        if (ImGui::IsKeyReleased(name.key)) masks_.key_released(name.snippet, name.character);
+    }
+    for (int i = 0; i < 26; ++i) {
+        if (ImGui::IsKeyReleased(static_cast<ImGuiKey>(ImGuiKey_A + i))) {
+            masks_.key_released(view::SnippetKey::Character, static_cast<char>('A' + i));
+        }
     }
     // Ctrl+S: the one save in this window.
     if (io.KeyCtrl && !io.KeyShift && !io.KeyAlt &&
@@ -2652,6 +3033,86 @@ bool SnippetEditor::run_command(const std::string& command) {
         sections_.confidence.advance = on();
     } else if (what == "advance_review") {
         sections_.review.advance = on();
+    } else if (what == "mask_name") {
+        masks_.set_mask_name_text(rest);
+    } else if (what == "mask_choose") {
+        masks_.choose_mask_name(rest);
+    } else if (what == "mask_add") {
+        masks_.add_mask();
+    } else if (what == "mask_delete") {
+        masks_.delete_mask();
+    } else if (what == "mask_pick") {
+        masks_.pick_mask(static_cast<int>(number()));
+    } else if (what == "mask_tidy") {
+        // "grow", "shrink", "specks" or "fill".
+        if (rest == "grow") {
+            masks_.grow();
+        } else if (rest == "shrink") {
+            masks_.shrink();
+        } else if (rest == "specks") {
+            masks_.remove_specks();
+        } else if (rest == "fill") {
+            masks_.fill_enclosed();
+        } else {
+            return false;
+        }
+    } else if (what == "overlap") {
+        masks_.set_allow_overlap(on());
+    } else if (what == "brush") {
+        masks_.set_brush(static_cast<int>(number()));
+    } else if (what == "tolerance") {
+        masks_.set_tolerance(static_cast<int>(number()));
+    } else if (what == "peek") {
+        masks_.set_peek(on());
+    } else if (what == "mask_key") {
+        // A shape's Enter, Backspace or Escape; "[" or "]".
+        if (rest == "Enter") return masks_.key_pressed(view::SnippetKey::Enter);
+        if (rest == "Backspace") return masks_.key_pressed(view::SnippetKey::Backspace);
+        if (rest == "Escape") return masks_.key_pressed(view::SnippetKey::Escape);
+        if (rest == "[") return masks_.key_pressed(view::SnippetKey::LeftBracket, '[');
+        if (rest == "]") return masks_.key_pressed(view::SnippetKey::RightBracket, ']');
+        return false;
+    } else if (what == "paint" || what == "erase" || what == "polygon" ||
+               what == "wand" || what == "hover") {
+        // Points in snippet pixels, "x,y,x,y...": a stroke pressed at the
+        // first and let go at the last (paint, erase - the right button);
+        // a click at each (polygon); a click (wand); the pointer resting
+        // there (hover).
+        std::vector<double> v;
+        const char* cursor = rest.c_str();
+        while (*cursor != '\0') {
+            char* end = nullptr;
+            const double value = std::strtod(cursor, &end);
+            if (end == cursor) return false;
+            v.push_back(value);
+            cursor = *end == ',' ? end + 1 : end;
+        }
+        if (v.size() < 2 || v.size() % 2 != 0) return false;
+        const double scale = view_.scale();
+        const auto at = [&](size_t i, view::MaskButton button) {
+            view::MaskPointer pointer;
+            pointer.x = v[i];
+            pointer.y = v[i + 1];
+            pointer.scale = scale;
+            pointer.button = button;
+            return pointer;
+        };
+        const view::MaskButton button =
+            what == "erase" ? view::MaskButton::Right : view::MaskButton::Left;
+        if (what == "hover") {
+            masks_.move(at(0, view::MaskButton::None));
+        } else if (what == "polygon") {
+            for (size_t i = 0; i < v.size(); i += 2) {
+                masks_.press(at(i, button));
+                masks_.release(at(i, button));
+            }
+        } else {
+            masks_.press(at(0, button));
+            for (size_t i = 2; i < v.size(); i += 2) {
+                masks_.move(at(i, view::MaskButton::None));
+            }
+            masks_.release(at(v.size() - 2, button));
+        }
     } else if (what == "panes") {
         // "strip,column" widths, for a picture.
         const size_t comma = rest.find(',');

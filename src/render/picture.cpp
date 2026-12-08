@@ -25,7 +25,17 @@ Picture& Picture::operator=(Picture&& other) noexcept {
 
 void Picture::set_rgb(int width, int height, const std::uint8_t* rgb,
                       bool smooth) {
-    if (width <= 0 || height <= 0 || rgb == nullptr) {
+    upload(width, height, rgb, false, smooth);
+}
+
+void Picture::set_rgba(int width, int height, const std::uint8_t* rgba,
+                       bool smooth) {
+    upload(width, height, rgba, true, smooth);
+}
+
+void Picture::upload(int width, int height, const std::uint8_t* pixels,
+                     bool alpha, bool smooth) {
+    if (width <= 0 || height <= 0 || pixels == nullptr) {
         clear();
         return;
     }
@@ -40,8 +50,8 @@ void Picture::set_rgb(int width, int height, const std::uint8_t* rgb,
     GLint alignment = 4;
     glGetIntegerv(GL_UNPACK_ALIGNMENT, &alignment);
     glPixelStorei(GL_UNPACK_ALIGNMENT, 1);
-    glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB8, width, height, 0, GL_RGB,
-                 GL_UNSIGNED_BYTE, rgb);
+    glTexImage2D(GL_TEXTURE_2D, 0, alpha ? GL_RGBA8 : GL_RGB8, width, height, 0,
+                 alpha ? GL_RGBA : GL_RGB, GL_UNSIGNED_BYTE, pixels);
     glPixelStorei(GL_UNPACK_ALIGNMENT, alignment);
     glBindTexture(GL_TEXTURE_2D, 0);
     width_ = width;

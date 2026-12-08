@@ -50,6 +50,7 @@
 #include "view/single_view.h"
 #include "view/snippet_grid.h"
 #include "view/snippet_keys.h"
+#include "view/snippet_masks.h"
 #include "view/snippet_sections.h"
 #include "view/snippet_strip.h"
 #include "view/texture_cache.h"
@@ -139,8 +140,16 @@ private:
     void size_panel();
     void confidence_panel();
     void review_panel();
+    void masks_panel();
+    void mask_message();
     void remove_dialog();
     void canvas_overlays(ImDrawList* draw, ImVec2 origin, float scale);
+    // The masks over the snippet and the brush's outline (under the
+    // context shading); the shape being clicked out (over it).
+    void draw_masks(ImDrawList* draw, ImVec2 origin, float scale);
+    void draw_polygon(ImDrawList* draw, ImVec2 origin, float scale);
+    // The pointer over the canvas, handed to the masks' tools.
+    void mask_pointer(bool on_canvas, bool ready, ImVec2 origin, double scale);
     void class_box();
     void footer();
     void map_menu(LabelId id);
@@ -172,6 +181,7 @@ private:
 
     // -- the sections ---------------------------------------------------------------------
     void wire_sections();
+    void wire_masks();
     bool section_on(const char* key) const;
     // Where an image lies on the ground, read from its file once.
     const ImageEntry* geo_of(const std::string& path);
@@ -194,7 +204,10 @@ private:
 
     // -- the Single view's snippet ---------------------------------------------------------
     void show_entry(const view::SnippetEntry* entry);
-    void apply_adjust();
+    // The snippet as shown, brightness and contrast applied; the Wand
+    // told of it too unless ``tell_masks`` is false (a new read, which
+    // show() gives it).
+    std::optional<raster::RgbImage> apply_adjust(bool tell_masks = true);
 
     static constexpr int kThumbPx = 96;
 
@@ -215,6 +228,19 @@ private:
     // path -> the image as its file says (nullopt: it would not open).
     std::unordered_map<std::string, std::optional<ImageEntry>> geo_cache_;
     view::SnippetSections sections_;
+    // The Masks section and its tools: Paint, Polygon, Wand.
+    view::SnippetMasks masks_;
+    render::Picture mask_overlay_;
+    std::uint64_t mask_revision_ = ~std::uint64_t{0};
+    // The pointer was over the canvas; buttons pressed on it, not let go.
+    bool mask_over_ = false;
+    std::array<bool, 3> mask_held_{};
+    // The mask names last given it, to give them again only when the
+    // project's change.
+    std::optional<std::vector<std::string>> mask_presets_;
+    // A box to show: Fill Enclosed found nothing (title, text).
+    std::optional<std::pair<std::string, std::string>> mask_box_;
+    bool mask_box_open_ = false;
     raster::SnippetLoader thumbs_;      // the list's and the linked row's
     raster::SnippetLoader cells_;       // the Grid's
     view::TextureCache textures_;
@@ -260,8 +286,6 @@ private:
     bool point_shown_ = true;
     int size_edit_ = view::kSnippetPx;  // the Snippet box, being typed in
     bool size_active_ = false;
-    int brush_px_ = 12;
-    int tolerance_ = 16;
     // A pan under way: where the pointer was, on the screen.
     std::optional<ImVec2> pan_from_;
     // A line being drawn with Orient or Measure, in canvas pixels.
