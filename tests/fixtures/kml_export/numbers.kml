@@ -1,0 +1,673 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>numbers</name>
+    <description>Labels written by GeoLabeller 2.11.6 on 2026-01-02T03:04:05Z</description>
+    <Style id="class-0">
+      <IconStyle>
+        <color>ffefcdab</color>
+        <scale>1.0</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0.8</scale>
+      </LabelStyle>
+    </Style>
+    <Folder>
+      <name>mark</name>
+      <Placemark id="label-1">
+        <name>mark</name>
+        <styleUrl>#class-0</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>mark</value>
+          </Data>
+          <Data name="image">
+            <value>grid.tif</value>
+          </Data>
+          <Data name="group">
+            <value>numbers</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>0.12</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>0.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>1</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000043</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000044</value>
+          </Data>
+          <Data name="length_m">
+            <value>0.01</value>
+          </Data>
+          <Data name="heading_deg">
+            <value>0.2</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>-0.00000001,12.00000001,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-2">
+        <name>mark</name>
+        <styleUrl>#class-0</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>mark</value>
+          </Data>
+          <Data name="image">
+            <value>grid.tif</value>
+          </Data>
+          <Data name="group">
+            <value>numbers</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>0.38</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>100.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>2</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000045</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000046</value>
+          </Data>
+          <Data name="length_m">
+            <value>0.01</value>
+          </Data>
+          <Data name="width_m">
+            <value>10000000000000000000000.00</value>
+          </Data>
+          <Data name="heading_deg">
+            <value>0.3</value>
+          </Data>
+          <Data name="confidence">
+            <value>1</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>0.00000001,0.00000001,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-3">
+        <name>mark</name>
+        <styleUrl>#class-0</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>mark</value>
+          </Data>
+          <Data name="image">
+            <value>grid.tif</value>
+          </Data>
+          <Data name="group">
+            <value>numbers</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>2.67</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>1.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>3</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000047</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000048</value>
+          </Data>
+          <Data name="length_m">
+            <value>0.03</value>
+          </Data>
+          <Data name="width_m">
+            <value>12.35</value>
+          </Data>
+          <Data name="heading_deg">
+            <value>0.5</value>
+          </Data>
+          <Data name="confidence">
+            <value>2</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>-179.99999999,89.99999999,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-4">
+        <name>mark</name>
+        <styleUrl>#class-0</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>mark</value>
+          </Data>
+          <Data name="image">
+            <value>grid.tif</value>
+          </Data>
+          <Data name="group">
+            <value>numbers</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>1.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>0.99</value>
+          </Data>
+          <Data name="label_id">
+            <value>4</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000049</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000050</value>
+          </Data>
+          <Data name="length_m">
+            <value>0.00</value>
+          </Data>
+          <Data name="heading_deg">
+            <value>0.1</value>
+          </Data>
+          <Data name="confidence">
+            <value>3</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>0.00000000,-0.00000000,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-5">
+        <name>mark</name>
+        <styleUrl>#class-0</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>mark</value>
+          </Data>
+          <Data name="image">
+            <value>grid.tif</value>
+          </Data>
+          <Data name="group">
+            <value>numbers</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>-0.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>1234567.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>5</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000051</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000052</value>
+          </Data>
+          <Data name="length_m">
+            <value>10000000000000000000000.00</value>
+          </Data>
+          <Data name="width_m">
+            <value>100.00</value>
+          </Data>
+          <Data name="heading_deg">
+            <value>359.9</value>
+          </Data>
+          <Data name="confidence">
+            <value>4</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>-0.00000000,0.00000000,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-6">
+        <name>mark</name>
+        <styleUrl>#class-0</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>mark</value>
+          </Data>
+          <Data name="image">
+            <value>grid.tif</value>
+          </Data>
+          <Data name="group">
+            <value>numbers</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>-0.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>10000000000000000000000.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>6</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000053</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000054</value>
+          </Data>
+          <Data name="length_m">
+            <value>12.35</value>
+          </Data>
+          <Data name="width_m">
+            <value>0.01</value>
+          </Data>
+          <Data name="heading_deg">
+            <value>359.9</value>
+          </Data>
+          <Data name="confidence">
+            <value>5</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>7.12345678,45.12345679,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-7">
+        <name>mark</name>
+        <styleUrl>#class-0</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>mark</value>
+          </Data>
+          <Data name="image">
+            <value>grid.tif</value>
+          </Data>
+          <Data name="group">
+            <value>numbers</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>0.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>1000000000000000.62</value>
+          </Data>
+          <Data name="label_id">
+            <value>7</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000055</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000056</value>
+          </Data>
+          <Data name="length_m">
+            <value>0.00</value>
+          </Data>
+          <Data name="heading_deg">
+            <value>0.0</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>180.00000000,-45.00000000,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-8">
+        <name>mark</name>
+        <styleUrl>#class-0</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>mark</value>
+          </Data>
+          <Data name="image">
+            <value>grid.tif</value>
+          </Data>
+          <Data name="group">
+            <value>numbers</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>-12.35</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>-12.35</value>
+          </Data>
+          <Data name="label_id">
+            <value>8</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000057</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000058</value>
+          </Data>
+          <Data name="length_m">
+            <value>100.00</value>
+          </Data>
+          <Data name="width_m">
+            <value>0.03</value>
+          </Data>
+          <Data name="heading_deg">
+            <value>45.0</value>
+          </Data>
+          <Data name="confidence">
+            <value>1</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>-180.00000000,90.00000000,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-9">
+        <name>mark</name>
+        <styleUrl>#class-0</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>mark</value>
+          </Data>
+          <Data name="image">
+            <value>grid.tif</value>
+          </Data>
+          <Data name="group">
+            <value>numbers</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>1000000000000000.62</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>0.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>9</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000059</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000060</value>
+          </Data>
+          <Data name="length_m">
+            <value>0.01</value>
+          </Data>
+          <Data name="width_m">
+            <value>0.00</value>
+          </Data>
+          <Data name="heading_deg">
+            <value>90.0</value>
+          </Data>
+          <Data name="confidence">
+            <value>2</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>0.20000000,0.10000000,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-10">
+        <name>mark</name>
+        <styleUrl>#class-0</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>mark</value>
+          </Data>
+          <Data name="image">
+            <value>grid.tif</value>
+          </Data>
+          <Data name="group">
+            <value>numbers</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>10000000000000000000000.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>-0.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>10</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000061</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000062</value>
+          </Data>
+          <Data name="length_m">
+            <value>0.01</value>
+          </Data>
+          <Data name="heading_deg">
+            <value>0.2</value>
+          </Data>
+          <Data name="confidence">
+            <value>3</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>-0.00000001,12.00000001,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-11">
+        <name>mark</name>
+        <styleUrl>#class-0</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>mark</value>
+          </Data>
+          <Data name="image">
+            <value>grid.tif</value>
+          </Data>
+          <Data name="group">
+            <value>numbers</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>1234567.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>-0.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>11</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000063</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000064</value>
+          </Data>
+          <Data name="length_m">
+            <value>0.03</value>
+          </Data>
+          <Data name="width_m">
+            <value>12.35</value>
+          </Data>
+          <Data name="heading_deg">
+            <value>0.3</value>
+          </Data>
+          <Data name="confidence">
+            <value>4</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>0.00000001,0.00000001,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-12">
+        <name>mark</name>
+        <styleUrl>#class-0</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>mark</value>
+          </Data>
+          <Data name="image">
+            <value>grid.tif</value>
+          </Data>
+          <Data name="group">
+            <value>numbers</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>0.99</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>1.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>12</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000065</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000066</value>
+          </Data>
+          <Data name="length_m">
+            <value>0.00</value>
+          </Data>
+          <Data name="width_m">
+            <value>0.00</value>
+          </Data>
+          <Data name="heading_deg">
+            <value>0.5</value>
+          </Data>
+          <Data name="confidence">
+            <value>5</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>-179.99999999,89.99999999,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-13">
+        <name>mark</name>
+        <styleUrl>#class-0</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>mark</value>
+          </Data>
+          <Data name="image">
+            <value>grid.tif</value>
+          </Data>
+          <Data name="group">
+            <value>numbers</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>1.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>2.67</value>
+          </Data>
+          <Data name="label_id">
+            <value>13</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000067</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000068</value>
+          </Data>
+          <Data name="length_m">
+            <value>10000000000000000000000.00</value>
+          </Data>
+          <Data name="heading_deg">
+            <value>0.1</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>0.00000000,-0.00000000,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-14">
+        <name>mark</name>
+        <styleUrl>#class-0</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>mark</value>
+          </Data>
+          <Data name="image">
+            <value>grid.tif</value>
+          </Data>
+          <Data name="group">
+            <value>numbers</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>100.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>0.38</value>
+          </Data>
+          <Data name="label_id">
+            <value>14</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000069</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000070</value>
+          </Data>
+          <Data name="length_m">
+            <value>12.35</value>
+          </Data>
+          <Data name="width_m">
+            <value>0.01</value>
+          </Data>
+          <Data name="heading_deg">
+            <value>359.9</value>
+          </Data>
+          <Data name="confidence">
+            <value>1</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>-0.00000000,0.00000000,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-15">
+        <name>mark</name>
+        <styleUrl>#class-0</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>mark</value>
+          </Data>
+          <Data name="image">
+            <value>grid.tif</value>
+          </Data>
+          <Data name="group">
+            <value>numbers</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>0.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>0.12</value>
+          </Data>
+          <Data name="label_id">
+            <value>15</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000071</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000072</value>
+          </Data>
+          <Data name="length_m">
+            <value>0.00</value>
+          </Data>
+          <Data name="width_m">
+            <value>0.01</value>
+          </Data>
+          <Data name="heading_deg">
+            <value>359.9</value>
+          </Data>
+          <Data name="confidence">
+            <value>2</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>7.12345678,45.12345679,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

@@ -1,0 +1,379 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>unsorted</name>
+    <description>Labels written by GeoLabeller 2.11.6 on 2026-01-02T03:04:05Z</description>
+    <Style id="class-0">
+      <IconStyle>
+        <color>ff060504</color>
+        <scale>1.0</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0.8</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="class-1">
+      <IconStyle>
+        <color>ffffffff</color>
+        <scale>1.0</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0.8</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="class-2">
+      <IconStyle>
+        <color>ffffffff</color>
+        <scale>1.0</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0.8</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="class-3">
+      <IconStyle>
+        <color>ff030201</color>
+        <scale>1.0</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0.8</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="class-4">
+      <IconStyle>
+        <color>ffffffff</color>
+        <scale>1.0</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0.8</scale>
+      </LabelStyle>
+    </Style>
+    <Folder>
+      <name>zulu</name>
+      <Placemark id="label-1">
+        <name>zulu</name>
+        <styleUrl>#class-3</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>zulu</value>
+          </Data>
+          <Data name="image">
+            <value>first.tif</value>
+          </Data>
+          <Data name="group">
+            <value>unsorted</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>0.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>50.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>1</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000073</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000074</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>-74.01739905,40.70959825,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-4">
+        <name>zulu</name>
+        <styleUrl>#class-3</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>zulu</value>
+          </Data>
+          <Data name="image">
+            <value>first.tif</value>
+          </Data>
+          <Data name="group">
+            <value>unsorted</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>300.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>50.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>4</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000079</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000080</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>-74.01629822,40.70958888,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>listed</name>
+      <Placemark id="label-2">
+        <name>listed</name>
+        <styleUrl>#class-0</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>listed</value>
+          </Data>
+          <Data name="image">
+            <value>first.tif</value>
+          </Data>
+          <Data name="group">
+            <value>unsorted</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>100.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>50.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>2</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000075</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000076</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>-74.01703211,40.70959513,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>alpha</name>
+      <Placemark id="label-3">
+        <name>alpha</name>
+        <styleUrl>#class-1</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>alpha</value>
+          </Data>
+          <Data name="image">
+            <value>first.tif</value>
+          </Data>
+          <Data name="group">
+            <value>unsorted</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>200.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>50.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>3</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000077</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000078</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>-74.01666516,40.70959201,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-6">
+        <name>alpha</name>
+        <styleUrl>#class-1</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>alpha</value>
+          </Data>
+          <Data name="image">
+            <value>first.tif</value>
+          </Data>
+          <Data name="group">
+            <value>unsorted</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>500.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>50.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>6</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000083</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000084</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>-74.01556434,40.70958262,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-9">
+        <name>alpha</name>
+        <styleUrl>#class-1</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>alpha</value>
+          </Data>
+          <Data name="image">
+            <value>second.tif</value>
+          </Data>
+          <Data name="group">
+            <value>unsorted</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>20.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>20.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>9</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000089</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000090</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>12.40200000,41.79800000,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>mike</name>
+      <Placemark id="label-5">
+        <name>mike</name>
+        <styleUrl>#class-2</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>mike</value>
+          </Data>
+          <Data name="image">
+            <value>first.tif</value>
+          </Data>
+          <Data name="group">
+            <value>unsorted</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>400.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>50.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>5</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000081</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000082</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>-74.01593128,40.70958575,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-7">
+        <name>mike</name>
+        <styleUrl>#class-2</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>mike</value>
+          </Data>
+          <Data name="image">
+            <value>second.tif</value>
+          </Data>
+          <Data name="group">
+            <value>unsorted</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>0.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>20.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>7</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000085</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000086</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>12.40000000,41.79800000,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>november</name>
+      <Placemark id="label-8">
+        <name>november</name>
+        <styleUrl>#class-4</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>november</value>
+          </Data>
+          <Data name="image">
+            <value>second.tif</value>
+          </Data>
+          <Data name="group">
+            <value>unsorted</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>10.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>20.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>8</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000087</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000088</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>12.40100000,41.79800000,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>
