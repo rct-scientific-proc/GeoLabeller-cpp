@@ -112,6 +112,15 @@ int run(const Options& options) {
     const char* system_font = "C:\\Windows\\Fonts\\segoeui.ttf";
     if (std::filesystem::exists(system_font)) {
         io.Fonts->AddFontFromFileTTF(system_font, 17.0f);
+    } else {
+        io.Fonts->AddFontDefault();
+    }
+    // The map's rulers are lettered in the font the Python app letters
+    // them in; without it, in the window's own.
+    ImFont* ruler_font = nullptr;
+    const char* ruler_font_file = "C:\\Windows\\Fonts\\arial.ttf";
+    if (std::filesystem::exists(ruler_font_file)) {
+        ruler_font = io.Fonts->AddFontFromFileTTF(ruler_font_file, 13.0f);
     }
 
     ImGui_ImplGlfw_InitForOpenGL(window, true);
@@ -129,6 +138,7 @@ int run(const Options& options) {
         auto renderer = std::make_unique<render::MapRenderer>(*loader);
         auto ui = std::make_unique<Ui>(window, *settings, *loader, *renderer,
                                        *session, for_picture);
+        ui->set_ruler_font(ruler_font);
         glfwSetWindowUserPointer(window, ui.get());
         glfwSetWindowCloseCallback(window, close_asked);
         glfwSetDropCallback(window, files_dropped);

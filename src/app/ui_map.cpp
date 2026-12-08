@@ -2,6 +2,7 @@
 // waypoints, the ruler), and the menus a right click asks for.
 
 #include <algorithm>
+#include <cfloat>
 #include <cmath>
 #include <cstdio>
 
@@ -10,6 +11,7 @@
 #include "app/ui.h"
 #include "core/geo.h"
 #include "core/goto_location.h"
+#include "view/axis_ruler.h"
 
 namespace geolabeller::app {
 
@@ -63,15 +65,6 @@ void crosshair(ImDrawList* draw, const ImVec2& at, ImU32 colour) {
                   kPen);
 }
 
-// The largest of 1, 2, 5 times a power of ten that is no more than
-// ``value``.
-double round_length(double value) {
-    if (!(value > 0.0)) return 0.0;
-    const double power = std::pow(10.0, std::floor(std::log10(value)));
-    const double lead = value / power;
-    return (lead >= 5.0 ? 5.0 : lead >= 2.0 ? 2.0 : 1.0) * power;
-}
-
 }  // namespace
 
 ImVec2 Ui::on_screen(const view::Point& world) const {
@@ -80,15 +73,147 @@ ImVec2 Ui::on_screen(const view::Point& world) const {
                   map_pos_.y + static_cast<float>(at.y));
 }
 
+namespace {
+
+// The rulers' measures are the Python app's, in its pixels; here they are
+// that many pixels at 100% and grow with the display's scale.
+float ruler_unit() { return std::max(1.0f, ImGui::GetStyle().FontScaleDpi); }
+
+float ruler_pixels(int measure) {
+    return std::round(static_cast<float>(measure) * ruler_unit());
+}
+
+// Points to pixels, as Qt takes them on a 96 dpi display.
+float ruler_font_size(const view::RulerStyle& style) {
+    return static_cast<float>(style.font_points) * 96.0f / 72.0f * ruler_unit();
+}
+
+}  // namespace
+
 void Ui::map_area(ImGuiID dockspace) {
     if (const ImGuiDockNode* node = ImGui::DockBuilderGetCentralNode(dockspace)) {
         if (node->Size.x >= 1.0f && node->Size.y >= 1.0f) {
-            map_pos_ = node->Pos;
-            map_size_ = node->Size;
+            area_pos_ = node->Pos;
+            area_size_ = node->Size;
         }
     }
-    session_.camera().resize(std::max(1.0f, map_size_.x),
-                             std::max(1.0f, map_size_.y));
+    // The rulers take the top and the left of it (view::ruler_layout,
+    // in whole pixels of this display); the map has the rest.
+    const float taken = ruler_pixels(view::kDistanceRulerStyle.thickness) +
+                        ruler_pixels(view::kDegreeRulerStyle.thickness);
+    map_pos_ = ImVec2(area_pos_.x + taken, area_pos_.y + taken);
+    map_size_ = ImVec2(std::max(1.0f, area_size_.x - taken),
+                       std::max(1.0f, area_size_.y - taken));
+    session_.camera().resize(map_size_.x, map_size_.y);
+}
+
+// -- the rulers round the map -----------------------------------------------------------
+
+namespace {
+
+// One ruler, in its strip. ``from`` is the strip's corner at the start of
+// the ruler and furthest from the map. The strip's ground and its line
+// beside the map are the window's own colours, where the Python app's
+// are white and grey: a white band round the map would glare in this
+// window.
+void draw_ruler(ImDrawList* draw, const view::Ruler& ruler, const ImVec2& from,
+                ImFont* font) {
+    const view::RulerStyle& style = view::ruler_style(ruler.kind);
+    const bool top = ruler.edge == view::RulerEdge::Top;
+    const float unit = ruler_unit();
+    const float line = std::max(1.0f, std::round(unit));
+    const float across = ruler_pixels(style.thickness);
+    const float along = static_cast<float>(ruler.length);
+    const ImVec2 to = top ? ImVec2(from.x + along, from.y + across)
+                          : ImVec2(from.x + across, from.y + along);
+    const ImU32 ground = ImGui::GetColorU32(ImGuiCol_WindowBg, 1.0f) | IM_COL32_A_MASK;
+    const ImU32 border = ImGui::GetColorU32(ImGuiCol_Border) | IM_COL32_A_MASK;
+    const ImU32 ink = ImGui::GetColorU32(ImGuiCol_Text);
+
+    draw->PushClipRect(from, to, false);
+    draw->AddRectFilled(from, to, ground);
+    if (top) {
+        draw->AddRectFilled(ImVec2(from.x, to.y - line), to, border);
+    } else {
+        draw->AddRectFilled(ImVec2(to.x - line, from.y), to, border);
+    }
+
+    const float size = ruler_font_size(style);
+    const float ascent = font->GetFontBaked(size)->Ascent;
+    const float tick_from = ruler_pixels(style.tick_from);
+    const float tick_to = ruler_pixels(style.tick_to + 1);
+    const float baseline = ruler_pixels(style.text_baseline);
+    // Nothing of a label is left out for lying outside the strip before
+    // it is turned; the strip's own clip cuts what should be cut.
+    const ImVec4 everywhere(-1.0e9f, -1.0e9f, 1.0e9f, 1.0e9f);
+    for (const view::RulerTick& tick : ruler.ticks) {
+        const float at = static_cast<float>(tick.at);
+        const char* text = tick.text.c_str();
+        const char* text_end = text + tick.text.size();
+        if (top) {
+            draw->AddRectFilled(ImVec2(from.x + at, from.y + tick_from),
+                                ImVec2(from.x + at + line, from.y + tick_to),
+                                ink);
+            font->RenderText(
+                draw, size,
+                ImVec2(from.x + static_cast<float>(std::floor(tick.text_at)),
+                       from.y + baseline - ascent),
+                ink, everywhere, text, text_end);
+            continue;
+        }
+        draw->AddRectFilled(ImVec2(from.x + tick_from, from.y + at),
+                            ImVec2(from.x + tick_to, from.y + at + line), ink);
+        // Written upright with the start of its baseline on the place,
+        // then turned a quarter turn anticlockwise about that point: it
+        // reads upwards, its letters standing towards the outer side.
+        const ImVec2 pivot(
+            from.x + baseline,
+            from.y + static_cast<float>(std::round(tick.text_at)));
+        const int first = draw->VtxBuffer.Size;
+        font->RenderText(draw, size, ImVec2(pivot.x, pivot.y - ascent), ink,
+                         everywhere, text, text_end);
+        for (int i = first; i < draw->VtxBuffer.Size; ++i) {
+            ImVec2& vertex = draw->VtxBuffer[i].pos;
+            const float dx = vertex.x - pivot.x;
+            const float dy = vertex.y - pivot.y;
+            vertex = ImVec2(pivot.x + dy, pivot.y - dx);
+        }
+    }
+    draw->PopClipRect();
+}
+
+}  // namespace
+
+void Ui::draw_rulers() {
+    ImFont* font = ruler_font_ != nullptr ? ruler_font_ : ImGui::GetFont();
+    const auto width_in = [font](const view::RulerStyle& style) {
+        const float size = ruler_font_size(style);
+        return [font, size](std::string_view text) -> double {
+            return font->CalcTextSizeA(size, FLT_MAX, 0.0f, text.data(),
+                                       text.data() + text.size())
+                .x;
+        };
+    };
+    const view::MapRulers rulers = view::map_rulers(
+        session_.camera(), session_.scene(),
+        width_in(view::kDegreeRulerStyle), width_in(view::kDistanceRulerStyle),
+        [this](const view::Layer& layer, double px, double py) {
+            return renderer_.data_at(layer, px, py);
+        });
+
+    // Distance outermost, degrees beside the map, a plain corner.
+    ImDrawList* draw = ImGui::GetBackgroundDrawList();
+    const float outer = ruler_pixels(view::kDistanceRulerStyle.thickness);
+    draw->AddRectFilled(area_pos_, map_pos_,
+                        ImGui::GetColorU32(ImGuiCol_WindowBg, 1.0f) |
+                            IM_COL32_A_MASK);
+    draw_ruler(draw, rulers.top_distance, ImVec2(map_pos_.x, area_pos_.y), font);
+    draw_ruler(draw, rulers.top_degrees,
+               ImVec2(map_pos_.x, area_pos_.y + outer), font);
+    draw_ruler(draw, rulers.left_distance, ImVec2(area_pos_.x, map_pos_.y),
+               font);
+    draw_ruler(draw, rulers.left_degrees,
+               ImVec2(area_pos_.x + outer, map_pos_.y), font);
 }
 
 // -- the mouse --------------------------------------------------------------------------
@@ -206,6 +331,7 @@ void Ui::probe_values() {
 // -- what is drawn over the imagery ------------------------------------------------
 
 void Ui::map_overlays() {
+    draw_rulers();
     ImDrawList* draw = ImGui::GetBackgroundDrawList();
     const ImVec2 low = map_pos_;
     const ImVec2 high(map_pos_.x + map_size_.x, map_pos_.y + map_size_.y);
@@ -341,43 +467,6 @@ void Ui::map_overlays() {
         const ImVec2 bottom_right(std::max(a.x, b.x), std::max(a.y, b.y));
         draw->AddRectFilled(top_left, bottom_right, IM_COL32(255, 255, 0, 40));
         draw->AddRect(top_left, bottom_right, kHighlight, 0.0f, 0, 1.5f);
-    }
-
-    // -- the scale ------------------------------------------------------------
-    if (!session_.scene().empty()) {
-        const view::Point centre = camera.centre();
-        const bool pixels = view::in_pixel_zone(centre.x);
-        double per_pixel = 0.0;
-        if (pixels) {
-            per_pixel = camera.scale() / view::kPixelZoneScale;
-        } else {
-            double lon = 0.0, lat = 0.0;
-            mercator_to_lonlat(centre.x, centre.y, lon, lat);
-            per_pixel = camera.scale() * std::cos(lat * 3.14159265358979323846 / 180.0);
-        }
-        const double length = round_length(per_pixel * 140.0);
-        if (length > 0.0 && per_pixel > 0.0) {
-            const float bar = static_cast<float>(length / per_pixel);
-            char text[48];
-            if (pixels) {
-                std::snprintf(text, sizeof text, "%.10g px", length);
-            } else if (length >= 1000.0) {
-                std::snprintf(text, sizeof text, "%.10g km", length / 1000.0);
-            } else {
-                std::snprintf(text, sizeof text, "%.10g m", length);
-            }
-            const ImVec2 left(low.x + 16.0f, high.y - 18.0f);
-            const ImVec2 right(left.x + bar, left.y);
-            const ImU32 white = IM_COL32(255, 255, 255, 230);
-            draw->AddLine(ImVec2(left.x + 1, left.y + 1),
-                          ImVec2(right.x + 1, right.y + 1), kShadow, 2.0f);
-            draw->AddLine(left, right, white, 2.0f);
-            draw->AddLine(ImVec2(left.x, left.y - 5.0f), left, white, 2.0f);
-            draw->AddLine(ImVec2(right.x, right.y - 5.0f), right, white, 2.0f);
-            text_with_shadow(draw,
-                             ImVec2(left.x + 4.0f, left.y - text_height - 4.0f),
-                             white, text);
-        }
     }
 
     // -- a few words where the eyes are, fading ---------------------------------

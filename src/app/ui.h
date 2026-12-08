@@ -52,6 +52,8 @@ public:
     void open_at_start(const std::string& path);
     // The recovery copy a crash left, offered once at start.
     void offer_recovery();
+    // What the map's rulers are lettered in; none: the window's own font.
+    void set_ruler_font(ImFont* font) { ruler_font_ = font; }
 
     // One frame, between ImGui::NewFrame() and ImGui::Render().
     void frame();
@@ -122,6 +124,7 @@ private:
     void map_area(ImGuiID dockspace);
     void map_input();
     void map_overlays();
+    void draw_rulers();
     void map_menus();
     void label_menu();
     void map_menu();
@@ -226,9 +229,12 @@ private:
     std::vector<Then> deferred_;
     std::string shown_title_;
 
-    // The map.
+    // The map, and the area it shares with its rulers.
+    ImVec2 area_pos_{0, 0};
+    ImVec2 area_size_{1, 1};
     ImVec2 map_pos_{0, 0};
     ImVec2 map_size_{1, 1};
+    ImFont* ruler_font_ = nullptr;
     bool map_held_[2] = {false, false};
     bool map_was_over_ = false;
     ImVec2 script_pointer_{-1e9f, -1e9f};
