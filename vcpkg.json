@@ -1,0 +1,27 @@
+{
+  "name": "geolabeller",
+  "version-string": "0.1.0",
+  "builtin-baseline": "a06f181f28277b10436c3d239af078d6d0c1bc32",
+  "dependencies": [
+    "glfw3",
+    { "name": "glad", "features": ["gl-api-33"] },
+    {
+      "name": "imgui",
+      "features": ["docking-experimental", "glfw-binding", "opengl3-binding"]
+    },
+    { "name": "gdal", "default-features": false },
+    {
+      "name": "tiff",
+      "features": ["jpeg", "lzma", "zip", "zstd", "libdeflate", "lerc", "webp"]
+    },
+    { "name": "proj", "default-features": false, "features": ["tiff"] },
+    "nlohmann-json",
+    "pugixml",
+    "nativefiledialog-extended",
+    "glm",
+    "spdlog",
+    "picosha2",
+    "stb",
+    "catch2"
+  ]
+}

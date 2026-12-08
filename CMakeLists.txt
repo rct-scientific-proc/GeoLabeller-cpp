@@ -1,0 +1,55 @@
+cmake_minimum_required(VERSION 3.26)
+
+# The dependencies are built release-only (triplets/x64-windows-geolabeller),
+# so there is no Debug configuration: RelWithDebInfo is the one to develop in.
+set(CMAKE_CONFIGURATION_TYPES "RelWithDebInfo;Release" CACHE STRING "" FORCE)
+
+project(GeoLabeller VERSION 0.1.0 LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+# Every executable in one folder, so the PROJ and GDAL data copied beside
+# the app serves the tests too.
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+
+if(MSVC)
+    add_compile_options(/W4 /permissive- /utf-8 /MP)
+    add_compile_definitions(NOMINMAX WIN32_LEAN_AND_MEAN _CRT_SECURE_NO_WARNINGS
+                            UNICODE _UNICODE)
+    # Leave out library code nothing calls (much of GDAL), in the
+    # development build as well: CMake's RelWithDebInfo default keeps it
+    # all and links incrementally, which more than doubles the executable.
+    add_link_options(/OPT:REF /OPT:ICF /INCREMENTAL:NO)
+endif()
+
+find_package(glfw3 CONFIG REQUIRED)
+find_package(glad CONFIG REQUIRED)
+find_package(imgui CONFIG REQUIRED)
+find_package(GDAL CONFIG REQUIRED)
+find_package(PROJ CONFIG REQUIRED)
+find_package(nlohmann_json CONFIG REQUIRED)
+find_package(nfd CONFIG REQUIRED)
+find_package(Catch2 3 CONFIG REQUIRED)
+find_package(Stb REQUIRED)
+find_path(PICOSHA2_INCLUDE_DIR "picosha2.h" REQUIRED)
+
+# PROJ needs proj.db and GDAL its data files at run time. They are copied
+# to <exe folder>/share, where raster::init_beside_executable() looks.
+set(GEOLABELLER_SHARE "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/share")
+function(geolabeller_runtime_data target)
+    add_custom_command(TARGET ${target} POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
+                "${GEOLABELLER_SHARE}/proj" "$<TARGET_FILE_DIR:${target}>/share/proj"
+        COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
+                "${GEOLABELLER_SHARE}/gdal" "$<TARGET_FILE_DIR:${target}>/share/gdal"
+        VERBATIM)
+endfunction()
+
+add_subdirectory(src/core)
+add_subdirectory(src/raster)
+add_subdirectory(src/app)
+
+enable_testing()
+add_subdirectory(tests)

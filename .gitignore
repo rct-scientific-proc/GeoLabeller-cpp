@@ -1,0 +1,11 @@
+# Build trees and vcpkg's per-build install folder
+/out/
+/vcpkg_installed/
+# A developer's own presets
+CMakeUserPresets.json
+# Visual Studio / VS Code droppings
+/.vs/
+
+# The repository's own .gitignore ignores every folder named tests/ (the
+# Python tests are a separate, local repository). These tests belong here.
+!/tests/

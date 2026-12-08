@@ -1,0 +1,131 @@
+// GeoLabeller, C++ draft. See cpp/PLAN.md.
+//
+//   GeoLabeller.exe [image.tif]                 open the window
+//   GeoLabeller.exe --probe image.tif           print the header as JSON
+//   GeoLabeller.exe --version
+//   GeoLabeller.exe [image.tif] --screenshot out.png
+//                                               draw, save the window, exit
+//   GeoLabeller.exe --about                     start with Help > About open
+#include <cstdio>
+#include <string>
+#include <vector>
+
+#include <windows.h>
+
+#include <nlohmann/json.hpp>
+
+#include "app/app.h"
+#include "core/paths.h"
+#include "core/version.h"
+#include "raster/gdal_env.h"
+#include "raster/image_header.h"
+
+namespace {
+
+using geolabeller::raster::ImageHeader;
+
+// A windowed program has no console of its own. Started from one, write to
+// it - unless the output is already going to a file or a pipe.
+void use_parent_console() {
+    const HANDLE out = GetStdHandle(STD_OUTPUT_HANDLE);
+    const bool redirected = out != nullptr && out != INVALID_HANDLE_VALUE &&
+                            GetFileType(out) != FILE_TYPE_UNKNOWN;
+    if (!redirected && AttachConsole(ATTACH_PARENT_PROCESS)) {
+        std::freopen("CONOUT$", "w", stdout);
+        std::freopen("CONOUT$", "w", stderr);
+    }
+}
+
+nlohmann::ordered_json header_json(const ImageHeader& h) {
+    nlohmann::ordered_json j;
+    j["path"] = h.path;
+    j["width"] = h.width;
+    j["height"] = h.height;
+    j["bands"] = h.bands;
+    j["dtype"] = h.dtype;
+    j["block"] = {h.block_width, h.block_height};
+    j["compression"] = h.compression;
+    j["nodata"] = h.nodata ? nlohmann::ordered_json(*h.nodata)
+                           : nlohmann::ordered_json(nullptr);
+    j["colour_table"] = h.has_colour_table;
+    j["overviews"] = nlohmann::ordered_json::array();
+    for (const auto& [w, hgt] : h.overviews) j["overviews"].push_back({w, hgt});
+    j["georeferenced"] = h.georeferenced;
+    j["affine"] = h.affine;
+    j["crs_name"] = h.crs_name;
+    j["epsg"] = h.epsg ? nlohmann::ordered_json(*h.epsg)
+                       : nlohmann::ordered_json(nullptr);
+    j["crs_wkt"] = h.crs_wkt;
+    // (lon, lat) of the image's four corners and its middle.
+    const double w = h.width;
+    const double hgt = h.height;
+    const std::pair<const char*, std::pair<double, double>> places[] = {
+        {"top_left", {0, 0}},       {"top_right", {w, 0}},
+        {"bottom_right", {w, hgt}}, {"bottom_left", {0, hgt}},
+        {"middle", {w / 2, hgt / 2}}};
+    for (const auto& [name, pixel] : places) {
+        if (const auto ground = geolabeller::raster::pixel_to_lonlat(
+                h, pixel.first, pixel.second)) {
+            j["lonlat"][name] = *ground;
+        }
+    }
+    return j;
+}
+
+int probe(const std::string& path) {
+    std::string error;
+    const auto header = geolabeller::raster::read_header(path, &error);
+    nlohmann::ordered_json j;
+    if (header) {
+        j = header_json(*header);
+    } else {
+        j["path"] = path;
+        j["error"] = error;
+    }
+    const auto versions = geolabeller::raster::versions();
+    j["gdal"] = versions.gdal;
+    j["proj"] = versions.proj;
+    j["gdal_formats"] = versions.drivers;
+    std::printf("%s\n", j.dump(2).c_str());
+    return header ? 0 : 1;
+}
+
+}  // namespace
+
+int main() {
+    const std::vector<std::string> args = geolabeller::utf8_args();
+    geolabeller::app::Options options;
+    std::string probe_path;
+    bool want_probe = false;
+
+    for (size_t i = 1; i < args.size(); ++i) {
+        const std::string& arg = args[i];
+        const bool has_value = i + 1 < args.size();
+        if (arg == "--version") {
+            use_parent_console();
+            std::printf("GeoLabeller C++ draft %s\n", geolabeller::version());
+            return 0;
+        } else if (arg == "--probe" && has_value) {
+            want_probe = true;
+            probe_path = args[++i];
+        } else if (arg == "--screenshot" && has_value) {
+            options.screenshot_path = args[++i];
+        } else if (arg == "--about") {
+            options.show_about = true;
+        } else if (!arg.empty() && arg[0] != '-') {
+            options.open_path = arg;
+        } else {
+            use_parent_console();
+            std::fprintf(stderr, "Unknown or incomplete option: %s\n",
+                         arg.c_str());
+            return 64;
+        }
+    }
+
+    geolabeller::raster::init_beside_executable();
+    if (want_probe) {
+        use_parent_console();
+        return probe(probe_path);
+    }
+    return geolabeller::app::run(options);
+}
