@@ -50,6 +50,8 @@ endfunction()
 
 add_subdirectory(src/core)
 add_subdirectory(src/raster)
+add_subdirectory(src/view)
+add_subdirectory(src/render)
 add_subdirectory(src/app)
 
 enable_testing()

@@ -1,16 +1,20 @@
 // GeoLabeller, C++ draft. See cpp/PLAN.md.
 //
-//   GeoLabeller.exe [image.tif]                 open the window
+//   GeoLabeller.exe [project.geolabel | image.tif]
+//                                               open the window
 //   GeoLabeller.exe --probe image.tif           print the header as JSON
 //   GeoLabeller.exe --version
-//   GeoLabeller.exe [image.tif] --screenshot out.png
-//                                               draw, save the window, exit
+//   GeoLabeller.exe [file] --screenshot out.png [--do "step;step"]
+//                   [--size 1600x900]           draw, run the steps, save
+//                                               the window, exit
 //   GeoLabeller.exe --about                     start with Help > About open
 //   GeoLabeller.exe --resave in.geolabel out.geolabel
 //                                               load a project and save it:
 //                                               how the reading and writing
 //                                               are checked against Python
+#include <algorithm>
 #include <cstdio>
+#include <cstdlib>
 #include <string>
 #include <vector>
 
@@ -129,6 +133,26 @@ int main() {
             options.screenshot_path = args[++i];
         } else if (arg == "--about") {
             options.show_about = true;
+        } else if (arg == "--do" && has_value) {
+            // Steps for a test picture, separated by semicolons.
+            const std::string& steps = args[++i];
+            size_t at = 0;
+            while (at <= steps.size()) {
+                size_t end = steps.find(';', at);
+                if (end == std::string::npos) end = steps.size();
+                if (end > at) {
+                    options.commands.push_back(steps.substr(at, end - at));
+                }
+                at = end + 1;
+            }
+        } else if (arg == "--size" && has_value) {
+            const std::string& size = args[++i];
+            const size_t by = size.find('x');
+            if (by != std::string::npos) {
+                options.width = std::max(320, std::atoi(size.c_str()));
+                options.height =
+                    std::max(240, std::atoi(size.c_str() + by + 1));
+            }
         } else if (arg == "--resave" && i + 2 < args.size()) {
             geolabeller::raster::init_beside_executable();
             use_parent_console();

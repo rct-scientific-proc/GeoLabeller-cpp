@@ -1,0 +1,148 @@
+// Session: waypoints, going to a place, and the map menu's layer actions.
+
+#include <algorithm>
+#include <cmath>
+
+#include "core/goto_location.h"
+#include "view/session.h"
+
+namespace geolabeller::view {
+
+namespace {
+
+std::string stripped(std::string_view text) {
+    while (!text.empty() &&
+           (text.front() == ' ' || text.front() == '\t' ||
+            text.front() == '\n' || text.front() == '\r')) {
+        text.remove_prefix(1);
+    }
+    while (!text.empty() &&
+           (text.back() == ' ' || text.back() == '\t' || text.back() == '\n' ||
+            text.back() == '\r')) {
+        text.remove_suffix(1);
+    }
+    return std::string(text);
+}
+
+EditScope waypoint_scope() {
+    EditScope scope;
+    scope.lists = {ProjectList::Waypoints, ProjectList::NextWaypointId};
+    return scope;
+}
+
+}  // namespace
+
+Point Session::place_of(double lat, double lon) const {
+    // Where a place given by latitude and longitude alone is drawn: one
+    // world width east, past the map's edge, where a shown layer across
+    // the 180 degree meridian holds that ground - the rule a label's
+    // marker follows for its own layer.
+    double x = 0.0, y = 0.0;
+    lonlat_to_mercator(lon, lat, x, y);
+    if (x < 0.0) {
+        for (const LayerId id : scene_.visible()) {
+            const Layer* layer = scene_.get(id);
+            if (layer != nullptr && layer->wraps && layer->geo() &&
+                layer->bounds.contains(x + kWorldWidth, y)) {
+                return {x + kWorldWidth, y};
+            }
+        }
+    }
+    return {x, y};
+}
+
+// -- waypoints ----------------------------------------------------------------------
+
+std::int64_t Session::add_waypoint(double lat, double lon,
+                                   std::string_view name) {
+    std::int64_t id = 0;
+    std::string given;
+    record("Add waypoint", waypoint_scope(), [&] {
+        const Waypoint& made = project_.add_waypoint(lat, lon, name);
+        id = made.id;
+        given = made.name;
+    });
+    say("Added waypoint '" + given + "' at " +
+            format_lat_lon(LatLon{lat, lon}),
+        5000);
+    return id;
+}
+
+void Session::go_to_waypoint(std::int64_t id) {
+    const Waypoint* waypoint = project_.waypoint(id);
+    if (waypoint == nullptr) return;
+    zoom_to_point(waypoint->lon, waypoint->lat, goto_width_m_);
+    say("Moved to waypoint '" + waypoint->name + "' - " +
+            format_lat_lon(LatLon{waypoint->lat, waypoint->lon}),
+        5000);
+}
+
+void Session::rename_waypoint(std::int64_t id, std::string_view name) {
+    const std::string wanted = stripped(name);
+    if (wanted.empty() || project_.waypoint(id) == nullptr) return;
+    record("Rename waypoint", waypoint_scope(),
+           [&] { project_.rename_waypoint(id, wanted); });
+    if (const Waypoint* waypoint = project_.waypoint(id)) {
+        say("Renamed waypoint to '" + waypoint->name + "'");
+    }
+}
+
+void Session::remove_waypoint(std::int64_t id) {
+    const Waypoint* waypoint = project_.waypoint(id);
+    if (waypoint == nullptr) return;
+    const std::string name = waypoint->name;
+    record("Remove waypoint", waypoint_scope(),
+           [&] { project_.remove_waypoint(id); });
+    say("Removed waypoint '" + name + "'");
+}
+
+void Session::set_waypoints_shown(bool shown) {
+    if (waypoints_shown_ == shown) return;
+    waypoints_shown_ = shown;
+    touch();
+}
+
+std::int64_t Session::waypoint_at(double sx, double sy) const {
+    if (waypoints_hidden()) return 0;
+    // The mark is a ring with four arms, fourteen pixels from its middle.
+    constexpr double kReach = 15.0;
+    for (const Waypoint& waypoint : project_.waypoints) {
+        const Point place = place_of(waypoint.lat, waypoint.lon);
+        const Point at = camera_.to_screen(place.x, place.y);
+        if (std::abs(at.x - sx) <= kReach && std::abs(at.y - sy) <= kReach) {
+            return waypoint.id;
+        }
+    }
+    return 0;
+}
+
+// -- going to a place ---------------------------------------------------------------
+
+void Session::go_to(double lat, double lon, double width_m) {
+    if (width_m > 0.0) goto_width_m_ = width_m;
+    zoom_to_point(lon, lat, goto_width_m_);
+    overlay_.crosshair = place_of(lat, lon);
+    say("Moved to " + format_lat_lon(LatLon{lat, lon}) +
+            " - press Escape to clear the marker",
+        8000);
+}
+
+// -- the map menu's layer actions ----------------------------------------------------
+
+void Session::select_layers_in_view(bool select) {
+    const std::vector<LayerId> seen = scene_.in_view(camera_.bounds());
+    if (select) {
+        // "Select layers in view": every image the view touches goes on.
+        set_layers_visible(seen, true);
+        return;
+    }
+    // "Unselect layers outside view": the rest go off.
+    const std::unordered_set<LayerId> inside(seen.begin(), seen.end());
+    std::vector<LayerId> outside;
+    for (const LayerId id : scene_.order()) {
+        if (inside.count(id) == 0) outside.push_back(id);
+    }
+    set_layers_visible(outside, false);
+}
+
+}  // namespace geolabeller::view

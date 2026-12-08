@@ -1,0 +1,1225 @@
+#include "app/ui.h"
+
+#include <algorithm>
+#include <chrono>
+#include <cstdio>
+#include <ctime>
+#include <filesystem>
+#include <system_error>
+
+#define GLFW_INCLUDE_NONE
+#include <GLFW/glfw3.h>
+#include <imgui_internal.h>     // DockBuilder, side bars, the modal on top
+
+#include "app/file_dialogs.h"
+#include "core/kml_export.h"
+#include "core/paths.h"
+#include "core/version.h"
+
+namespace geolabeller::app {
+
+using view::LayerId;
+using view::Mode;
+
+namespace {
+
+constexpr const char* kProjectDirKey = "recent/project_dir";
+constexpr const char* kImageDirKey = "recent/image_dir";
+constexpr const char* kExportDirKey = "recent/export_dir";
+constexpr const char* kPixelValuesKey = "view/pixel_values";
+constexpr double kAutosaveQuiet = 5.0;      // seconds after the last edit
+constexpr double kAutosaveLatest = 60.0;    // ...and never later than this
+constexpr size_t kRecoveryKept = 5;         // declined copies set aside
+
+std::string folder_of(const std::string& path) {
+    return to_utf8(from_utf8(path).parent_path());
+}
+
+bool has_extension(const std::string& path, const char* extension) {
+    std::string found = to_utf8(from_utf8(path).extension());
+    std::transform(found.begin(), found.end(), found.begin(), [](char c) {
+        return static_cast<char>(c >= 'A' && c <= 'Z' ? c - 'A' + 'a' : c);
+    });
+    return found == extension;
+}
+
+std::string thousands(int value) {
+    std::string digits = std::to_string(value);
+    for (int at = static_cast<int>(digits.size()) - 3; at > 0; at -= 3) {
+        digits.insert(static_cast<size_t>(at), ",");
+    }
+    return digits;
+}
+
+}  // namespace
+
+Ui::Ui(GLFWwindow* window, Settings& settings, raster::TileLoader& loader,
+       render::MapRenderer& renderer, view::Session& session, bool for_picture)
+    : window_(window),
+      settings_(settings),
+      loader_(loader),
+      renderer_(renderer),
+      session_(session),
+      for_picture_(for_picture) {
+    session_.set_runner(
+        [this](std::function<void()> job) { loader_.post(std::move(job)); });
+    session_.set_data_at(
+        [this](const view::Layer& layer, double px, double py) {
+            return renderer_.data_at(layer, px, py);
+        });
+    session_.set_data_in_file(
+        [this](const view::Layer& layer, double px, double py) {
+            const auto probe = raster::read_values(layer.path, px, py,
+                                                   session_.display_of(layer));
+            return probe && probe->any_data();
+        });
+    pixel_values_ = settings_.flag(kPixelValuesKey, true);
+    autosave_serial_ = session_.edit_serial();
+}
+
+void Ui::open_at_start(const std::string& path) {
+    if (has_extension(path, ".geolabel") || has_extension(path, ".json")) {
+        open_project_file(path);
+        return;
+    }
+    std::vector<std::string> errors;
+    session_.add_images({path}, "", true, &errors);
+    if (!errors.empty()) message("Add Image", errors.front());
+    autosave_serial_ = session_.edit_serial();
+}
+
+void Ui::offer_recovery() {
+    const auto waiting = session_.recovery_waiting();
+    if (!waiting) return;
+    const std::filesystem::path file = *waiting;
+    std::error_code error;
+    const auto written = std::filesystem::last_write_time(file, error);
+    double minutes = 0.0;
+    if (!error) {
+        const auto age = std::filesystem::file_time_type::clock::now() - written;
+        minutes = std::chrono::duration<double>(age).count() / 60.0;
+    }
+    char text[320];
+    std::snprintf(text, sizeof text,
+                  "GeoLabeller appears to have closed unexpectedly.\n\n"
+                  "A recovery file was found from %.0f minutes ago.\n\n"
+                  "Would you like to restore your previous session?",
+                  std::max(0.0, minutes));
+    ask("Recover Previous Session", text, "Yes", "No",
+        [this, file] {
+            std::string problem;
+            if (!session_.open_recovery(file, &problem)) {
+                message("Recover Previous Session",
+                        "The recovery copy could not be opened:\n" + problem);
+            }
+        },
+        [this, file] {
+            // Declined is not thrown away: set aside under a dated name,
+            // the few latest kept, for File > Open Recovery...
+            const std::time_t now = std::time(nullptr);
+            std::tm when{};
+            localtime_s(&when, &now);
+            char stamp[32];
+            std::strftime(stamp, sizeof stamp, "%Y%m%d-%H%M%S", &when);
+            const std::filesystem::path folder = file.parent_path();
+            const std::filesystem::path kept =
+                folder / (std::string("recovery-") + stamp + ".geolabel");
+            std::error_code failed;
+            std::filesystem::rename(file, kept, failed);
+            std::filesystem::path note = file;
+            note += ".about";
+            std::filesystem::path kept_note = kept;
+            kept_note += ".about";
+            std::error_code ignored;
+            std::filesystem::rename(note, kept_note, ignored);
+            if (failed) {
+                session_.discard_recovery();
+                return;
+            }
+            std::vector<std::filesystem::path> old;
+            for (const auto& entry :
+                 std::filesystem::directory_iterator(folder, ignored)) {
+                const std::string name = to_utf8(entry.path().filename());
+                if (name.rfind("recovery-", 0) == 0 &&
+                    entry.path().extension() == ".geolabel") {
+                    old.push_back(entry.path());
+                }
+            }
+            std::sort(old.begin(), old.end());
+            while (old.size() > kRecoveryKept) {
+                std::filesystem::remove(old.front(), ignored);
+                std::filesystem::path gone = old.front();
+                gone += ".about";
+                std::filesystem::remove(gone, ignored);
+                old.erase(old.begin());
+            }
+            session_.say("The recovery copy is kept as " +
+                             to_utf8(kept.filename()) +
+                             " - File > Open Recovery... opens it",
+                         15000);
+        });
+}
+
+// -- the frame ----------------------------------------------------------------------
+
+void Ui::frame() {
+    session_.tick(ImGui::GetTime());
+    housekeeping();
+
+    menu_bar();
+    status_bar();
+
+    const ImGuiID dockspace = ImGui::GetID("GeoLabellerDock");
+    if (reset_layout_) {
+        ImGui::DockBuilderRemoveNode(dockspace);
+        reset_layout_ = false;
+    }
+    first_layout(dockspace);
+    // The map is what lies behind the panels: the middle of the dock
+    // space is left empty and see-through, and the imagery is drawn there
+    // before any of ImGui's own drawing.
+    ImGui::DockSpaceOverViewport(dockspace, ImGui::GetMainViewport(),
+                                 ImGuiDockNodeFlags_PassthruCentralNode |
+                                     ImGuiDockNodeFlags_NoDockingOverCentralNode);
+    map_area(dockspace);
+
+    layers_panel();
+    labeled_panel();
+    waypoints_panel();
+    hard_negatives_panel();
+
+    keys();
+    map_input();
+    map_menus();
+    map_overlays();
+    dialogs();
+
+    // The edits of one frame are one gesture: one undo step.
+    session_.end_turn();
+}
+
+void Ui::first_layout(ImGuiID dockspace) {
+    // Until the user has arranged the panels their own way (kept in the
+    // layout file): the layers down the left, the lists below them.
+    if (ImGui::DockBuilderGetNode(dockspace) != nullptr) return;
+    const ImGuiViewport* viewport = ImGui::GetMainViewport();
+    ImGui::DockBuilderAddNode(dockspace, ImGuiDockNodeFlags_DockSpace);
+    ImGui::DockBuilderSetNodeSize(dockspace, viewport->WorkSize);
+    ImGuiID left = 0;
+    ImGuiID rest = 0;
+    ImGui::DockBuilderSplitNode(dockspace, ImGuiDir_Left, 0.24f, &left, &rest);
+    ImGuiID lists = 0;
+    ImGuiID layers = 0;
+    ImGui::DockBuilderSplitNode(left, ImGuiDir_Down, 0.38f, &lists, &layers);
+    ImGui::DockBuilderDockWindow("Layers", layers);
+    ImGui::DockBuilderDockWindow("Labeled Images", lists);
+    ImGui::DockBuilderDockWindow("Waypoints", lists);
+    ImGui::DockBuilderDockWindow("Hard Negatives", lists);
+    ImGui::DockBuilderFinish(dockspace);
+}
+
+void Ui::housekeeping() {
+    // Pictures that finished reading, and what background work found.
+    std::vector<LayerId> framed;
+    renderer_.collect(session_.scene(), &framed);
+    for (const LayerId id : framed) session_.layer_framed(id);
+    session_.pump();
+
+    // A layer that left the map takes its pictures with it.
+    const view::Scene& scene = session_.scene();
+    if (scene.version() != swept_scene_) {
+        swept_scene_ = scene.version();
+        std::unordered_set<LayerId> now(scene.order().begin(),
+                                        scene.order().end());
+        for (const LayerId id : known_layers_) {
+            if (now.count(id) == 0) renderer_.forget(id);
+        }
+        known_layers_ = std::move(now);
+    }
+
+    // The recovery copy: a little after the edits stop, and however long
+    // they go on, within a minute of the first.
+    const double now = ImGui::GetTime();
+    if (session_.edit_serial() != autosave_serial_) {
+        autosave_serial_ = session_.edit_serial();
+        edit_seen_at_ = now;
+        if (!autosave_pending_) autosave_first_ = now;
+        autosave_pending_ = true;
+    }
+    if (autosave_pending_ && (now - edit_seen_at_ >= kAutosaveQuiet ||
+                              now - autosave_first_ >= kAutosaveLatest)) {
+        autosave_pending_ = false;
+        session_.autosave();
+    }
+
+    const std::string title = session_.title() + " - GeoLabeller (C++ draft " +
+                              geolabeller::version() + ")";
+    if (title != shown_title_) {
+        glfwSetWindowTitle(window_, title.c_str());
+        shown_title_ = title;
+    }
+}
+
+bool Ui::animating() const {
+    return session_.notice_age() < 3.0 || session_.scan_progress().has_value() ||
+           renderer_.waiting() || !loader_.idle() || !deferred_.empty() ||
+           map_held_[0] || map_held_[1] || probe_in_flight_ || corner_moved_;
+}
+
+bool Ui::loading() const {
+    return session_.scan_progress().has_value() || renderer_.waiting() ||
+           !loader_.idle() || !deferred_.empty() || probe_in_flight_;
+}
+
+void Ui::files_dropped(std::vector<std::string> paths) {
+    // A project is opened (after asking about unsaved work); folders and
+    // images are added.
+    std::vector<std::string> images;
+    for (const std::string& path : paths) {
+        std::error_code error;
+        if (std::filesystem::is_directory(from_utf8(path), error)) {
+            session_.add_directory(from_utf8(path));
+        } else if (has_extension(path, ".geolabel")) {
+            confirm_unsaved("open another project",
+                            [this, path] { open_project_file(path); });
+            return;
+        } else if (has_extension(path, ".tif") || has_extension(path, ".tiff")) {
+            images.push_back(path);
+        }
+    }
+    if (images.empty()) return;
+    std::vector<std::string> errors;
+    session_.add_images(images, selected_display_group(), true, &errors);
+    if (!errors.empty()) message("Add Image", errors.front());
+}
+
+render::Viewport Ui::map_viewport(int window_height) const {
+    render::Viewport viewport;
+    viewport.x = static_cast<int>(map_pos_.x);
+    viewport.y = static_cast<int>(map_pos_.y);
+    viewport.width = std::max(1, static_cast<int>(map_size_.x));
+    viewport.height = std::max(1, static_cast<int>(map_size_.y));
+    viewport.window_height = window_height;
+    return viewport;
+}
+
+void Ui::after_frame() {
+    // Taken first: an action may defer another (Save As, then Open).
+    std::vector<Then> actions;
+    actions.swap(deferred_);
+    for (const Then& action : actions) action();
+}
+
+void Ui::close_requested() { exit_app(); }
+
+// -- menus ------------------------------------------------------------------------------
+
+void Ui::menu_bar() {
+    if (!ImGui::BeginMainMenuBar()) return;
+    menu_file();
+    menu_edit();
+    menu_labels();
+    menu_mode();
+    menu_view();
+    menu_export();
+    menu_help();
+    menu_corner();
+    ImGui::EndMainMenuBar();
+}
+
+void Ui::menu_file() {
+    if (!ImGui::BeginMenu("File")) return;
+    if (ImGui::MenuItem("New Project", "Ctrl+N")) new_project();
+    if (ImGui::MenuItem("Open Project...", "Ctrl+Shift+P")) open_project();
+    if (ImGui::BeginMenu("Open Recent")) {
+        const std::vector<std::string> recent = recent_projects(settings_);
+        if (recent.empty()) {
+            ImGui::MenuItem("(none)", nullptr, false, false);
+        }
+        for (size_t i = 0; i < recent.size(); ++i) {
+            const std::string& path = recent[i];
+            const std::string text =
+                std::to_string(i + 1) + "  " +
+                to_utf8(from_utf8(path).filename()) + "##recent" +
+                std::to_string(i);
+            if (ImGui::MenuItem(text.c_str())) {
+                confirm_unsaved("open another project",
+                                [this, path] { open_project_file(path); });
+            }
+            ImGui::SetItemTooltip("%s", path.c_str());
+        }
+        if (!recent.empty()) {
+            ImGui::Separator();
+            if (ImGui::MenuItem("Clear List")) clear_recent_projects(settings_);
+        }
+        ImGui::EndMenu();
+    }
+    if (ImGui::MenuItem("Save Project", "Ctrl+S")) save_project();
+    if (ImGui::MenuItem("Save Project As...", "Ctrl+Shift+S")) {
+        save_project_as();
+    }
+    if (ImGui::MenuItem("Open Recovery...")) open_recovery();
+    ImGui::SetItemTooltip(
+        "Open a recovery copy as an unsaved session: one set aside when "
+        "its offer was declined");
+    ImGui::Separator();
+    if (ImGui::MenuItem("Add GeoTIFF...", "Ctrl+O")) add_images();
+    if (ImGui::MenuItem("Add Directory...", "Ctrl+Shift+O")) add_directory();
+    ImGui::Separator();
+    if (ImGui::MenuItem("Switch User...")) switch_user();
+    ImGui::SetItemTooltip(
+        "Set the user name your labels, masks, ratings and reviews record");
+    ImGui::Separator();
+    if (ImGui::MenuItem("Exit", "Ctrl+Q")) exit_app();
+    ImGui::EndMenu();
+}
+
+void Ui::menu_edit() {
+    if (!ImGui::BeginMenu("Edit")) return;
+    // The items name the step they would take.
+    const EditHistory& history = session_.history();
+    const std::string undo = history.undo_name();
+    const std::string redo = history.redo_name();
+    if (ImGui::MenuItem(undo.empty() ? "Undo" : ("Undo " + undo).c_str(),
+                        "Ctrl+Z", false, history.can_undo())) {
+        session_.undo();
+    }
+    if (ImGui::MenuItem(redo.empty() ? "Redo" : ("Redo " + redo).c_str(),
+                        "Ctrl+Y", false, history.can_redo())) {
+        session_.redo();
+    }
+    ImGui::EndMenu();
+}
+
+void Ui::menu_labels() {
+    if (!ImGui::BeginMenu("Labels")) return;
+    if (ImGui::MenuItem("Edit Classes...")) edit_classes();
+    if (ImGui::MenuItem("Rename Class...")) rename_class();
+    ImGui::SetItemTooltip(
+        "Give a class a new name on every label that has it, keeping the "
+        "labels");
+    if (ImGui::MenuItem("Edit Descriptions...")) edit_descriptions();
+    ImGui::SetItemTooltip(
+        "Preset descriptions applied to newly placed labels (Shift+1-9 to "
+        "switch, Shift+0 for none)");
+    if (ImGui::MenuItem("Edit Mask Names...")) edit_mask_names();
+    ImGui::SetItemTooltip(
+        "Preset mask names offered by the Snippet Editor when a mask is "
+        "added");
+    ImGui::Separator();
+    bool warn = session_.warn_before_cross_image_move();
+    if (ImGui::MenuItem("Warn Before Moving a Label to Another Image", nullptr,
+                        &warn)) {
+        session_.set_warn_before_cross_image_move(warn);
+    }
+    ImGui::SetItemTooltip(
+        "Ask before a moved label lands on a different image from the one "
+        "it was on");
+    ImGui::Separator();
+    if (ImGui::MenuItem("Clear All Labels")) {
+        const int count = static_cast<int>(session_.project().label_count());
+        if (count == 0) {
+            session_.say("There are no labels to clear", 3000);
+        } else {
+            ask("Clear Labels",
+                "Delete all " + thousands(count) + " labels?", "Yes", "No",
+                [this] { session_.clear_all_labels(); });
+        }
+    }
+    ImGui::EndMenu();
+}
+
+void Ui::set_mode(Mode mode) { session_.set_mode(mode); }
+
+void Ui::menu_mode() {
+    if (!ImGui::BeginMenu("Mode")) return;
+    const Mode mode = session_.mode();
+    if (ImGui::MenuItem("Pan", "P", mode == Mode::Pan)) set_mode(Mode::Pan);
+    if (ImGui::MenuItem("Label", "L", mode == Mode::Label)) {
+        set_mode(Mode::Label);
+    }
+    if (ImGui::MenuItem("Cycle", "C", mode == Mode::Cycle)) {
+        set_mode(Mode::Cycle);
+    }
+    if (ImGui::MenuItem("View Cycle", "V", mode == Mode::ViewCycle)) {
+        set_mode(Mode::ViewCycle);
+    }
+    if (ImGui::MenuItem("Labeled Cycle", "Shift+C",
+                        mode == Mode::LabeledCycle)) {
+        set_mode(Mode::LabeledCycle);
+    }
+    ImGui::SetItemTooltip(
+        "Labeled Cycle (Shift+C): step through the selected group's images "
+        "that have labels.\nSpace = next, Ctrl+Space = previous.");
+    if (ImGui::MenuItem("Object Cycle", "Shift+O", mode == Mode::ObjectCycle)) {
+        session_.object_cycle_key();
+    }
+    ImGui::SetItemTooltip(
+        "Object Cycle (Shift+O): step through the images one linked object "
+        "is on, starting at the label under the mouse pointer; or "
+        "right-click a linked label > Cycle This Object's Images.\n"
+        "Space = next, Ctrl+Space = previous.");
+    if (ImGui::MenuItem("Waterfall", "W", mode == Mode::Waterfall)) {
+        set_mode(Mode::Waterfall);
+    }
+    ImGui::SetItemTooltip(
+        "Waterfall (W): step through a bottom-level group's images one at "
+        "a time, each as its pixels are stored on disk (not turned to "
+        "north-up), the whole image framed.\n"
+        "Space = next, Ctrl+Space = previous.");
+    if (ImGui::MenuItem("Ruler", "R", mode == Mode::Ruler)) {
+        set_mode(Mode::Ruler);
+    }
+    ImGui::SetItemTooltip(
+        "Ruler mode: left-drag measures, right-drag pans (R).\n"
+        "Shift+drag measures from any mode without leaving it.");
+    // Not a mode but a switch that works in several: below the line.
+    ImGui::Separator();
+    if (ImGui::MenuItem("Chain Link", "K", session_.chain_link())) {
+        session_.set_chain_link(!session_.chain_link());
+    }
+    ImGui::SetItemTooltip(
+        "Chain link (K): click labels to link them all into one object.\n"
+        "N starts a new chain, Esc finishes. Works in any labeling mode.");
+    ImGui::EndMenu();
+}
+
+std::string Ui::selected_display_group() const {
+    const view::Tree& tree = session_.tree();
+    if (tree.selected_group() == nullptr) return {};
+    return tree.selected_project_group();
+}
+
+void Ui::menu_view() {
+    if (!ImGui::BeginMenu("View")) return;
+    if (ImGui::MenuItem("Go to Coordinates...", "Ctrl+G")) {
+        go_to_coordinates(false);
+    }
+    if (ImGui::MenuItem("Add Waypoint...", "Ctrl+Shift+W")) {
+        go_to_coordinates(true);
+    }
+    ImGui::SetItemTooltip("Save a named latitude/longitude to return to later");
+    if (ImGui::MenuItem("Display Settings...", "Ctrl+D")) {
+        display_settings(selected_display_group());
+    }
+    ImGui::SetItemTooltip(
+        "Choose the bands the selected group is drawn with, and their "
+        "brightness, contrast and gamma");
+    if (ImGui::MenuItem("Pixel Values in Status Bar", nullptr, &pixel_values_)) {
+        settings_.set_flag(kPixelValuesKey, pixel_values_);
+        probe_text_.clear();
+        probe_shown_.reset();
+    }
+    ImGui::SetItemTooltip(
+        "Show every band's value under the cursor on the status bar - and, "
+        "through a colour table, the value's colour");
+
+    if (ImGui::BeginMenu("Label Markers")) {
+        const view::MarkerMode mode = session_.marker_mode();
+        if (ImGui::MenuItem("Every Label", nullptr,
+                            mode == view::MarkerMode::Every)) {
+            session_.set_marker_mode(view::MarkerMode::Every);
+        }
+        ImGui::SetItemTooltip("Every label as its own marker, linked or not");
+        if (ImGui::MenuItem("One per Object, the Rest as Dots", nullptr,
+                            mode == view::MarkerMode::Dots)) {
+            session_.set_marker_mode(view::MarkerMode::Dots);
+        }
+        ImGui::SetItemTooltip(
+            "A linked object is one marker, counting its views; its other "
+            "labels are small dots, still there to click");
+        if (ImGui::MenuItem("One per Object", nullptr,
+                            mode == view::MarkerMode::One)) {
+            session_.set_marker_mode(view::MarkerMode::One);
+        }
+        ImGui::SetItemTooltip(
+            "A linked object is one marker, counting its views; its other "
+            "labels are not drawn until their image is the one shown, or "
+            "one is picked from a panel");
+        ImGui::EndMenu();
+    }
+    if (ImGui::BeginMenu("Cycling")) {
+        bool stops = session_.stops_enabled();
+        if (ImGui::MenuItem("Stop at Objects Labelled on Other Images", nullptr,
+                            &stops)) {
+            session_.set_stops_enabled(stops);
+        }
+        ImGui::SetItemTooltip(
+            "Cycle, View Cycle, Labeled Cycle and Waterfall stop at each "
+            "object other images' labels put on the image and not labelled "
+            "on it yet, zoomed to it with the Class box on its class, then "
+            "show the whole image before the next; Object Cycle also visits "
+            "the images that cover its object");
+        bool link = session_.link_to_stop();
+        if (ImGui::MenuItem("Link a New Label to the Stop's Object", nullptr,
+                            &link, stops)) {
+            session_.set_link_to_stop(link);
+        }
+        ImGui::SetItemTooltip(
+            "A label placed at a stop, of the object's class, is linked to "
+            "that object - Ctrl+Z undoes the link and keeps the label");
+        ImGui::EndMenu();
+    }
+    if (ImGui::MenuItem("Clear Coordinate Marker")) session_.clear_crosshair();
+    ImGui::Separator();
+    if (ImGui::MenuItem("Reset Panel Layout")) reset_layout_ = true;
+    ImGui::EndMenu();
+}
+
+void Ui::menu_export() {
+    if (!ImGui::BeginMenu("Export")) return;
+    if (ImGui::MenuItem("Labels (KML)...")) export_kml();
+    ImGui::SetItemTooltip(
+        "Write every label with ground to a KML file for Google Earth or a "
+        "GIS");
+    ImGui::EndMenu();
+}
+
+void Ui::menu_help() {
+    if (!ImGui::BeginMenu("Help")) return;
+    if (ImGui::MenuItem("Keyboard Shortcuts...", "F1")) shortcuts_open_ = true;
+    if (ImGui::MenuItem("About")) {
+        about_open_ = true;
+        about_fresh_ = true;
+    }
+    ImGui::EndMenu();
+}
+
+void Ui::menu_corner() {
+    // The menu bar's right end: which mode the map is in, and the Class
+    // and Description boxes.
+    const ImGuiStyle& style = ImGui::GetStyle();
+    std::string mode = view::mode_name(session_.mode());
+    if (session_.chain_link()) mode += " + Chain Link";
+    const std::string& group = session_.group_label();
+    const float box = ImGui::GetFontSize() * 10.0f;
+    const float gap = style.ItemSpacing.x;
+    float width = ImGui::CalcTextSize("Mode: ").x +
+                  ImGui::CalcTextSize(mode.c_str()).x + gap * 2.0f +
+                  ImGui::CalcTextSize("Class:").x + gap + box + gap * 2.0f +
+                  ImGui::CalcTextSize("Description:").x + gap + box +
+                  style.WindowPadding.x;
+    if (!group.empty()) {
+        width += ImGui::CalcTextSize(group.c_str()).x + gap * 2.0f;
+    }
+    // As wide as it was drawn last frame, once that is known: the sum
+    // above is a first guess that does not count every gap.
+    if (corner_width_ > 0.0f) width = corner_width_;
+    const float start = ImGui::GetWindowWidth() - width;
+    if (start > ImGui::GetCursorPosX()) ImGui::SetCursorPosX(start);
+    const float began = ImGui::GetCursorPosX();
+
+    ImGui::TextDisabled("Mode:");
+    ImGui::TextUnformatted(mode.c_str());
+    ImGui::SetItemTooltip(
+        "The map's mode - change it in the Mode menu, or by its key");
+    if (!group.empty()) {
+        ImGui::Dummy(ImVec2(gap, 0));
+        ImGui::TextDisabled("%s", group.c_str());
+    }
+    ImGui::Dummy(ImVec2(gap, 0));
+
+    const Project& project = session_.project();
+    ImGui::TextUnformatted("Class:");
+    ImGui::SetNextItemWidth(box);
+    if (ImGui::BeginCombo("##class", session_.current_class().c_str())) {
+        for (size_t i = 0; i < project.classes.size(); ++i) {
+            const std::string& name = project.classes[i];
+            const std::string text =
+                (i < 9 ? std::to_string(i + 1) + "  " : std::string("    ")) +
+                name + "##class" + std::to_string(i);
+            const view::Colour colour = view::class_colour(project, name);
+            ImGui::PushStyleColor(ImGuiCol_Text,
+                                  IM_COL32(colour.r, colour.g, colour.b, 255));
+            // Picked from the list even when it is the class shown already
+            // (a cycle's stop chose it): the user's from then on.
+            if (ImGui::Selectable(text.c_str(),
+                                  name == session_.current_class())) {
+                session_.choose_class(name);
+            }
+            ImGui::PopStyleColor();
+        }
+        if (project.classes.empty()) {
+            ImGui::TextDisabled("Labels > Edit Classes... adds them");
+        }
+        ImGui::EndCombo();
+    }
+    ImGui::Dummy(ImVec2(gap, 0));
+
+    ImGui::TextUnformatted("Description:");
+    ImGui::SetNextItemWidth(box);
+    const std::string active = session_.active_description();
+    if (ImGui::BeginCombo("##description",
+                          active.empty() ? "(none)" : active.c_str())) {
+        if (ImGui::Selectable("(none)", session_.description_index() == 0)) {
+            session_.set_description_index(0);
+        }
+        for (size_t i = 0; i < project.descriptions.size(); ++i) {
+            const std::string text =
+                (i < 9 ? std::to_string(i + 1) + "  " : std::string("    ")) +
+                project.descriptions[i] + "##description" + std::to_string(i);
+            const int number = static_cast<int>(i) + 1;
+            if (ImGui::Selectable(text.c_str(),
+                                  session_.description_index() == number)) {
+                session_.set_description_index(number);
+            }
+        }
+        ImGui::EndCombo();
+    }
+    ImGui::SetItemTooltip(
+        "Applied to every label you place (Shift+1-9 to switch, Shift+0 for "
+        "none). Edit the presets under Labels > Edit Descriptions...");
+    const float drawn = ImGui::GetCursorPosX() - began - gap +
+                        style.WindowPadding.x;
+    // Drawn once more when it changed (another mode's name, a group
+    // named), so the frame left on the screen has it in its place.
+    corner_moved_ = drawn != corner_width_;
+    corner_width_ = drawn;
+}
+
+// -- the status bar -------------------------------------------------------------------
+
+void Ui::status_bar() {
+    const ImGuiWindowFlags flags = ImGuiWindowFlags_NoScrollbar |
+                                   ImGuiWindowFlags_NoSavedSettings |
+                                   ImGuiWindowFlags_MenuBar;
+    if (ImGui::BeginViewportSideBar("##status", ImGui::GetMainViewport(),
+                                    ImGuiDir_Down, ImGui::GetFrameHeight(),
+                                    flags)) {
+        if (ImGui::BeginMenuBar()) {
+            // A scan under way is said until it is done; then whatever
+            // the session last had to say.
+            if (const auto scan = session_.scan_progress()) {
+                ImGui::Text("Reading image headers: %s of %s",
+                            thousands(scan->first).c_str(),
+                            thousands(scan->second).c_str());
+            } else {
+                ImGui::TextUnformatted(session_.status().c_str());
+            }
+
+            // The right end: where the pointer is, what is under it, who
+            // is working.
+            const std::string user = session_.user();
+            const std::string who =
+                user.empty() ? "User: not set" : "User: " + user;
+            std::string where = session_.readout().text();
+            const bool values = pixel_values_ && !probe_text_.empty() &&
+                                session_.readout().valid;
+            if (values) where += "  |  " + probe_text_;
+            const ImGuiStyle& style = ImGui::GetStyle();
+            const float swatch =
+                values && probe_colour_ ? ImGui::GetFontSize() + style.ItemSpacing.x
+                                        : 0.0f;
+            const float width = ImGui::CalcTextSize(where.c_str()).x + swatch +
+                                ImGui::CalcTextSize(who.c_str()).x +
+                                style.ItemSpacing.x * 4.0f +
+                                style.WindowPadding.x;
+            const float start = ImGui::GetWindowWidth() - width;
+            if (start > ImGui::GetCursorPosX()) ImGui::SetCursorPosX(start);
+            ImGui::TextUnformatted(where.c_str());
+            if (swatch > 0.0f) {
+                const auto& c = *probe_colour_;
+                const float side = ImGui::GetFontSize();
+                ImGui::ColorButton("##value_colour",
+                                   ImVec4(c[0] / 255.0f, c[1] / 255.0f,
+                                          c[2] / 255.0f, 1.0f),
+                                   ImGuiColorEditFlags_NoTooltip |
+                                       ImGuiColorEditFlags_NoBorder,
+                                   ImVec2(side, side));
+            }
+            ImGui::Dummy(ImVec2(style.ItemSpacing.x, 0));
+            ImGui::TextDisabled("%s", who.c_str());
+            ImGui::EndMenuBar();
+        }
+    }
+    ImGui::End();
+}
+
+// -- keys -------------------------------------------------------------------------------
+
+void Ui::keys() {
+    const ImGuiIO& io = ImGui::GetIO();
+    // A dialog has the keyboard to itself.
+    if (ImGui::GetTopMostPopupModal() != nullptr) return;
+
+    const ImGuiInputFlags global = ImGuiInputFlags_RouteGlobal;
+    if (ImGui::Shortcut(ImGuiMod_Ctrl | ImGuiKey_N, global)) new_project();
+    if (ImGui::Shortcut(ImGuiMod_Ctrl | ImGuiMod_Shift | ImGuiKey_P, global)) {
+        open_project();
+    }
+    if (ImGui::Shortcut(ImGuiMod_Ctrl | ImGuiKey_S, global)) save_project();
+    if (ImGui::Shortcut(ImGuiMod_Ctrl | ImGuiMod_Shift | ImGuiKey_S, global)) {
+        save_project_as();
+    }
+    if (ImGui::Shortcut(ImGuiMod_Ctrl | ImGuiKey_O, global)) add_images();
+    if (ImGui::Shortcut(ImGuiMod_Ctrl | ImGuiMod_Shift | ImGuiKey_O, global)) {
+        add_directory();
+    }
+    if (ImGui::Shortcut(ImGuiMod_Ctrl | ImGuiKey_Q, global)) exit_app();
+    if (ImGui::Shortcut(ImGuiMod_Ctrl | ImGuiKey_Z, global)) session_.undo();
+    if (ImGui::Shortcut(ImGuiMod_Ctrl | ImGuiKey_Y, global) ||
+        ImGui::Shortcut(ImGuiMod_Ctrl | ImGuiMod_Shift | ImGuiKey_Z, global)) {
+        session_.redo();
+    }
+    if (ImGui::Shortcut(ImGuiMod_Ctrl | ImGuiKey_G, global)) {
+        go_to_coordinates(false);
+    }
+    if (ImGui::Shortcut(ImGuiMod_Ctrl | ImGuiMod_Shift | ImGuiKey_W, global)) {
+        go_to_coordinates(true);
+    }
+    if (ImGui::Shortcut(ImGuiMod_Ctrl | ImGuiKey_D, global)) {
+        display_settings(selected_display_group());
+    }
+    if (ImGui::Shortcut(ImGuiKey_F1, global)) shortcuts_open_ = true;
+
+    // The plain keys are the map's - unless something is being typed.
+    if (io.WantTextInput) return;
+    const auto pressed = [](ImGuiKey key, bool repeat = false) {
+        return ImGui::IsKeyPressed(key, repeat);
+    };
+
+    // Space steps a cycle whatever has the focus; held, it keeps going.
+    if (view::is_step_cycle(session_.mode()) && pressed(ImGuiKey_Space, true) &&
+        !io.KeyAlt) {
+        if (io.KeyCtrl) {
+            session_.cycle_prev();
+        } else {
+            session_.cycle_next();
+        }
+    }
+    // Escape closes an open menu first (ImGui's doing); otherwise it ends
+    // whichever gesture is waiting.
+    if (pressed(ImGuiKey_Escape) &&
+        !ImGui::IsPopupOpen("", ImGuiPopupFlags_AnyPopupId |
+                                    ImGuiPopupFlags_AnyPopupLevel)) {
+        session_.escape();
+    }
+    if (io.KeyCtrl || io.KeyAlt || io.KeySuper) return;
+
+    static const ImGuiKey kDigits[10] = {
+        ImGuiKey_0, ImGuiKey_1, ImGuiKey_2, ImGuiKey_3, ImGuiKey_4,
+        ImGuiKey_5, ImGuiKey_6, ImGuiKey_7, ImGuiKey_8, ImGuiKey_9};
+    if (io.KeyShift) {
+        if (pressed(ImGuiKey_C)) set_mode(Mode::LabeledCycle);
+        if (pressed(ImGuiKey_O)) session_.object_cycle_key();
+        // Shift+1-9 switch the description preset; Shift+0 clears it.
+        for (int number = 0; number <= 9; ++number) {
+            if (pressed(kDigits[number])) session_.choose_description(number);
+        }
+        return;
+    }
+    if (pressed(ImGuiKey_P)) set_mode(Mode::Pan);
+    if (pressed(ImGuiKey_L)) set_mode(Mode::Label);
+    if (pressed(ImGuiKey_C)) set_mode(Mode::Cycle);
+    if (pressed(ImGuiKey_V)) set_mode(Mode::ViewCycle);
+    if (pressed(ImGuiKey_W)) set_mode(Mode::Waterfall);
+    if (pressed(ImGuiKey_R)) set_mode(Mode::Ruler);
+    if (pressed(ImGuiKey_K)) session_.set_chain_link(!session_.chain_link());
+    if (pressed(ImGuiKey_N) && session_.chain_link()) session_.chain_new();
+    for (int number = 1; number <= 9; ++number) {
+        if (pressed(kDigits[number])) session_.choose_class_number(number);
+    }
+}
+
+// -- files ------------------------------------------------------------------------------
+
+void Ui::confirm_unsaved(const std::string& action, Then then) {
+    if (!session_.has_unsaved_changes()) {
+        then();
+        return;
+    }
+    unsaved_ = Unsaved{action, std::move(then)};
+}
+
+void Ui::new_project() {
+    confirm_unsaved("start a new project", [this] {
+        session_.new_project();
+        autosave_serial_ = session_.edit_serial();
+    });
+}
+
+void Ui::open_project() {
+    confirm_unsaved("open another project", [this] {
+        defer([this] {
+            const auto path = ask_open_file(
+                window_, {{"GeoLabeller projects", "geolabel,json"}},
+                settings_.text(kProjectDirKey));
+            if (path) open_project_file(*path);
+        });
+    });
+}
+
+void Ui::open_project_file(const std::string& path) {
+    std::string problem;
+    if (!session_.open_project(from_utf8(path), &problem)) {
+        std::error_code error;
+        if (!std::filesystem::exists(from_utf8(path), error)) {
+            forget_project(settings_, path);
+        }
+        message("Open Project", "Failed to open project:\n" + problem);
+        return;
+    }
+    settings_.set_text(kProjectDirKey, folder_of(path));
+    autosave_serial_ = session_.edit_serial();
+    autosave_pending_ = false;
+}
+
+void Ui::save_project(Then then) {
+    if (session_.project_file().empty()) {
+        save_project_as(std::move(then));
+        return;
+    }
+    std::string problem;
+    if (!session_.save(&problem)) {
+        message("Save Project", "Failed to save project:\n" + problem);
+        return;
+    }
+    autosave_pending_ = false;
+    if (then) then();
+}
+
+void Ui::save_project_as(Then then) {
+    defer([this, then = std::move(then)] {
+        const std::filesystem::path& current = session_.project_file();
+        const std::string folder = current.empty()
+                                       ? settings_.text(kProjectDirKey)
+                                       : to_utf8(current.parent_path());
+        const std::string name = current.empty()
+                                     ? std::string("project.geolabel")
+                                     : to_utf8(current.filename());
+        auto path = ask_save_file(
+            window_, {{"GeoLabeller projects", "geolabel"}}, folder, name);
+        if (!path) return;
+        if (!has_extension(*path, ".geolabel") &&
+            !has_extension(*path, ".json")) {
+            *path += ".geolabel";
+        }
+        std::string problem;
+        if (!session_.save_as(from_utf8(*path), &problem)) {
+            message("Save Project", "Failed to save project:\n" + problem);
+            return;
+        }
+        settings_.set_text(kProjectDirKey, folder_of(*path));
+        autosave_pending_ = false;
+        if (then) then();
+    });
+}
+
+void Ui::add_images() {
+    defer([this] {
+        const std::vector<std::string> paths = ask_open_files(
+            window_, {{"GeoTIFF", "tif,tiff"}}, settings_.text(kImageDirKey));
+        if (paths.empty()) return;
+        settings_.set_text(kImageDirKey, folder_of(paths.front()));
+        // Into the group that is selected, as a folder's images go into
+        // the group named after it.
+        std::vector<std::string> errors;
+        session_.add_images(paths, selected_display_group(), true, &errors);
+        if (!errors.empty()) {
+            std::string text;
+            for (size_t i = 0; i < errors.size() && i < 12; ++i) {
+                text += errors[i] + "\n";
+            }
+            if (errors.size() > 12) {
+                text += "...and " + std::to_string(errors.size() - 12) + " more";
+            }
+            message("Add Image", text);
+        }
+    });
+}
+
+void Ui::add_directory() {
+    defer([this] {
+        const auto folder = ask_folder(window_, settings_.text(kImageDirKey));
+        if (!folder) return;
+        settings_.set_text(kImageDirKey, *folder);
+        session_.add_directory(from_utf8(*folder));
+    });
+}
+
+void Ui::open_recovery() {
+    confirm_unsaved("open a recovery copy", [this] {
+        defer([this] {
+            const std::filesystem::path waiting =
+                view::Session::recovery_file(settings_);
+            const auto path = ask_open_file(
+                window_, {{"Recovery copies", "geolabel"}},
+                waiting.empty() ? std::string()
+                                : to_utf8(waiting.parent_path()));
+            if (!path) return;
+            std::string problem;
+            if (!session_.open_recovery(from_utf8(*path), &problem)) {
+                message("Open Recovery",
+                        "The recovery copy could not be opened:\n" + problem);
+            }
+        });
+    });
+}
+
+void Ui::export_kml() {
+    if (session_.project().label_count() == 0) {
+        message("Export Labels", "No labels to export.");
+        return;
+    }
+    defer([this] {
+        const std::filesystem::path& file = session_.project_file();
+        const std::string stem =
+            file.empty() ? std::string() : to_utf8(file.stem());
+        auto path = ask_save_file(window_, {{"KML Files", "kml"}},
+                                  settings_.text(kExportDirKey),
+                                  (stem.empty() ? std::string("labels") : stem) +
+                                      kKmlExtension);
+        if (!path) return;
+        settings_.set_text(kExportDirKey, folder_of(*path));
+        if (!has_extension(*path, kKmlExtension)) *path += kKmlExtension;
+        write_kml_file(*path, stem);
+    });
+}
+
+bool Ui::write_kml_file(const std::string& path, const std::string& name) {
+    const Project& project = session_.project();
+    KmlOptions options;
+    for (const std::string& class_name : project.classes) {
+        const view::Colour colour = view::class_colour(project, class_name);
+        char text[16];
+        std::snprintf(text, sizeof text, "#%02x%02x%02x", colour.r, colour.g,
+                      colour.b);
+        options.colours[class_name] = text;
+    }
+    options.name = name;
+    try {
+        const KmlReport report = write_kml(from_utf8(path), project, options);
+        session_.say("Exported " + report.summary() + " to " + path, 8000);
+    } catch (const std::exception& problem) {
+        message("Export Labels",
+                "Could not write " + path + ":\n" + problem.what());
+        return false;
+    }
+    return true;
+}
+
+void Ui::switch_user() {
+    prompt("User Name",
+           "Your user name - your labels, masks, ratings and reviews will "
+           "record it.\nNo password: this is a name, not a login.",
+           session_.user(), false, [this](const std::string& name) {
+               const std::string before = session_.user();
+               session_.set_user(name);
+               if (session_.user().empty()) {
+                   // Nothing typed is no answer: the name stays.
+                   session_.set_user(before);
+                   return;
+               }
+               session_.say("Working as " + session_.user(), 4000);
+           });
+}
+
+void Ui::exit_app() {
+    confirm_unsaved("close", [this] {
+        // A clean way out: nothing for the next start to recover.
+        session_.discard_recovery();
+        quit_ = true;
+    });
+}
+
+// -- a script, for test pictures ------------------------------------------------------
+
+bool Ui::run_command(const std::string& command) {
+    const size_t colon = command.find(':');
+    const std::string verb = command.substr(0, colon);
+    const std::string rest =
+        colon == std::string::npos ? std::string() : command.substr(colon + 1);
+    std::vector<double> numbers;
+    {
+        size_t at = 0;
+        while (at < rest.size()) {
+            size_t end = rest.find(',', at);
+            if (end == std::string::npos) end = rest.size();
+            char* stop = nullptr;
+            const std::string part = rest.substr(at, end - at);
+            const double value = std::strtod(part.c_str(), &stop);
+            if (stop != part.c_str()) numbers.push_back(value);
+            at = end + 1;
+        }
+    }
+    view::Scene& scene = session_.scene();
+    const auto point_at = [&](double x, double y) {
+        script_pointer_ = ImVec2(map_pos_.x + static_cast<float>(x),
+                                 map_pos_.y + static_cast<float>(y));
+    };
+    const auto click = [&](int button) {
+        if (numbers.size() < 2) return false;
+        point_at(numbers[0], numbers[1]);
+        const view::Modifiers none;
+        session_.mouse_move(numbers[0], numbers[1], none);
+        session_.mouse_press(button, numbers[0], numbers[1], none);
+        session_.mouse_release(button, numbers[0], numbers[1], none);
+        return true;
+    };
+
+    if (verb == "wait") return true;
+    if (verb == "adddir") {
+        session_.add_directory(from_utf8(rest));
+        return true;
+    }
+    if (verb == "add") {
+        session_.add_images({rest}, "", true);
+        return true;
+    }
+    if (verb == "kml") return write_kml_file(rest, "labels");
+    if (verb == "show") {
+        std::vector<LayerId> ids = scene.order();
+        if (rest != "all" && !numbers.empty()) {
+            ids.resize(std::min(ids.size(), static_cast<size_t>(numbers[0])));
+        }
+        session_.set_layers_visible(ids, true);
+        if (const auto extent = scene.extent(true)) {
+            session_.zoom_to_world(*extent);
+        }
+        return true;
+    }
+    if (verb == "expand") {
+        session_.tree().expand_all(&session_.tree().root(), true);
+        return true;
+    }
+    if (verb == "select") {
+        session_.tree().select_only(session_.tree().ensure_group(rest));
+        return true;
+    }
+    if (verb == "zoomlayer") {
+        if (numbers.empty() || numbers[0] < 1 ||
+            numbers[0] > static_cast<double>(scene.order().size())) {
+            return false;
+        }
+        session_.zoom_to_layer(
+            scene.order()[static_cast<size_t>(numbers[0]) - 1]);
+        return true;
+    }
+    if (verb == "mode") {
+        static const std::pair<const char*, Mode> kModes[] = {
+            {"pan", Mode::Pan},           {"label", Mode::Label},
+            {"cycle", Mode::Cycle},       {"view", Mode::ViewCycle},
+            {"labeled", Mode::LabeledCycle},
+            {"waterfall", Mode::Waterfall},
+            {"ruler", Mode::Ruler}};
+        for (const auto& [name, mode] : kModes) {
+            if (rest == name) {
+                set_mode(mode);
+                return true;
+            }
+        }
+        return false;
+    }
+    if (verb == "next") {
+        session_.cycle_next();
+        return true;
+    }
+    if (verb == "prev") {
+        session_.cycle_prev();
+        return true;
+    }
+    if (verb == "click") return click(view::MouseButtons::kLeft);
+    if (verb == "rclick") return click(view::MouseButtons::kRight);
+    if (verb == "move") {
+        if (numbers.size() < 2) return false;
+        point_at(numbers[0], numbers[1]);
+        session_.mouse_move(numbers[0], numbers[1], {});
+        return true;
+    }
+    if (verb == "drag") {
+        if (numbers.size() < 4) return false;
+        view::Modifiers mods;
+        mods.shift = numbers.size() > 4 && numbers[4] != 0.0;
+        session_.mouse_move(numbers[0], numbers[1], mods);
+        session_.mouse_press(view::MouseButtons::kLeft, numbers[0], numbers[1],
+                             mods);
+        session_.mouse_move(numbers[2], numbers[3], mods);
+        session_.mouse_release(view::MouseButtons::kLeft, numbers[2],
+                               numbers[3], mods);
+        point_at(numbers[2], numbers[3]);
+        return true;
+    }
+    if (verb == "classes") {
+        std::vector<std::string> names;
+        size_t at = 0;
+        while (at <= rest.size()) {
+            size_t end = rest.find(',', at);
+            if (end == std::string::npos) end = rest.size();
+            if (end > at) names.push_back(rest.substr(at, end - at));
+            at = end + 1;
+        }
+        session_.set_classes(names);
+        return true;
+    }
+    if (verb == "class") {
+        return !numbers.empty() &&
+               session_.choose_class_number(static_cast<int>(numbers[0]));
+    }
+    if (verb == "goto") {
+        if (numbers.size() < 2) return false;
+        session_.go_to(numbers[0], numbers[1],
+                       numbers.size() > 2 ? numbers[2] : 0.0);
+        return true;
+    }
+    if (verb == "waypoint") {
+        if (numbers.size() < 2) return false;
+        session_.add_waypoint(numbers[0], numbers[1]);
+        return true;
+    }
+    if (verb == "stops") {
+        session_.set_stops_enabled(rest == "on");
+        return true;
+    }
+    if (verb == "chain") {
+        session_.set_chain_link(rest == "on");
+        return true;
+    }
+    if (verb == "markers") {
+        session_.set_marker_mode(rest == "dots"  ? view::MarkerMode::Dots
+                                 : rest == "one" ? view::MarkerMode::One
+                                                 : view::MarkerMode::Every);
+        return true;
+    }
+    if (verb == "user") {
+        session_.set_user(rest);
+        return true;
+    }
+    if (verb == "undo") return session_.undo();
+    if (verb == "redo") return session_.redo();
+    if (verb == "save") {
+        std::string problem;
+        return session_.save_as(from_utf8(rest), &problem);
+    }
+    if (verb == "dialog") {
+        if (rest == "about") {
+            about_open_ = true;
+            about_fresh_ = true;
+        } else if (rest == "shortcuts") {
+            shortcuts_open_ = true;
+        } else if (rest == "classes") {
+            edit_classes();
+        } else if (rest == "descriptions") {
+            edit_descriptions();
+        } else if (rest == "masknames") {
+            edit_mask_names();
+        } else if (rest == "rename") {
+            rename_class();
+        } else if (rest == "goto") {
+            go_to_coordinates(false);
+        } else if (rest == "waypoint") {
+            go_to_coordinates(true);
+        } else if (rest == "display") {
+            display_settings(selected_display_group());
+        } else if (rest == "user") {
+            switch_user();
+        } else if (rest == "unsaved") {
+            unsaved_ = Unsaved{"close", [] {}};
+        } else {
+            return false;
+        }
+        return true;
+    }
+    return false;
+}
+
+}  // namespace geolabeller::app

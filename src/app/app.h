@@ -2,17 +2,25 @@
 
 #include <optional>
 #include <string>
+#include <vector>
 
 namespace geolabeller::app {
 
 struct Options {
-    // An image to open at start (UTF-8 path).
+    // A project (.geolabel) or an image to open at start (UTF-8 path).
     std::optional<std::string> open_path;
-    // Draw a few frames, save the window to this PNG and exit. Nothing the
-    // user has remembered (the window layout) is read or written.
+    // Draw, save the window to this PNG and exit. Nothing the user has
+    // remembered (settings, the window layout, a recovery copy) is read
+    // or written.
     std::optional<std::string> screenshot_path;
     // Start with Help > About open, so a test picture can show it.
     bool show_about = false;
+    // Steps run one after the other before the picture is taken, each
+    // once the imagery has settled ("show:all", "mode:cycle", "next",
+    // "click:400,300"; see Ui::run_command).
+    std::vector<std::string> commands;
+    int width = 1280;
+    int height = 800;
 };
 
 // Run the window until it is closed. The process exit code.

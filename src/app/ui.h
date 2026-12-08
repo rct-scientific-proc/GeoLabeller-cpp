@@ -1,0 +1,302 @@
+#pragma once
+
+// The window's interface: the map, the panels round it, the menus and the
+// dialogs. It draws what the session says and hands it the user's input;
+// every rule of what that input does is the session's (view/session.h).
+//
+// Split over several files: ui.cpp (the frame, menus, keys, files),
+// ui_map.cpp (the map: input and what is drawn over the imagery),
+// ui_panels.cpp (Layers, Labeled Images, Waypoints, Hard Negatives),
+// ui_dialogs.cpp (everything modal).
+
+#include <array>
+#include <cstdint>
+#include <functional>
+#include <optional>
+#include <string>
+#include <unordered_map>
+#include <unordered_set>
+#include <vector>
+
+#include <imgui.h>
+
+#include "core/display_settings.h"
+#include "core/settings.h"
+#include "raster/tile_loader.h"
+#include "raster/value_probe.h"
+#include "render/map_renderer.h"
+#include "view/session.h"
+
+struct GLFWwindow;
+
+namespace geolabeller::app {
+
+class Ui {
+public:
+    Ui(GLFWwindow* window, Settings& settings, raster::TileLoader& loader,
+       render::MapRenderer& renderer, view::Session& session,
+       bool for_picture);
+
+    // A project (.geolabel) or an image, from the command line.
+    void open_at_start(const std::string& path);
+    // The recovery copy a crash left, offered once at start.
+    void offer_recovery();
+
+    // One frame, between ImGui::NewFrame() and ImGui::Render().
+    void frame();
+    // Where the map is drawn this frame, in the window's pixels.
+    render::Viewport map_viewport(int window_height) const;
+    // After the frame is on the screen: native file dialogs, which run a
+    // loop of their own.
+    void after_frame();
+
+    // The window's own close button.
+    void close_requested();
+    bool quit() const { return quit_; }
+    // Something is still moving (a message fading, a scan): draw again
+    // without waiting for an event.
+    bool animating() const;
+    // Imagery or headers are still being read (a script waits on this).
+    bool loading() const;
+    // Files and folders let go of over the window.
+    void files_dropped(std::vector<std::string> paths);
+    // Where a script last put the pointer, in the window's pixels (far
+    // off the window until it has). A test picture is drawn with this as
+    // the mouse, so that what follows the pointer - a tooltip, a menu -
+    // is where the script pointed and not where the real mouse was.
+    ImVec2 script_mouse() const { return script_pointer_; }
+
+    // For a test picture: one step of a script ("show:all", "mode:cycle",
+    // "dialog:about"...). False for a step it does not know.
+    bool run_command(const std::string& command);
+
+private:
+    using Then = std::function<void()>;
+
+    // -- ui.cpp ------------------------------------------------------------------
+    void menu_bar();
+    void menu_file();
+    void menu_edit();
+    void menu_labels();
+    void menu_mode();
+    void menu_view();
+    void menu_export();
+    void menu_help();
+    void menu_corner();
+    void status_bar();
+    void keys();
+    void housekeeping();
+    void first_layout(ImGuiID dockspace);
+    void defer(Then action) { deferred_.push_back(std::move(action)); }
+    void set_mode(view::Mode mode);
+
+    void new_project();
+    void open_project();
+    void open_project_file(const std::string& path);
+    void save_project(Then then = {});
+    void save_project_as(Then then = {});
+    void add_images();
+    void add_directory();
+    void open_recovery();
+    void export_kml();
+    bool write_kml_file(const std::string& path, const std::string& name);
+    void switch_user();
+    void exit_app();
+    // Ask to save first when there is something to lose; ``then`` runs
+    // when it is safe to drop the open project.
+    void confirm_unsaved(const std::string& action, Then then);
+    std::string selected_display_group() const;
+
+    // -- ui_map.cpp --------------------------------------------------------------
+    void map_area(ImGuiID dockspace);
+    void map_input();
+    void map_overlays();
+    void map_menus();
+    void label_menu();
+    void map_menu();
+    void waypoint_menu();
+    void probe_values();
+    ImVec2 on_screen(const view::Point& world) const;
+
+    // -- ui_panels.cpp -------------------------------------------------------------
+    void layers_panel();
+    void layer_row(const view::Tree::Row& row);
+    void layer_row_menu();
+    void move_nodes(view::TreeNode* dragged, view::TreeNode* onto);
+    void labeled_panel();
+    void rebuild_labeled_rows();
+    void waypoints_panel();
+    void hard_negatives_panel();
+    void remove_nodes(std::vector<view::TreeNode*> nodes);
+
+    // -- ui_dialogs.cpp ------------------------------------------------------------
+    void dialogs();
+    void message(std::string title, std::string text);
+    void ask(std::string title, std::string text, std::string yes,
+             std::string no, Then on_yes, Then on_no = {});
+    void prompt(std::string title, std::string label, std::string initial,
+                bool multiline, std::function<void(const std::string&)> ok);
+    void edit_classes();
+    void edit_descriptions();
+    void edit_mask_names();
+    void rename_class();
+    void go_to_coordinates(bool as_waypoint);
+    void display_settings(const std::string& group);
+    void draw_message();
+    void draw_question();
+    void draw_unsaved();
+    void draw_prompt();
+    void draw_list_edit();
+    void draw_rename_class();
+    void draw_goto();
+    void draw_display();
+    void draw_move_question();
+    void draw_about();
+    void draw_shortcuts();
+    void apply_list_edit();
+
+    GLFWwindow* window_;
+    Settings& settings_;
+    raster::TileLoader& loader_;
+    render::MapRenderer& renderer_;
+    view::Session& session_;
+    bool for_picture_ = false;
+    bool quit_ = false;
+    std::vector<Then> deferred_;
+    std::string shown_title_;
+
+    // The map.
+    ImVec2 map_pos_{0, 0};
+    ImVec2 map_size_{1, 1};
+    bool map_held_[2] = {false, false};
+    bool map_was_over_ = false;
+    ImVec2 script_pointer_{-1e9f, -1e9f};
+    // How wide the menu bar's right end came out, to place it next frame.
+    float corner_width_ = 0.0f;
+    bool corner_moved_ = false;
+    ImVec2 map_last_mouse_{-1e9f, -1e9f};
+    std::optional<view::MenuRequest> menu_;     // the one open now
+    bool menu_fresh_ = false;
+
+    // The values under the cursor.
+    bool pixel_values_ = true;
+    struct ProbeKey {
+        view::LayerId layer = view::kNoLayer;
+        int px = 0, py = 0;
+        int pixels_version = 0;
+        bool operator==(const ProbeKey&) const = default;
+    };
+    std::optional<ProbeKey> probe_shown_;       // what probe_text_ is of
+    std::optional<ProbeKey> probe_wanted_;
+    bool probe_in_flight_ = false;
+    std::string probe_text_;
+    std::optional<std::array<std::uint8_t, 3>> probe_colour_;
+
+    // Layers the renderer may hold pictures of.
+    std::uint64_t swept_scene_ = ~std::uint64_t{0};
+    std::unordered_set<view::LayerId> known_layers_;
+
+    // Autosave.
+    std::uint64_t autosave_serial_ = 0;
+    bool autosave_pending_ = false;
+    double edit_seen_at_ = 0.0;         // the latest edit not yet copied
+    double autosave_first_ = 0.0;       // the first of them
+    bool reset_layout_ = false;
+
+    // The Layers panel.
+    view::TreeNode* menu_node_ = nullptr;       // the row a menu is open on
+    bool row_menu_fresh_ = false;
+    // What a row asked for, done once the rows are all drawn: the list
+    // they are drawn from must not change under the loop.
+    std::vector<Then> after_rows_;
+
+    // The Labeled Images panel.
+    struct LabeledRow {
+        bool object = false;
+        std::string object_id;
+        LabelId label = 0;
+        view::LayerId layer = view::kNoLayer;
+        std::string text;
+        std::string tooltip;
+        int count = 0;              // object rows: how many labels
+        size_t first = 0, last = 0; // object rows: its labels' rows
+    };
+    std::vector<LabeledRow> labeled_rows_;
+    std::vector<size_t> labeled_visible_;       // rows in sight
+    std::uint64_t labeled_serial_ = ~std::uint64_t{0};
+    std::unordered_set<std::string> labeled_folded_;
+    bool labeled_fold_changed_ = true;
+    LabelId labeled_selected_ = 0;
+
+    // The Waypoints panel.
+    std::int64_t waypoint_selected_ = 0;
+
+    // -- modal state ---------------------------------------------------------------
+    struct Message {
+        std::string title, text;
+        bool fresh = true;
+    };
+    std::optional<Message> message_;
+    struct Question {
+        std::string title, text, yes, no;
+        Then on_yes, on_no;
+        bool fresh = true;
+    };
+    std::optional<Question> question_;
+    struct Unsaved {
+        std::string action;
+        Then then;
+        bool fresh = true;
+    };
+    std::optional<Unsaved> unsaved_;
+    struct Prompt {
+        std::string title, label;
+        std::string text;
+        bool multiline = false;
+        std::function<void(const std::string&)> ok;
+        bool fresh = true;
+    };
+    std::optional<Prompt> prompt_;
+    struct ListEdit {
+        enum class Kind { Classes, Descriptions, MaskNames };
+        Kind kind = Kind::Classes;
+        std::vector<std::string> items;
+        int focus = -1;
+        bool fresh = true;
+    };
+    std::optional<ListEdit> list_edit_;
+    struct RenameClass {
+        int index = 0;
+        std::string name;
+        bool fresh = true;
+    };
+    std::optional<RenameClass> rename_class_;
+    struct GoTo {
+        bool waypoint = false;
+        std::string text;
+        std::string name;
+        int width_m = 200;
+        bool fresh = true;
+    };
+    std::optional<GoTo> goto_;
+    std::string goto_last_text_;
+    struct Display {
+        std::string group;
+        DisplaySettings settings;
+        DisplaySettings before;
+        bool had_own = false;
+        bool fresh = true;
+    };
+    std::optional<Display> display_;
+    struct MoveQuestion {
+        view::MovePlan plan;
+        bool keep_warning = true;
+        bool fresh = true;
+    };
+    std::optional<MoveQuestion> move_question_;
+    bool about_open_ = false;
+    bool about_fresh_ = false;
+    bool shortcuts_open_ = false;
+};
+
+}  // namespace geolabeller::app

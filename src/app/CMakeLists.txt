@@ -6,7 +6,7 @@ list(FILTER APP_SOURCES EXCLUDE REGEX "/main[.]cpp$")
 add_library(applib STATIC ${APP_SOURCES})
 target_include_directories(applib PRIVATE "${Stb_INCLUDE_DIR}")
 target_link_libraries(applib PUBLIC
-    core raster
+    core raster view render
     glfw glad::glad imgui::imgui nfd::nfd nlohmann_json::nlohmann_json)
 
 add_executable(geolabeller WIN32 main.cpp)
