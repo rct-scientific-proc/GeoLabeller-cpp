@@ -385,12 +385,109 @@ void Ui::layer_row_menu() {
                 display_settings(path);
             }
         }
+        ImGui::Separator();
+        if (ImGui::MenuItem("Preload Group")) preload_group(node);
+        ImGui::SetItemTooltip(
+            "Read a picture of every image in this group now and keep it in "
+            "memory, so each is drawn at once when it is shown");
+        if (ImGui::MenuItem("Free Group")) free_group(node);
+        ImGui::SetItemTooltip(
+            "Let go of the memory this group's images hold; they are read "
+            "again when next shown");
     }
     if (node != nullptr && !node->nongeo_root) {
         ImGui::Separator();
         if (ImGui::MenuItem("Remove")) remove_nodes({node});
     }
     ImGui::EndPopup();
+}
+
+// -- Preload Group, Free Group ------------------------------------------------------
+
+void Ui::preload_group(TreeNode* group) {
+    const view::Scene& scene = session_.scene();
+    const std::vector<LayerId> ids = session_.tree().layers_under(group);
+    std::vector<LayerId> waiting;
+    for (const LayerId id : ids) {
+        const view::Layer* layer = scene.get(id);
+        if (layer != nullptr && !layer->missing &&
+            !renderer_.has_picture(*layer)) {
+            waiting.push_back(id);
+        }
+    }
+    // Held from now on, the ones already read too: a picture in memory
+    // only by chance would be the first to go when memory ran short.
+    session_.hold_layers(ids);
+    if (waiting.empty()) {
+        message("Preload Group", "All layers in this group are already loaded.");
+        return;
+    }
+    debug("Preloading " + std::to_string(waiting.size()) + " image(s) of '" +
+          group->name + "'");
+    if (preloading_) {
+        // A second group asked for while the first is still being read.
+        for (const LayerId id : waiting) {
+            if (std::find(preloading_->waiting.begin(),
+                          preloading_->waiting.end(),
+                          id) == preloading_->waiting.end()) {
+                preloading_->waiting.push_back(id);
+                ++preloading_->total;
+            }
+        }
+    } else {
+        preloading_ = Preloading{waiting, waiting.size()};
+    }
+}
+
+void Ui::free_group(TreeNode* group) {
+    const std::vector<LayerId> ids = session_.tree().layers_under(group);
+    session_.release_layers(ids);
+    std::vector<LayerId> loaded;
+    for (const LayerId id : ids) {
+        if (renderer_.holds(id)) loaded.push_back(id);
+    }
+    if (preloading_) {
+        // Reading ahead for these stops here.
+        auto& waiting = preloading_->waiting;
+        for (const LayerId id : ids) {
+            const auto found = std::find(waiting.begin(), waiting.end(), id);
+            if (found != waiting.end()) {
+                waiting.erase(found);
+                --preloading_->total;
+            }
+        }
+        if (waiting.empty()) preloading_.reset();
+    }
+    if (loaded.empty()) {
+        message("Free Group", "No loaded layers to free in this group.");
+        return;
+    }
+    // What is on screen is read again as it is drawn.
+    for (const LayerId id : loaded) renderer_.forget(id);
+    debug("Freed " + std::to_string(loaded.size()) + " image(s) of '" +
+          group->name + "'");
+    message("Free Group", "Freed pixel data for " +
+                              std::to_string(loaded.size()) + " layer(s).");
+}
+
+void Ui::preload_housekeeping() {
+    if (!preloading_) return;
+    const view::Scene& scene = session_.scene();
+    auto& waiting = preloading_->waiting;
+    waiting.erase(
+        std::remove_if(waiting.begin(), waiting.end(),
+                       [&](LayerId id) {
+                           // Read, or no longer there to read.
+                           const view::Layer* layer = scene.get(id);
+                           return layer == nullptr || layer->missing ||
+                                  renderer_.has_picture(*layer);
+                       }),
+        waiting.end());
+    if (!waiting.empty()) return;
+    const size_t total = preloading_->total;
+    preloading_.reset();
+    session_.say("Preloaded " + std::to_string(total) + " image(s)", 4000);
+    debug("Preloaded " + std::to_string(total) + " image(s)");
 }
 
 // -- Labeled Images -----------------------------------------------------------------

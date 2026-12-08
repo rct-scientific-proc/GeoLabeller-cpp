@@ -192,6 +192,8 @@ void Ui::frame() {
         ImGui::SetWindowFocus(nullptr);
     }
     draw_cleaner();
+    draw_release_notes();
+    draw_debug_console();
 
     keys();
     map_input();
@@ -234,6 +236,7 @@ void Ui::housekeeping() {
     for (const LayerId id : read) session_.layer_read(id);
     session_.pump();
     repair_housekeeping();
+    preload_housekeeping();
 
     // A layer that left the map takes its pictures with it.
     const view::Scene& scene = session_.scene();
@@ -610,10 +613,21 @@ void Ui::menu_export() {
 void Ui::menu_help() {
     if (!ImGui::BeginMenu("Help")) return;
     if (ImGui::MenuItem("Keyboard Shortcuts...", "F1")) shortcuts_open_ = true;
+    if (ImGui::MenuItem("How-To")) show_howto();
+    ImGui::SetItemTooltip("Open the user's guide in your PDF reader");
+    if (ImGui::MenuItem("ICD")) show_icd();
+    ImGui::SetItemTooltip(
+        "Open the Interface Control Document (the project file's format) "
+        "in your PDF reader");
+    if (ImGui::MenuItem("Release Notes")) show_release_notes();
+    ImGui::SetItemTooltip("What changed in each release");
     if (ImGui::MenuItem("About")) {
         about_open_ = true;
         about_fresh_ = true;
     }
+    ImGui::Separator();
+    if (ImGui::MenuItem("Debug Console", "F12")) show_debug_console();
+    ImGui::SetItemTooltip("Show a live log of what the program is doing");
     ImGui::EndMenu();
 }
 
@@ -725,6 +739,14 @@ void Ui::status_bar() {
                 ImGui::Text("Reading image headers: %s of %s",
                             thousands(scan->first).c_str(),
                             thousands(scan->second).c_str());
+            } else if (preloading_) {
+                ImGui::Text("Preloading %s of %s",
+                            thousands(static_cast<int>(
+                                          preloading_->total -
+                                          preloading_->waiting.size()))
+                                .c_str(),
+                            thousands(static_cast<int>(preloading_->total))
+                                .c_str());
             } else {
                 ImGui::TextUnformatted(session_.status().c_str());
             }
@@ -803,6 +825,7 @@ void Ui::keys() {
         display_settings(selected_display_group());
     }
     if (ImGui::Shortcut(ImGuiKey_F1, global)) shortcuts_open_ = true;
+    if (ImGui::Shortcut(ImGuiKey_F12, global)) show_debug_console();
 
     // The plain keys are the map's - unless something is being typed, or
     // a window with keys of its own has them.
@@ -896,6 +919,9 @@ void Ui::open_project_file(const std::string& path) {
     settings_.set_text(kProjectDirKey, folder_of(path));
     autosave_serial_ = session_.edit_serial();
     autosave_pending_ = false;
+    debug("Opened project " + path + ": " +
+          std::to_string(session_.project().images().size()) + " images, " +
+          std::to_string(session_.project().label_count()) + " labels");
 }
 
 void Ui::save_project(Then then) {
@@ -909,6 +935,7 @@ void Ui::save_project(Then then) {
         return;
     }
     autosave_pending_ = false;
+    debug("Saved project " + to_utf8(session_.project_file()));
     if (then) then();
 }
 
@@ -935,6 +962,7 @@ void Ui::save_project_as(Then then) {
         }
         settings_.set_text(kProjectDirKey, folder_of(*path));
         autosave_pending_ = false;
+        debug("Saved project " + *path);
         if (then) then();
     });
 }
@@ -1290,8 +1318,27 @@ bool Ui::run_command(const std::string& command) {
             edit_import_options();
         } else if (rest == "clean") {
             clean_close_labels();
+        } else if (rest == "releasenotes") {
+            show_release_notes();
+        } else if (rest == "debug") {
+            show_debug_console();
+        } else if (rest == "howto") {
+            show_howto();
+        } else if (rest == "icd") {
+            show_icd();
         } else {
             return false;
+        }
+        return true;
+    }
+    if (verb == "preload" || verb == "free") {
+        // Preload Group / Free Group, on the group that is selected.
+        view::TreeNode* group = session_.tree().selected_group();
+        if (group == nullptr) return false;
+        if (verb == "preload") {
+            preload_group(group);
+        } else {
+            free_group(group);
         }
         return true;
     }

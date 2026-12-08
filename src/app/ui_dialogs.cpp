@@ -157,6 +157,7 @@ const std::vector<ShortcutSection>& shortcut_sections() {
 // -- raising them ---------------------------------------------------------------------
 
 void Ui::message(std::string title, std::string text) {
+    debug(title + ": " + text);
     message_ = Message{std::move(title), std::move(text)};
 }
 

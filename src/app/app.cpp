@@ -185,7 +185,8 @@ int run(const Options& options) {
                 // The imagery first, where the panels leave the map room;
                 // everything of ImGui's over it.
                 renderer->draw(session->scene(), session->camera(), settings_of,
-                               ui->map_viewport(height), session->warm_layers());
+                               ui->map_viewport(height), session->warm_layers(),
+                               session->held_layers());
                 glViewport(0, 0, width, height);
                 ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
             }

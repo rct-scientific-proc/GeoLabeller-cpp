@@ -9,7 +9,8 @@
 // ui_panels.cpp (Layers, Labeled Images, Waypoints, Hard Negatives),
 // ui_dialogs.cpp (everything modal), ui_repair.cpp (images that are not
 // where, or what, the project recorded), ui_tidy.cpp (Import Options,
-// Clean Close Labels).
+// Clean Close Labels), ui_help.cpp (the documents, the release notes,
+// the debug console).
 
 #include <array>
 #include <atomic>
@@ -27,8 +28,10 @@
 #include <imgui.h>
 
 #include "core/close_labels.h"
+#include "core/debug_log.h"
 #include "core/display_settings.h"
 #include "core/duplicates.h"
+#include "core/release_notes.h"
 #include "core/settings.h"
 #include "raster/tile_loader.h"
 #include "raster/value_probe.h"
@@ -136,6 +139,9 @@ private:
     void waypoints_panel();
     void hard_negatives_panel();
     void remove_nodes(std::vector<view::TreeNode*> nodes);
+    void preload_group(view::TreeNode* group);
+    void free_group(view::TreeNode* group);
+    void preload_housekeeping();
 
     // -- ui_dialogs.cpp ------------------------------------------------------------
     void dialogs();
@@ -179,6 +185,16 @@ private:
     void draw_report();
     void draw_shortcuts();
     void apply_list_edit();
+
+    // ui_help.cpp: the Help menu's windows
+    void open_document(const char* name, const std::string& title,
+                       const std::string& what);
+    void show_howto();
+    void show_icd();
+    void show_release_notes();
+    void draw_release_notes();
+    void show_debug_console();
+    void draw_debug_console();
 
     // ui_tidy.cpp: Import Options, Clean Close Labels
     void edit_import_options();
@@ -390,6 +406,28 @@ private:
         bool focused = false;
     };
     std::optional<Cleaner> cleaner_;
+    struct ReleaseNotes {
+        std::string path;
+        std::vector<Release> releases;
+        int selected = 0;
+        int scroll_to = -1;
+        bool raise = true;
+    };
+    std::optional<ReleaseNotes> release_notes_;
+    struct DebugConsole {
+        std::vector<std::string> lines;
+        std::uint64_t serial = ~std::uint64_t{0};
+        bool auto_scroll = true;
+        bool to_end = true;
+        bool raise = true;
+    };
+    std::optional<DebugConsole> debug_console_;
+    // Preload Group: the pictures still being read ahead.
+    struct Preloading {
+        std::vector<view::LayerId> waiting;
+        size_t total = 0;
+    };
+    std::optional<Preloading> preloading_;
     bool about_fresh_ = false;
     bool shortcuts_open_ = false;
 };

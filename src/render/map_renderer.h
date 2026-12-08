@@ -61,10 +61,13 @@ public:
 
     // Draw the shown layers and ask for what is missing. ``warm``: layers
     // not in view whose pictures are wanted soon (a cycle's neighbours),
-    // read after everything the view itself needs.
+    // read after everything the view itself needs. ``held``: layers whose
+    // whole pictures are read after all of that and kept, shown or not
+    // (Preload Group).
     void draw(const view::Scene& scene, const view::Camera& camera,
               const SettingsOf& settings, const Viewport& viewport,
-              const std::vector<view::LayerId>& warm = {});
+              const std::vector<view::LayerId>& warm = {},
+              const std::vector<view::LayerId>& held = {});
 
     // Some tile the view shows is still being read.
     bool waiting() const { return view_missing_ > 0; }
@@ -75,6 +78,8 @@ public:
                                 double py) const;
     // True once a picture of the whole layer is in memory.
     bool has_picture(const view::Layer& layer) const;
+    // True while any of the layer's pixels are in memory.
+    bool holds(view::LayerId id) const;
 
     void forget(view::LayerId id);
     void clear();

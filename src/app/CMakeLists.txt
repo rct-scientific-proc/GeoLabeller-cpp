@@ -15,3 +15,4 @@ target_link_libraries(geolabeller PRIVATE applib)
 # A windowed program (no console window), entered through main() all the same.
 target_link_options(geolabeller PRIVATE /ENTRY:mainCRTStartup)
 geolabeller_runtime_data(geolabeller)
+geolabeller_documents(geolabeller)

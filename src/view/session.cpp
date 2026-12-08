@@ -249,6 +249,7 @@ void Session::reset_for_project() {
     active_image_ = kNoLayer;
     frame_waiting_.reset();
     warm_.clear();
+    held_.clear();
     link_source_ = 0;
     chain_active_ = false;
     chain_anchor_ = 0;
@@ -694,6 +695,7 @@ void Session::forget_layer(LayerId id) {
     if (active_image_ == id) active_image_ = kNoLayer;
     if (frame_waiting_ && frame_waiting_->layer == id) frame_waiting_.reset();
     warm_.erase(std::remove(warm_.begin(), warm_.end(), id), warm_.end());
+    held_.erase(std::remove(held_.begin(), held_.end(), id), held_.end());
     waterfall_group_.erase(
         std::remove(waterfall_group_.begin(), waterfall_group_.end(), id),
         waterfall_group_.end());
@@ -883,6 +885,24 @@ void Session::zoom_to_layer(LayerId id) {
         frame_waiting_ = FrameWaiting{id, camera_};
     }
     markers_stale_ = true;
+    touch();
+}
+
+void Session::hold_layers(const std::vector<LayerId>& ids) {
+    for (const LayerId id : ids) {
+        if (scene_.get(id) != nullptr &&
+            std::find(held_.begin(), held_.end(), id) == held_.end()) {
+            held_.push_back(id);
+        }
+    }
+    touch();
+}
+
+void Session::release_layers(const std::vector<LayerId>& ids) {
+    const std::unordered_set<LayerId> going(ids.begin(), ids.end());
+    held_.erase(std::remove_if(held_.begin(), held_.end(),
+                               [&](LayerId id) { return going.count(id) != 0; }),
+                held_.end());
     touch();
 }
 

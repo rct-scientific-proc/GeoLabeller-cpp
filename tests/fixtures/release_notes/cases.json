@@ -1,0 +1,475 @@
+[
+ {
+  "text": "# GeoLabeller release notes\n\nNewest first. Each release's notes are the message of its release tag on GitHub.\n\n## 2.11.6 (2026-12-06) - Object stops in Waterfall\n\nWaterfall (W) now stops at objects labelled on other images, as Cycle\ndoes, with View > Cycling > Stop at Objects Labelled on Other Images\nswitched on.\n\n- Each image stops at the objects other images have labelled on its\n  ground and it has not, one stop per object, zoomed in on it. The stop\n  is where the file's georeferencing puts the object's ground among the\n  image's own pixels, so it is right on a turned or bottom-up file as\n  well as a north-up one, and the other images' labels of the object\n  are drawn there.\n- The stops go from the top of the image down, as it is shown. On a\n  file stored bottom-up that can be the other way round to Cycle on the\n  map.\n- As in Cycle: objects already labelled on the image, or lying where it\n  has no data, are skipped; after the last stop one more Space shows the\n  whole image, then the next image; the Class box takes the object's\n  class at a stop and goes back to yours away from one; and a label you\n  place at a stop is linked to the object.\n- A zoom you choose at a stop is kept as the ground across the view, so\n  the same zoom holds in Cycle and in Waterfall, either way round.\n- Pressing W in Cycle at a stop opens Waterfall on that image at the\n  same object.\n- An image without georeferencing has no ground to stop at, and shows\n  whole as before.\n\n## 2.11.5 (2026-12-05) - Fixes to the cycle stops and Waterfall\n\nFixes found by a review of the stops at objects labelled on other\nimages (2.11.3) and the new Waterfall (2.11.4).\n\nThe Class box at a stop:\n\n- Renaming your own class (Labels > Rename Class...) part-way through a\n  cycle lost it: at the next stop of that class the box kept the\n  previous object's class, and a label placed there was saved with the\n  wrong class and not linked. The box now follows the rename, and each\n  stop takes its object's class as it is now.\n- Renaming the class of the object a stop shows made it your own class,\n  so the whole-image look showed it instead of yours. It no longer does.\n- If your own class goes during a cycle (its addition undone), the box\n  goes to the first class rather than staying on the last object's.\n- Opening a project, or starting a new one, at a stop left the box on\n  the object's class. It goes back to yours.\n- Choosing the class a stop already shows, by its number key or from\n  the list, now makes it your own, as choosing any other class does.\n\nWhere a cycle opens:\n\n- A cycle started afresh on the image an earlier run was left on\n  opened at that run's stop or whole-image look - after selecting\n  another group, or pressing C at the end of a group of one image,\n  whose stops could then never be seen again. A fresh run starts at its\n  first stop.\n- Switching View > Cycling > Stop at Objects Labelled on Other Images\n  on after Ctrl+Space, or removing the image shown after one, opened the\n  image at its whole-image look, and Space went past all of its stops.\n  It opens at the first stop. Switched on at the end of a run, the run\n  no longer says it is over.\n\nWaterfall:\n\n- Undo or redo of an edit on another image of the group, Show on Map\n  (J in the Snippet Editor, or a label picked in the Labeled Images\n  panel) and Zoom to Layer showed an empty view, or switched a second\n  image on out of sight. They now go to that image, as Space would, and\n  Show on Map zooms in on the label as it does on the map.\n- Removing the group being stepped through leaves Waterfall, rather\n  than staying in it with nothing to show.\n- The Ctrl hover snippet is shown the way Waterfall shows the image, as\n  stored in the file, rather than turned north-up.\n- Measuring with Shift+drag gives ground metres on a georeferenced\n  image, as the scale bar does, rather than pixels.\n\n## 2.11.4 (2026-12-05) - Waterfall, one image at a time\n\nWaterfall (W) has been rebuilt. Instead of stacking the group's images\ninto one long column to glide along, it now shows the selected group\none image at a time and steps through it the way Cycle does:\n\n- Space shows the next image and Ctrl+Space the previous one, in the\n  same order as Cycle. The status bar counts the images; after the last\n  one, W starts the group again.\n- Only the image being looked at is shown. Images of the group you had\n  switched on are hidden while Waterfall lasts, and switched back on\n  when you leave it.\n- Each image is framed whole, as large as the window allows.\n- Waterfall opens on the image a cycle was showing, if it is in the\n  group; otherwise where you last left Waterfall in that group.\n\nEach image is shown as its pixels are stored in the file: the first row\nat the top and the first column on the left, without turning it\nnorth-up as the map does. An image stored south-up appears the other\nway up from the map, and a rotated image appears square-on.\n\nLabels placed in Waterfall land on the ground as they do anywhere else:\na label's latitude and longitude are those of the same spot on the map,\nin the project, the saved file and the exports. Labels placed on other\nimages are drawn where their ground falls on the image shown.\n\nThe glide (Space held to scroll, + and - to change its speed) has gone\nwith the column. Waterfall does not stop at objects labelled on other\nimages: View > Cycling > Stop at Objects Labelled on Other Images\napplies to the cycles only. Help > How-To and Help > Keyboard Shortcuts\ndescribe the new Waterfall.\n\nAlso fixed:\n\n- The ruler down the left of the map showed latitudes beside images\n  that have no georeferencing, where its heights are rows of pixels.\n  It is now left blank there, as the ruler along the top already was.\n- After leaving Waterfall, Cycle and Zoom to Layer could frame an image\n  with an empty (no-data) border by where its data lies in the file\n  rather than on the map - off to one side for an image stored\n  south-up or rotated. They frame its data on the map again.\n\n## 2.11.3 (2026-12-05)\n\nFind Candidates has been removed: Labels > Find Candidates... and its\ndetectors were outside what GeoLabeller is for. A candidates file\nwritten by an earlier version no longer opens in Model Review - its\n\"candidate\" chips are not a class of the project's. Version 2.11.2 is\nthe last with it.\n\nWith View > Cycling > Stop at Objects Labelled on Other Images on,\none more Space after an image's last object now shows the whole image,\nframed as if it had no objects, to look for anything the close-up stops\nmissed; the next Space goes on to the next image. Ctrl+Space goes back\nthe same way. Object Cycle is unchanged.\n\nAt each stop the Class box now switches to the object's class, so a\nlabel placed there is of that object and links to it. Away from a stop\n(the whole-image view, an image without stops, or once the cycle is\nleft) the box goes back to the class you last chose yourself.\n\n## 2.11.2 (2026-12-01)\n\nGeoLabeller is now licensed under the GNU General Public License,\nversion 3 or (at your option) any later version. Versions released\nbefore this one under the MIT License remain available under that\nlicense. The license does not apply to what you make with GeoLabeller:\nprojects, labels and exports are yours.\n\nHelp > About shows the copyright and warranty notice and where the\nsource code is, with License... to read the license and Third-Party\nNotices... for the software GeoLabeller bundles, its licenses and its\nsource. The installed program carries the license as LICENSE.txt and the\nbundled software's own license texts in a licenses folder beside\nGeoLabeller.exe.\n\nThe installer's license page now wraps its text to fit the page.\n\n## 2.11.1 (2026-11-24)\n\nFixes to the suggested confidence ratings of 2.11.0.\n\nA label rated, removed or accepted while the model was training came\nback as a suggestion when the training ended. It no longer does.\n\nStarting a new project, opening another or leaving GeoLabeller dropped\ncorrections made in the suggestions window and not yet accepted, without\nasking. It now asks whether to write them, as closing the window does.\n\nA label rated in the Snippet Editor stayed in the suggestions grid until\nthe next Accept or Train. It leaves the grid at once.\n\nSuggest ratings... in the Snippet Editor's Confidence section was greyed\nin the Grid view. It works in both views.\n\nWith many thousands of unrated labels, suggesting took far more memory\nthan it needed, and a class with thousands of rated labels trained on\nall of them. Suggestions are now made a thousand at a time, and at most\n500 examples of a rating are learned from, taken evenly through them.\n\nAfter an Accept the window says how many ratings were written, rather\nthan how many were asked for.\n\n## 2.11.0 (2026-11-24)\n\nSuggested confidence ratings. Where PyTorch is installed (a run from\nsource with requirements-ml.txt; the installed GeoLabeller leaves it\nout), GeoLabeller can learn from the confidence ratings people gave and\nsuggest a rating for every label without one. Open it with Labels >\nSuggest Confidence Ratings..., or Suggest ratings... in the Snippet\nEditor's Confidence section, which is greyed, saying why, without\nPyTorch.\n\nTrain learns a model for each class. A class needs 30 rated labels, a\nrating is learned only from 5 examples of it, and there must be two\nratings to tell apart; a table says per class how the model did on\nlabels held out of training, and what could not be learned and why. Each\nlabel is rated from its own snippet. Rejected labels are left out.\n\nThe suggestions are shown in a large grid of their own, the highest\nrating first and the ones the model is least sure of first within a\nrating. Pick snippets - click, Shift-click, Ctrl-click or drag a box -\nand press 1 to 5 to rate them yourself; 0 takes that back. Train again\nlearns from your corrections too.\n\nNothing is in the project until it is accepted, so a suggestion never\nreaches an export on its own: Accept picked (A), Accept page, or Accept\nall shown at or above a certainty you choose. Accepting is one step of\nUndo. A label rated in the meantime keeps its rating, and closing the\nwindow with corrections not yet accepted asks whether to write them.\n\nRatings accepted from suggestions are not learned from the next time -\nonly ratings given by hand, or corrected in the grid - so the model is\nnever trained on its own guesses.\n\n## 2.10.10 (2026-11-24)\n\nThe modes are now a menu. The Mode menu, between Labels and View, lists\nPan, Label, Cycle, View Cycle, Labeled Cycle, Object Cycle, Waterfall\nand Ruler, each with its key and a tick on the one in use, and the Chain\nLink switch below them. The keys work as before.\n\nClass and Description have moved to the right end of the menu bar, with\nthe mode the map is in named beside them (\"Mode: Cycle\", and \"+ Chain\nLink\" while that is on).\n\nThe toolbar row these were on is gone, and its height given to the map\nand the panels.\n\n",
+  "releases": [
+   {
+    "version": "2.11.6",
+    "date": "2026-12-06",
+    "title": "Object stops in Waterfall",
+    "blocks": [
+     {
+      "list": false,
+      "text": "Waterfall (W) now stops at objects labelled on other images, as Cycle does, with View > Cycling > Stop at Objects Labelled on Other Images switched on."
+     },
+     {
+      "list": true,
+      "items": [
+       "Each image stops at the objects other images have labelled on its ground and it has not, one stop per object, zoomed in on it. The stop is where the file's georeferencing puts the object's ground among the image's own pixels, so it is right on a turned or bottom-up file as well as a north-up one, and the other images' labels of the object are drawn there.",
+       "The stops go from the top of the image down, as it is shown. On a file stored bottom-up that can be the other way round to Cycle on the map.",
+       "As in Cycle: objects already labelled on the image, or lying where it has no data, are skipped; after the last stop one more Space shows the whole image, then the next image; the Class box takes the object's class at a stop and goes back to yours away from one; and a label you place at a stop is linked to the object.",
+       "A zoom you choose at a stop is kept as the ground across the view, so the same zoom holds in Cycle and in Waterfall, either way round.",
+       "Pressing W in Cycle at a stop opens Waterfall on that image at the same object.",
+       "An image without georeferencing has no ground to stop at, and shows whole as before."
+      ]
+     }
+    ]
+   },
+   {
+    "version": "2.11.5",
+    "date": "2026-12-05",
+    "title": "Fixes to the cycle stops and Waterfall",
+    "blocks": [
+     {
+      "list": false,
+      "text": "Fixes found by a review of the stops at objects labelled on other images (2.11.3) and the new Waterfall (2.11.4)."
+     },
+     {
+      "list": false,
+      "text": "The Class box at a stop:"
+     },
+     {
+      "list": true,
+      "items": [
+       "Renaming your own class (Labels > Rename Class...) part-way through a cycle lost it: at the next stop of that class the box kept the previous object's class, and a label placed there was saved with the wrong class and not linked. The box now follows the rename, and each stop takes its object's class as it is now.",
+       "Renaming the class of the object a stop shows made it your own class, so the whole-image look showed it instead of yours. It no longer does.",
+       "If your own class goes during a cycle (its addition undone), the box goes to the first class rather than staying on the last object's.",
+       "Opening a project, or starting a new one, at a stop left the box on the object's class. It goes back to yours.",
+       "Choosing the class a stop already shows, by its number key or from the list, now makes it your own, as choosing any other class does."
+      ]
+     },
+     {
+      "list": false,
+      "text": "Where a cycle opens:"
+     },
+     {
+      "list": true,
+      "items": [
+       "A cycle started afresh on the image an earlier run was left on opened at that run's stop or whole-image look - after selecting another group, or pressing C at the end of a group of one image, whose stops could then never be seen again. A fresh run starts at its first stop.",
+       "Switching View > Cycling > Stop at Objects Labelled on Other Images on after Ctrl+Space, or removing the image shown after one, opened the image at its whole-image look, and Space went past all of its stops. It opens at the first stop. Switched on at the end of a run, the run no longer says it is over."
+      ]
+     },
+     {
+      "list": false,
+      "text": "Waterfall:"
+     },
+     {
+      "list": true,
+      "items": [
+       "Undo or redo of an edit on another image of the group, Show on Map (J in the Snippet Editor, or a label picked in the Labeled Images panel) and Zoom to Layer showed an empty view, or switched a second image on out of sight. They now go to that image, as Space would, and Show on Map zooms in on the label as it does on the map.",
+       "Removing the group being stepped through leaves Waterfall, rather than staying in it with nothing to show.",
+       "The Ctrl hover snippet is shown the way Waterfall shows the image, as stored in the file, rather than turned north-up.",
+       "Measuring with Shift+drag gives ground metres on a georeferenced image, as the scale bar does, rather than pixels."
+      ]
+     }
+    ]
+   },
+   {
+    "version": "2.11.4",
+    "date": "2026-12-05",
+    "title": "Waterfall, one image at a time",
+    "blocks": [
+     {
+      "list": false,
+      "text": "Waterfall (W) has been rebuilt. Instead of stacking the group's images into one long column to glide along, it now shows the selected group one image at a time and steps through it the way Cycle does:"
+     },
+     {
+      "list": true,
+      "items": [
+       "Space shows the next image and Ctrl+Space the previous one, in the same order as Cycle. The status bar counts the images; after the last one, W starts the group again.",
+       "Only the image being looked at is shown. Images of the group you had switched on are hidden while Waterfall lasts, and switched back on when you leave it.",
+       "Each image is framed whole, as large as the window allows.",
+       "Waterfall opens on the image a cycle was showing, if it is in the group; otherwise where you last left Waterfall in that group."
+      ]
+     },
+     {
+      "list": false,
+      "text": "Each image is shown as its pixels are stored in the file: the first row at the top and the first column on the left, without turning it north-up as the map does. An image stored south-up appears the other way up from the map, and a rotated image appears square-on."
+     },
+     {
+      "list": false,
+      "text": "Labels placed in Waterfall land on the ground as they do anywhere else: a label's latitude and longitude are those of the same spot on the map, in the project, the saved file and the exports. Labels placed on other images are drawn where their ground falls on the image shown."
+     },
+     {
+      "list": false,
+      "text": "The glide (Space held to scroll, + and - to change its speed) has gone with the column. Waterfall does not stop at objects labelled on other images: View > Cycling > Stop at Objects Labelled on Other Images applies to the cycles only. Help > How-To and Help > Keyboard Shortcuts describe the new Waterfall."
+     },
+     {
+      "list": false,
+      "text": "Also fixed:"
+     },
+     {
+      "list": true,
+      "items": [
+       "The ruler down the left of the map showed latitudes beside images that have no georeferencing, where its heights are rows of pixels. It is now left blank there, as the ruler along the top already was.",
+       "After leaving Waterfall, Cycle and Zoom to Layer could frame an image with an empty (no-data) border by where its data lies in the file rather than on the map - off to one side for an image stored south-up or rotated. They frame its data on the map again."
+      ]
+     }
+    ]
+   },
+   {
+    "version": "2.11.3",
+    "date": "2026-12-05",
+    "title": "",
+    "blocks": [
+     {
+      "list": false,
+      "text": "Find Candidates has been removed: Labels > Find Candidates... and its detectors were outside what GeoLabeller is for. A candidates file written by an earlier version no longer opens in Model Review - its \"candidate\" chips are not a class of the project's. Version 2.11.2 is the last with it."
+     },
+     {
+      "list": false,
+      "text": "With View > Cycling > Stop at Objects Labelled on Other Images on, one more Space after an image's last object now shows the whole image, framed as if it had no objects, to look for anything the close-up stops missed; the next Space goes on to the next image. Ctrl+Space goes back the same way. Object Cycle is unchanged."
+     },
+     {
+      "list": false,
+      "text": "At each stop the Class box now switches to the object's class, so a label placed there is of that object and links to it. Away from a stop (the whole-image view, an image without stops, or once the cycle is left) the box goes back to the class you last chose yourself."
+     }
+    ]
+   },
+   {
+    "version": "2.11.2",
+    "date": "2026-12-01",
+    "title": "",
+    "blocks": [
+     {
+      "list": false,
+      "text": "GeoLabeller is now licensed under the GNU General Public License, version 3 or (at your option) any later version. Versions released before this one under the MIT License remain available under that license. The license does not apply to what you make with GeoLabeller: projects, labels and exports are yours."
+     },
+     {
+      "list": false,
+      "text": "Help > About shows the copyright and warranty notice and where the source code is, with License... to read the license and Third-Party Notices... for the software GeoLabeller bundles, its licenses and its source. The installed program carries the license as LICENSE.txt and the bundled software's own license texts in a licenses folder beside GeoLabeller.exe."
+     },
+     {
+      "list": false,
+      "text": "The installer's license page now wraps its text to fit the page."
+     }
+    ]
+   },
+   {
+    "version": "2.11.1",
+    "date": "2026-11-24",
+    "title": "",
+    "blocks": [
+     {
+      "list": false,
+      "text": "Fixes to the suggested confidence ratings of 2.11.0."
+     },
+     {
+      "list": false,
+      "text": "A label rated, removed or accepted while the model was training came back as a suggestion when the training ended. It no longer does."
+     },
+     {
+      "list": false,
+      "text": "Starting a new project, opening another or leaving GeoLabeller dropped corrections made in the suggestions window and not yet accepted, without asking. It now asks whether to write them, as closing the window does."
+     },
+     {
+      "list": false,
+      "text": "A label rated in the Snippet Editor stayed in the suggestions grid until the next Accept or Train. It leaves the grid at once."
+     },
+     {
+      "list": false,
+      "text": "Suggest ratings... in the Snippet Editor's Confidence section was greyed in the Grid view. It works in both views."
+     },
+     {
+      "list": false,
+      "text": "With many thousands of unrated labels, suggesting took far more memory than it needed, and a class with thousands of rated labels trained on all of them. Suggestions are now made a thousand at a time, and at most 500 examples of a rating are learned from, taken evenly through them."
+     },
+     {
+      "list": false,
+      "text": "After an Accept the window says how many ratings were written, rather than how many were asked for."
+     }
+    ]
+   },
+   {
+    "version": "2.11.0",
+    "date": "2026-11-24",
+    "title": "",
+    "blocks": [
+     {
+      "list": false,
+      "text": "Suggested confidence ratings. Where PyTorch is installed (a run from source with requirements-ml.txt; the installed GeoLabeller leaves it out), GeoLabeller can learn from the confidence ratings people gave and suggest a rating for every label without one. Open it with Labels > Suggest Confidence Ratings..., or Suggest ratings... in the Snippet Editor's Confidence section, which is greyed, saying why, without PyTorch."
+     },
+     {
+      "list": false,
+      "text": "Train learns a model for each class. A class needs 30 rated labels, a rating is learned only from 5 examples of it, and there must be two ratings to tell apart; a table says per class how the model did on labels held out of training, and what could not be learned and why. Each label is rated from its own snippet. Rejected labels are left out."
+     },
+     {
+      "list": false,
+      "text": "The suggestions are shown in a large grid of their own, the highest rating first and the ones the model is least sure of first within a rating. Pick snippets - click, Shift-click, Ctrl-click or drag a box - and press 1 to 5 to rate them yourself; 0 takes that back. Train again learns from your corrections too."
+     },
+     {
+      "list": false,
+      "text": "Nothing is in the project until it is accepted, so a suggestion never reaches an export on its own: Accept picked (A), Accept page, or Accept all shown at or above a certainty you choose. Accepting is one step of Undo. A label rated in the meantime keeps its rating, and closing the window with corrections not yet accepted asks whether to write them."
+     },
+     {
+      "list": false,
+      "text": "Ratings accepted from suggestions are not learned from the next time - only ratings given by hand, or corrected in the grid - so the model is never trained on its own guesses."
+     }
+    ]
+   },
+   {
+    "version": "2.10.10",
+    "date": "2026-11-24",
+    "title": "",
+    "blocks": [
+     {
+      "list": false,
+      "text": "The modes are now a menu. The Mode menu, between Labels and View, lists Pan, Label, Cycle, View Cycle, Labeled Cycle, Object Cycle, Waterfall and Ruler, each with its key and a tick on the one in use, and the Chain Link switch below them. The keys work as before."
+     },
+     {
+      "list": false,
+      "text": "Class and Description have moved to the right end of the menu bar, with the mode the map is in named beside them (\"Mode: Cycle\", and \"+ Chain Link\" while that is on)."
+     },
+     {
+      "list": false,
+      "text": "The toolbar row these were on is gone, and its height given to the map and the panels."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "text": "",
+  "releases": []
+ },
+ {
+  "text": "No release here.\n\n* a list nobody owns\n",
+  "releases": []
+ },
+ {
+  "text": "## 1.0.0 (2026-01-02)\n",
+  "releases": [
+   {
+    "version": "1.0.0",
+    "date": "2026-01-02",
+    "title": "",
+    "blocks": []
+   }
+  ]
+ },
+ {
+  "text": "## 1.0.0 (2026-01-02) - First\n\nOne paragraph\nof two lines.\n\nAnother.\n",
+  "releases": [
+   {
+    "version": "1.0.0",
+    "date": "2026-01-02",
+    "title": "First",
+    "blocks": [
+     {
+      "list": false,
+      "text": "One paragraph of two lines."
+     },
+     {
+      "list": false,
+      "text": "Another."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "text": "## 1.2.3 (2026-01-02) -   Spaced title  \nText.\n## 1.2.4 (2026-01-03) extra\nStill 1.2.3.\n## 1.2 (2026-01-03)\n## 1.2.5 (2026-1-03)\n## 1.2.6 (2026-01-03) -\n## 1.2.7 (2026-01-03) - \n### 1.2.8 (2026-01-03)\n ## 1.2.9 (2026-01-03)\n##  1.3.0 (2026-01-03)\n## 1.3.1 (2026-01-03)-x\n## 1.3.2 (2026-01-03) - x - y\n",
+  "releases": [
+   {
+    "version": "1.2.3",
+    "date": "2026-01-02",
+    "title": "Spaced title",
+    "blocks": [
+     {
+      "list": false,
+      "text": "Text. ## 1.2.4 (2026-01-03) extra Still 1.2.3. ## 1.2 (2026-01-03) ## 1.2.5 (2026-1-03) ## 1.2.6 (2026-01-03) - ## 1.2.7 (2026-01-03) - ### 1.2.8 (2026-01-03) ## 1.2.9 (2026-01-03) ##  1.3.0 (2026-01-03) ## 1.3.1 (2026-01-03)-x"
+     }
+    ]
+   },
+   {
+    "version": "1.3.2",
+    "date": "2026-01-03",
+    "title": "x - y",
+    "blocks": []
+   }
+  ]
+ },
+ {
+  "text": "## 2.0.0 (2026-02-03)\n* star one\n  wrapped\n\twrapped by a tab\n* star two\n\n- dash after a blank\n\n  still the dash item\n12. numbered\nnot indented: a paragraph\n  indented, no list now\n- a new list\n",
+  "releases": [
+   {
+    "version": "2.0.0",
+    "date": "2026-02-03",
+    "title": "",
+    "blocks": [
+     {
+      "list": true,
+      "items": [
+       "star one wrapped wrapped by a tab",
+       "star two",
+       "dash after a blank still the dash item",
+       "numbered"
+      ]
+     },
+     {
+      "list": false,
+      "text": "not indented: a paragraph indented, no list now"
+     },
+     {
+      "list": true,
+      "items": [
+       "a new list"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "text": "## 2.0.1 (2026-02-03)\n*no space\n-no space\n1.no space\n1 . no\n*\n-\n3.\n+ plus\n* \n- x\n",
+  "releases": [
+   {
+    "version": "2.0.1",
+    "date": "2026-02-03",
+    "title": "",
+    "blocks": [
+     {
+      "list": false,
+      "text": "*no space -no space 1.no space 1 . no * - 3. + plus *"
+     },
+     {
+      "list": true,
+      "items": [
+       "x"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "text": "## 2.1.0 (2026-02-03) - Ends\r\nline one\r\nline two\r\rnext\fform\u000bvertical\u2028separated\u001cfs\u0085nel\n",
+  "releases": [
+   {
+    "version": "2.1.0",
+    "date": "2026-02-03",
+    "title": "Ends",
+    "blocks": [
+     {
+      "list": false,
+      "text": "line one line two"
+     },
+     {
+      "list": false,
+      "text": "next form vertical separated fs nel"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "text": "## 2.1.1 (2026-02-03)\n*\u00a0nbsp after the star\n-\u2009\u2009thin spaces\n\u00a0indented by nbsp\npara\u00a0\n\u00a0\nnext para\n",
+  "releases": [
+   {
+    "version": "2.1.1",
+    "date": "2026-02-03",
+    "title": "",
+    "blocks": [
+     {
+      "list": true,
+      "items": [
+       "nbsp after the star",
+       "thin spaces"
+      ]
+     },
+     {
+      "list": false,
+      "text": "indented by nbsp para"
+     },
+     {
+      "list": false,
+      "text": "next para"
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "text": "## 1.\u0662.3 (2026-01-02)\n\u0662. item\n",
+  "releases": [
+   {
+    "version": "1.\u0662.3",
+    "date": "2026-01-02",
+    "title": "",
+    "blocks": [
+     {
+      "list": true,
+      "items": [
+       "item"
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "text": "# Title\n\nIntro.\n\n## 3.0.0 (2026-03-04) - Three   \n\nA.  \n\n## 2.9.9 (2026-03-01)\n- only item   \n   \n- second\n\nTail.\n",
+  "releases": [
+   {
+    "version": "3.0.0",
+    "date": "2026-03-04",
+    "title": "Three",
+    "blocks": [
+     {
+      "list": false,
+      "text": "A."
+     }
+    ]
+   },
+   {
+    "version": "2.9.9",
+    "date": "2026-03-01",
+    "title": "",
+    "blocks": [
+     {
+      "list": true,
+      "items": [
+       "only item",
+       "second"
+      ]
+     },
+     {
+      "list": false,
+      "text": "Tail."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "text": "## 3.0.1 (2026-03-04)\npara\n* item",
+  "releases": [
+   {
+    "version": "3.0.1",
+    "date": "2026-03-04",
+    "title": "",
+    "blocks": [
+     {
+      "list": false,
+      "text": "para"
+     },
+     {
+      "list": true,
+      "items": [
+       "item"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

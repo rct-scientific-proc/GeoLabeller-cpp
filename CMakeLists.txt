@@ -48,6 +48,32 @@ function(geolabeller_runtime_data target)
         VERBATIM)
 endfunction()
 
+# The documents the Help menu opens, in <exe folder>/docs: the C++ app's
+# own release notes, and - while the C++ app has none of its own - the
+# How-To and the ICD kept with the Python app, when this tree sits beside
+# them. The project file the ICD describes is the same for both.
+function(geolabeller_documents target)
+    add_custom_command(TARGET ${target} POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E make_directory
+                "$<TARGET_FILE_DIR:${target}>/docs"
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                "${CMAKE_SOURCE_DIR}/docs/RELEASE_NOTES.md"
+                "$<TARGET_FILE_DIR:${target}>/docs/RELEASE_NOTES.md"
+        VERBATIM)
+    foreach(name GeoLabeller-HowTo.pdf GeoLabeller-ICD.pdf)
+        set(document "${CMAKE_SOURCE_DIR}/docs/${name}")
+        if(NOT EXISTS "${document}")
+            set(document "${CMAKE_SOURCE_DIR}/../docs/${name}")
+        endif()
+        if(EXISTS "${document}")
+            add_custom_command(TARGET ${target} POST_BUILD
+                COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                        "${document}" "$<TARGET_FILE_DIR:${target}>/docs/${name}"
+                VERBATIM)
+        endif()
+    endforeach()
+endfunction()
+
 add_subdirectory(src/core)
 add_subdirectory(src/raster)
 add_subdirectory(src/view)

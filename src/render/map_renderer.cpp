@@ -7,6 +7,8 @@
 
 #include <glad/glad.h>
 
+#include "core/debug_log.h"
+
 namespace geolabeller::render {
 
 namespace {
@@ -244,6 +246,9 @@ bool MapRenderer::collect(view::Scene& scene,
         tile.pixels_version = pending.pixels_version;
         tile.blank = result.result == raster::ReadResult::Empty;
         tile.failed = result.result == raster::ReadResult::Failed;
+        if (tile.failed) {
+            debug("Could not read " + layer->path + ": " + result.error);
+        }
         tile.last_used = frame_;
         if (result.result == raster::ReadResult::Drawn &&
             result.pixels.width > 0 && result.pixels.height > 0) {
@@ -394,7 +399,8 @@ void MapRenderer::draw_tile(Tile& tile, const view::Camera& camera) {
 
 void MapRenderer::draw(const view::Scene& scene, const view::Camera& camera,
                        const SettingsOf& settings_of, const Viewport& viewport,
-                       const std::vector<view::LayerId>& warm) {
+                       const std::vector<view::LayerId>& warm,
+                       const std::vector<view::LayerId>& held) {
     ++frame_;
     stats_.drawn = 0;
     view_missing_ = 0;
@@ -550,6 +556,25 @@ void MapRenderer::draw(const view::Scene& scene, const view::Camera& camera,
         }
     }
 
+    // Kept in memory whatever the view shows: the picture of the whole of
+    // each, asked for in the order given, after everything above.
+    double held_order = 1e6;
+    for (const view::LayerId id : held) {
+        const Layer* layer = scene.get(id);
+        if (layer == nullptr || layer->width <= 0 || layer->height <= 0 ||
+            layer->missing) {
+            continue;
+        }
+        const TileKey picture{
+            layer->id, view::whole_level(layer->width, layer->height), 0, 0};
+        if (Tile* tile = find(picture); current(tile, *layer)) {
+            tile->last_used = frame_;
+        } else {
+            want(wants, *layer, picture, settings_of(*layer), 2, held_order);
+        }
+        held_order += 1.0;
+    }
+
     glBindVertexArray(0);
     glBindTexture(GL_TEXTURE_2D, 0);
     glUseProgram(0);
@@ -611,6 +636,13 @@ std::optional<bool> MapRenderer::data_at(const Layer& layer, double px,
         return (tile->holes[index / 8] & (1u << (index % 8))) == 0;
     }
     return std::nullopt;
+}
+
+bool MapRenderer::holds(view::LayerId id) const {
+    for (const auto& [key, tile] : tiles_) {
+        if (key.layer == id) return true;
+    }
+    return false;
 }
 
 bool MapRenderer::has_picture(const Layer& layer) const {

@@ -318,6 +318,12 @@ public:
     void layer_read(LayerId id) { check_record_on_read(id); }
     // The layers a cycle wants read ahead.
     const std::vector<LayerId>& warm_layers() const { return warm_; }
+    // Preload Group: layers whose whole pictures are read ahead and kept
+    // in memory, shown or not, until they are let go (Free Group), leave
+    // the map, or the project is replaced.
+    void hold_layers(const std::vector<LayerId>& ids);
+    void release_layers(const std::vector<LayerId>& ids);
+    const std::vector<LayerId>& held_layers() const { return held_; }
 
     // -- classes and descriptions --------------------------------------------
     const std::string& current_class() const { return current_class_; }
@@ -622,6 +628,7 @@ private:
     };
     std::optional<FrameWaiting> frame_waiting_;
     std::vector<LayerId> warm_;
+    std::vector<LayerId> held_;
 
     // The Class and Description boxes.
     std::string current_class_;
