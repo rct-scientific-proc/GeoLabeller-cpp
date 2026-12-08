@@ -842,6 +842,11 @@ void Session::sync_layers_with_project() {
         header.height = image->original_height;
         header.affine = image->affine;
         header.crs = image->crs_key();
+        // A file found not to be as it was recorded is drawn by the file,
+        // whatever the record says now: a re-seat taken back gives the
+        // record its old shape, and the file is still the one on disk.
+        const auto seen = file_headers_.find(layer->id);
+        if (seen != file_headers_.end()) header = seen->second;
         if (header.width != layer->width || header.height != layer->height ||
             header.affine != layer->affine || !(header.crs == layer->crs)) {
             scene_.rehead(layer->id, header);

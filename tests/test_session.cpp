@@ -1747,3 +1747,66 @@ TEST_CASE("An unlabelled image's record follows its file when it is first read",
     REQUIRE(b.image(m).original_width == kSide - 100);
     REQUIRE(b.layer(m).width == kSide - 100);
 }
+
+TEST_CASE("An image is drawn as its file is, whatever the project recorded",
+          "[session]") {
+    Bench b;
+    const LayerId a = b.add("a", "g", 10.0, 50.0);
+    const LayerId m = b.add("m", "g", 10.2, 50.0);
+    b.session.set_classes({"vessel"});
+    const LabelId on_a = b.label(a, 300.0, 400.0);
+    const std::string path = b.layer(a).path;
+    const Point marker = b.session.marker_of(on_a)->at;
+    const Rect was = b.layer(a).bounds;
+    // Both files cropped since: 100 columns gone from the left.
+    for (const LayerId id : {a, m}) {
+        FileHeader& header = b.files[b.layer(id).path];
+        header.width = kSide - 100;
+        (*header.affine)[2] += 100 * kStep;
+    }
+
+    // A layer is made from the record, and reads laid out by the record
+    // miss a file of another shape. Once the file has been read from -
+    // and a read past its edge fails - the layer is the file's.
+    b.session.layer_read(m);
+    REQUIRE(b.layer(m).width == kSide - 100);
+    REQUIRE(b.image(m).original_width == kSide);    // until the window acts
+    b.session.take_records_behind();
+
+    // A labelled image too. Its record waits for the answer to the offer,
+    // and its label is where it was on the ground.
+    b.session.layer_read(a);
+    REQUIRE(b.layer(a).width == kSide - 100);
+    REQUIRE(b.layer(a).bounds.west > was.west);
+    REQUIRE(b.layer(a).bounds.east == Approx(was.east).margin(1e-6));
+    REQUIRE(b.image(a).original_width == kSide);
+    REQUIRE(b.session.take_records_behind().empty());
+    REQUIRE(b.session.marker_of(on_a)->at.x == Approx(marker.x).margin(1e-3));
+    REQUIRE(b.session.marker_of(on_a)->at.y == Approx(marker.y).margin(1e-3));
+
+    // Re-seated, the record is the file's; taken back, the record is the
+    // old one again and the picture is still the file's.
+    b.session.apply_reseat_plans(b.session.plan_reseat_of({path}));
+    REQUIRE(b.image(a).original_width == kSide - 100);
+    REQUIRE(b.layer(a).width == kSide - 100);
+    REQUIRE(b.session.undo());
+    REQUIRE(b.image(a).original_width == kSide);
+    REQUIRE(b.layer(a).width == kSide - 100);
+    REQUIRE(b.session.marker_of(on_a)->at.x == Approx(marker.x).margin(1e-3));
+    REQUIRE(b.session.redo());
+    REQUIRE(b.layer(a).width == kSide - 100);
+
+    // A file that was not there when it was read from is looked at again
+    // when it is.
+    const LayerId late = b.add("late", "g", 10.4, 50.0);
+    const std::string late_path = b.layer(late).path;
+    FileHeader cropped = b.files[late_path];
+    cropped.width = kSide - 60;
+    (*cropped.affine)[2] += 60 * kStep;
+    b.files.erase(late_path);
+    b.session.layer_read(late);
+    REQUIRE(b.layer(late).width == kSide);
+    b.files[late_path] = cropped;
+    b.session.layer_read(late);
+    REQUIRE(b.layer(late).width == kSide - 60);
+}

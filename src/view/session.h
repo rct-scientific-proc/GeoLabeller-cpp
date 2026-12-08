@@ -324,9 +324,11 @@ public:
     // A layer's data rectangle was measured: frame it, if a zoom to that
     // layer is waiting on it and nothing has moved the view since.
     void layer_framed(LayerId id);
-    // Pixels of a layer's file have been read (any of them, any number of
-    // times): the first time, an unlabelled image's record is checked
-    // against its file (take_records_behind).
+    // A read of a layer's file has finished (any read, well or not, any
+    // number of times): the first time, the file is checked against the
+    // project's record of it. A file that differs is drawn as it is from
+    // then on, and an unlabelled image's record is brought up to date
+    // (take_records_behind).
     void layer_read(LayerId id) { check_record_on_read(id); }
     // The layers a cycle wants read ahead.
     const std::vector<LayerId>& warm_layers() const { return warm_; }
@@ -754,8 +756,13 @@ private:
     std::optional<std::vector<std::string>> missing_found_;
     std::optional<SizesChecked> sizes_checked_;
     void check_record_on_read(LayerId id);
+    void follow_file(LayerId id, const std::string& path,
+                     const FileHeader& header);
     std::vector<std::string> records_behind_;
     std::unordered_set<LayerId> records_looked_at_;
+    // Layers whose files are not as the project recorded them, with what
+    // the files say: they are drawn by their files.
+    std::unordered_map<LayerId, FileHeader> file_headers_;
     // The newest look at the sizes; an older one still running gives up.
     std::shared_ptr<std::atomic<std::uint64_t>> size_check_ =
         std::make_shared<std::atomic<std::uint64_t>>(0);

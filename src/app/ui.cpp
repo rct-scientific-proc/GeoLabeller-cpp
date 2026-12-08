@@ -1169,6 +1169,14 @@ bool Ui::run_command(const std::string& command) {
         locate_search(rest);
         return locate_.has_value();
     }
+    if (verb == "locatefile") {
+        // Locate Missing Images, "Locate one file...": the new place of
+        // the first missing image, the rest found from the difference.
+        if (!locate_) locate_missing();
+        if (!locate_) return false;
+        locate_from_one(locate_->paths.front(), rest);
+        return true;
+    }
     if (verb == "locateapply") {
         apply_located();
         return true;

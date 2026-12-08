@@ -342,35 +342,39 @@ void Session::check_sizes(bool labelled_only) {
     }
 }
 
-// A layer has read its file. An unlabelled image whose record differs
-// from the file has it brought up to date - left with its old record, an
-// image labelled after this would have those labels moved off their
-// objects by the next re-seat. A labelled one is the offer's after
-// opening, or the command's.
+// A layer's file has been read from, well or not. A file that is not as
+// the project recorded it - cropped since, or written again on another
+// grid - is drawn as it is: the layer was made from the record without
+// opening the file, and reads laid out by the record miss a file of
+// another shape. The labels stay where they are on the ground.
+//
+// An unlabelled image has its record brought up to date as well - left
+// with its old record, an image labelled after this would have those
+// labels moved off their objects by the next re-seat. A labelled one is
+// the offer's after opening, or the command's.
 void Session::check_record_on_read(LayerId id) {
     if (!read_header_ || !records_looked_at_.insert(id).second) return;
     const Layer* layer = scene_.get(id);
     if (layer == nullptr) return;
     const ImageEntry* image = project_.image(layer->path);
-    if (image == nullptr || !image->labels.empty() ||
-        image->original_width == 0) {
-        return;
-    }
+    if (image == nullptr || image->original_width == 0) return;
     const std::uint64_t epoch = project_epoch_;
-    auto job = [this, epoch, read = read_header_, record = record_of(*image)] {
+    auto job = [this, epoch, id, read = read_header_,
+                record = record_of(*image)] {
         const std::optional<FileHeader> header = read(record.path);
-        if (!header ||
-            matches_record(record, header_of(header->width, header->height,
+        if (!header) {
+            // Not there, or not an image: looked at again when it is.
+            deliver([this, epoch, id] {
+                if (epoch == project_epoch_) records_looked_at_.erase(id);
+            });
+            return;
+        }
+        if (matches_record(record, header_of(header->width, header->height,
                                              header->affine, header->crs))) {
             return;
         }
-        deliver([this, epoch, path = record.path] {
-            if (epoch != project_epoch_) return;
-            // Labelled meanwhile: no longer something done without asking.
-            const ImageEntry* now = project_.image(path);
-            if (now == nullptr || !now->labels.empty()) return;
-            records_behind_.push_back(path);
-            touch();
+        deliver([this, epoch, id, path = record.path, header = *header] {
+            if (epoch == project_epoch_) follow_file(id, path, header);
         });
     };
     if (runner_) {
@@ -379,6 +383,22 @@ void Session::check_record_on_read(LayerId id) {
         job();
         pump();
     }
+}
+
+void Session::follow_file(LayerId id, const std::string& path,
+                          const FileHeader& header) {
+    const Layer* layer = scene_.get(id);
+    const ImageEntry* image = project_.image(path);
+    if (layer == nullptr || image == nullptr ||
+        scene_.by_path(image->path) != layer) {
+        return;
+    }
+    file_headers_[id] = header;
+    scene_.rehead(id, header);
+    markers_stale_ = true;
+    // Labelled meanwhile: no longer something done without asking.
+    if (image->labels.empty()) records_behind_.push_back(path);
+    touch();
 }
 
 std::vector<std::string> Session::take_records_behind() {

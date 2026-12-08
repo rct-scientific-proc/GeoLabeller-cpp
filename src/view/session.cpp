@@ -236,6 +236,7 @@ void Session::reset_for_project() {
     sizes_checked_.reset();
     records_behind_.clear();
     records_looked_at_.clear();
+    file_headers_.clear();
     ++*size_check_;
     object_index_.reset();
     stop_data_.clear();
@@ -715,6 +716,8 @@ std::pair<int, int> Session::removal_count(
 
 void Session::forget_layer(LayerId id) {
     forget_cycled_layer(id);
+    records_looked_at_.erase(id);
+    file_headers_.erase(id);
     if (active_image_ == id) active_image_ = kNoLayer;
     if (frame_waiting_ && frame_waiting_->layer == id) frame_waiting_.reset();
     warm_.erase(std::remove(warm_.begin(), warm_.end(), id), warm_.end());

@@ -230,7 +230,9 @@ bool MapRenderer::collect(view::Scene& scene,
             continue;
         }
 
-        if (read != nullptr && result.result != raster::ReadResult::Failed &&
+        // Failed reads too: a file smaller than the project recorded it
+        // is read past its edge, and that is how it is noticed.
+        if (read != nullptr &&
             std::find(read->begin(), read->end(), layer->id) == read->end()) {
             read->push_back(layer->id);
         }
