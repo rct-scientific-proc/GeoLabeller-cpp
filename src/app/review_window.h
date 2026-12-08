@@ -37,6 +37,11 @@
 #include "core/review_outcomes.h"
 #include "core/review_source.h"
 #include "core/settings.h"
+#include "app/learn_results_window.h"
+#include "app/learning.h"
+#include "learn/chip_learner.h"
+#include "learn/learn_task.h"
+#include "raster/chip_store.h"
 #include "raster/snippet_loader.h"
 #include "view/review_grid.h"
 #include "view/session.h"
@@ -49,8 +54,8 @@ public:
     static constexpr const char* kTitle = "Model Review";
 
     // ``wake`` is called on a reader's thread when a picture is ready.
-    ReviewWindow(view::Session& session, Settings& settings, bool for_picture,
-                 std::function<void()> wake);
+    ReviewWindow(view::Session& session, Settings& settings, Learning& learning,
+                 bool for_picture, std::function<void()> wake);
     ~ReviewWindow();
     ReviewWindow(const ReviewWindow&) = delete;
     ReviewWindow& operator=(const ReviewWindow&) = delete;
@@ -74,7 +79,7 @@ public:
     void frame();
     // Has the keyboard: the map's keys are not the map's while it does.
     bool focused() const { return open_ && focused_; }
-    // Pictures for the page are being read.
+    // Pictures for the page are being read, or the Learn row's work runs.
     bool loading() const;
     // A rest on a cell or a scroll being timed: frames wanted meanwhile.
     bool animating() const;
@@ -109,7 +114,10 @@ public:
     // "reviewed:on|off", "labelled:on|off", "labelled_px:<n>",
     // "mark:on|off", "labels:on|off", "settings:on|off", "filter:<text>",
     // "panel:<row>", "addclass:<name>", "auto", "ignore_rest", "import",
-    // "answer:yes|no|ok" (the question showing), "select:<key>,...".
+    // "answer:yes|no|ok" (the question showing), "select:<key>,...";
+    // the Learn rows: "learn:on|off", "train", "suggest", "save_snippets",
+    // "clear_snippets", "results[:close]", "stop", "accept", "accept_page",
+    // "order:<n>", "suggested:<n>", "accept_floor:<value>".
     bool run_command(const std::string& command);
 
     const view::ReviewGrid& model() const { return *model_; }
@@ -154,6 +162,27 @@ private:
     // Open file... / Ctrl+O: verdicts not imported asked about first.
     void open_dialog();
 
+    // -- learning: the verdicts taught to a model, to sort what is left -------------------
+    bool working() const { return train_task_ || suggest_task_ || save_task_; }
+    // The store, reading snippets as the map draws them (from a copy).
+    raster::ChipStore& ready_store();
+    std::vector<learn::KeyedPlace> places_to_look_at() const;
+    learn::KeyedSuggestions keyed_suggestions() const;
+    void train();
+    void suggest();
+    void save_snippets();
+    void clear_snippets();
+    void show_results();
+    LearnResultsWindow& results_window();
+    // The task is set: the row and the training window say so.
+    void start_work(const char* kind, const std::string& title);
+    void stop_work();
+    // Once a frame, shown or not: progress passed on, a finished task taken.
+    void poll_work();
+    void work_failed(const std::string& text);
+    // Another project: the work stopped and waited for, the model let go.
+    void drop_learning();
+
     // -- the page's pictures ------------------------------------------------------------
     DisplaySettings display_for(const std::string& image_path) const;
     int cell_px() const;
@@ -169,6 +198,7 @@ private:
     void labelling_row();
     void view_row();
     void settings_row();
+    void learn_rows();
     void labels_panel(float height);
     void grid(float height);
     void cell(const view::ReviewCell& cell, ImVec2 corner, float px);
@@ -179,6 +209,7 @@ private:
 
     view::Session& session_;
     Settings& settings_;
+    Learning& learning_;
     bool for_picture_ = false;
     std::unique_ptr<view::ReviewGrid> model_;
     raster::SnippetLoader loader_;
@@ -208,7 +239,22 @@ private:
     bool mark_ = true;
     bool labels_panel_ = true;
     bool more_ = false;
+    bool learn_ = false;                // the Learn rows unfolded
     int tolerance_ = 8;
+
+    // Learning.
+    std::unique_ptr<raster::ChipStore> store_;
+    std::unique_ptr<learn::ChipLearner> learner_;
+    std::unique_ptr<learn::LearnTask<learn::TrainOutcome>> train_task_;
+    std::unique_ptr<learn::LearnTask<learn::KeyedSuggestions>> suggest_task_;
+    std::unique_ptr<learn::LearnTask<std::int64_t>> save_task_;
+    std::string work_kind_;
+    int chips_gen_ = 0;                 // bumped by each file opened
+    int work_gen_ = 0;                  // the file the work began for
+    std::string learn_progress_;
+    learn::TaskProgress passed_;        // the progress last passed on
+    std::optional<learn::TrainingReport> learn_report_;
+    std::unique_ptr<LearnResultsWindow> results_;
 
     // The grid.
     std::uint64_t seen_rebuilds_ = 0;

@@ -115,7 +115,7 @@ Ui::Ui(GLFWwindow* window, Settings& settings, raster::TileLoader& loader,
         session_, settings_, *learning_, for_picture_, [] { glfwPostEmptyEvent(); });
     editor.on_suggest = [this] { confidence_->open(); };
     editor.suggest_why = [this] { return learning_->why_not(); };
-    review_ = std::make_unique<ReviewWindow>(session_, settings_, for_picture_,
+    review_ = std::make_unique<ReviewWindow>(session_, settings_, *learning_, for_picture_,
                                              [] { glfwPostEmptyEvent(); });
     review_->on_open_dialog = [this] { open_review_dialog(); };
     review_->on_import = [this](std::vector<Chip> chips, std::string source) {

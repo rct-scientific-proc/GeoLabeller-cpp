@@ -4,12 +4,15 @@
 #include <cctype>
 #include <cmath>
 #include <filesystem>
+#include <map>
 #include <system_error>
 #include <utility>
 
 #include <imgui_internal.h>     // RenderTextEllipsis
 
+#include "core/learn_examples.h"
 #include "core/paths.h"
+#include "core/python_text.h"
 #include "core/review_centering.h"
 #include "core/review_labelled.h"
 #include "core/review_ledger.h"
@@ -58,6 +61,7 @@ constexpr const char* kMoreKey = "model_review/more";
 constexpr const char* kMinScoreKey = "model_review/min_score";
 constexpr const char* kLabelsKey = "model_review/labels_panel";
 constexpr const char* kAcceptKey = "model_review/accept";
+constexpr const char* kLearnKey = "model_review/learn";
 
 constexpr const char* kQuestionId = "###review-question";
 constexpr const char* kAddClassId = "Add class###review-add-class";
@@ -156,6 +160,40 @@ constexpr const char* kListTip =
     "order is yours from then on. Clear the filter box to drag.";
 constexpr const char* kPanelAddTip =
     "A class the project does not have yet, added and made active.";
+constexpr const char* kLearnTip =
+    "A model from the verdicts, to sort what is left: the\n"
+    "training, and the suggestions it makes.";
+constexpr const char* kTrainTip =
+    "A small classifier trained on the verdicts given here, the\n"
+    "project's memory of earlier rounds and its labels of those\n"
+    "classes, Ignore counting as a class. Every chip still to look\n"
+    "at then gets a suggested class and a confidence. A fifth of\n"
+    "the chips is held out, and the accuracy reported is on those.";
+constexpr const char* kSuggestTip =
+    "Suggestions again from the model as trained - after a\n"
+    "chip-size change, or for the next round's file - without\n"
+    "training again.";
+constexpr const char* kSaveSnippetsTip =
+    "Read every chip of the file, and everything there is to\n"
+    "learn from, into the snippet store now - small, under the\n"
+    "system's temporary folder - so training and suggesting read\n"
+    "them and not the imagery. Done anyway as chips are needed;\n"
+    "this does it ahead.";
+constexpr const char* kClearSnippetsTip = "Delete the saved snippets.";
+constexpr const char* kResultsTip =
+    "The training window: the progress while it runs, the\n"
+    "report after.";
+constexpr const char* kOrderTip =
+    "The grid's order: the model's score, or the suggestion's\n"
+    "confidence - the surest first either way.";
+constexpr const char* kSuggestedTip = "Only the chips the model suggests this class for.";
+constexpr const char* kAcceptOneTip =
+    "The suggested class onto the picked chips, or onto the chip\n"
+    "under the cursor, which then moves on.";
+constexpr const char* kAcceptPageTip =
+    "Every chip on this page still without a verdict whose\n"
+    "suggestion is at least this sure gets it - one thing to take\n"
+    "back with Ctrl+Z.";
 constexpr const char* kHintText =
     "Click a chip, or press its label's number with the cursor on it, to "
     "label it; arrows move the cursor, Enter labels and moves on, I ignores "
@@ -353,10 +391,11 @@ std::string capitalised(std::string text) {
 
 }  // namespace
 
-ReviewWindow::ReviewWindow(view::Session& session, Settings& settings, bool for_picture,
-                           std::function<void()> wake)
+ReviewWindow::ReviewWindow(view::Session& session, Settings& settings, Learning& learning,
+                           bool for_picture, std::function<void()> wake)
     : session_(session),
       settings_(settings),
+      learning_(learning),
       for_picture_(for_picture),
       loader_(4, {}, {}, std::move(wake)),
       textures_(render::upload_rgb_texture, render::release_texture) {
@@ -366,7 +405,13 @@ ReviewWindow::ReviewWindow(view::Session& session, Settings& settings, bool for_
     seen_serial_ = session_.edit_serial();
 }
 
-ReviewWindow::~ReviewWindow() { loader_.shutdown(); }
+ReviewWindow::~ReviewWindow() {
+    // The work first: it reads through the learner and the store.
+    train_task_.reset();
+    suggest_task_.reset();
+    save_task_.reset();
+    loader_.shutdown();
+}
 
 // -- settings ------------------------------------------------------------------------------
 
@@ -375,6 +420,7 @@ void ReviewWindow::restore_settings() {
     mark_ = settings_.flag(kMarkKey, true);
     labels_panel_ = settings_.flag(kLabelsKey, true);
     more_ = settings_.flag(kMoreKey, false);
+    learn_ = settings_.flag(kLearnKey, false);
     tolerance_ = whole_setting(settings_, kToleranceKey,
                                static_cast<int>(kDefaultTolerancePx), 1, 500);
 }
@@ -432,6 +478,7 @@ void ReviewWindow::save_settings() {
     settings_.set_flag(kShowReviewedKey, options.show_reviewed);
     settings_.set_flag(kMarkKey, mark_);
     settings_.set_flag(kMoreKey, more_);
+    settings_.set_flag(kLearnKey, learn_);
     settings_.set_number(kMinScoreKey, options.score_floor);
     settings_.set_flag(kLabelsKey, labels_panel_);
     settings_.set_number(kAcceptKey, options.accept_floor);
@@ -444,6 +491,7 @@ void ReviewWindow::open() {
     sync_classes();
     if (!open_) {
         open_ = true;
+        learning_.probe();      // what the Learn row can do, found meanwhile
         // The labels changed while it was hidden: caught up; else the
         // pictures it lacks asked for again (showEvent).
         model_->shown();
@@ -467,6 +515,10 @@ void ReviewWindow::hide() {
     hover_key_.reset();
     open_ = false;
     focused_ = false;
+    // The work stops with the window (closeEvent); what it says when it
+    // has stopped is taken in as ever.
+    stop_work();
+    if (results_) results_->close();
 }
 
 void ReviewWindow::ask_close() {
@@ -504,10 +556,11 @@ void ReviewWindow::settle(const std::string& action, std::function<void()> then)
 void ReviewWindow::closing() {
     if (open_) save_settings();
     open_ = false;
+    drop_learning();
     loader_.shutdown();
 }
 
-bool ReviewWindow::loading() const { return open_ && !loader_.idle(); }
+bool ReviewWindow::loading() const { return (open_ && !loader_.idle()) || working(); }
 
 bool ReviewWindow::animating() const {
     if (!open_) return false;
@@ -540,6 +593,7 @@ void ReviewWindow::follow() {
         write_failed_ = false;
         misplaced_said_ = false;
         importing_ = false;
+        drop_learning();
         make_model();
         return;
     }
@@ -647,6 +701,11 @@ void ReviewWindow::read_file(const std::string& path) {
     file_text_ = name + ": " + matched.report.summary();
     tiles_.clear();
     loader_.cancel_all();
+    // The work was for the file before: its result would land on this
+    // file's chips by number. The model stays, for Suggest.
+    ++chips_gen_;
+    stop_work();
+    learn_report_.reset();
     model_->open(std::move(matched.chips), name, true);     // which fills the grid
     note_places(moved, places);
 }
@@ -762,6 +821,260 @@ void ReviewWindow::imported(const VerdictImport& result, const std::string& summ
     sync_classes();
     model_->refresh_earlier(true);
     model_->note("Imported: " + summary + ".");
+}
+
+// -- learning: the verdicts taught to a model, to sort what is left -----------------------
+
+raster::ChipStore& ReviewWindow::ready_store() {
+    if (!store_) store_ = std::make_unique<raster::ChipStore>();
+    // The snippets drawn as the map draws them (display_settings.for_image),
+    // from a copy: the reads run off this thread while the project may
+    // change. Set only while no work runs.
+    if (!working()) {
+        std::map<std::string, DisplaySettings> display;
+        for (const auto& image : session_.project().images()) {
+            display.emplace(image->path, display_for(image->path));
+        }
+        store_->set_display_lookup([display = std::move(display)](const std::string& path) {
+            const auto at = display.find(path);
+            return at == display.end() ? DisplaySettings{} : at->second;
+        });
+    }
+    return *store_;
+}
+
+std::vector<learn::KeyedPlace> ReviewWindow::places_to_look_at() const {
+    // Every chip still without a verdict.
+    std::vector<learn::KeyedPlace> places;
+    for (const Chip& chip : model_->chips()) {
+        if (chip.verdict || chip.reviewed_before()) continue;
+        places.push_back({chip.key, {chip.image_path, chip.pixel_x, chip.pixel_y}});
+    }
+    return places;
+}
+
+learn::KeyedSuggestions ReviewWindow::keyed_suggestions() const {
+    learn::KeyedSuggestions out;
+    for (const auto& [key, suggestion] : model_->suggestions()) {
+        out.emplace_back(key, learn::ClassSuggestion{suggestion.class_name, suggestion.confidence,
+                                                     suggestion.probabilities});
+    }
+    return out;
+}
+
+void ReviewWindow::train() {
+    // Train on the verdicts and suggest for what is left, off this thread.
+    if (working()) return;
+    const learn::FeatureNet* net = learning_.net();
+    if (net == nullptr) {
+        model_->note(learning_.text());
+        return;
+    }
+    std::vector<LearnExample> examples =
+        gather_learn_examples(session_.project(), model_->chips());
+    const std::string why_not = learn_readiness(examples);
+    if (!why_not.empty()) {
+        model_->note(why_not);
+        return;
+    }
+    const int size = model_->options().chip_px;
+    raster::ChipStore& store = ready_store();
+    if (!learner_ || learner_->chip_size() != size) {
+        learner_ = std::make_unique<learn::ChipLearner>(size, store, *net);
+    }
+    std::vector<learn::KeyedPlace> places = places_to_look_at();
+    const std::string title = "Training on " + std::to_string(examples.size()) +
+                              " chips, for " + std::to_string(places.size()) + " to look at";
+    train_task_ = std::make_unique<learn::LearnTask<learn::TrainOutcome>>(
+        learn::train_job(*learner_, std::move(examples), std::move(places)));
+    start_work("train", title);
+}
+
+void ReviewWindow::suggest() {
+    // Suggestions again from the model as trained.
+    if (working()) return;
+    if (learning_.net() == nullptr) {
+        model_->note(learning_.text());
+        return;
+    }
+    if (!learner_ || !learner_->trained()) {
+        model_->note("Train first.");
+        return;
+    }
+    ready_store();
+    std::vector<learn::KeyedPlace> places = places_to_look_at();
+    const std::string title = "Suggesting for " + std::to_string(places.size()) + " chips";
+    suggest_task_ = std::make_unique<learn::LearnTask<learn::KeyedSuggestions>>(
+        learn::suggest_job(*learner_, std::move(places)));
+    start_work("suggest", title);
+}
+
+void ReviewWindow::save_snippets() {
+    // Every chip of the file, and everything there is to learn from, into
+    // the snippet store ahead of time.
+    if (working()) return;
+    std::vector<ChipPlace> places;
+    for (const Chip& chip : model_->chips()) {
+        places.push_back({chip.image_path, chip.pixel_x, chip.pixel_y});
+    }
+    for (const LearnExample& example :
+         gather_learn_examples(session_.project(), model_->chips())) {
+        places.push_back({example.image_path, example.pixel_x, example.pixel_y});
+    }
+    const std::string title = "Saving " + std::to_string(places.size()) + " snippets";
+    raster::ChipStore& store = ready_store();
+    save_task_ = std::make_unique<learn::LearnTask<std::int64_t>>(
+        learn::save_job(store, std::move(places), model_->options().chip_px));
+    start_work("save", title);
+}
+
+void ReviewWindow::clear_snippets() {
+    if (working()) return;
+    raster::ChipStore& store = ready_store();
+    const int n = store.clear();
+    if (learner_) learner_->forget_all();
+    model_->note(std::to_string(n) + " snippet file" + (n == 1 ? "" : "s") + " deleted from " +
+                 to_utf8(store.root()) + ".");
+}
+
+void ReviewWindow::show_results() { results_window().show(); }
+
+LearnResultsWindow& ReviewWindow::results_window() {
+    if (!results_) {
+        results_ = std::make_unique<LearnResultsWindow>();
+        results_->on_stop = [this] { stop_work(); };
+        results_->set_suggestions(keyed_suggestions(), model_->options().accept_floor);
+        if (learn_report_) results_->set_report(*learn_report_);
+    }
+    return *results_;
+}
+
+void ReviewWindow::start_work(const char* kind, const std::string& title) {
+    // The training window shows it (_start_work).
+    work_kind_ = kind;
+    work_gen_ = chips_gen_;
+    learn_progress_ = title + "...";
+    passed_ = {};
+    LearnResultsWindow& window = results_window();
+    window.start(title);
+    window.show();
+}
+
+void ReviewWindow::stop_work() {
+    if (!working()) return;
+    if (train_task_) train_task_->stop();
+    if (suggest_task_) suggest_task_->stop();
+    if (save_task_) save_task_->stop();
+    learn_progress_ = "Stopping...";
+    results_window().stopping();
+}
+
+void ReviewWindow::work_failed(const std::string& text) {
+    learn_progress_.clear();
+    model_->note(text);
+    results_window().failed(text);
+}
+
+void ReviewWindow::poll_work() {
+    if (!working()) return;
+    // What the job says, passed on as it changes (_on_work_progress).
+    const learn::TaskProgress progress = train_task_    ? train_task_->progress()
+                                         : suggest_task_ ? suggest_task_->progress()
+                                                         : save_task_->progress();
+    if (!progress.text.empty() &&
+        (progress.text != passed_.text || progress.done != passed_.done ||
+         progress.total != passed_.total)) {
+        passed_ = progress;
+        learn_progress_ = progress.text;
+        results_window().progress(progress.text, progress.done, progress.total);
+    }
+    const bool finished = train_task_    ? train_task_->finished()
+                          : suggest_task_ ? suggest_task_->finished()
+                                          : save_task_->finished();
+    if (!finished) return;
+    // Taken off the window first (_on_work_finished follows the result).
+    std::unique_ptr<learn::LearnTask<learn::TrainOutcome>> trained = std::move(train_task_);
+    std::unique_ptr<learn::LearnTask<learn::KeyedSuggestions>> suggested =
+        std::move(suggest_task_);
+    std::unique_ptr<learn::LearnTask<std::int64_t>> saved = std::move(save_task_);
+    std::string failure;
+    bool ok = false;
+    if (trained) {
+        trained->wait();
+        ok = trained->result().has_value();
+        failure = trained->failure();
+    } else if (suggested) {
+        suggested->wait();
+        ok = suggested->result().has_value();
+        failure = suggested->failure();
+    } else {
+        saved->wait();
+        ok = saved->result().has_value();
+        failure = saved->failure();
+    }
+    if (!ok) {
+        work_failed(failure);
+        return;
+    }
+    LearnResultsWindow& window = results_window();
+    const double threshold = model_->options().accept_floor;
+    if (work_gen_ != chips_gen_) {
+        // Begun for the file before this one: its suggestions would land
+        // on this file's chips by number.
+        const std::string text =
+            "Finished, for the file before this one; dropped. Train again for this one.";
+        model_->note(text);
+        window.finished(nullptr, keyed_suggestions(), threshold, text);
+        return;
+    }
+    const auto take = [this](const learn::KeyedSuggestions& suggestions) {
+        std::vector<std::pair<view::ChipKey, view::ReviewSuggestion>> given;
+        given.reserve(suggestions.size());
+        for (const auto& [key, suggestion] : suggestions) {
+            given.emplace_back(key, view::ReviewSuggestion{suggestion.class_name,
+                                                           suggestion.confidence,
+                                                           suggestion.probabilities});
+        }
+        model_->take_suggestions(std::move(given));
+    };
+    std::string text;
+    if (trained) {
+        const learn::TrainOutcome& outcome = *trained->result();
+        learn_report_ = outcome.report;
+        take(outcome.suggestions);
+        const std::int64_t n = static_cast<std::int64_t>(outcome.suggestions.size());
+        const std::string accuracy =
+            outcome.report.held_out > 0
+                ? "held-out accuracy " + python_percent(outcome.report.accuracy, 0) + "; "
+                : std::string();
+        model_->note("Trained: " + accuracy + std::to_string(n) + " chip" +
+                     (n == 1 ? "" : "s") +
+                     " given a suggestion, the grid ordered by it.");
+        window.finished(&*learn_report_, keyed_suggestions(), threshold);
+    } else if (suggested) {
+        const learn::KeyedSuggestions& result = *suggested->result();
+        take(result);
+        const std::int64_t n = static_cast<std::int64_t>(result.size());
+        model_->note(std::to_string(n) + " chip" + (n == 1 ? "" : "s") +
+                     " given a suggestion, the grid ordered by it.");
+        window.finished(nullptr, keyed_suggestions(), threshold);
+    } else {
+        text = std::to_string(*saved->result()) + " snippets read; " + ready_store().describe();
+        model_->note(text);
+        window.finished(nullptr, keyed_suggestions(), threshold, text);
+    }
+}
+
+void ReviewWindow::drop_learning() {
+    // The tasks stop at their next look and are waited for; then what
+    // they read through can go.
+    train_task_.reset();
+    suggest_task_.reset();
+    save_task_.reset();
+    learner_.reset();
+    learn_report_.reset();
+    learn_progress_.clear();
+    results_.reset();
 }
 
 // -- the page's pictures ------------------------------------------------------------------------
@@ -913,6 +1226,11 @@ view::ReviewCentreFound ReviewWindow::find_centre_of(const Chip& chip) const {
 
 void ReviewWindow::frame() {
     follow();
+    poll_work();
+    if (results_) {
+        results_->set_threshold(model_->options().accept_floor);
+        results_->frame();
+    }
     if (!open_) return;
     sync_tiles();
     take_pictures();
@@ -943,6 +1261,7 @@ void ReviewWindow::frame() {
         labelling_row();
         view_row();
         if (more_) settings_row();
+        if (learn_) learn_rows();
         ImGui::PushStyleColor(ImGuiCol_Text, kHint);
         ImGui::PushTextWrapPos(0.0f);
         ImGui::TextUnformatted(kHintText);
@@ -971,12 +1290,16 @@ void ReviewWindow::frame() {
 }
 
 float ReviewWindow::titled(const char* title) {
+    // Python's names are 68 px wide, which cuts "Suggestions" short: here
+    // the column is as wide as its longest name needs.
     const float unit = std::max(1.0f, ImGui::GetStyle().FontScaleDpi);
+    const float width = std::max(kTitleWidth * unit, ImGui::CalcTextSize("Suggestions").x +
+                                                         ImGui::GetStyle().ItemSpacing.x);
     const float x = ImGui::GetCursorPosX();
     ImGui::AlignTextToFramePadding();
     ImGui::TextUnformatted(title);
-    ImGui::SameLine(x + kTitleWidth * unit);
-    return x + kTitleWidth * unit;
+    ImGui::SameLine(x + width);
+    return x + width;
 }
 
 void ReviewWindow::file_row() {
@@ -1076,6 +1399,16 @@ void ReviewWindow::view_row() {
     ImGui::TextUnformatted("Settings");
     if (ImGui::IsItemClicked()) more_ = !more_;
     ImGui::SetItemTooltip("%s", kSettingsTip);
+    flow(check_width("Learn"), indent);
+    if (ImGui::ArrowButton("##learn-fold", learn_ ? ImGuiDir_Down : ImGuiDir_Right)) {
+        learn_ = !learn_;
+    }
+    ImGui::SetItemTooltip("%s", kLearnTip);
+    ImGui::SameLine(0.0f, ImGui::GetStyle().ItemInnerSpacing.x);
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextUnformatted("Learn");
+    if (ImGui::IsItemClicked()) learn_ = !learn_;
+    ImGui::SetItemTooltip("%s", kLearnTip);
 }
 
 void ReviewWindow::settings_row() {
@@ -1127,6 +1460,80 @@ void ReviewWindow::settings_row() {
                                   kToleranceTip)) {
         tolerance_ = *px;
     }
+}
+
+void ReviewWindow::learn_rows() {
+    // _show_learning: what can be done, and what came of the last
+    // training. ResNet18 is the only backbone (decision 2): no box for it.
+    const float em = ImGui::GetFontSize();
+    const bool training = working();
+    const bool have_chips = !model_->chips().empty();
+    const bool have_net = learning_.net() != nullptr;
+    float indent = titled("Learn");
+    ImGui::BeginDisabled(!have_net || training || !have_chips);
+    if (ImGui::Button("Train on verdicts")) train();
+    ImGui::EndDisabled();
+    ImGui::SetItemTooltip("%s", kTrainTip);
+    flow(button_width("Suggest"), indent);
+    ImGui::BeginDisabled(!have_net || training || !have_chips || !learner_ ||
+                         !learner_->trained());
+    if (ImGui::Button("Suggest")) suggest();
+    ImGui::EndDisabled();
+    ImGui::SetItemTooltip("%s", kSuggestTip);
+    if (training) {
+        flow(button_width("Stop"), indent);
+        if (ImGui::Button("Stop")) stop_work();
+    }
+    flow(button_width("Save snippets"), indent, em);
+    ImGui::BeginDisabled(training || !have_chips);
+    if (ImGui::Button("Save snippets")) save_snippets();
+    ImGui::EndDisabled();
+    ImGui::SetItemTooltip("%s", kSaveSnippetsTip);
+    flow(button_width("Clear"), indent);
+    ImGui::BeginDisabled(training);
+    if (ImGui::Button("Clear")) clear_snippets();
+    ImGui::EndDisabled();
+    ImGui::SetItemTooltip("%s", kClearSnippetsTip);
+    flow(button_width("Results..."), indent);
+    ImGui::BeginDisabled(!results_);
+    if (ImGui::Button("Results...")) show_results();
+    ImGui::EndDisabled();
+    ImGui::SetItemTooltip("%s", kResultsTip);
+    const std::string text = training      ? learn_progress_
+                             : learn_report_ ? learn_report_->summary()
+                                             : learning_.text();
+    ImGui::SameLine();
+    ImGui::AlignTextToFramePadding();
+    ImGui::PushTextWrapPos(0.0f);
+    ImGui::TextUnformatted(text.c_str());
+    ImGui::PopTextWrapPos();
+
+    // Suggestions: what the model thinks, on the grid.
+    indent = titled("Suggestions");
+    ImGui::BeginDisabled(model_->suggestions().empty());
+    ImGui::TextUnformatted("Order by:");
+    ImGui::SameLine();
+    const int order = choice_box("##order", model_->order_choices(), model_->order_index(),
+                                 em * 7.0f, kOrderTip);
+    if (order >= 0) model_->choose_order(order);
+    flow(labelled_width("Suggested:", em * 8.0f), indent);
+    ImGui::TextUnformatted("Suggested:");
+    ImGui::SameLine();
+    const int suggested = choice_box("##suggested", model_->suggested_choices(),
+                                     model_->suggested_index(), em * 6.0f, kSuggestedTip);
+    if (suggested >= 0) model_->choose_suggested(suggested);
+    flow(button_width("Accept (S)"), indent, em);
+    if (ImGui::Button("Accept (S)")) model_->accept_suggestions();
+    ImGui::SetItemTooltip("%s", kAcceptOneTip);
+    flow(button_width("Accept the page at or above") + em * 6.5f, indent);
+    if (ImGui::Button("Accept the page at or above")) model_->accept_page();
+    ImGui::SetItemTooltip("%s", kAcceptPageTip);
+    ImGui::SameLine();
+    if (const auto floor = decimal_box("##accept", model_->options().accept_floor, 0.5, 0.99,
+                                       0.05, em * 6.5f, kAcceptPageTip)) {
+        model_->set_accept_floor(*floor);
+    }
+    ImGui::EndDisabled();
 }
 
 void ReviewWindow::labels_panel(float height) {
@@ -1840,6 +2247,33 @@ bool ReviewWindow::run_command(const std::string& command) {
     if (verb == "mark") return mark_ = on(), true;
     if (verb == "labels") return labels_panel_ = on(), true;
     if (verb == "settings") return more_ = on(), true;
+    if (verb == "learn") return learn_ = on(), true;
+    if (verb == "train") {
+        learning_.poll();
+        train();
+        return true;
+    }
+    if (verb == "suggest") return suggest(), true;
+    if (verb == "save_snippets") return save_snippets(), true;
+    if (verb == "clear_snippets") return clear_snippets(), true;
+    if (verb == "results") {
+        // "results", or "results:close".
+        if (rest == "close") {
+            if (results_) results_->close();
+        } else {
+            show_results();
+        }
+        return true;
+    }
+    if (verb == "stop") return stop_work(), true;
+    if (verb == "accept") return model_->accept_suggestions(), true;
+    if (verb == "accept_page") return model_->accept_page(), true;
+    if (verb == "order" && number) return model_->choose_order(static_cast<int>(*number)), true;
+    if (verb == "suggested" && number) {
+        model_->choose_suggested(static_cast<int>(*number));
+        return true;
+    }
+    if (verb == "accept_floor" && number) return model_->set_accept_floor(*number), true;
     if (verb == "filter") {
         model_->set_panel_filter(rest);
         return true;
