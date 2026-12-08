@@ -1,0 +1,114 @@
+GeoLabeller
+Licence Agreement
+
+Copyright (C) 2026 RCT Scientific Processing. All rights reserved.
+
+Please read this agreement before you install or use GeoLabeller (the
+"Software"). By installing, copying or using the Software you accept this
+agreement. If you do not accept it, do not install or use the Software.
+
+
+1. What you may do
+
+RCT Scientific Processing ("RCT") grants you, free of charge, a
+non-exclusive, non-transferable licence to:
+
+(a) install and use the Software on any number of computers, for any
+    lawful purpose; and
+
+(b) copy the unmodified installer and give it to others free of charge,
+    together with this agreement.
+
+
+2. What you may not do
+
+You may not:
+
+(a) modify, adapt or translate the Software, or make works based on it;
+
+(b) decompile, disassemble or otherwise reverse engineer the Software,
+    except to the extent that applicable law allows this despite this
+    restriction;
+
+(c) sell, rent, lease or sublicense the Software, or charge for copies of
+    it; or
+
+(d) remove or change any copyright, licence or other notice in the
+    Software.
+
+
+3. Ownership
+
+The Software is licensed, not sold. RCT and its licensors keep all right,
+title and interest in the Software. Every right not expressly granted in
+this agreement is reserved.
+
+
+4. Your files
+
+This agreement gives RCT no rights in the projects, labels, images or
+other files that you create, open or export with the Software.
+
+
+5. Third-party components
+
+The Software includes components made by others, each under its own
+licence. Their notices and licence texts are in the "licenses" folder
+where the Software is installed. These components include the ResNet18
+model weights from torchvision (BSD-3-Clause licence), which were trained
+on the ImageNet dataset. Where a component's own licence gives you rights
+in that component, this agreement does not limit them.
+
+
+6. The Python version
+
+This agreement covers this program only. The Python version of
+GeoLabeller is published as source code under the GNU General Public
+License, version 3 or (at your option) any later version. This agreement
+does not affect it.
+
+
+7. No warranty
+
+The Software is provided "as is", without warranty of any kind, express
+or implied, including the implied warranties of merchantability, fitness
+for a particular purpose and non-infringement. RCT does not warrant that
+the Software is free of errors or that it will run without interruption.
+Positions, measurements, headings and model suggestions given by the
+Software may be wrong. Check any result that matters before you rely on
+it.
+
+
+8. Limitation of liability
+
+To the fullest extent permitted by law, neither RCT nor its licensors will
+be liable for any damages arising from the use of, or inability to use,
+the Software. This includes loss of data, loss of profits, and any
+indirect, incidental, special or consequential damages, even if RCT has
+been told that such damages are possible. Some jurisdictions do not allow
+these exclusions. Where that is so, they apply only as far as the law
+allows.
+
+
+9. Ending this agreement
+
+This agreement ends at once, without notice, if you break any of its
+terms. When it ends you must stop using the Software and delete every
+copy of it that you hold.
+
+
+10. New versions
+
+RCT may release new versions of the Software. Each version comes with its
+own agreement, and that agreement applies to it.
+
+
+11. Governing law
+
+This agreement is governed by the laws of [to be filled in by RCT].
+
+
+12. Entire agreement
+
+This is the whole agreement between you and RCT about the Software. If a
+court finds any part of it unenforceable, the rest stays in force.
