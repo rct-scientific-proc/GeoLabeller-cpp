@@ -101,6 +101,14 @@ Ui::Ui(GLFWwindow* window, Settings& settings, raster::TileLoader& loader,
     editor.on_undo = [this] { session_.undo(); };
     editor.on_redo = [this] { session_.redo(); };
     editor.save_state = [this] { return editor_save_state(); };
+    snippet_panel_ = std::make_unique<SnippetPanelWindow>(
+        session_, [] { glfwPostEmptyEvent(); });
+    snippet_panel_->on_reveal = [this](LabelId id) {
+        // MainWindow._reveal_label; the map to the front, should the
+        // panel have been taken out of it.
+        session_.reveal_label(id);
+        raise_main_window();
+    };
 }
 
 std::pair<std::string, bool> Ui::editor_save_state() const {
@@ -254,6 +262,7 @@ void Ui::frame() {
         reset_layout_ = false;
     }
     first_layout(dockspace);
+    snippet_panel_->place(dockspace);
     // The map is what lies behind the panels: the middle of the dock
     // space is left empty and see-through, and the imagery is drawn there
     // before any of ImGui's own drawing.
@@ -275,6 +284,10 @@ void Ui::frame() {
         const timing::Scope part("lists");
         waypoints_panel();
         hard_negatives_panel();
+    }
+    {
+        const timing::Scope part("snippets");
+        snippet_panel_->frame();
     }
     if (front_tab_frames_ > 0 && --front_tab_frames_ == 0) {
         // In front, and then no panel holding the keyboard.
@@ -402,7 +415,7 @@ bool Ui::animating() const {
            corner_moved_ || reseat_running_ || (locate_ && locate_->search) ||
            export_run_ || hover_.timing || hover_.reading || cleaner_reading() ||
            display_reading() || snippet_editor_->animating() ||
-           snippet_editor_->loading();
+           snippet_editor_->loading() || snippet_panel_->loading();
 }
 
 bool Ui::loading() const {
@@ -412,7 +425,7 @@ bool Ui::loading() const {
            reseat_running_ || (locate_ && locate_->search) ||
            (export_run_ && !export_run_->hold) || hover_.timing ||
            hover_.reading || cleaner_reading() || display_reading() ||
-           snippet_editor_->loading();
+           snippet_editor_->loading() || snippet_panel_->loading();
 }
 
 void Ui::files_dropped(std::vector<std::string> paths) {
@@ -751,6 +764,13 @@ void Ui::menu_view() {
     ImGui::SetItemTooltip(
         "Choose the bands the selected group is drawn with, and their "
         "brightness, contrast and gamma");
+    bool snippets = snippet_panel_->is_open();
+    if (ImGui::MenuItem("Snippet Panel", "Ctrl+B", &snippets)) {
+        snippet_panel_->set_open(snippets);
+    }
+    ImGui::SetItemTooltip(
+        "A column of every label's snippet, framed exactly as the exports "
+        "write them");
     if (ImGui::MenuItem("Pixel Values in Status Bar", nullptr, &pixel_values_)) {
         settings_.set_flag(kPixelValuesKey, pixel_values_);
         probe_text_.clear();
@@ -1065,6 +1085,9 @@ void Ui::keys() {
     }
     if (ImGui::Shortcut(ImGuiMod_Ctrl | ImGuiKey_D, global)) {
         display_settings(selected_display_group());
+    }
+    if (ImGui::Shortcut(ImGuiMod_Ctrl | ImGuiKey_B, global)) {
+        snippet_panel_->set_open(!snippet_panel_->is_open());
     }
     if (ImGui::Shortcut(ImGuiKey_F1, global)) shortcuts_open_ = true;
     if (ImGui::Shortcut(ImGuiKey_F12, global)) show_debug_console();
@@ -1950,6 +1973,7 @@ bool Ui::run_command(const std::string& command) {
         return true;
     }
     if (verb == "editor") return snippet_editor_->run_command(rest);
+    if (verb == "snippets") return snippet_panel_->run_command(rest);
     if (verb == "clean") {
         // Clean Close Labels, worked as its buttons work it.
         if (!cleaner_) clean_close_labels();

@@ -475,13 +475,13 @@ public:
     // A name that is not a class yet becomes one, in the same step.
     void set_labels_class(const std::vector<LabelId>& ids,
                           std::string_view class_name, std::string_view which);
-    // A length and width the Size section measured; unset clears. One label
-    // at a time; reports in one turn (a size shared to the linked labels)
-    // are one step.
     // The Single view's Move label: another place on the label's own
     // image, in its pixels - the map's move found from a pixel, one undo
     // step, nothing else on the label touched.
     void move_label_in_image(LabelId id, double pixel_x, double pixel_y);
+    // A length and width the Size section measured; unset clears. One label
+    // at a time; reports in one turn (a size shared to the linked labels)
+    // are one step.
     void set_label_size(LabelId id, std::optional<double> length_m,
                         std::optional<double> width_m);
     // The label's full new mask list. A mask unchanged since last time

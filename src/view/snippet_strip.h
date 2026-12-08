@@ -100,6 +100,9 @@ public:
     SnippetEntry* entry(LabelId id);
     const SnippetEntry* entry(LabelId id) const;
     const std::vector<SnippetEntry>& entries() const { return entries_; }
+    // The entries, for a section editing their fields in place: the list's
+    // order and rows stay as they are until refresh().
+    std::vector<SnippetEntry>& entries_for_edit() { return entries_; }
     std::vector<const SnippetEntry*> listed_entries() const;
     // A row's text: the image (and its class when the list is not of one),
     // what the row stands for, each worklist's badge, the group folder.

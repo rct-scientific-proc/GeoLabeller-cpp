@@ -51,6 +51,7 @@
 #include "render/picture.h"
 #include "view/session.h"
 #include "app/snippet_editor.h"
+#include "app/snippet_panel_window.h"
 
 struct GLFWwindow;
 
@@ -731,6 +732,8 @@ private:
     bool shortcuts_open_ = false;
     // Labels > Snippet Editor...: a window of its own.
     std::unique_ptr<SnippetEditor> snippet_editor_;
+    // View > Snippet Panel: a window of the dock space.
+    std::unique_ptr<SnippetPanelWindow> snippet_panel_;
 };
 
 }  // namespace geolabeller::app
