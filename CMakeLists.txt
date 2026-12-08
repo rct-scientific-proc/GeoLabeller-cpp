@@ -44,6 +44,15 @@ find_package(nfd CONFIG REQUIRED)
 find_package(Catch2 3 CONFIG REQUIRED)
 find_package(Stb REQUIRED)
 find_package(onnxruntime CONFIG REQUIRED)
+# The HDF5 export (raster/h5_*): HDF5 with zlib for "gzip", and h5py's own
+# LZF filter, so "lzf" is written exactly as h5py writes it (filter 32000).
+find_package(hdf5 CONFIG REQUIRED)
+find_package(unofficial-h5py-lzf CONFIG REQUIRED)
+if(TARGET hdf5::hdf5-static)
+    set(GEOLABELLER_HDF5 hdf5::hdf5-static)
+else()
+    set(GEOLABELLER_HDF5 hdf5::hdf5-shared)
+endif()
 find_path(PICOSHA2_INCLUDE_DIR "picosha2.h" REQUIRED)
 
 # The network Model Review learns on (models/make_resnet18_features.py
