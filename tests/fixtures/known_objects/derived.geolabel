@@ -1,0 +1,249 @@
+{
+  "version": "5.3",
+  "classes": [
+    "vessel",
+    "buoy"
+  ],
+  "images": [
+    {
+      "path": "D:/utm/pass/img_0.tif",
+      "name": "img_0",
+      "group": "utm/pass",
+      "labels": [
+        {
+          "id": 1,
+          "unique_id": "00000000-0000-4000-8000-000000000935",
+          "class_name": "vessel",
+          "pixel_x": 0.25,
+          "pixel_y": 0.25,
+          "lon": null,
+          "lat": null,
+          "object_id": "00000000-0000-4000-8000-000000000936",
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 4,
+          "unique_id": "00000000-0000-4000-8000-000000000941",
+          "class_name": "buoy",
+          "pixel_x": 0.75,
+          "pixel_y": 0.3,
+          "lon": null,
+          "lat": null,
+          "object_id": "00000000-0000-4000-8000-000000000942",
+          "geodesic_distance": 150.06
+        },
+        {
+          "id": 5,
+          "unique_id": "00000000-0000-4000-8000-000000000943",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.875,
+          "lon": null,
+          "lat": null,
+          "object_id": "00000000-0000-4000-8000-000000000944",
+          "group_id": "with a stray",
+          "geodesic_distance": 100.04
+        }
+      ],
+      "original_width": 400,
+      "original_height": 400,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201544294371,
+          "lon": -74.99758497879706
+        },
+        "bottom_right": {
+          "lat": 42.0002141097484,
+          "lon": -74.99758504690963
+        },
+        "bottom_left": {
+          "lat": 42.00021413515011,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 200.08,
+      "geodesic_height_m": 200.08
+    },
+    {
+      "path": "D:/utm/pass/img_1.tif",
+      "name": "img_1",
+      "group": "utm/pass",
+      "labels": [
+        {
+          "id": 2,
+          "unique_id": "00000000-0000-4000-8000-000000000937",
+          "class_name": "vessel",
+          "pixel_x": 0.23,
+          "pixel_y": 0.25,
+          "lon": null,
+          "lat": null,
+          "object_id": "00000000-0000-4000-8000-000000000936",
+          "geodesic_distance": 46.018
+        },
+        {
+          "id": 6,
+          "unique_id": "00000000-0000-4000-8000-000000000945",
+          "class_name": "vessel",
+          "pixel_x": 0.48,
+          "pixel_y": 0.8775,
+          "lon": null,
+          "lat": null,
+          "object_id": "00000000-0000-4000-8000-000000000944",
+          "group_id": "with a stray",
+          "geodesic_distance": 96.038
+        },
+        {
+          "id": 8,
+          "unique_id": "00000000-0000-4000-8000-000000000949",
+          "class_name": "vessel",
+          "pixel_x": 0.975,
+          "pixel_y": 0.025,
+          "lon": null,
+          "lat": null,
+          "object_id": "00000000-0000-4000-8000-000000000944",
+          "group_id": "with a stray",
+          "geodesic_distance": 195.078
+        },
+        {
+          "id": 10,
+          "unique_id": "00000000-0000-4000-8000-000000000953",
+          "class_name": "vessel",
+          "pixel_x": 0.17,
+          "pixel_y": 0.75,
+          "lon": null,
+          "lat": null,
+          "object_id": "00000000-0000-4000-8000-000000000952",
+          "geodesic_distance": 34.014
+        }
+      ],
+      "original_width": 400,
+      "original_height": 400,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500004.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.00201546833685,
+          "lon": -74.99995169957593
+        },
+        "top_right": {
+          "lat": 42.00201544191741,
+          "lon": -74.99753667837304
+        },
+        "bottom_right": {
+          "lat": 42.000214108722176,
+          "lon": -74.99753674784786
+        },
+        "bottom_left": {
+          "lat": 42.00021413513994,
+          "lon": -74.99995170093817
+        }
+      },
+      "geodesic_width_m": 200.08,
+      "geodesic_height_m": 200.08
+    },
+    {
+      "path": "D:/utm/pass/img_2.tif",
+      "name": "img_2",
+      "group": "utm/pass",
+      "labels": [
+        {
+          "id": 3,
+          "unique_id": "00000000-0000-4000-8000-000000000939",
+          "class_name": "vessel",
+          "pixel_x": 0.21,
+          "pixel_y": 0.2525,
+          "lon": null,
+          "lat": null,
+          "object_id": "00000000-0000-4000-8000-000000000936",
+          "geodesic_distance": 42.017
+        },
+        {
+          "id": 7,
+          "unique_id": "00000000-0000-4000-8000-000000000947",
+          "class_name": "vessel",
+          "pixel_x": 0.46,
+          "pixel_y": 0.8725,
+          "lon": null,
+          "lat": null,
+          "object_id": "00000000-0000-4000-8000-000000000944",
+          "group_id": "with a stray",
+          "geodesic_distance": 92.037
+        },
+        {
+          "id": 9,
+          "unique_id": "00000000-0000-4000-8000-000000000951",
+          "class_name": "buoy",
+          "pixel_x": 0.15,
+          "pixel_y": 0.75,
+          "lon": null,
+          "lat": null,
+          "object_id": "00000000-0000-4000-8000-000000000952",
+          "geodesic_distance": 30.012
+        }
+      ],
+      "original_width": 400,
+      "original_height": 400,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500008.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.00201546830637,
+          "lon": -74.99990339915185
+        },
+        "top_right": {
+          "lat": 42.0020154408708,
+          "lon": -74.99748837794903
+        },
+        "bottom_right": {
+          "lat": 42.00021410767562,
+          "lon": -74.9974884487861
+        },
+        "bottom_left": {
+          "lat": 42.000214135109466,
+          "lon": -74.99990340187634
+        }
+      },
+      "geodesic_width_m": 200.08,
+      "geodesic_height_m": 200.08
+    }
+  ],
+  "waypoints": [],
+  "_next_id": 11,
+  "_next_waypoint_id": 1
+}

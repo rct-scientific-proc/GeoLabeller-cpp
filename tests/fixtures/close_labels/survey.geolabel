@@ -1,0 +1,519 @@
+{
+  "version": "5.3",
+  "classes": [
+    "car",
+    "truck",
+    "van"
+  ],
+  "images": [
+    {
+      "path": "C:/survey/a.tif",
+      "name": "a",
+      "group": "survey",
+      "labels": [
+        {
+          "id": 3,
+          "unique_id": "00000000-0000-4000-8000-000000000005",
+          "class_name": "car",
+          "pixel_x": 0.1953125,
+          "pixel_y": 0.1953125,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000006"
+        },
+        {
+          "id": 4,
+          "unique_id": "00000000-0000-4000-8000-000000000007",
+          "class_name": "car",
+          "pixel_x": 0.20703125,
+          "pixel_y": 0.2109375,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000008"
+        },
+        {
+          "id": 5,
+          "unique_id": "00000000-0000-4000-8000-000000000009",
+          "class_name": "car",
+          "pixel_x": 0.5859375,
+          "pixel_y": 0.5859375,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000010"
+        }
+      ],
+      "original_width": 512,
+      "original_height": 512,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "C:/survey/b.tif",
+      "name": "b",
+      "group": "survey",
+      "labels": [
+        {
+          "id": 1,
+          "unique_id": "00000000-0000-4000-8000-000000000001",
+          "class_name": "car",
+          "pixel_x": 0.01953125,
+          "pixel_y": 0.01953125,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000002"
+        },
+        {
+          "id": 2,
+          "unique_id": "00000000-0000-4000-8000-000000000003",
+          "class_name": "car",
+          "pixel_x": 0.0234375,
+          "pixel_y": 0.01953125,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000004"
+        }
+      ],
+      "original_width": 512,
+      "original_height": 512,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "C:/survey/c.tif",
+      "name": "c",
+      "group": "survey",
+      "labels": [
+        {
+          "id": 6,
+          "unique_id": "00000000-0000-4000-8000-000000000011",
+          "class_name": "car",
+          "pixel_x": 0.1953125,
+          "pixel_y": 0.1953125,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000012"
+        },
+        {
+          "id": 7,
+          "unique_id": "00000000-0000-4000-8000-000000000013",
+          "class_name": "car",
+          "pixel_x": 0.201171875,
+          "pixel_y": 0.1953125,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000014"
+        },
+        {
+          "id": 8,
+          "unique_id": "00000000-0000-4000-8000-000000000015",
+          "class_name": "car",
+          "pixel_x": 0.2109375,
+          "pixel_y": 0.1953125,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000016"
+        }
+      ],
+      "original_width": 512,
+      "original_height": 512,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "C:/survey/d.tif",
+      "name": "d",
+      "group": "survey",
+      "labels": [
+        {
+          "id": 9,
+          "unique_id": "00000000-0000-4000-8000-000000000017",
+          "class_name": "car",
+          "pixel_x": 0.1953125,
+          "pixel_y": 0.1953125,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000018"
+        },
+        {
+          "id": 10,
+          "unique_id": "00000000-0000-4000-8000-000000000019",
+          "class_name": "car",
+          "pixel_x": 0.19921875,
+          "pixel_y": 0.1953125,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000020"
+        },
+        {
+          "id": 11,
+          "unique_id": "00000000-0000-4000-8000-000000000021",
+          "class_name": "truck",
+          "pixel_x": 0.1953125,
+          "pixel_y": 0.19921875,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000022"
+        }
+      ],
+      "original_width": 512,
+      "original_height": 512,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "C:/survey/e.tif",
+      "name": "e",
+      "group": "survey",
+      "labels": [
+        {
+          "id": 12,
+          "unique_id": "00000000-0000-4000-8000-000000000023",
+          "class_name": "car",
+          "pixel_x": 0.1953125,
+          "pixel_y": 0.1953125,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000024",
+          "group_id": "one car"
+        },
+        {
+          "id": 13,
+          "unique_id": "00000000-0000-4000-8000-000000000025",
+          "class_name": "car",
+          "pixel_x": 0.19921875,
+          "pixel_y": 0.1953125,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000024",
+          "group_id": "one car"
+        },
+        {
+          "id": 14,
+          "unique_id": "00000000-0000-4000-8000-000000000027",
+          "class_name": "car",
+          "pixel_x": 0.203125,
+          "pixel_y": 0.1953125,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000028"
+        }
+      ],
+      "original_width": 512,
+      "original_height": 512,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "C:/survey/f.tif",
+      "name": "f",
+      "group": "survey",
+      "labels": [
+        {
+          "id": 15,
+          "unique_id": "00000000-0000-4000-8000-000000000029",
+          "class_name": "car",
+          "pixel_x": 0.1953125,
+          "pixel_y": 0.1953125,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000030"
+        },
+        {
+          "id": 16,
+          "unique_id": "00000000-0000-4000-8000-000000000031",
+          "class_name": "car",
+          "pixel_x": 0.1953125,
+          "pixel_y": 0.1953125,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000032"
+        },
+        {
+          "id": 17,
+          "unique_id": "00000000-0000-4000-8000-000000000033",
+          "class_name": "car",
+          "pixel_x": 0.19609375,
+          "pixel_y": 0.1953125,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000034"
+        }
+      ],
+      "original_width": 512,
+      "original_height": 512,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "C:/survey/g.tif",
+      "name": "g",
+      "group": "survey",
+      "labels": [
+        {
+          "id": 18,
+          "unique_id": "00000000-0000-4000-8000-000000000035",
+          "class_name": "van",
+          "pixel_x": 0.390625,
+          "pixel_y": 0.390625,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000036"
+        },
+        {
+          "id": 19,
+          "unique_id": "00000000-0000-4000-8000-000000000037",
+          "class_name": "van",
+          "pixel_x": 0.392578125,
+          "pixel_y": 0.392578125,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000038"
+        },
+        {
+          "id": 20,
+          "unique_id": "00000000-0000-4000-8000-000000000039",
+          "class_name": "van",
+          "pixel_x": 0.392578125,
+          "pixel_y": 0.390625,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000040"
+        },
+        {
+          "id": 21,
+          "unique_id": "00000000-0000-4000-8000-000000000041",
+          "class_name": "van",
+          "pixel_x": 0.390625,
+          "pixel_y": 0.392578125,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000042"
+        }
+      ],
+      "original_width": 512,
+      "original_height": 512,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "C:/survey/h.tif",
+      "name": "h",
+      "group": "survey",
+      "labels": [
+        {
+          "id": 22,
+          "unique_id": "00000000-0000-4000-8000-000000000043",
+          "class_name": "car",
+          "pixel_x": 0.09814453125,
+          "pixel_y": 0.1181640625,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000044"
+        },
+        {
+          "id": 23,
+          "unique_id": "00000000-0000-4000-8000-000000000045",
+          "class_name": "truck",
+          "pixel_x": 0.09814453125,
+          "pixel_y": 0.1181640625,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000046"
+        },
+        {
+          "id": 24,
+          "unique_id": "00000000-0000-4000-8000-000000000047",
+          "class_name": "car",
+          "pixel_x": 0.09814453125,
+          "pixel_y": 0.1181640625,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000048"
+        },
+        {
+          "id": 25,
+          "unique_id": "00000000-0000-4000-8000-000000000049",
+          "class_name": "van",
+          "pixel_x": 0.09814453125,
+          "pixel_y": 0.1181640625,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000050"
+        },
+        {
+          "id": 26,
+          "unique_id": "00000000-0000-4000-8000-000000000051",
+          "class_name": "truck",
+          "pixel_x": 0.09814453125,
+          "pixel_y": 0.1181640625,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000046"
+        }
+      ],
+      "original_width": 512,
+      "original_height": 512,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "C:/survey/i.tif",
+      "name": "i",
+      "group": "survey",
+      "labels": [
+        {
+          "id": 27,
+          "unique_id": "00000000-0000-4000-8000-000000000053",
+          "class_name": "car",
+          "pixel_x": 0.009765625,
+          "pixel_y": 0.009765625,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000054"
+        },
+        {
+          "id": 28,
+          "unique_id": "00000000-0000-4000-8000-000000000055",
+          "class_name": "truck",
+          "pixel_x": 0.78125,
+          "pixel_y": 0.78125,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000056"
+        }
+      ],
+      "original_width": 512,
+      "original_height": 512,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "C:/survey/j.tif",
+      "name": "j",
+      "group": "survey",
+      "labels": [
+        {
+          "id": 29,
+          "unique_id": "00000000-0000-4000-8000-000000000057",
+          "class_name": "truck",
+          "pixel_x": 0.78125,
+          "pixel_y": 0.78125,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000056"
+        },
+        {
+          "id": 30,
+          "unique_id": "00000000-0000-4000-8000-000000000059",
+          "class_name": "truck",
+          "pixel_x": 0.783203125,
+          "pixel_y": 0.78125,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000056"
+        }
+      ],
+      "original_width": 512,
+      "original_height": 512,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "C:/survey/unsized.tif",
+      "name": "unsized",
+      "group": "survey",
+      "labels": [
+        {
+          "id": 31,
+          "unique_id": "00000000-0000-4000-8000-000000000061",
+          "class_name": "car",
+          "pixel_x": -3.5,
+          "pixel_y": 2.0,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000062"
+        },
+        {
+          "id": 32,
+          "unique_id": "00000000-0000-4000-8000-000000000063",
+          "class_name": "car",
+          "pixel_x": -1.5,
+          "pixel_y": 2.0,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000064"
+        },
+        {
+          "id": 33,
+          "unique_id": "00000000-0000-4000-8000-000000000065",
+          "class_name": "car",
+          "pixel_x": 0.5,
+          "pixel_y": 2.0,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000066"
+        },
+        {
+          "id": 34,
+          "unique_id": "00000000-0000-4000-8000-000000000067",
+          "class_name": "car",
+          "pixel_x": 0.5,
+          "pixel_y": -0.25,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000068"
+        }
+      ],
+      "original_width": 0,
+      "original_height": 0,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "D:/\u00c5land/\u00e9t\u00e9.tif",
+      "name": "\u00e9t\u00e9",
+      "group": "\u00c5land",
+      "labels": [
+        {
+          "id": 35,
+          "unique_id": "00000000-0000-4000-8000-000000000069",
+          "class_name": "van",
+          "pixel_x": 0.4005,
+          "pixel_y": 0.5005,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000070"
+        },
+        {
+          "id": 36,
+          "unique_id": "00000000-0000-4000-8000-000000000071",
+          "class_name": "truck",
+          "pixel_x": 0.4025,
+          "pixel_y": 0.5005,
+          "lon": -75.0,
+          "lat": 42.0,
+          "object_id": "00000000-0000-4000-8000-000000000072"
+        }
+      ],
+      "original_width": 1000,
+      "original_height": 500,
+      "reader": {
+        "tif": "default"
+      }
+    }
+  ],
+  "waypoints": [],
+  "_next_id": 37,
+  "_next_waypoint_id": 1
+}
