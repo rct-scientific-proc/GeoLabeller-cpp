@@ -191,6 +191,7 @@ void ReviewGrid::set_classes(std::vector<std::string> names, std::vector<Colour>
     if (orphaned) {
         note_ = plural(orphaned, "verdict") + " of a class no longer in the project taken back.";
     }
+    ++verdict_changes_;
     refresh_cells();
     show_counts();
 }
@@ -236,6 +237,7 @@ void ReviewGrid::open(std::vector<Chip> chips, std::string source, bool has_file
     listed_.clear();                // the grid's list is this file's
     set_detail(std::nullopt);
     verdict_seq_.clear();
+    ++verdict_changes_;
     suggestions_.clear();
     fill_suggested_filter();
     refresh_earlier(true);          // which also fills the grid
@@ -259,6 +261,7 @@ void ReviewGrid::refresh_earlier(bool rebuild_page) {
         });
         fill_suggested_filter();
     }
+    ++verdict_changes_;
     const std::vector<ChipKey> fresh = listed_chips();
     if (rebuild_page || found.gone || found.near_changed || found.standing_changed ||
         fresh != old_keys) {
@@ -300,11 +303,11 @@ void ReviewGrid::refresh_labels(bool visible) {
     }
 }
 
-void ReviewGrid::shown() {
-    if (stale_) {
-        stale_ = false;
-        refresh_earlier(true);
-    }
+bool ReviewGrid::shown() {
+    if (!stale_) return false;
+    stale_ = false;
+    refresh_earlier(true);
+    return true;
 }
 
 void ReviewGrid::note(std::string text) {
@@ -794,6 +797,7 @@ std::optional<Colour> ReviewGrid::colour_of(const std::optional<std::string>& cl
 }
 
 void ReviewGrid::refresh_cells() {
+    ++refreshes_;
     const bool every_class = !predicted_data().has_value();
     for (ChipKey key : visible_) {
         ReviewCell* cell = find_cell(key);
@@ -1052,6 +1056,7 @@ ReviewGrid::UndoEntry ReviewGrid::restore(const UndoEntry& entry) {
             if (find_cell(chip->key) != nullptr) reload(*chip);
         }
     }
+    ++verdict_changes_;
     refresh_cells();
     return replaced;
 }
@@ -1127,6 +1132,7 @@ std::optional<std::uint64_t> ReviewGrid::give(const std::vector<ChipKey>& keys,
         chips[i]->verdict = wanted[i];
         verdict_seq_[chips[i]->key] = next_tick();
     }
+    ++verdict_changes_;
     refresh_cells();
     show_counts();
     return entry;
@@ -1162,6 +1168,7 @@ void ReviewGrid::clear_verdicts(const std::vector<ChipKey>& keys) {
             reload(*chip);
         }
     }
+    ++verdict_changes_;
     refresh_cells();
     show_counts();
 }
@@ -1259,6 +1266,7 @@ void ReviewGrid::double_click(ChipKey key) {
         undo_.pop_back();       // the half-click never happened
     }
     last_click_.reset();
+    ++verdict_changes_;
     refresh_cells();
     show_counts();
 }
@@ -1385,6 +1393,7 @@ std::optional<std::uint64_t> ReviewGrid::give_each(
         }
         verdict_seq_[chip->key] = next_tick();
     }
+    ++verdict_changes_;
     refresh_cells();
     show_counts();
     return entry;
