@@ -808,10 +808,11 @@ void Session::sync_layers_with_project() {
         if (TreeNode* node = tree_.node_of(id)) tree_.remove(node);
         scene_.remove(id);
     }
+    std::vector<std::pair<LayerId, std::string>> back;
     for (const auto& image : project_.images()) {
         Layer* layer = scene_.by_path(image->path);
         if (layer == nullptr) {
-            add_layer_for(*image, false);
+            back.emplace_back(add_layer_for(*image, false)->id, image->path);
             continue;
         }
         FileHeader header;
@@ -825,6 +826,8 @@ void Session::sync_layers_with_project() {
         }
     }
     if (!gone.empty()) tree_.drop_empty_groups();
+    // An image taken out because its file was missing is missing still.
+    look_for_files(std::move(back), false);
 }
 
 void Session::after_history(const Step& step, std::string_view verb) {

@@ -466,6 +466,7 @@ void Ui::rebuild_labeled_rows() {
 }
 
 void Ui::labeled_panel() {
+    if (front_tab_frames_ == 2) ImGui::SetNextWindowFocus();
     if (!ImGui::Begin("Labeled Images")) {
         ImGui::End();
         return;

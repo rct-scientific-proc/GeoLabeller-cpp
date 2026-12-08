@@ -1326,3 +1326,188 @@ TEST_CASE("A folder's images are added under groups named as its folders",
     std::error_code ignored;
     std::filesystem::remove_all(dir, ignored);
 }
+
+TEST_CASE("Missing images are taken out as one undo step", "[session]") {
+    Bench b;
+    const LayerId a = b.add("a", "g", 10.0, 50.0);
+    const LayerId m = b.add("m", "g", 10.2, 50.0);
+    b.session.set_classes({"vessel"});
+    const LabelId on_a = b.label(a, 300.0, 400.0);
+    b.label(a, 500.0, 500.0);
+    const std::string path_a = b.layer(a).path;
+    const std::string path_m = b.layer(m).path;
+
+    // None of the bench's files is on this machine.
+    REQUIRE(b.session.look_for_missing().size() == 2);
+    REQUIRE(b.layer(a).missing);
+    REQUIRE(b.session.missing_images().size() == 2);
+
+    REQUIRE(b.session.remove_missing_images({path_a}) == std::make_pair(1, 2));
+    REQUIRE_FALSE(b.session.project().has_image(path_a));
+    REQUIRE(b.session.scene().by_path(path_a) == nullptr);
+    REQUIRE(b.session.scene().by_path(path_m) != nullptr);
+    REQUIRE(b.session.project().label_count() == 0);
+    REQUIRE(b.session.markers().empty());
+    REQUIRE(b.session.status() ==
+            "Removed 1 missing image(s) and 2 label(s) from the project - "
+            "Ctrl+Z brings them back");
+
+    // Missing is not the same as gone: the image, its row and its labels
+    // come back, the image where it was in the project.
+    REQUIRE(b.session.undo());
+    REQUIRE(b.session.project().images().front()->path == path_a);
+    const Layer* back = b.session.scene().by_path(path_a);
+    REQUIRE(back != nullptr);
+    REQUIRE(back->missing);
+    REQUIRE(b.session.tree().node_of(back->id) != nullptr);
+    REQUIRE(b.session.project().find_label(on_a));
+    REQUIRE(b.session.markers().size() == 2);
+    REQUIRE(b.session.redo());
+    REQUIRE_FALSE(b.session.project().has_image(path_a));
+
+    // A path the project does not have is passed over.
+    REQUIRE(b.session.remove_missing_images({"C:/imagery/none.tif"}) ==
+            std::make_pair(0, 0));
+}
+
+TEST_CASE("Images found elsewhere take their new paths", "[session]") {
+    Bench b;
+    const LayerId a = b.add("a", "g", 10.0, 50.0);
+    b.session.set_classes({"vessel"});
+    const LabelId on_a = b.label(a, 300.0, 400.0);
+    const std::string old_path = b.layer(a).path;
+    const std::string new_path = canonical_path("D:/elsewhere/g/a.tif");
+    b.files[new_path] = b.files[old_path];
+    REQUIRE(b.session.history().can_undo());
+
+    Resolution found;
+    found.old_path = old_path;
+    found.status = ResolutionStatus::Found;
+    found.new_path = "D:/elsewhere/g/a.tif";
+    Resolution unknown;
+    unknown.old_path = "C:/imagery/none.tif";
+    unknown.status = ResolutionStatus::Found;
+    unknown.new_path = "D:/elsewhere/none.tif";
+    REQUIRE(b.session.relocate_images({found, unknown}) ==
+            std::make_pair(1, 1));
+    REQUIRE(b.session.status() ==
+            "Relocated 1 image(s) (1 could not be applied) - save the project "
+            "to keep the new paths");
+
+    // The same layer and the same labels, under the new path.
+    REQUIRE(b.session.project().has_image(new_path));
+    REQUIRE_FALSE(b.session.project().has_image(old_path));
+    REQUIRE(b.session.scene().id_of(new_path) == a);
+    REQUIRE_FALSE(b.layer(a).missing);
+    REQUIRE(b.session.project().find_label(on_a).image->path == new_path);
+    REQUIRE(b.session.marker_of(on_a) != nullptr);
+    // The steps named the image by its old path: the history starts again.
+    REQUIRE_FALSE(b.session.history().can_undo());
+    REQUIRE(b.session.has_unsaved_changes());
+
+    // Nothing found is nothing said.
+    b.session.clear_status();
+    REQUIRE(b.session.relocate_images({}) == std::make_pair(0, 0));
+    REQUIRE(b.session.status().empty());
+}
+
+TEST_CASE("Labels are re-seated on an image cropped since it was labelled",
+          "[session]") {
+    Bench b;
+    const LayerId a = b.add("a", "g", 10.0, 50.0);
+    const LayerId m = b.add("m", "g", 10.2, 50.0);
+    b.session.set_classes({"vessel"});
+    const LabelId kept = b.label(a, 300.0, 400.0);
+    const LabelId cut = b.label(a, 50.0, 400.0);
+    const std::string path = b.layer(a).path;
+    const std::string other = b.layer(m).path;
+    const LatLon ground =
+        *b.image(a).ground_of(*b.session.project().find_label(kept).label);
+    const Point marker = b.session.marker_of(kept)->at;
+
+    // Nothing has changed yet.
+    b.session.check_sizes(true);
+    REQUIRE(b.session.take_sizes_checked()->paths.empty());
+
+    // 100 columns cut from the left and 20 rows from the top, the
+    // georeferencing brought up to date with the cut.
+    FileHeader& header = b.files[path];
+    header.width = kSide - 100;
+    header.height = kSide - 20;
+    header.affine = {kStep, 0.0, 10.0 + 100 * kStep,
+                     0.0,   -kStep, 50.0 - 20 * kStep};
+
+    // The look after a project opens finds it, once.
+    b.session.check_sizes(true);
+    const auto checked = b.session.take_sizes_checked();
+    REQUIRE(checked.has_value());
+    REQUIRE(checked->paths == std::vector<std::string>{path});
+    REQUIRE(checked->labelled_only);
+    REQUIRE_FALSE(b.session.take_sizes_checked().has_value());
+
+    const std::vector<ReseatPlan> plans =
+        b.session.plan_reseat_of(b.session.images_with_recorded_size());
+    REQUIRE(plans.size() == 2);
+    REQUIRE(plans[0].kind == ReseatKind::Shift);
+    REQUIRE(plans[0].dx == 100);
+    REQUIRE(plans[0].dy == 20);
+    REQUIRE(plans[0].dropped == std::vector<LabelId>{cut});
+    REQUIRE(plans[1].kind == ReseatKind::Same);
+
+    // The same plans, with the headers read off the thread.
+    std::vector<ReseatPlan> later;
+    b.session.plan_reseat_later({path, other},
+                                [&](std::vector<ReseatPlan> made) {
+                                    later = std::move(made);
+                                });
+    REQUIRE(later.size() == 2);
+    REQUIRE(later[0].kind == ReseatKind::Shift);
+    REQUIRE(later[0].dx == 100);
+
+    b.session.apply_reseat_plans(plans);
+    REQUIRE(b.session.status() == reseat_summary(plans));
+    REQUIRE_FALSE(b.session.project().find_label(cut));
+    {
+        const auto moved = b.session.project().find_label(kept);
+        REQUIRE(moved.label->pixel_x == Approx(200.0).margin(1e-6));
+        REQUIRE(moved.label->pixel_y == Approx(380.0).margin(1e-6));
+        // On the ground, and on the map, it is where it was.
+        const LatLon after = *b.image(a).ground_of(*moved.label);
+        REQUIRE(after.lat == Approx(ground.lat).margin(1e-9));
+        REQUIRE(after.lon == Approx(ground.lon).margin(1e-9));
+        const Point now = b.session.marker_of(kept)->at;
+        REQUIRE(now.x == Approx(marker.x).margin(1e-3));
+        REQUIRE(now.y == Approx(marker.y).margin(1e-3));
+    }
+    // The record and the layer are the file's.
+    REQUIRE(b.image(a).original_width == kSide - 100);
+    REQUIRE(b.layer(a).width == kSide - 100);
+    REQUIRE(b.layer(a).height == kSide - 20);
+
+    // One undo step: labels, record and layer as they were.
+    REQUIRE(b.session.undo());
+    REQUIRE(b.session.project().find_label(cut));
+    REQUIRE(b.session.project().find_label(kept).label->pixel_x ==
+            Approx(300.0).margin(1e-6));
+    REQUIRE(b.image(a).original_width == kSide);
+    REQUIRE(b.layer(a).width == kSide);
+    REQUIRE(b.session.redo());
+    REQUIRE(b.layer(a).width == kSide - 100);
+    REQUIRE_FALSE(b.session.project().find_label(cut));
+
+    // An image without labels: its record follows its file, and that is
+    // not a step for undo to take.
+    FileHeader& plain = b.files[other];
+    plain.width = kSide - 40;
+    plain.affine = {kStep, 0.0, 10.2 + 40 * kStep, 0.0, -kStep, 50.0};
+    b.session.check_sizes(true);
+    REQUIRE(b.session.take_sizes_checked()->paths.empty());
+    b.session.check_sizes(false);
+    REQUIRE(b.session.take_sizes_checked()->paths ==
+            std::vector<std::string>{other});
+    const size_t steps = b.session.history().size();
+    b.session.apply_reseat_plans(b.session.plan_reseat_of({other}));
+    REQUIRE(b.image(m).original_width == kSide - 40);
+    REQUIRE(b.layer(m).width == kSide - 40);
+    REQUIRE(b.session.history().size() == steps);
+}

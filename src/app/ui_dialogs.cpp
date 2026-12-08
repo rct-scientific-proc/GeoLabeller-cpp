@@ -18,6 +18,7 @@
 #include <imgui_stdlib.h>
 
 #include "app/ui.h"
+#include "app/ui_parts.h"
 #include "core/goto_location.h"
 #include "core/paths.h"
 #include "core/version.h"
@@ -26,32 +27,6 @@
 namespace geolabeller::app {
 
 namespace {
-
-// Open (or open again, when another dialog took its place for a moment)
-// and begin a dialog in the middle of the window.
-bool begin_dialog(const char* title,
-                  ImGuiWindowFlags flags = ImGuiWindowFlags_AlwaysAutoResize) {
-    if (!ImGui::IsPopupOpen(title)) ImGui::OpenPopup(title);
-    ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(),
-                            ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
-    return ImGui::BeginPopupModal(title, nullptr, flags);
-}
-
-void end_dialog(bool close) {
-    if (close) ImGui::CloseCurrentPopup();
-    ImGui::EndPopup();
-}
-
-// Text in a window that sizes itself: wrapped at a readable width.
-void wrapped(const std::string& text, float ems = 30.0f) {
-    ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + ImGui::GetFontSize() * ems);
-    ImGui::TextUnformatted(text.c_str());
-    ImGui::PopTextWrapPos();
-}
-
-ImVec2 button_size() { return ImVec2(ImGui::GetFontSize() * 6.0f, 0.0f); }
-
-bool escape_pressed() { return ImGui::IsKeyPressed(ImGuiKey_Escape, false); }
 
 std::string trimmed(const std::string& text) {
     size_t first = 0;
@@ -273,6 +248,12 @@ void Ui::dialogs() {
         draw_prompt();
     } else if (move_question_) {
         draw_move_question();
+    } else if (report_) {
+        draw_report();
+    } else if (locate_) {
+        draw_locate();
+    } else if (remove_missing_) {
+        draw_remove_missing();
     } else if (list_edit_) {
         draw_list_edit();
     } else if (rename_class_) {

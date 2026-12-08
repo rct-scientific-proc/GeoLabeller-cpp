@@ -14,6 +14,7 @@
 // (waypoints, imports, exports, the project tools).
 
 #include <array>
+#include <atomic>
 #include <cstdint>
 #include <filesystem>
 #include <functional>
@@ -33,6 +34,8 @@
 #include "core/history.h"
 #include "core/known_objects.h"
 #include "core/project.h"
+#include "core/relocate.h"
+#include "core/reseat.h"
 #include "core/settings.h"
 #include "view/camera.h"
 #include "view/scene.h"
@@ -252,6 +255,46 @@ public:
                            const std::optional<DisplaySettings>& settings);
     // The images the files of which are not where the project says.
     std::vector<std::string> missing_images() const;
+    const HeaderReader& header_reader() const { return read_header_; }
+
+    // -- images that are not where, or what, the project recorded -----------
+    // The records whose files are not at their paths, looked for now: a
+    // drive may have been connected since the project opened.
+    std::vector<const ImageEntry*> look_for_missing();
+    // The missing files the look after a project opened found, once, for
+    // the window to offer the search for them.
+    std::optional<std::vector<std::string>> take_missing_found();
+    // These images and their labels out of the project, as one undo step:
+    // missing is not the same as gone. (images, labels) removed.
+    std::pair<int, int> remove_missing_images(
+        const std::vector<std::string>& paths);
+    // The images found elsewhere take their new paths; the history starts
+    // again (its steps name images by their old paths). (applied, refused).
+    std::pair<int, int> relocate_images(const std::vector<Resolution>& found);
+
+    // Imagery cropped since it was labelled. Every image with a recorded
+    // size; what re-seating each of ``paths`` comes to (their headers are
+    // read here); and the plans applied - one undo step when labels move,
+    // none when only records follow their files - with the summary said.
+    std::vector<std::string> images_with_recorded_size() const;
+    std::vector<ReseatPlan> plan_reseat_of(const std::vector<std::string>& paths);
+    // The same for many images: their headers are read off the window's
+    // thread, and ``then`` is given the plans on it.
+    void plan_reseat_later(std::vector<std::string> paths,
+                           std::function<void(std::vector<ReseatPlan>)> then);
+    void apply_reseat_plans(const std::vector<ReseatPlan>& plans);
+    // Copies of these images' records without their labels: what a search
+    // on another thread may read while the project goes on being used.
+    std::vector<ImageEntry> records_of(
+        const std::vector<std::string>& paths) const;
+    // A look at the headers off the window's thread: the labelled images'
+    // after a project opens, every image's after an accepted re-seat.
+    void check_sizes(bool labelled_only);
+    struct SizesChecked {
+        std::vector<std::string> paths;     // files that differ from the record
+        bool labelled_only = true;
+    };
+    std::optional<SizesChecked> take_sizes_checked();
 
     // -- the view -------------------------------------------------------------
     void zoom_to_layer(LayerId id);
@@ -405,10 +448,19 @@ private:
     void reset_for_project();
     void layers_from_project();
     Layer* add_layer_for(ImageEntry& image, bool visible);
+    // Flag the layers whose files are not there; `opened` for the look a
+    // project gets when it is opened, which goes on to find them.
+    void look_for_files(std::vector<std::pair<LayerId, std::string>> to_check,
+                        bool opened);
     void edited();
     void forget_layer(LayerId id);
     std::string digest() const;
     void sync_layers_with_project();
+
+    // session_repair.cpp
+    void missing_looked_for(std::vector<std::string> missing);
+    void layer_relocated(const std::string& old_path,
+                         const std::string& new_path);
 
     // session_labels.cpp
     void rebuild_markers();
@@ -639,6 +691,13 @@ private:
     std::string object_cycle_object_;
     std::optional<LabelId> object_cycle_start_;
     std::unordered_map<LayerId, std::optional<LabelId>> object_cycle_views_;
+
+    // What the looks after a project opened found, until the window asks.
+    std::optional<std::vector<std::string>> missing_found_;
+    std::optional<SizesChecked> sizes_checked_;
+    // The newest look at the sizes; an older one still running gives up.
+    std::shared_ptr<std::atomic<std::uint64_t>> size_check_ =
+        std::make_shared<std::atomic<std::uint64_t>>(0);
 
     // Waypoints and Go to Coordinates.
     bool waypoints_shown_ = true;

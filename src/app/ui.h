@@ -7,11 +7,15 @@
 // Split over several files: ui.cpp (the frame, menus, keys, files),
 // ui_map.cpp (the map: input and what is drawn over the imagery),
 // ui_panels.cpp (Layers, Labeled Images, Waypoints, Hard Negatives),
-// ui_dialogs.cpp (everything modal).
+// ui_dialogs.cpp (everything modal), ui_repair.cpp (images that are not
+// where, or what, the project recorded).
 
 #include <array>
+#include <atomic>
 #include <cstdint>
 #include <functional>
+#include <map>
+#include <memory>
 #include <optional>
 #include <string>
 #include <unordered_map>
@@ -152,6 +156,23 @@ private:
     void draw_display();
     void draw_move_question();
     void draw_about();
+
+    // ui_repair.cpp: images that are not where, or what, the project says
+    void repair_housekeeping();
+    void locate_missing(const std::vector<std::string>* known = nullptr);
+    void remove_missing(const std::vector<std::string>* known = nullptr);
+    void reseat_labels();
+    void reseat_images(std::vector<std::string> paths, bool quiet,
+                       Then then = {});
+    void finish_reseat(std::vector<ReseatPlan> plans, bool quiet, Then then);
+    void sizes_checked(const view::Session::SizesChecked& checked);
+    void locate_search(const std::string& folder);
+    void locate_from_one(const std::string& old_path,
+                         const std::string& chosen);
+    void apply_located();
+    void draw_locate();
+    void draw_remove_missing();
+    void draw_report();
     void draw_shortcuts();
     void apply_list_edit();
 
@@ -173,6 +194,9 @@ private:
     ImVec2 script_pointer_{-1e9f, -1e9f};
     // How wide the menu bar's right end came out, to place it next frame.
     float corner_width_ = 0.0f;
+    // Frames left of bringing the Labeled Images tab to the front, after
+    // the first layout.
+    int front_tab_frames_ = 0;
     bool corner_moved_ = false;
     ImVec2 map_last_mouse_{-1e9f, -1e9f};
     std::optional<view::MenuRequest> menu_;     // the one open now
@@ -295,6 +319,42 @@ private:
     };
     std::optional<MoveQuestion> move_question_;
     bool about_open_ = false;
+
+    // A search for missing images, running on a worker.
+    struct LocateProgress {
+        std::atomic<int> phase{0};      // 0 walking the folder, 1 verifying,
+                                        // 2 applying one file's new place
+        std::atomic<size_t> first{0};
+        std::atomic<size_t> second{0};
+    };
+    struct Locate {
+        std::vector<std::string> paths;         // as recorded
+        std::map<std::string, Resolution> results;
+        int found = 0;
+        int selected = 0;
+        std::string status;
+        std::shared_ptr<LocateProgress> search;
+    };
+    std::optional<Locate> locate_;
+    struct RemoveMissing {
+        struct Row {
+            std::string path;
+            std::string name;
+            int labels = 0;
+            bool ticked = true;
+        };
+        std::vector<Row> rows;
+        size_t project_images = 0;
+    };
+    std::optional<RemoveMissing> remove_missing_;
+    // A report long enough to want a window that scrolls.
+    struct Report {
+        std::string title;
+        std::string headline;
+        std::string text;
+    };
+    std::optional<Report> report_;
+    bool reseat_running_ = false;
     bool about_fresh_ = false;
     bool shortcuts_open_ = false;
 };

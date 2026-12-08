@@ -187,6 +187,10 @@ void Ui::frame() {
     labeled_panel();
     waypoints_panel();
     hard_negatives_panel();
+    if (front_tab_frames_ > 0 && --front_tab_frames_ == 0) {
+        // In front, and then no panel holding the keyboard.
+        ImGui::SetWindowFocus(nullptr);
+    }
 
     keys();
     map_input();
@@ -216,6 +220,8 @@ void Ui::first_layout(ImGuiID dockspace) {
     ImGui::DockBuilderDockWindow("Waypoints", lists);
     ImGui::DockBuilderDockWindow("Hard Negatives", lists);
     ImGui::DockBuilderFinish(dockspace);
+    // Of the three lists, the labelled images are the tab in front.
+    front_tab_frames_ = 3;
 }
 
 void Ui::housekeeping() {
@@ -224,6 +230,7 @@ void Ui::housekeeping() {
     renderer_.collect(session_.scene(), &framed);
     for (const LayerId id : framed) session_.layer_framed(id);
     session_.pump();
+    repair_housekeeping();
 
     // A layer that left the map takes its pictures with it.
     const view::Scene& scene = session_.scene();
@@ -263,12 +270,14 @@ void Ui::housekeeping() {
 bool Ui::animating() const {
     return session_.notice_age() < 3.0 || session_.scan_progress().has_value() ||
            renderer_.waiting() || !loader_.idle() || !deferred_.empty() ||
-           map_held_[0] || map_held_[1] || probe_in_flight_ || corner_moved_;
+           map_held_[0] || map_held_[1] || probe_in_flight_ ||
+           corner_moved_ || reseat_running_ || (locate_ && locate_->search);
 }
 
 bool Ui::loading() const {
     return session_.scan_progress().has_value() || renderer_.waiting() ||
-           !loader_.idle() || !deferred_.empty() || probe_in_flight_;
+           !loader_.idle() || !deferred_.empty() || probe_in_flight_ ||
+           reseat_running_ || (locate_ && locate_->search);
 }
 
 void Ui::files_dropped(std::vector<std::string> paths) {
@@ -358,6 +367,18 @@ void Ui::menu_file() {
     if (ImGui::MenuItem("Save Project As...", "Ctrl+Shift+S")) {
         save_project_as();
     }
+    if (ImGui::MenuItem("Locate Missing Images...")) locate_missing();
+    ImGui::SetItemTooltip(
+        "Find this project's images on this machine when the recorded "
+        "paths came from another one");
+    if (ImGui::MenuItem("Remove Missing Images...")) remove_missing();
+    ImGui::SetItemTooltip(
+        "Take images that cannot be found out of the project, with their "
+        "labels");
+    if (ImGui::MenuItem("Re-seat Labels to Imagery...")) reseat_labels();
+    ImGui::SetItemTooltip(
+        "Put the labels right on imagery whose files were cropped since "
+        "they were labelled - by the georeferencing, one undo step");
     if (ImGui::MenuItem("Open Recovery...")) open_recovery();
     ImGui::SetItemTooltip(
         "Open a recovery copy as an unsaved session: one set aside when "
@@ -1058,6 +1079,10 @@ bool Ui::run_command(const std::string& command) {
     };
 
     if (verb == "wait") return true;
+    if (verb == "panel") {
+        ImGui::SetWindowFocus(rest.c_str());
+        return true;
+    }
     if (verb == "adddir") {
         session_.add_directory(from_utf8(rest));
         return true;
@@ -1067,6 +1092,33 @@ bool Ui::run_command(const std::string& command) {
         return true;
     }
     if (verb == "kml") return write_kml_file(rest, "labels");
+    if (verb == "locatedir") {
+        // Locate Missing Images, a folder searched.
+        if (!locate_) locate_missing();
+        locate_search(rest);
+        return locate_.has_value();
+    }
+    if (verb == "locateapply") {
+        apply_located();
+        return true;
+    }
+    if (verb == "answer") {
+        // The question that is up, answered.
+        if (!question_) return false;
+        const Question asked = std::move(*question_);
+        question_.reset();
+        const Then& then = rest == "yes" ? asked.on_yes : asked.on_no;
+        if (then) then();
+        return true;
+    }
+    if (verb == "close") {
+        // Whatever is up in a window of its own, put away.
+        message_.reset();
+        report_.reset();
+        locate_.reset();
+        remove_missing_.reset();
+        return true;
+    }
     if (verb == "show") {
         std::vector<LayerId> ids = scene.order();
         if (rest != "all" && !numbers.empty()) {
@@ -1214,6 +1266,12 @@ bool Ui::run_command(const std::string& command) {
             switch_user();
         } else if (rest == "unsaved") {
             unsaved_ = Unsaved{"close", [] {}};
+        } else if (rest == "locate") {
+            locate_missing();
+        } else if (rest == "removemissing") {
+            remove_missing();
+        } else if (rest == "reseat") {
+            reseat_labels();
         } else {
             return false;
         }

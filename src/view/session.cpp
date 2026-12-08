@@ -231,6 +231,9 @@ void Session::reset_for_project() {
     tree_.clear();
     history_.clear();
     ++project_epoch_;
+    missing_found_.reset();
+    sizes_checked_.reset();
+    ++*size_check_;
     object_index_.reset();
     stop_data_.clear();
     covering_.reset();
@@ -294,12 +297,16 @@ void Session::layers_from_project() {
     }
     tree_.expand_all(&tree_.root(), false);
     markers_stale_ = true;
+    look_for_files(std::move(to_check), true);
+}
+
+void Session::look_for_files(
+    std::vector<std::pair<LayerId, std::string>> to_check, bool opened) {
     if (to_check.empty()) return;
 
-    // Which files are not where the project says - and, for a record
-    // without a size, what the file's header says - off this thread.
+    // Which files are not where the project says, off this thread.
     const std::uint64_t epoch = project_epoch_;
-    auto job = [this, epoch, to_check = std::move(to_check)] {
+    auto job = [this, epoch, opened, to_check = std::move(to_check)] {
         std::vector<std::pair<LayerId, bool>> missing;
         missing.reserve(to_check.size());
         for (const auto& [id, path] : to_check) {
@@ -308,16 +315,22 @@ void Session::layers_from_project() {
                 std::filesystem::exists(from_utf8(path), error) && !error;
             missing.emplace_back(id, !there);
         }
-        deliver([this, epoch, missing = std::move(missing)] {
+        deliver([this, epoch, opened, missing = std::move(missing)] {
             if (epoch != project_epoch_) return;
             bool any = false;
+            std::vector<std::string> paths;
             for (const auto& [id, gone] : missing) {
                 Layer* layer = scene_.get(id);
-                if (layer == nullptr || layer->missing == gone) continue;
+                if (layer == nullptr) continue;
+                if (gone) paths.push_back(layer->path);
+                if (layer->missing == gone) continue;
                 layer->missing = gone;
                 any = true;
             }
             if (any) touch();
+            // A project just opened: the files beside it are looked at,
+            // and the window is told of the ones still not found.
+            if (opened) missing_looked_for(std::move(paths));
         });
     };
     if (runner_) {
