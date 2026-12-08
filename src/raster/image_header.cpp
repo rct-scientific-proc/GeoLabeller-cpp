@@ -47,12 +47,7 @@ std::optional<ImageHeader> read_header(const std::string& path,
         srs != nullptr && has_transform) {
         header.georeferenced = true;
         if (const char* name = srs->GetName()) header.crs_name = name;
-        const char* authority = srs->GetAuthorityName(nullptr);
-        const char* code = srs->GetAuthorityCode(nullptr);
-        if (authority != nullptr && code != nullptr &&
-            std::string(authority) == "EPSG") {
-            header.epsg = std::atoi(code);
-        }
+        header.epsg = crs_key_of(*srs).epsg;
         char* wkt = nullptr;
         if (srs->exportToWkt(&wkt) == OGRERR_NONE && wkt != nullptr) {
             header.crs_wkt = wkt;
