@@ -184,6 +184,22 @@ constexpr Brought kBrought[] = {
     {"mask_editor/allow_overlap", "mask_editor/allow_overlap", Type::Flag},
     // Model Review, and Suggest Confidence Ratings.
     {"model_review/class_order", "model_review/class_order", Type::Text},
+    {"model_review/chip_size", "model_review/chip_size", Type::Number},
+    {"model_review/centre_mark", "model_review/centre_mark", Type::Flag},
+    {"model_review/columns", "model_review/columns", Type::Number},
+    {"model_review/per_page", "model_review/per_page", Type::Number},
+    {"model_review/show_reviewed", "model_review/show_reviewed", Type::Flag},
+    {"model_review/tolerance", "model_review/tolerance", Type::Number},
+    {"model_review/show_labelled", "model_review/show_labelled", Type::Flag},
+    {"model_review/labelled_px", "model_review/labelled_px", Type::Number},
+    {"model_review/more", "model_review/more", Type::Flag},
+    {"model_review/learn", "model_review/learn", Type::Flag},
+    {"model_review/reference_columns", "model_review/reference_columns", Type::Number},
+    {"model_review/min_score", "model_review/min_score", Type::Number},
+    {"model_review/details", "model_review/details", Type::Flag},
+    {"model_review/context", "model_review/context", Type::Number},
+    {"model_review/labels_panel", "model_review/labels_panel", Type::Flag},
+    {"model_review/accept", "model_review/accept", Type::Number},
     {"confidence_review/accept", "confidence_review/accept", Type::Number},
 };
 

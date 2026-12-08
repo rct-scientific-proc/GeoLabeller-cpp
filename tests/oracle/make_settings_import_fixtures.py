@@ -110,6 +110,23 @@ BROUGHT = {
     "snippet_editor/wand_tolerance": ("snippet_editor/wand_tolerance", "number"),
     "mask_editor/allow_overlap": ("mask_editor/allow_overlap", "flag"),
     "model_review/class_order": ("model_review/class_order", "text"),
+    "model_review/chip_size": ("model_review/chip_size", "number"),
+    "model_review/centre_mark": ("model_review/centre_mark", "flag"),
+    "model_review/columns": ("model_review/columns", "number"),
+    "model_review/per_page": ("model_review/per_page", "number"),
+    "model_review/show_reviewed": ("model_review/show_reviewed", "flag"),
+    "model_review/tolerance": ("model_review/tolerance", "number"),
+    "model_review/show_labelled": ("model_review/show_labelled", "flag"),
+    "model_review/labelled_px": ("model_review/labelled_px", "number"),
+    "model_review/more": ("model_review/more", "flag"),
+    "model_review/learn": ("model_review/learn", "flag"),
+    "model_review/reference_columns":
+        ("model_review/reference_columns", "number"),
+    "model_review/min_score": ("model_review/min_score", "number"),
+    "model_review/details": ("model_review/details", "flag"),
+    "model_review/context": ("model_review/context", "number"),
+    "model_review/labels_panel": ("model_review/labels_panel", "flag"),
+    "model_review/accept": ("model_review/accept", "number"),
     "confidence_review/accept": ("confidence_review/accept", "number"),
 }
 
@@ -138,6 +155,22 @@ WRITTEN_AS = {
     "snippet_editor/advance_after_rating": "bool",
     "snippet_editor/wand_tolerance": "int",
     "mask_editor/allow_overlap": "bool",
+    "model_review/chip_size": "int",                # model_review/window.py
+    "model_review/centre_mark": "bool",             # save_settings
+    "model_review/columns": "int",
+    "model_review/per_page": "int",
+    "model_review/show_reviewed": "bool",
+    "model_review/tolerance": "int",
+    "model_review/show_labelled": "truefalse",
+    "model_review/labelled_px": "int",
+    "model_review/more": "bool",
+    "model_review/learn": "bool",
+    "model_review/reference_columns": "int",
+    "model_review/min_score": "float",
+    "model_review/details": "bool",
+    "model_review/context": "int",
+    "model_review/labels_panel": "bool",
+    "model_review/accept": "float",
     "confidence_review/accept": "float",            # QDoubleSpinBox.value()
 }
 
@@ -145,8 +178,8 @@ WRITTEN_AS = {
 LEFT_BEHIND = [
     ("snippet_editor/splitter", b"\x00\x00\x00\xff\x00\x00\x00\x01"),
     ("model_review/geometry", b"\x01\xd9\xd0\xcb\x00\x03"),
-    ("model_review/columns", 6),
-    ("model_review/show_labelled", "true"),
+    ("model_review/splitter3", b"\x00\x00\x00\xff\x00\x00\x00\x01"),
+    ("model_review/backbone", "resnet18"),
     ("detect/threshold", 0.5),
     ("snippet_editor/guided_open", "false"),
     ("layer_panel/closed_sections", "layers,waypoints"),
