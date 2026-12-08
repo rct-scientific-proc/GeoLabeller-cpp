@@ -388,6 +388,7 @@ std::optional<bool> Ui::run_export_command(const std::string& verb,
         export_optimized();
         return true;
     }
+    if (verb == "h5") return run_h5_command(rest, numbers);
     if (verb == "subimages") {
         // <metres>|<folder>: the export itself, the two questions answered.
         const size_t bar = rest.find('|');

@@ -49,6 +49,7 @@
 #include "raster/value_probe.h"
 #include "render/map_renderer.h"
 #include "render/picture.h"
+#include "view/h5_gather.h"
 #include "view/session.h"
 #include "app/confidence_window.h"
 #include "app/review_window.h"
@@ -360,6 +361,16 @@ private:
     void run_optimize(std::vector<raster::OptimizeTask> tasks,
                       raster::OptimizeOptions options);
     void draw_export_progress();
+    // Export > HDF5 Dataset (ui_h5.cpp): the form - on the whole project,
+    // or on linked objects (Export Object Snippets...) - and the run.
+    void export_h5(std::vector<std::string> object_ids = {});
+    void draw_h5_export();
+    void h5_path_changed();
+    void h5_apply(const view::H5Remembered& remembered);
+    void h5_apply_file(const raster::H5Settings& settings);
+    void run_h5(view::H5Start start, const std::string& out_path);
+    std::optional<bool> run_h5_command(const std::string& rest,
+                                       const std::vector<double>& numbers);
     // nullopt: not a step of these.
     std::optional<bool> run_export_command(const std::string& verb,
                                            const std::string& rest,
@@ -654,6 +665,40 @@ private:
         Then finished;
     };
     std::shared_ptr<ExportRun> export_run_;
+    // Export > HDF5 Dataset: the form (Python's H5ExportDialog).
+    struct H5Form {
+        std::vector<view::LayerInfo> layers;
+        view::H5Counts counts;
+        std::optional<view::H5Selection> selection;
+        std::string banner;             // the object(s) it was opened on
+        std::string unreachable;        // labels no scope can reach
+        std::string examples;           // raster::kExamples*
+        std::string negatives;          // raster::kNegatives*
+        int height = 64;
+        int width = 64;
+        int overlap = 50;               // percent
+        int channels = 0;               // indices into the choice lists
+        int format = 0;
+        int split = 0;
+        int compression = 0;
+        int chunk = 1;
+        bool offset_on = true;
+        int offset = raster::kDefaultPositiveOffset;
+        bool split_negatives = false;
+        std::array<int, 3> ratio = {70, 15, 15};
+        std::string path;
+        std::string refusal;            // why the file cannot take an append
+        std::string note;               // under the path
+        bool note_red = false;
+        bool locked = false;            // an existing dataset's settings
+        std::string estimate;
+        std::string estimate_key;       // the settings it was counted for
+        double estimate_due = -1.0;     // a count asked for, at this time
+    };
+    std::optional<H5Form> h5_form_;
+    // What the last export leaves the next form (_h5_last_options).
+    std::optional<view::H5Remembered> h5_last_;
+    bool script_h5_export_ = false;     // a script's Export, next frame
     bool export_hold_ = false;
 
     // View > Hover Snippet: a label's snippet beside the cursor while

@@ -617,6 +617,13 @@ void Ui::label_menu() {
         }
     }
     ImGui::Separator();
+    if (menu_item("Export Object Snippets...")) {
+        const std::string object_id = label.object_id;
+        defer([this, object_id] { export_h5({object_id}); });
+    }
+    ImGui::SetItemTooltip(
+        "Export the true-positive snippets for this object - every image it "
+        "was labelled in, or just the ones toggled on.");
     if (menu_item("Move")) session_.begin_move(id);
     if (menu_item("Description...")) {
         prompt("Label Description", "Describe this " + label.class_name + ":",

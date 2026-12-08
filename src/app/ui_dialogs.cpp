@@ -258,6 +258,8 @@ void Ui::dialogs() {
         draw_subimage_size();
     } else if (optimize_) {
         draw_optimize();
+    } else if (h5_form_) {
+        draw_h5_export();
     } else if (move_question_) {
         draw_move_question();
     } else if (report_) {
