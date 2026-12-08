@@ -706,6 +706,17 @@ void Ui::labeled_panel() {
                         }
                         ImGui::Separator();
                     }
+                    // The whole object as a training set of its own.
+                    if (!row.object_id.empty()) {
+                        if (ImGui::MenuItem("Export Object Snippets...")) {
+                            const std::string object_id = row.object_id;
+                            actions.push_back([this, object_id] { export_h5({object_id}); });
+                        }
+                        ImGui::SetItemTooltip(
+                            "Export the true-positive snippets for this object from "
+                            "every image it appears in.");
+                        ImGui::Separator();
+                    }
                     if (ImGui::MenuItem("Select all")) {
                         actions.push_back([this, layers] {
                             session_.set_layers_visible(layers, true);

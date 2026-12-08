@@ -440,7 +440,8 @@ bool Ui::animating() const {
            renderer_.waiting() || !loader_.idle() || !deferred_.empty() ||
            map_held_[0] || map_held_[1] || probe_in_flight_ ||
            corner_moved_ || reseat_running_ || (locate_ && locate_->search) ||
-           export_run_ || hover_.timing || hover_.reading || cleaner_reading() ||
+           export_run_ || (h5_form_ && h5_form_->estimate_due >= 0.0) || hover_.timing ||
+           hover_.reading || cleaner_reading() ||
            display_reading() || snippet_editor_->animating() ||
            snippet_editor_->loading() || snippet_panel_->loading() ||
            confidence_->loading() || review_->loading() || review_->animating() ||
@@ -903,6 +904,10 @@ void Ui::menu_export() {
     ImGui::SetItemTooltip(
         "Write a tiled copy with pyramid overviews of every loaded image, "
         "in folders that mirror the layer groups: such copies draw faster");
+    if (ImGui::MenuItem("HDF5 Dataset...")) export_h5();
+    ImGui::SetItemTooltip(
+        "Write H x W snippets of the labels, and hard negatives slid from "
+        "the imagery, to an HDF5 file for training a CNN");
     ImGui::EndMenu();
 }
 
