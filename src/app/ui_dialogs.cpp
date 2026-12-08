@@ -838,29 +838,69 @@ void Ui::draw_display() {
     if (!open) display_.reset();
 }
 
-void Ui::draw_about() {
-    if (!begin_dialog("About GeoLabeller")) return;
+// What this build is made of, a line each: what a problem report wants,
+// and what Copy puts on the clipboard.
+std::vector<std::string> Ui::about_lines() const {
     static const raster::Versions versions = raster::versions();
-    ImGui::Text("GeoLabeller, C++ draft %s", geolabeller::version());
-    ImGui::TextDisabled("A first draft. The released app is the Python one.");
-    ImGui::Separator();
-    ImGui::Text("GDAL %s (%d formats)", versions.gdal.c_str(),
-                static_cast<int>(versions.drivers.size()));
-    ImGui::Text("PROJ %s", versions.proj.c_str());
-    ImGui::Text("Dear ImGui %s", IMGUI_VERSION);
     int glfw_major = 0;
     int glfw_minor = 0;
     int glfw_patch = 0;
     glfwGetVersion(&glfw_major, &glfw_minor, &glfw_patch);
-    ImGui::Text("GLFW %d.%d.%d", glfw_major, glfw_minor, glfw_patch);
-    ImGui::Text("OpenGL %s",
-                reinterpret_cast<const char*>(glGetString(GL_VERSION)));
+    const auto gl_text = [](GLenum name) {
+        const GLubyte* text = glGetString(name);
+        return std::string(text ? reinterpret_cast<const char*>(text) : "?");
+    };
+    return {
+        "GDAL " + versions.gdal + " (" +
+            std::to_string(versions.drivers.size()) + " formats)",
+        "PROJ " + versions.proj,
+        std::string("Dear ImGui ") + IMGUI_VERSION,
+        "GLFW " + std::to_string(glfw_major) + "." +
+            std::to_string(glfw_minor) + "." + std::to_string(glfw_patch),
+        "OpenGL " + gl_text(GL_VERSION),
+        gl_text(GL_RENDERER),
+    };
+}
+
+void Ui::draw_about() {
+    if (!begin_dialog("About GeoLabeller")) return;
+    if (about_fresh_) {
+        about_fresh_ = false;
+        about_copied_ = false;
+    }
+    const std::string title =
+        std::string("GeoLabeller, C++ draft ") + geolabeller::version();
+    const std::vector<std::string> lines = about_lines();
+    ImGui::TextUnformatted(title.c_str());
+    ImGui::TextDisabled("A first draft. The released app is the Python one.");
+    ImGui::Separator();
     // Not wrapped text: a window that sizes itself to its content has no
     // width to wrap to on its first frame, and is placed by that frame.
-    ImGui::TextUnformatted(
-        reinterpret_cast<const char*>(glGetString(GL_RENDERER)));
+    for (const std::string& line : lines) ImGui::TextUnformatted(line.c_str());
     ImGui::Separator();
-    const bool done = ImGui::Button("Close", button_size()) || escape_pressed();
+    if (ImGui::Button("Copy", button_size())) {
+        std::string all = title + '\n';
+        for (const std::string& line : lines) all += line + '\n';
+        ImGui::SetClipboardText(all.c_str());
+        about_copied_ = true;
+    }
+    ImGui::SetItemTooltip(
+        "Copy these lines, to paste into a problem report");
+    ImGui::SameLine();
+    bool done = false;
+    if (ImGui::Button("Third-Party Notices...")) {
+        // Its own window, which this one would sit in front of.
+        done = true;
+        show_notices();
+    }
+    ImGui::SetItemTooltip(
+        "The libraries this program is built from, and their licences");
+    ImGui::SameLine();
+    done |= ImGui::Button("Close", button_size()) || escape_pressed();
+    if (about_copied_) {
+        ImGui::SameLine();
+        ImGui::TextDisabled("Copied to the clipboard.");
+    }
     if (done) about_open_ = false;
     end_dialog(done);
 }

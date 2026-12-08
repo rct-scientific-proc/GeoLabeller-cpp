@@ -1,0 +1,34 @@
+// The executable's icon and what Windows says of the file (Properties >
+// Details). Filled in by CMake from the project's version.
+
+#include <winver.h>
+
+// GLFW gives a window the icon resource of this name.
+GLFW_ICON ICON "@GEOLABELLER_ICON@"
+
+VS_VERSION_INFO VERSIONINFO
+FILEVERSION @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,0
+PRODUCTVERSION @PROJECT_VERSION_MAJOR@,@PROJECT_VERSION_MINOR@,@PROJECT_VERSION_PATCH@,0
+FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+FILEFLAGS 0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+FILESUBTYPE 0
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904B0"
+        BEGIN
+            VALUE "FileDescription", "GeoLabeller"
+            VALUE "FileVersion", "@PROJECT_VERSION@"
+            VALUE "InternalName", "GeoLabeller"
+            VALUE "OriginalFilename", "GeoLabeller.exe"
+            VALUE "ProductName", "GeoLabeller"
+            VALUE "ProductVersion", "@PROJECT_VERSION@"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0409, 1200
+    END
+END

@@ -31,6 +31,7 @@
 #include "core/debug_log.h"
 #include "core/display_settings.h"
 #include "core/duplicates.h"
+#include "core/notices.h"
 #include "core/release_notes.h"
 #include "core/settings.h"
 #include "raster/tile_loader.h"
@@ -226,6 +227,9 @@ private:
     void draw_release_notes();
     void show_debug_console();
     void draw_debug_console();
+    void show_notices();
+    void draw_notices();
+    std::vector<std::string> about_lines() const;
 
     // ui_tidy.cpp: Import Options, Clean Close Labels
     void edit_import_options();
@@ -496,6 +500,15 @@ private:
         bool raise = true;
     };
     std::optional<DebugConsole> debug_console_;
+    // About > Third-Party Notices.
+    struct Notices {
+        std::string folder;
+        std::vector<Notice> texts;
+        int selected = 0;
+        bool to_top = true;
+        bool raise = true;
+    };
+    std::optional<Notices> notices_;
     // Preload Group: the pictures still being read ahead.
     struct Preloading {
         std::vector<view::LayerId> waiting;
@@ -503,6 +516,7 @@ private:
     };
     std::optional<Preloading> preloading_;
     bool about_fresh_ = false;
+    bool about_copied_ = false;
     bool shortcuts_open_ = false;
 };
 

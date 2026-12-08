@@ -195,6 +195,7 @@ void Ui::frame() {
     }
     draw_cleaner();
     draw_release_notes();
+    draw_notices();
     draw_debug_console();
 
     keys();
@@ -1383,6 +1384,8 @@ bool Ui::run_command(const std::string& command) {
             clean_close_labels();
         } else if (rest == "releasenotes") {
             show_release_notes();
+        } else if (rest == "notices") {
+            show_notices();
         } else if (rest == "debug") {
             show_debug_console();
         } else if (rest == "howto") {
@@ -1393,6 +1396,17 @@ bool Ui::run_command(const std::string& command) {
             return false;
         }
         return true;
+    }
+    if (verb == "notice") {
+        // The notices window, on the library named.
+        show_notices();
+        for (size_t i = 0; i < notices_->texts.size(); ++i) {
+            if (notices_->texts[i].name != rest) continue;
+            notices_->selected = static_cast<int>(i);
+            notices_->to_top = true;
+            return true;
+        }
+        return false;
     }
     if (verb == "gpx") return write_gpx_file(rest);
     if (verb == "gt") {

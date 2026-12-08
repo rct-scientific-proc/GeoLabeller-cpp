@@ -74,6 +74,19 @@ function(geolabeller_documents target)
     endforeach()
 endfunction()
 
+# The notices of the libraries linked in, in <exe folder>/licenses: gathered
+# when the build is configured (packaging/notices.cmake), copied beside the
+# executable when it is built.
+include("${CMAKE_SOURCE_DIR}/packaging/notices.cmake")
+set(GEOLABELLER_NOTICES "${CMAKE_BINARY_DIR}/licenses")
+geolabeller_notices("${GEOLABELLER_SHARE}" "${GEOLABELLER_NOTICES}")
+function(geolabeller_licenses target)
+    add_custom_command(TARGET ${target} POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
+                "${GEOLABELLER_NOTICES}" "$<TARGET_FILE_DIR:${target}>/licenses"
+        VERBATIM)
+endfunction()
+
 add_subdirectory(src/core)
 add_subdirectory(src/raster)
 add_subdirectory(src/view)

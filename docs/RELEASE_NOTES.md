@@ -28,3 +28,9 @@ forth between the two programs.
 - It reads project files of format 5.3 only. An older project is opened and
   saved once in the Python app first.
 - Imagery is read through GDAL built for GeoTIFF.
+- Help > About says what the build is made of (Copy puts it on the
+  clipboard for a problem report), and its Third-Party Notices button shows
+  the libraries the program is built from, each with its licence.
+- It installs as a program of its own, "GeoLabeller (C++ draft)", beside
+  the Python app: neither replaces the other, and each keeps its own
+  settings.

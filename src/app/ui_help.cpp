@@ -196,6 +196,106 @@ void Ui::draw_release_notes() {
     if (!open) release_notes_.reset();
 }
 
+// -- Third-Party Notices ----------------------------------------------------------
+
+void Ui::show_notices() {
+    if (!notices_) {
+        Notices notices;
+        const std::filesystem::path folder = executable_dir() / "licenses";
+        notices.folder = to_utf8(folder);
+        notices.texts = read_notices(folder);
+        notices_ = std::move(notices);
+    }
+    notices_->raise = true;
+}
+
+void Ui::draw_notices() {
+    if (!notices_) return;
+    Notices& notices = *notices_;
+    const float em = ImGui::GetFontSize();
+    const ImGuiStyle& style = ImGui::GetStyle();
+    ImGui::SetNextWindowSize(ImVec2(em * 56.0f, em * 40.0f),
+                             ImGuiCond_FirstUseEver);
+    ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(),
+                            ImGuiCond_FirstUseEver, ImVec2(0.5f, 0.5f));
+    if (notices.raise) {
+        ImGui::SetNextWindowFocus();
+        notices.raise = false;
+    }
+    bool open = true;
+    if (ImGui::Begin("Third-Party Notices", &open,
+                     ImGuiWindowFlags_NoDocking | ImGuiWindowFlags_NoCollapse)) {
+        const float footer = ImGui::GetFrameHeightWithSpacing();
+        const Notice* shown = nullptr;
+        if (notices.texts.empty()) {
+            ImGui::BeginChild("##text", ImVec2(0.0f, -footer),
+                              ImGuiChildFlags_Borders);
+            ImGui::TextWrapped(
+                "The notices were not found in:\n\n%s\n\nThey ship with the "
+                "installed application.",
+                notices.folder.c_str());
+            ImGui::EndChild();
+        } else {
+            notices.selected = std::clamp(
+                notices.selected, 0, static_cast<int>(notices.texts.size()) - 1);
+            // The list of them, and each library, to pick from.
+            ImGui::BeginChild("##libraries", ImVec2(em * 13.0f, -footer),
+                              ImGuiChildFlags_Borders |
+                                  ImGuiChildFlags_ResizeX);
+            for (size_t i = 0; i < notices.texts.size(); ++i) {
+                if (ImGui::Selectable(notices.texts[i].name.c_str(),
+                                      static_cast<int>(i) == notices.selected)) {
+                    notices.selected = static_cast<int>(i);
+                    notices.to_top = true;
+                }
+            }
+            ImGui::EndChild();
+            ImGui::SameLine();
+
+            // The one picked, as it is written: licence texts are laid
+            // out by their own line breaks.
+            shown = &notices.texts[static_cast<size_t>(notices.selected)];
+            ImGui::BeginChild("##text", ImVec2(0.0f, -footer),
+                              ImGuiChildFlags_Borders,
+                              ImGuiWindowFlags_HorizontalScrollbar);
+            if (notices.to_top) {
+                ImGui::SetScrollY(0.0f);
+                ImGui::SetScrollX(0.0f);
+                notices.to_top = false;
+            }
+            ImGuiListClipper clipper;
+            clipper.Begin(static_cast<int>(shown->lines.size()));
+            while (clipper.Step()) {
+                for (int i = clipper.DisplayStart; i < clipper.DisplayEnd; ++i) {
+                    ImGui::TextUnformatted(
+                        shown->lines[static_cast<size_t>(i)].c_str());
+                }
+            }
+            ImGui::EndChild();
+        }
+        if (shown) {
+            if (ImGui::Button("Copy")) {
+                ImGui::SetClipboardText(notice_text(*shown).c_str());
+                session_.say("Copied to the clipboard.", 4000);
+            }
+            ImGui::SetItemTooltip("Copy the text shown");
+            ImGui::SameLine();
+        }
+        const float close_width =
+            ImGui::CalcTextSize("Close").x + style.FramePadding.x * 2.0f;
+        const float at = ImGui::GetCursorPosX() +
+                         ImGui::GetContentRegionAvail().x - close_width;
+        if (at > ImGui::GetCursorPosX()) ImGui::SetCursorPosX(at);
+        if (ImGui::Button("Close")) open = false;
+        if (ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows) &&
+            escape_pressed()) {
+            open = false;
+        }
+    }
+    ImGui::End();
+    if (!open) notices_.reset();
+}
+
 // -- Debug Console ----------------------------------------------------------------
 
 void Ui::show_debug_console() {

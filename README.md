@@ -6,11 +6,13 @@ not push this branch there, and do not merge it into `master`. A local
 `pre-push` hook refuses such a push, but a fresh clone does not have the
 hook.
 
-The plan is in [PLAN.md](PLAN.md). What is here now is Phase 0: the build,
-the four dependencies that carry risk (OpenGL, Dear ImGui, GDAL, PROJ)
-proven to work together, and a window that opens a GeoTIFF and shows its
-header and a small picture of it. It labels nothing yet. The released app
-is still the Python one.
+The plan is in [PLAN.md](PLAN.md), and what the draft does and does not do
+is in [docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md) (the app shows it under
+Help > Release Notes). In short: the labelling side - projects, the map and
+layer tree, labelling, the cycle modes, the project tools and the exchange
+formats - reading and writing the same project files as the Python app
+(format 5.3). The Snippet Editor, Model Review and the HDF5 export stay in
+the Python app, which is still the released one.
 
 ## What you need
 
@@ -52,11 +54,17 @@ edit is about.
 
 Everything lands in `out/build/bin/RelWithDebInfo/`:
 
-- `GeoLabeller.exe` (24 MB: GDAL, PROJ, the TIFF codecs, ImGui and GLFW
-  are linked in; there are no DLLs of ours)
+- `GeoLabeller.exe` (GDAL, PROJ, the TIFF codecs, ImGui and GLFW are
+  linked in; there are no DLLs of ours)
 - `geolabeller_tests.exe`
 - `share/proj/proj.db` and `share/gdal/`: data PROJ and GDAL load at run
-  time. They must sit beside the executable.
+  time, beside the executable. (This PROJ also carries its database inside
+  the library, so a copy without the folder still finds it; the folder is
+  the place the app points both libraries at.)
+- `docs/`: the release notes, and the How-To and ICD of the Python app
+  while the draft has none of its own
+- `licenses/`: the notices of the libraries linked in (About > Third-Party
+  Notices shows them)
 
 `cmake --build --preset release` builds the optimised one.
 
@@ -90,6 +98,32 @@ The window's panel layout is remembered in
 `%LOCALAPPDATA%\GeoLabellerCpp\layout.ini`. Set `GEOLABELLER_SETTINGS_DIR`
 to keep it somewhere else. The Python app's settings are never touched.
 
+## The installer
+
+```powershell
+packaging\build_msi.ps1         # out\package\GeoLabeller-Cpp-<version>-win64.msi
+```
+
+It builds Release, lays the application out in `out\package\stage` as an
+install has it (`cmake --install`), and packages that folder with WiX 5
+from [packaging/GeoLabeller.wxs](packaging/GeoLabeller.wxs). It installs
+nothing and runs nothing. What it makes:
+
+- **A product of its own**, "GeoLabeller (C++ draft)": its own upgrade
+  code, folder (`GeoLabeller-Cpp`), registry key and shortcuts, so it
+  installs beside the Python app and neither replaces the other.
+- **The same pages as the Python app's installer** (welcome, who it is
+  for, where, shortcuts), without a licence page: `-LicenseRtf <file>`
+  adds one.
+- **The Visual C++ runtime beside the executable** (`msvcp140*.dll`,
+  `vcruntime140*.dll`), so the machine need not have Microsoft's
+  redistributable, and an install for one user needs no administrator.
+- **The notices of every library linked in**, in `licenses\`, gathered
+  from what vcpkg installed ([packaging/notices.cmake](packaging/notices.cmake)).
+  A new dependency is picked up by itself.
+
+The version is the one in `project(GeoLabeller VERSION ...)`.
+
 ## Layout
 
 ```
@@ -100,11 +134,13 @@ cpp/
   src/
     core/                       no OpenGL, no ImGui, no GDAL
     raster/                     the only code that includes GDAL or PROJ
-    app/                        the window
-  tests/                        Catch2
+    view/                       the camera, the layers, the session: no drawing
+    render/                     the OpenGL drawing of imagery
+    app/                        the window (Dear ImGui)
+  tests/                        Catch2; tests/oracle makes fixtures from the Python app
+  docs/                         the draft's release notes
+  packaging/                    the installer
 ```
-
-`render/` (the OpenGL drawing of imagery) arrives with Phase 2.
 
 The repository's root `.gitignore` ignores every folder named `tests/` or
 `lib/`. [.gitignore](.gitignore) here re-includes `cpp/tests/`; do not name
