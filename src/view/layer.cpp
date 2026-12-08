@@ -129,6 +129,14 @@ std::optional<LatLon> Layer::pixel_to_latlon(double px, double py) const {
     if (!std::isfinite(place.lon) || !std::isfinite(place.lat)) {
         return std::nullopt;
     }
+    if (place.lon < -180.0 || place.lon > 180.0) {
+        // A geographic file written past 180 degrees says 180.01: the same
+        // meridian within -180..180, as a click on the map gives and as
+        // the image's record says it (ImageEntry::pixel_to_latlon).
+        place.lon =
+            std::fmod(std::fmod(place.lon + 180.0, 360.0) + 360.0, 360.0) -
+            180.0;
+    }
     return place;
 }
 
@@ -139,6 +147,9 @@ std::optional<std::array<double, 2>> Layer::latlon_to_pixel(double lat,
     if (transformer == nullptr) return std::nullopt;
     double x = 0.0, y = 0.0, px = 0.0, py = 0.0;
     if (!transformer->from_wgs84(lon, lat, x, y)) return std::nullopt;
+    // A geographic file written past 180 degrees has the place a whole
+    // turn away from the longitude a label stores.
+    x = own_x(x, *affine, width, height, transformer->turn());
     if (!backward(*affine, x, y, px, py)) return std::nullopt;
     return std::array<double, 2>{px, py};
 }

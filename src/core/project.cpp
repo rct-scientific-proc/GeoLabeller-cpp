@@ -74,21 +74,10 @@ std::optional<std::array<double, 2>> ImageEntry::latlon_to_pixel(
     double y = 0.0;
     if (!transformer->from_wgs84(lon, lat, x, y)) return std::nullopt;
 
-    // A geographic file written past 180 degrees runs on past it (179.99
-    // to 180.01), a whole turn away from the longitude a click stores:
-    // bring x to the turn nearest the file's middle. Every other file
-    // keeps the transformer's answer.
-    if (const double turn = transformer->turn(); turn > 0.0) {
-        const double w = original_width;
-        const double h = original_height;
-        const double xs[] = {c, a * w + c, b * h + c, a * w + b * h + c};
-        const double lowest = *std::min_element(std::begin(xs), std::end(xs));
-        const double highest = *std::max_element(std::begin(xs), std::end(xs));
-        if (!(-turn / 2.0 <= lowest && highest <= turn / 2.0)) {
-            const double middle = a * (w / 2.0) + b * (h / 2.0) + c;
-            x += turn * std::nearbyint((middle - x) / turn);
-        }
-    }
+    // A geographic file written past 180 degrees has the place a whole
+    // turn away from the longitude a click stores.
+    x = own_x(x, *affine, original_width, original_height,
+              transformer->turn());
 
     const double determinant = a * e - b * d;
     if (determinant == 0.0) return std::nullopt;

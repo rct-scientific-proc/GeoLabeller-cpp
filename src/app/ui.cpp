@@ -236,9 +236,31 @@ void Ui::housekeeping() {
     // Pictures that finished reading, and what background work found.
     std::vector<LayerId> framed;
     std::vector<LayerId> read;
-    renderer_.collect(session_.scene(), &framed, &read);
+    std::vector<render::MapRenderer::Failure> failed;
+    renderer_.collect(session_.scene(), &framed, &read, &failed);
     for (const LayerId id : framed) session_.layer_framed(id);
     for (const LayerId id : read) session_.layer_read(id);
+    for (const render::MapRenderer::Failure& failure : failed) {
+        // Why a layer stays blank - once a layer, not once a tile. A file
+        // that only differs from its record was read past its edge: it is
+        // drawn as it is from here on, and that has its own word.
+        const view::Layer* layer = session_.scene().get(failure.layer);
+        if (layer == nullptr ||
+            layer->pixels_version != failure.pixels_version) {
+            continue;
+        }
+        const auto said = load_failed_said_.find(failure.layer);
+        if (said != load_failed_said_.end() &&
+            said->second == failure.pixels_version) {
+            continue;
+        }
+        load_failed_said_[failure.layer] = failure.pixels_version;
+        session_.say("Could not load " +
+                         to_utf8(from_utf8(layer->path).filename()) + ": " +
+                         failure.error +
+                         ". Use Locate Missing Images, or Free Group to retry.",
+                     12000);
+    }
     session_.pump();
     repair_housekeeping();
     preload_housekeeping();
@@ -313,7 +335,7 @@ void Ui::files_dropped(std::vector<std::string> paths) {
     }
     if (images.empty()) return;
     std::vector<std::string> errors;
-    session_.add_images(images, selected_display_group(), true, &errors);
+    session_.add_images(images, "", true, &errors);
     if (!errors.empty()) message("Add Image", errors.front());
 }
 
@@ -368,7 +390,7 @@ void Ui::menu_file() {
                 std::to_string(i);
             if (ImGui::MenuItem(text.c_str())) {
                 confirm_unsaved("open another project",
-                                [this, path] { open_project_file(path); });
+                                [this, path] { open_recent(path); });
             }
             ImGui::SetItemTooltip("%s", path.c_str());
         }
@@ -617,7 +639,10 @@ void Ui::menu_view() {
             "that object - Ctrl+Z undoes the link and keeps the label");
         ImGui::EndMenu();
     }
-    if (ImGui::MenuItem("Clear Coordinate Marker")) session_.clear_crosshair();
+    if (ImGui::MenuItem("Clear Coordinate Marker")) {
+        session_.clear_crosshair();
+        session_.say("Cleared the coordinate marker", 3000);
+    }
     ImGui::Separator();
     if (ImGui::MenuItem("Reset Panel Layout")) reset_layout_ = true;
     ImGui::EndMenu();
@@ -953,6 +978,19 @@ void Ui::open_project() {
     });
 }
 
+void Ui::open_recent(const std::string& path) {
+    std::error_code error;
+    if (!std::filesystem::exists(from_utf8(path), error)) {
+        // Moved, renamed, or on a share that is not mounted today.
+        forget_project(settings_, path);
+        message("Open Recent",
+                to_utf8(from_utf8(path).filename()) + " is no longer at:\n" +
+                    path + "\n\nIt has been taken off the recent list.");
+        return;
+    }
+    open_project_file(path);
+}
+
 void Ui::open_project_file(const std::string& path) {
     std::string problem;
     if (!session_.open_project(from_utf8(path), &problem)) {
@@ -1023,10 +1061,10 @@ void Ui::add_images() {
             window_, {{"GeoTIFF", "tif,tiff"}}, settings_.text(kImageDirKey));
         if (paths.empty()) return;
         settings_.set_text(kImageDirKey, folder_of(paths.front()));
-        // Into the group that is selected, as a folder's images go into
-        // the group named after it.
+        // At the top of the tree, in no group, as the Python app adds
+        // them; a folder's images go into the group named after it.
         std::vector<std::string> errors;
-        session_.add_images(paths, selected_display_group(), true, &errors);
+        session_.add_images(paths, "", true, &errors);
         if (!errors.empty()) {
             std::string text;
             for (size_t i = 0; i < errors.size() && i < 12; ++i) {
@@ -1223,6 +1261,11 @@ bool Ui::run_command(const std::string& command) {
         // band:n, bands:r,g,b, auto, resetall, sampled, percentiles:l,h,
         // values:l,h, palette:on|off, adjust:c,b,c,g, hide:c, ok, cancel.
         return display_command(rest);
+    }
+    if (verb == "recent") {
+        // File > Open Recent, an entry by its path.
+        open_recent(rest);
+        return true;
     }
     if (verb == "spinner") {
         script_spinner_ = rest == "on";

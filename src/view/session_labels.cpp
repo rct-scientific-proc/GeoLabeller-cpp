@@ -300,6 +300,9 @@ void Session::rebuild_markers() {
         entry.south -= kPad;
         entry.east += kPad;
         entry.north += kPad;
+        // Corners either side of 180 degrees span nearly the whole world
+        // and leave out the image itself: no quick answer from the box.
+        if (entry.east - entry.west > 180.0) entry.boxed = false;
         stack.push_back(entry);
     }
     if (stack.empty()) return;

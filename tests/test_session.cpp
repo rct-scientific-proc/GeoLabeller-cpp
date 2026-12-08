@@ -904,6 +904,63 @@ TEST_CASE("Waterfall shows a group's images as stored, one at a time",
     REQUIRE(b.session.cycle_shown() == m);
 }
 
+TEST_CASE("A label past 180 degrees has a longitude within the world",
+          "[session]") {
+    // Two files in latitude and longitude written past 180 degrees: a from
+    // 179.95 to 180.05, m from 179.97 to 180.07.
+    Bench b;
+    const LayerId a = b.add("a", "p", 179.95, -16.0, true);
+    const LayerId m = b.add("m", "p", 179.97, -16.0, false);
+    b.session.set_classes({"vessel"});
+    b.select_group("p");
+
+    // On the map, on the far side of the meridian.
+    b.session.set_mode(Mode::Label);
+    b.click(a, 800.0, 340.0);
+    REQUIRE(b.image(a).labels.size() == 1);
+    {
+        const Label& label = b.image(a).labels.front();
+        REQUIRE(label.pixel_x == Approx(800.0).margin(1e-4));
+        REQUIRE(label.pixel_y == Approx(340.0).margin(1e-4));
+        REQUIRE(*label.lon == Approx(-179.97).margin(1e-7));
+        REQUIRE(*label.lat == Approx(-16.034).margin(1e-7));
+    }
+
+    // As stored, in Waterfall: the same place by the file's own numbers.
+    b.session.set_mode(Mode::Waterfall);
+    REQUIRE(b.session.cycle_shown() == m);
+    b.click(m, 700.0, 500.0);
+    REQUIRE(b.image(m).labels.size() == 1);
+    const Label& label = b.image(m).labels.front();
+    REQUIRE(label.pixel_x == Approx(700.0).margin(1e-6));
+    REQUIRE(*label.lon == Approx(-179.96).margin(1e-7));
+    REQUIRE(*label.lat == Approx(-16.05).margin(1e-7));
+    // The label of the other image is seen here, where its ground is...
+    int projected = 0;
+    for (const Marker& marker : b.session.markers()) {
+        if (!marker.projection) continue;
+        ++projected;
+        REQUIRE(marker.layer == m);
+        const double px =
+            (marker.at.x - b.layer(m).bounds.west) / kPixelZoneScale;
+        REQUIRE(px == Approx(600.0).margin(1e-3));
+    }
+    REQUIRE(projected == 1);
+    // ...and this one on the other image.
+    b.session.cycle_next();
+    REQUIRE(b.session.cycle_shown() == a);
+    projected = 0;
+    for (const Marker& marker : b.session.markers()) {
+        if (!marker.projection) continue;
+        ++projected;
+        REQUIRE(marker.id == label.id);
+        const double px =
+            (marker.at.x - b.layer(a).bounds.west) / kPixelZoneScale;
+        REQUIRE(px == Approx(900.0).margin(1e-3));
+    }
+    REQUIRE(projected == 1);
+}
+
 TEST_CASE("Zoom to Layer in Waterfall goes to the image, as Space would",
           "[session]") {
     Bench b;

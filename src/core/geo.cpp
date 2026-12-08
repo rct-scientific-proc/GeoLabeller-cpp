@@ -66,6 +66,21 @@ void set_proj_data_dir(const std::filesystem::path& dir) {
     g_proj_dir = to_utf8(dir);
 }
 
+double own_x(double x, const std::array<double, 6>& affine, double width,
+             double height, double turn) {
+    if (!(turn > 0.0)) return x;
+    const double a = affine[0];
+    const double b = affine[1];
+    const double c = affine[2];
+    const double xs[] = {c, a * width + c, b * height + c,
+                         a * width + b * height + c};
+    const double lowest = *std::min_element(std::begin(xs), std::end(xs));
+    const double highest = *std::max_element(std::begin(xs), std::end(xs));
+    if (-turn / 2.0 <= lowest && highest <= turn / 2.0) return x;
+    const double middle = a * (width / 2.0) + b * (height / 2.0) + c;
+    return x + turn * std::nearbyint((middle - x) / turn);
+}
+
 double geodesic_distance(double lat1, double lon1, double lat2, double lon2) {
     double distance = 0.0;
     geod_inverse(&wgs84(), lat1, lon1, lat2, lon2, &distance, nullptr,

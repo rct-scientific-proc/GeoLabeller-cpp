@@ -124,6 +124,7 @@ private:
     void new_project();
     void open_project();
     void open_project_file(const std::string& path);
+    void open_recent(const std::string& path);
     void save_project(Then then = {});
     void save_project_as(Then then = {});
     // The save itself, once the file is known. ``sure``: do not ask about
@@ -689,6 +690,9 @@ private:
         std::vector<std::string> failed;    // file names, as they fail
     };
     std::optional<Preloading> preloading_;
+    // Layers whose failed read was said, with the pixels it was a read of:
+    // said again only when they are read again (Free Group, a relocation).
+    std::unordered_map<view::LayerId, int> load_failed_said_;
     bool about_fresh_ = false;
     bool about_copied_ = false;
     bool shortcuts_open_ = false;

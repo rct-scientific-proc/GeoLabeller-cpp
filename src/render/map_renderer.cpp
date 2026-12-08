@@ -208,7 +208,8 @@ unsigned MapRenderer::lut_texture(const DisplaySettings& settings) {
 
 bool MapRenderer::collect(view::Scene& scene,
                           std::vector<view::LayerId>* framed,
-                          std::vector<view::LayerId>* read) {
+                          std::vector<view::LayerId>* read,
+                          std::vector<Failure>* failed) {
     bool any = false;
     // A share of what is waiting each frame: the window stays live while
     // a screenful of tiles lands.
@@ -250,6 +251,10 @@ bool MapRenderer::collect(view::Scene& scene,
         tile.failed = result.result == raster::ReadResult::Failed;
         if (tile.failed) {
             debug("Could not read " + layer->path + ": " + result.error);
+            if (failed != nullptr) {
+                failed->push_back(
+                    Failure{layer->id, pending.pixels_version, result.error});
+            }
         }
         tile.last_used = frame_;
         if (result.result == raster::ReadResult::Drawn &&

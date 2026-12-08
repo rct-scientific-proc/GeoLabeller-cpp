@@ -479,8 +479,12 @@ void Ui::free_group(TreeNode* group) {
         message("Free Group", "No loaded layers to free in this group.");
         return;
     }
-    // What is on screen is read again as it is drawn.
-    for (const LayerId id : loaded) renderer_.forget(id);
+    // What is on screen is read again as it is drawn, and a read that
+    // fails again is said again.
+    for (const LayerId id : loaded) {
+        renderer_.forget(id);
+        load_failed_said_.erase(id);
+    }
     debug("Freed " + std::to_string(loaded.size()) + " image(s) of '" +
           group->name + "'");
     message("Free Group", "Freed pixel data for " +
@@ -678,6 +682,16 @@ void Ui::labeled_panel() {
                 ImGui::Selectable(row.text.c_str(), false, 0, ImVec2(0.0f, side));
                 ImGui::PopStyleColor();
                 if (ImGui::BeginPopupContextItem("##object_menu")) {
+                    if (row.first < row.last) {
+                        // The object's first label, revealed.
+                        const LabelId first = labeled_rows_[row.first].label;
+                        if (ImGui::MenuItem("Zoom to Label")) {
+                            actions.push_back([this, first] {
+                                session_.reveal_label(first);
+                            });
+                        }
+                        ImGui::Separator();
+                    }
                     if (ImGui::MenuItem("Select all")) {
                         actions.push_back([this, layers] {
                             session_.set_layers_visible(layers, true);

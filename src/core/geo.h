@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <filesystem>
 #include <optional>
 #include <string>
@@ -24,6 +25,15 @@ void set_proj_data_dir(const std::filesystem::path& dir);
 
 // Distance in metres between two places.
 double geodesic_distance(double lat1, double lon1, double lat2, double lon2);
+
+// ``x`` - a longitude in a geographic CRS's own units - where a file has
+// it. A file written past 180 degrees runs on past it (179.99 to 180.01),
+// a whole turn away from the longitude a click stores: x is brought to
+// the turn nearest the file's middle. Every other file - one that lies
+// within half a turn either way, or a projected one (``turn`` 0) - keeps
+// x. ``affine`` as GDAL orders it for pixel to CRS: a, b, c, d, e, f.
+double own_x(double x, const std::array<double, 6>& affine, double width,
+             double height, double turn);
 
 struct GeodesicLine {
     double distance_m = 0.0;

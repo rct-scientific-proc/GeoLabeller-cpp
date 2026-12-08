@@ -586,8 +586,13 @@ std::optional<double> Session::map_metres_per_unit(const Layer& layer) const {
     const MapPoint a = to_mercator(*here);
     const MapPoint b = to_mercator(*across);
     const MapPoint c = to_mercator(*down);
-    const double pixel = std::sqrt(std::hypot(b.x - a.x, b.y - a.y) *
-                                   std::hypot(c.x - a.x, c.y - a.y));
+    // Neighbouring pixels either side of 180 degrees are a step apart, not
+    // a world.
+    const auto step = [](double from, double to) {
+        return std::remainder(to - from, kWorldWidth);
+    };
+    const double pixel = std::sqrt(std::hypot(step(a.x, b.x), b.y - a.y) *
+                                   std::hypot(step(a.x, c.x), c.y - a.y));
     if (!(pixel > 0.0)) return std::nullopt;
     return pixel / kPixelZoneScale;
 }
