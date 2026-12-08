@@ -208,6 +208,8 @@ public:
     // Counted up with every change to the project (undo and redo too): a
     // panel that lists labels builds its rows again when it moves.
     std::uint64_t edit_serial() const { return edit_serial_; }
+    // Goes up whenever the project is replaced (New, Open, a recovery).
+    std::uint64_t project_epoch() const { return project_epoch_; }
 
     // -- the project file -----------------------------------------------------
     void new_project();
@@ -295,6 +297,10 @@ public:
         bool labelled_only = true;
     };
     std::optional<SizesChecked> take_sizes_checked();
+    // Unlabelled images whose files, read for the first time, turned out
+    // not to match their records: nothing to move and nothing to ask, the
+    // records only need bringing up to date (apply_reseat_plans).
+    std::vector<std::string> take_records_behind();
 
     // -- the view -------------------------------------------------------------
     void zoom_to_layer(LayerId id);
@@ -306,6 +312,10 @@ public:
     // A layer's data rectangle was measured: frame it, if a zoom to that
     // layer is waiting on it and nothing has moved the view since.
     void layer_framed(LayerId id);
+    // Pixels of a layer's file have been read (any of them, any number of
+    // times): the first time, an unlabelled image's record is checked
+    // against its file (take_records_behind).
+    void layer_read(LayerId id) { check_record_on_read(id); }
     // The layers a cycle wants read ahead.
     const std::vector<LayerId>& warm_layers() const { return warm_; }
 
@@ -395,6 +405,9 @@ public:
     LabelId label_at(double sx, double sy);
     LabelId label_under_pointer();
     void remove_label(LabelId id);
+    // Clean Close Labels' decision: these go, as one undo step. How many
+    // went (an id the project no longer has is passed over).
+    int remove_close_labels(const std::vector<LabelId>& ids);
     void link_labels(LabelId first, LabelId second);
     void unlink_label(LabelId id);
     void begin_link(LabelId source);
@@ -695,6 +708,9 @@ private:
     // What the looks after a project opened found, until the window asks.
     std::optional<std::vector<std::string>> missing_found_;
     std::optional<SizesChecked> sizes_checked_;
+    void check_record_on_read(LayerId id);
+    std::vector<std::string> records_behind_;
+    std::unordered_set<LayerId> records_looked_at_;
     // The newest look at the sizes; an older one still running gives up.
     std::shared_ptr<std::atomic<std::uint64_t>> size_check_ =
         std::make_shared<std::atomic<std::uint64_t>>(0);

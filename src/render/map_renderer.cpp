@@ -205,7 +205,8 @@ unsigned MapRenderer::lut_texture(const DisplaySettings& settings) {
 }
 
 bool MapRenderer::collect(view::Scene& scene,
-                          std::vector<view::LayerId>* framed) {
+                          std::vector<view::LayerId>* framed,
+                          std::vector<view::LayerId>* read) {
     bool any = false;
     // A share of what is waiting each frame: the window stays live while
     // a screenful of tiles lands.
@@ -225,6 +226,11 @@ bool MapRenderer::collect(view::Scene& scene,
         if (layer == nullptr ||
             layer->pixels_version != pending.pixels_version) {
             continue;
+        }
+
+        if (read != nullptr && result.result != raster::ReadResult::Failed &&
+            std::find(read->begin(), read->end(), layer->id) == read->end()) {
+            read->push_back(layer->id);
         }
 
         Tile& tile = tiles_[key];

@@ -260,6 +260,8 @@ void Ui::dialogs() {
         draw_rename_class();
     } else if (goto_) {
         draw_goto();
+    } else if (import_options_) {
+        draw_import_options();
     } else if (about_open_) {
         draw_about();
     }

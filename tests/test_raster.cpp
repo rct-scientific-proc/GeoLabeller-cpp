@@ -5,6 +5,7 @@
 #include <cstdint>
 #include <filesystem>
 #include <fstream>
+#include <process.h>
 #include <string>
 #include <vector>
 
@@ -39,8 +40,11 @@ public:
 
     void testRunStarting(const Catch::TestRunInfo&) override {
         raster::init_beside_executable();
+        // One folder a run: two runs at once (another build of the tests)
+        // must not clear each other's images away.
         g_folder = std::filesystem::temp_directory_path() /
-                   from_utf8("geolabeller-tests-\xc3\xa9t\xc3\xa9-\xe8\x88\xb9");
+                   from_utf8("geolabeller-tests-\xc3\xa9t\xc3\xa9-\xe8\x88\xb9-" +
+                             std::to_string(_getpid()));
         std::error_code ignored;
         std::filesystem::remove_all(g_folder, ignored);
         std::filesystem::create_directories(g_folder);

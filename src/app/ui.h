@@ -8,7 +8,8 @@
 // ui_map.cpp (the map: input and what is drawn over the imagery),
 // ui_panels.cpp (Layers, Labeled Images, Waypoints, Hard Negatives),
 // ui_dialogs.cpp (everything modal), ui_repair.cpp (images that are not
-// where, or what, the project recorded).
+// where, or what, the project recorded), ui_tidy.cpp (Import Options,
+// Clean Close Labels).
 
 #include <array>
 #include <atomic>
@@ -17,6 +18,7 @@
 #include <map>
 #include <memory>
 #include <optional>
+#include <set>
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
@@ -24,7 +26,9 @@
 
 #include <imgui.h>
 
+#include "core/close_labels.h"
 #include "core/display_settings.h"
+#include "core/duplicates.h"
 #include "core/settings.h"
 #include "raster/tile_loader.h"
 #include "raster/value_probe.h"
@@ -175,6 +179,20 @@ private:
     void draw_report();
     void draw_shortcuts();
     void apply_list_edit();
+
+    // ui_tidy.cpp: Import Options, Clean Close Labels
+    void edit_import_options();
+    void draw_import_options();
+    void clean_close_labels();
+    void close_cleaner();
+    void draw_cleaner();
+    void draw_cleaner_picture(int side, const Label& label, const Label& other,
+                              ImVec2 corner, ImVec2 far_corner);
+    void cleaner_find();
+    void cleaner_prune();
+    void cleaner_step(int by);
+    void cleaner_keep();
+    void cleaner_remove(int side);
 
     GLFWwindow* window_;
     Settings& settings_;
@@ -355,6 +373,23 @@ private:
     };
     std::optional<Report> report_;
     bool reseat_running_ = false;
+    struct ImportOptionsEdit {
+        DuplicateOptions options;
+    };
+    std::optional<ImportOptionsEdit> import_options_;
+    // Clean Close Labels: a window beside the map, not a dialog.
+    struct Cleaner {
+        CloseLabelOptions options;
+        std::vector<ClosePair> pairs;
+        int index = 0;
+        std::set<std::array<LabelId, 2>> kept;
+        std::string status;
+        std::uint64_t checked_at = 0;   // the edits the pairs were read at
+        std::uint64_t epoch = 0;        // the project they are of
+        bool raise = true;
+        bool focused = false;
+    };
+    std::optional<Cleaner> cleaner_;
     bool about_fresh_ = false;
     bool shortcuts_open_ = false;
 };

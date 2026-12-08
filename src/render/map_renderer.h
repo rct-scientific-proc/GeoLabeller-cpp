@@ -53,9 +53,11 @@ public:
 
     // Take in the reads that finished. True when any did (draw again).
     // A layer whose data rectangle was measured on the way is added to
-    // ``framed``.
+    // ``framed``; one any of whose pixels were read, to ``read`` (once a
+    // call).
     bool collect(view::Scene& scene,
-                 std::vector<view::LayerId>* framed = nullptr);
+                 std::vector<view::LayerId>* framed = nullptr,
+                 std::vector<view::LayerId>* read = nullptr);
 
     // Draw the shown layers and ask for what is missing. ``warm``: layers
     // not in view whose pictures are wanted soon (a cycle's neighbours),

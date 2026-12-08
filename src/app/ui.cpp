@@ -191,6 +191,7 @@ void Ui::frame() {
         // In front, and then no panel holding the keyboard.
         ImGui::SetWindowFocus(nullptr);
     }
+    draw_cleaner();
 
     keys();
     map_input();
@@ -227,8 +228,10 @@ void Ui::first_layout(ImGuiID dockspace) {
 void Ui::housekeeping() {
     // Pictures that finished reading, and what background work found.
     std::vector<LayerId> framed;
-    renderer_.collect(session_.scene(), &framed);
+    std::vector<LayerId> read;
+    renderer_.collect(session_.scene(), &framed, &read);
     for (const LayerId id : framed) session_.layer_framed(id);
+    for (const LayerId id : read) session_.layer_read(id);
     session_.pump();
     repair_housekeeping();
 
@@ -383,6 +386,10 @@ void Ui::menu_file() {
     ImGui::SetItemTooltip(
         "Open a recovery copy as an unsaved session: one set aside when "
         "its offer was declined");
+    if (ImGui::MenuItem("Import Options...")) edit_import_options();
+    ImGui::SetItemTooltip(
+        "What to do when an imported label lands on an object already "
+        "labelled here, and how close counts");
     ImGui::Separator();
     if (ImGui::MenuItem("Add GeoTIFF...", "Ctrl+O")) add_images();
     if (ImGui::MenuItem("Add Directory...", "Ctrl+Shift+O")) add_directory();
@@ -436,6 +443,10 @@ void Ui::menu_labels() {
     ImGui::SetItemTooltip(
         "Ask before a moved label lands on a different image from the one "
         "it was on");
+    if (ImGui::MenuItem("Clean Close Labels...")) clean_close_labels();
+    ImGui::SetItemTooltip(
+        "Look at every two labels within a distance of each other on one "
+        "image, side by side, and remove one, both or neither");
     ImGui::Separator();
     if (ImGui::MenuItem("Clear All Labels")) {
         const int count = static_cast<int>(session_.project().label_count());
@@ -793,8 +804,10 @@ void Ui::keys() {
     }
     if (ImGui::Shortcut(ImGuiKey_F1, global)) shortcuts_open_ = true;
 
-    // The plain keys are the map's - unless something is being typed.
+    // The plain keys are the map's - unless something is being typed, or
+    // a window with keys of its own has them.
     if (io.WantTextInput) return;
+    if (cleaner_ && cleaner_->focused) return;
     const auto pressed = [](ImGuiKey key, bool repeat = false) {
         return ImGui::IsKeyPressed(key, repeat);
     };
@@ -1117,6 +1130,7 @@ bool Ui::run_command(const std::string& command) {
         report_.reset();
         locate_.reset();
         remove_missing_.reset();
+        import_options_.reset();
         return true;
     }
     if (verb == "show") {
@@ -1272,6 +1286,34 @@ bool Ui::run_command(const std::string& command) {
             remove_missing();
         } else if (rest == "reseat") {
             reseat_labels();
+        } else if (rest == "importoptions") {
+            edit_import_options();
+        } else if (rest == "clean") {
+            clean_close_labels();
+        } else {
+            return false;
+        }
+        return true;
+    }
+    if (verb == "clean") {
+        // Clean Close Labels, worked as its buttons work it.
+        if (!cleaner_) clean_close_labels();
+        if (rest == "find") {
+            cleaner_find();
+        } else if (rest == "next") {
+            cleaner_step(1);
+        } else if (rest == "prev") {
+            cleaner_step(-1);
+        } else if (rest == "keep") {
+            cleaner_keep();
+        } else if (rest == "left") {
+            cleaner_remove(0);
+        } else if (rest == "right") {
+            cleaner_remove(1);
+        } else if (rest == "both") {
+            cleaner_remove(-1);
+        } else if (!numbers.empty()) {
+            cleaner_->options.distance_px = numbers[0];
         } else {
             return false;
         }

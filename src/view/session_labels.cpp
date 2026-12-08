@@ -477,6 +477,28 @@ void Session::remove_label(LabelId id) {
     say("Removed label");
 }
 
+int Session::remove_close_labels(const std::vector<LabelId>& ids) {
+    std::vector<LabelId> going;
+    for (const LabelId id : ids) {
+        if (project_.find_label(id) &&
+            std::find(going.begin(), going.end(), id) == going.end()) {
+            going.push_back(id);
+        }
+    }
+    if (going.empty()) return 0;
+    EditScope scope;
+    scope.labels = going;
+    record("Remove close labels", scope, [&] {
+        for (const LabelId id : going) project_.remove_label(id);
+    });
+    end_gestures_without_a_label();
+    const int count = static_cast<int>(going.size());
+    say("Removed " + std::to_string(count) + " close label" +
+            (count == 1 ? "" : "s"),
+        3000);
+    return count;
+}
+
 void Session::link_labels(LabelId first, LabelId second) {
     EditScope scope;
     scope.labels = object_ids_of({first, second});

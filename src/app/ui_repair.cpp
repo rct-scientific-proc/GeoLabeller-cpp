@@ -46,6 +46,12 @@ void Ui::repair_housekeeping() {
     // files cropped since they were labelled a re-seat.
     if (auto missing = session_.take_missing_found()) locate_missing(&*missing);
     if (auto checked = session_.take_sizes_checked()) sizes_checked(*checked);
+    // An unlabelled image whose file, read for the first time, is not what
+    // its record says: the record follows the file, said on the status bar.
+    if (!reseat_running_) {
+        std::vector<std::string> behind = session_.take_records_behind();
+        if (!behind.empty()) reseat_images(std::move(behind), true);
+    }
 }
 
 // -- Locate Missing Images ---------------------------------------------------------

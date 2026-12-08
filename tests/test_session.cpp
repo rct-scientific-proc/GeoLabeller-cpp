@@ -1511,3 +1511,76 @@ TEST_CASE("Labels are re-seated on an image cropped since it was labelled",
     REQUIRE(b.layer(m).width == kSide - 40);
     REQUIRE(b.session.history().size() == steps);
 }
+
+TEST_CASE("Close labels are removed as one undo step", "[session]") {
+    Bench b;
+    const LayerId a = b.add("a", "g", 10.0, 50.0);
+    b.session.set_classes({"vessel"});
+    const LabelId one = b.label(a, 300.0, 400.0);
+    const LabelId two = b.label(a, 360.0, 400.0);
+    const LabelId apart = b.label(a, 600.0, 600.0);
+    b.session.end_turn();
+
+    // Both of a pair at once; an id given twice, or one the project does
+    // not have, is passed over.
+    REQUIRE(b.session.remove_close_labels({one, two, one, 9999}) == 2);
+    REQUIRE(b.session.status() == "Removed 2 close labels");
+    REQUIRE_FALSE(b.session.project().find_label(one));
+    REQUIRE_FALSE(b.session.project().find_label(two));
+    REQUIRE(b.session.project().find_label(apart));
+    REQUIRE(b.session.markers().size() == 1);
+    REQUIRE(b.session.history().undo_name() == "Remove close labels");
+    b.session.end_turn();
+
+    REQUIRE(b.session.undo());
+    REQUIRE(b.session.project().find_label(one));
+    REQUIRE(b.session.project().find_label(two));
+    REQUIRE(b.session.markers().size() == 3);
+    b.session.end_turn();
+
+    REQUIRE(b.session.remove_close_labels({two}) == 1);
+    REQUIRE(b.session.status() == "Removed 1 close label");
+    REQUIRE(b.session.project().find_label(one));
+    b.session.end_turn();
+
+    // Nothing to remove is no step.
+    const size_t steps = b.session.history().size();
+    REQUIRE(b.session.remove_close_labels({two, 9999}) == 0);
+    REQUIRE(b.session.remove_close_labels({}) == 0);
+    REQUIRE(b.session.history().size() == steps);
+}
+
+TEST_CASE("An unlabelled image's record follows its file when it is first read",
+          "[session]") {
+    Bench b;
+    const LayerId a = b.add("a", "g", 10.0, 50.0);
+    const LayerId m = b.add("m", "g", 10.2, 50.0);
+    const LayerId same = b.add("s", "g", 10.4, 50.0);
+    b.session.set_classes({"vessel"});
+    b.label(a, 300.0, 400.0);
+    // Both files cropped since the project recorded them.
+    for (const LayerId id : {a, m}) {
+        FileHeader& header = b.files[b.layer(id).path];
+        header.width = kSide - 100;
+        (*header.affine)[2] += 100 * kStep;
+    }
+
+    // The unlabelled one is found out when its picture is first read...
+    b.session.layer_read(m);
+    REQUIRE(b.session.take_records_behind() ==
+            std::vector<std::string>{b.layer(m).path});
+    REQUIRE(b.session.take_records_behind().empty());
+    // ...once: a closer picture of it is not another look.
+    b.session.layer_read(m);
+    REQUIRE(b.session.take_records_behind().empty());
+    // A labelled image is the offer's after opening: its labels are not
+    // moved without a question. An image that matches is left alone.
+    b.session.layer_read(a);
+    b.session.layer_read(same);
+    REQUIRE(b.session.take_records_behind().empty());
+
+    // What the window does with the path: the record brought up to date.
+    b.session.apply_reseat_plans(b.session.plan_reseat_of({b.layer(m).path}));
+    REQUIRE(b.image(m).original_width == kSide - 100);
+    REQUIRE(b.layer(m).width == kSide - 100);
+}

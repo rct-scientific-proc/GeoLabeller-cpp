@@ -233,6 +233,8 @@ void Session::reset_for_project() {
     ++project_epoch_;
     missing_found_.reset();
     sizes_checked_.reset();
+    records_behind_.clear();
+    records_looked_at_.clear();
     ++*size_check_;
     object_index_.reset();
     stop_data_.clear();
