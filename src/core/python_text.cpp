@@ -81,33 +81,52 @@ bool matches_word(std::string_view text, std::string_view word) {
                       [](char a, char b) { return ascii_lower(a) == b; });
 }
 
+// str.isprintable() of one character: what repr() writes as it is.
+bool printable(char32_t c) {
+    if (c < 0x80) return c >= 0x20 && c != 0x7F;
+    using python_tables::kUnprintable;
+    const auto* after = std::upper_bound(
+        std::begin(kUnprintable), std::end(kUnprintable), c,
+        [](char32_t point, const python_tables::Run& run) {
+            return point < run.first;
+        });
+    return after == std::begin(kUnprintable) || c > (after - 1)->last;
+}
+
 // repr() of a text inside a list or an object.
 std::string quoted(const std::string& text) {
     const bool single = text.find('\'') != std::string::npos;
     const bool twice = text.find('"') != std::string::npos;
-    const char quote = single && !twice ? '"' : '\'';
+    const char32_t quote = single && !twice ? U'"' : U'\'';
     static const char* hex = "0123456789abcdef";
-    std::string out(1, quote);
-    for (const char c : text) {
-        const auto byte = static_cast<unsigned char>(c);
-        if (c == quote || c == '\\') {
+    std::string out;
+    append_utf8(out, quote);
+    for (size_t i = 0; i < text.size();) {
+        const Decoded one = decode(text, i);
+        const char32_t c = one.character;
+        i += one.length;
+        if (c == quote || c == U'\\') {
             out += '\\';
-            out += c;
-        } else if (c == '\t') {
+            append_utf8(out, c);
+        } else if (c == U'\t') {
             out += "\\t";
-        } else if (c == '\n') {
+        } else if (c == U'\n') {
             out += "\\n";
-        } else if (c == '\r') {
+        } else if (c == U'\r') {
             out += "\\r";
-        } else if (byte < 0x20 || byte == 0x7F) {
-            out += "\\x";
-            out += hex[byte >> 4];
-            out += hex[byte & 0x0F];
+        } else if (printable(c)) {
+            append_utf8(out, c);
         } else {
-            out += c;
+            // \xNN, \uNNNN or \UNNNNNNNN, by the size of the character.
+            const int digits = c < 0x100 ? 2 : c < 0x10000 ? 4 : 8;
+            out += '\\';
+            out += digits == 2 ? 'x' : digits == 4 ? 'u' : 'U';
+            for (int shift = (digits - 1) * 4; shift >= 0; shift -= 4) {
+                out += hex[(c >> shift) & 0x0F];
+            }
         }
     }
-    out += quote;
+    append_utf8(out, quote);
     return out;
 }
 

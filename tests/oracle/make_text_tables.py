@@ -9,8 +9,9 @@ again only when the Python the app ships with changes its Unicode data,
 its codecs or its XML parser):
 
   python_text_tables.h   str.casefold() for every character it changes,
-                         and the zero of every script's decimal digits -
-                         what core/python_text.cpp answers from
+                         the zero of every script's decimal digits, and
+                         the characters repr() escapes - what
+                         core/python_text.cpp answers from
   xml_name_tables.h      which characters past ASCII may start a name and
                          which may continue one, as the XML parser under
                          xml.etree (expat) has them - found by asking it,
@@ -50,6 +51,16 @@ def rows(items, per_line):
     return "\n".join(lines)
 
 
+def ranges(points):
+    out = []
+    for point in points:
+        if out and out[-1][1] == point - 1:
+            out[-1][1] = point
+        else:
+            out.append([point, point])
+    return [f"{{0x{a:X}, 0x{b:X}}}," for a, b in out]
+
+
 # -- str.casefold() and decimal digits ---------------------------------
 
 folds = []
@@ -64,6 +75,8 @@ zeros = [f"0x{point:X}," for point in characters()
 for text in zeros:
     zero = int(text.rstrip(","), 16)
     assert all(unicodedata.decimal(chr(zero + k)) == k for k in range(10))
+unprintable = ranges(point for point in characters()
+                     if point >= 0x80 and not chr(point).isprintable())
 
 (CORE / "python_text_tables.h").write_text(f"""#pragma once
 
@@ -91,6 +104,18 @@ inline constexpr char32_t kDecimalZeros[] = {{
 {rows(zeros, 8)}
 }};
 
+// The characters past ASCII that repr() writes as an escape, the ones
+// str.isprintable() is false for: the first and last of each run, in
+// rising order. The halves of a surrogate pair are not listed.
+struct Run {{
+    char32_t first;
+    char32_t last;
+}};
+
+inline constexpr Run kUnprintable[] = {{
+{rows(unprintable, 4)}
+}};
+
 }}  // namespace geolabeller::python_tables
 """, encoding="utf-8", newline="\n")
 
@@ -103,16 +128,6 @@ def parses(document: bytes) -> bool:
     except ET.ParseError:
         return False
     return True
-
-
-def ranges(points):
-    out = []
-    for point in points:
-        if out and out[-1][1] == point - 1:
-            out[-1][1] = point
-        else:
-            out.append([point, point])
-    return [f"{{0x{a:X}, 0x{b:X}}}," for a, b in out]
 
 
 starts, continues = [], []
@@ -241,6 +256,7 @@ inline constexpr CodePageName kCodePageNames[] = {{
 """, encoding="utf-8", newline="\n")
 
 print("case folds:", len(folds), "| digit zeros:", len(zeros),
+      "| unprintable:", len(unprintable), "runs",
       "| name start:", len(ranges(starts)), "ranges | name only:",
       len(ranges(continues)), "ranges | code pages:", len(pages),
       "under", len(names), "names")

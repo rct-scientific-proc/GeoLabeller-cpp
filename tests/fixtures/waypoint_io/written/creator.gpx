@@ -1,0 +1,9 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1" creator="Zoë's &quot;GPS&quot; &lt;v1&gt; &amp; co&#09;tab&#10;line&#13;return  two">
+  <metadata>
+    <time>2026-01-02T03:04:05Z</time>
+  </metadata>
+  <wpt lat="1.50000000" lon="2.50000000">
+    <name>a</name>
+  </wpt>
+</gpx>
