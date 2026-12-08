@@ -18,6 +18,7 @@
 #include "app/screenshot.h"
 #include "app/timing.h"
 #include "app/ui.h"
+#include "app/ui_parts.h"
 #include "core/paths.h"
 #include "core/settings.h"
 #include "core/settings_import.h"
@@ -148,6 +149,17 @@ int run(const Options& options) {
             ImFontConfig merge;
             merge.MergeMode = true;
             io.Fonts->AddFontFromFileTTF(symbol_font, 17.0f, &merge);
+        }
+        // Its bold, for what Python sets in bold (Model Review's panel
+        // names, the Details lines' <b> parts).
+        const char* bold_file = "C:\\Windows\\Fonts\\segoeuib.ttf";
+        if (std::filesystem::exists(bold_file)) {
+            bold_font() = io.Fonts->AddFontFromFileTTF(bold_file, 17.0f);
+            if (std::filesystem::exists(symbol_font)) {
+                ImFontConfig merge;
+                merge.MergeMode = true;
+                io.Fonts->AddFontFromFileTTF(symbol_font, 17.0f, &merge);
+            }
         }
     } else {
         io.Fonts->AddFontDefault();

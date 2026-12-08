@@ -20,10 +20,20 @@
 // and its verdicts are there again when it is shown, as in Python.
 // Another project takes it down for good (its chips were matched onto the
 // old one), without asking: the host asked already (settle).
+//
+// Beside the grid, under the Details tick, the side parts (Phase 16):
+// Details - the chip in hand read larger with its surroundings, all that
+// is known of it, and Measure (R) - over the reference strip, the chips
+// already given a class; Show on image (M), the chip's whole image in a
+// window of its own; and the popup a chip's description gets when the
+// mouse rests on it. Their models are view::ReviewDetail, ReviewReference,
+// ReviewImage and review_description.h; this draws them and feeds them
+// pictures.
 
 #include <array>
 #include <cstdint>
 #include <functional>
+#include <future>
 #include <memory>
 #include <optional>
 #include <string>
@@ -43,7 +53,11 @@
 #include "learn/learn_task.h"
 #include "raster/chip_store.h"
 #include "raster/snippet_loader.h"
+#include "raster/snippet_read.h"
+#include "view/review_detail.h"
 #include "view/review_grid.h"
+#include "view/review_image.h"
+#include "view/review_reference.h"
 #include "view/session.h"
 #include "view/texture_cache.h"
 
@@ -117,10 +131,18 @@ public:
     // "answer:yes|no|ok" (the question showing), "select:<key>,...";
     // the Learn rows: "learn:on|off", "train", "suggest", "save_snippets",
     // "clear_snippets", "results[:close]", "stop", "accept", "accept_page",
-    // "order:<n>", "suggested:<n>", "accept_floor:<value>".
+    // "order:<n>", "suggested:<n>", "accept_floor:<value>"; the side parts:
+    // "details:on|off", "context:<n>", "measure" (R), "measure_at:<col>,<row>"
+    // (a left click on Details' picture, in its pixels), "measure_clear" (a
+    // right click), "as_new:on|off", "image" (M), "image:close",
+    // "image:zoom:<z>", "refclass:<n>", "refcolumns:<n>", "popup:<key>" (the
+    // pointer resting on that chip: its description's popup).
     bool run_command(const std::string& command);
 
     const view::ReviewGrid& model() const { return *model_; }
+    const view::ReviewDetail& detail() const { return detail_; }
+    const view::ReviewReference& reference() const { return reference_; }
+    const view::ReviewImage& image_window_model() const { return image_; }
 
 private:
     // A chip's picture, and the frame of the image it shows.
@@ -187,10 +209,33 @@ private:
     DisplaySettings display_for(const std::string& image_path) const;
     int cell_px() const;
     void sync_tiles();
+    // After calls into the grid: the side parts follow it (the reloads
+    // taken once, for the tiles too), and their reads are asked for.
+    void follow_parts();
     void request_page();
     void take_pictures();
     std::optional<std::array<double, 2>> centre_on(const Chip& chip, const Tile& tile) const;
     view::ReviewCentreFound find_centre_of(const Chip& chip) const;
+
+    // -- the side parts ---------------------------------------------------------------
+    // The Details tick.
+    void set_details(bool on);
+    // M, or Details' button.
+    void show_on_image();
+    // What a key did that is the window's to finish (the file's Open, the
+    // project's undo, Measure, Show on image...).
+    void key_done(view::ReviewKey result);
+    // The pictures the side parts asked for, as they arrive.
+    void take_part_pictures();
+    // Details' height besides its picture, in a panel this wide.
+    float details_words_height(float width) const;
+    void details_panel(float height);
+    void detail_view(float height);
+    void reference_panel(float height);
+    // The chip's description beside the pointer resting on it at ``at``.
+    void description_popup(view::ChipKey key, ImVec2 at);
+    void image_window();
+    void image_view();
 
     // -- drawing --------------------------------------------------------------------------
     float titled(const char* title);   // where the row's controls start
@@ -200,7 +245,7 @@ private:
     void settings_row();
     void learn_rows();
     void labels_panel(float height);
-    void grid(float height);
+    void grid(float width, float height);
     void cell(const view::ReviewCell& cell, ImVec2 corner, float px);
     void bottom_row();
     void question();
@@ -275,6 +320,48 @@ private:
     double hover_since_ = 0.0;
     bool hover_told_ = false;
     bool parked_ = false;               // a fresh page under a resting pointer
+
+    // The side parts.
+    view::ReviewDetail detail_;
+    view::ReviewReference reference_;
+    view::ReviewImage image_;
+    raster::SnippetLoader detail_loader_;       // Details' picture, the newest wins
+    raster::SnippetLoader reference_loader_;    // the strip's, a set at a time
+    raster::Picture detail_picture_;
+    std::vector<raster::Picture> reference_pictures_;
+    // The image window's reads, each on a thread of its own, and the
+    // pictures it keeps (as the model's kept(), by image and look).
+    struct OverviewRead {
+        std::string path;
+        DisplaySettings display;
+        std::future<std::optional<raster::ImageOverview>> result;
+    };
+    std::vector<OverviewRead> overview_reads_;
+    struct OverviewPicture {
+        std::string path;
+        DisplaySettings display;
+        raster::Picture picture;
+    };
+    std::vector<OverviewPicture> overview_pictures_;
+    std::function<void()> wake_;
+    // The dividers: the Details column's width (in Python's pixels) and
+    // Details' share of the column's height.
+    float right_width_ = 300.0f;
+    float details_share_ = 0.6f;
+    // Details' picture as last drawn: what a script's measure_at measures by.
+    ImVec2 detail_view_size_{0.0f, 0.0f};
+    // The image window: shown on its own; screen pixels per picture pixel,
+    // and the picture's top-left corner within the view.
+    bool image_raise_ = false;
+    float image_zoom_ = 1.0f;
+    ImVec2 image_offset_{0.0f, 0.0f};
+    bool image_fit_due_ = false;
+    bool image_bring_due_ = false;
+    std::optional<float> script_zoom_;
+    // The description popup: taken down by a click, the wheel or a key
+    // until the pointer moves to another chip.
+    bool popup_dismissed_ = false;
+    std::optional<view::ChipKey> script_popup_;
 
     // The questions, the first showing.
     std::vector<Question> questions_;

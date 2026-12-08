@@ -72,4 +72,26 @@ inline bool escape_pressed() {
     return ImGui::IsKeyPressed(ImGuiKey_Escape, false);
 }
 
+// The window's font in bold (Segoe UI Bold), for what Python sets in bold:
+// set once at the start (app.cpp); null where the system lacks it.
+inline ImFont*& bold_font() {
+    static ImFont* font = nullptr;
+    return font;
+}
+
+// Text in bold: the bold font where there is one, else the text drawn
+// twice a pixel apart.
+inline void bold_text(const char* text) {
+    if (ImFont* font = bold_font()) {
+        ImGui::PushFont(font, 0.0f);
+        ImGui::TextUnformatted(text);
+        ImGui::PopFont();
+        return;
+    }
+    const ImVec2 at = ImGui::GetCursorScreenPos();
+    ImGui::TextUnformatted(text);
+    ImGui::GetWindowDrawList()->AddText(ImVec2(at.x + 1.0f, at.y),
+                                        ImGui::GetColorU32(ImGuiCol_Text), text);
+}
+
 }  // namespace geolabeller::app

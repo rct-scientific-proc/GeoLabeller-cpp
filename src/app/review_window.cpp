@@ -8,8 +8,9 @@
 #include <system_error>
 #include <utility>
 
-#include <imgui_internal.h>     // RenderTextEllipsis
+#include <imgui_internal.h>     // RenderTextEllipsis, GetViewportPlatformMonitor
 
+#include "app/ui_parts.h"
 #include "core/learn_examples.h"
 #include "core/paths.h"
 #include "core/python_text.h"
@@ -19,6 +20,7 @@
 #include "core/review_rules.h"
 #include "raster/display_read.h"
 #include "render/picture.h"
+#include "view/review_description.h"
 
 namespace geolabeller::app {
 
@@ -199,9 +201,216 @@ constexpr const char* kHintText =
     "label it; arrows move the cursor, Enter labels and moves on, I ignores "
     "the rest of the page, M shows the chip on its image. F1 lists every "
     "key.";
+// The side parts' words (detail.py, reference.py, image_window.py).
+constexpr const char* kDetailsTip =
+    "A panel beside the grid: the chip in hand - under the cursor,\n"
+    "last clicked, or under the mouse - read larger with its\n"
+    "surroundings, and everything known of it.";
+constexpr const char* kAsNewTip =
+    "Two objects close together: the verdict makes a new label at\n"
+    "the chip's centre, beside the one already there, instead of\n"
+    "going onto that label. Not dropped as a duplicate.";
+constexpr const char* kContextTip =
+    "How much of the image round the chip the picture shows:\n"
+    "this many chip widths across.";
+constexpr const char* kMeasureTip =
+    "Two clicks on the picture give the length between them: in\n"
+    "metres, by the image's georeferencing, and in pixels - pixels\n"
+    "alone for an image without georeferencing. A right-click\n"
+    "clears; press again to stop.";
+constexpr const char* kImageButtonTip =
+    "The whole image in a window of its own, with a box where\n"
+    "this chip is.";
+constexpr const char* kReferenceTip =
+    "Chips already given this class - this session's verdicts, the\n"
+    "newest first, then earlier rounds and the project's labels -\n"
+    "to hold up against the chip in hand.";
+constexpr const char* kReferenceColumnsTip =
+    "Chips to a row: 1 for a single column of big chips, up to\n"
+    "6 small ones. Remembered.";
+constexpr const char* kFitTip = "The whole image in the window again. The wheel zooms, a drag pans.";
+constexpr float kDividerPx = 6.0f;          // the lines dragged between the panes
+constexpr float kRightWidth = 300.0f;       // the Details column, to start with
+constexpr float kDetailsShare = 0.6f;       // Details over the strip, 3 to 2
+// Where the dividers were left (Python keeps its splitters' states, which
+// are Qt's own and not brought over).
+constexpr const char* kRightWidthKey = "model_review/cpp_right_width";
+constexpr const char* kDetailsShareKey = "model_review/cpp_details_share";
+constexpr float kBringMargin = 48.0f;       // ensureVisible's margins
 
 ImU32 colour_of(const view::Colour& colour, int alpha = 255) {
     return IM_COL32(colour.r, colour.g, colour.b, alpha);
+}
+
+ImU32 colour_of(const view::DetailColour& colour) {
+    return IM_COL32(colour.r, colour.g, colour.b, colour.a);
+}
+
+// A dashed line (Qt.DashLine), ``dash`` on and ``dash`` off.
+void dashed_line(ImDrawList* draw, ImVec2 p, ImVec2 q, ImU32 colour, float width, float dash) {
+    const float length = std::hypot(q.x - p.x, q.y - p.y);
+    if (length <= 0.0f) return;
+    for (float t = 0.0f; t < length; t += dash * 2.0f) {
+        const float u = std::min(length, t + dash);
+        draw->AddLine(ImVec2(p.x + (q.x - p.x) * t / length, p.y + (q.y - p.y) * t / length),
+                      ImVec2(p.x + (q.x - p.x) * u / length, p.y + (q.y - p.y) * u / length),
+                      colour, width);
+    }
+}
+
+// Words in a box with a dark ground behind them, centred in it: the
+// labels on Details' picture.
+void boxed_text(ImDrawList* draw, ImVec2 top_left, ImVec2 size, const std::string& text,
+                ImU32 ground, ImU32 colour) {
+    draw->AddRectFilled(top_left, ImVec2(top_left.x + size.x, top_left.y + size.y), ground);
+    const ImVec2 measured = ImGui::CalcTextSize(text.c_str());
+    draw->AddText(ImVec2(top_left.x + (size.x - measured.x) / 2.0f,
+                         top_left.y + (size.y - measured.y) / 2.0f),
+                  colour, text.c_str());
+}
+
+// Python's rich text as a QLabel shows it: <b>...</b> in bold, <br> a new
+// line, &amp; &lt; &gt; the characters, and white space run together into
+// one space, wrapped at word breaks at ``wrap`` pixels. Drawn at ``at``
+// when ``draw`` is given; the height it takes either way.
+float rich_text(const std::string& html, float wrap, ImDrawList* draw = nullptr,
+                ImVec2 at = ImVec2(0.0f, 0.0f), ImU32 colour = 0) {
+    struct Run {
+        std::string text;
+        bool bold = false;
+        bool line_break = false;
+    };
+    std::vector<Run> runs;
+    {
+        bool bold = false;
+        std::string text;
+        const auto flush = [&] {
+            if (!text.empty()) runs.push_back({text, bold, false});
+            text.clear();
+        };
+        for (size_t i = 0; i < html.size();) {
+            if (html.compare(i, 3, "<b>") == 0) {
+                flush();
+                bold = true;
+                i += 3;
+            } else if (html.compare(i, 4, "</b>") == 0) {
+                flush();
+                bold = false;
+                i += 4;
+            } else if (html.compare(i, 4, "<br>") == 0) {
+                flush();
+                runs.push_back({"", bold, true});
+                i += 4;
+            } else if (html.compare(i, 5, "&amp;") == 0) {
+                text += '&';
+                i += 5;
+            } else if (html.compare(i, 4, "&lt;") == 0) {
+                text += '<';
+                i += 4;
+            } else if (html.compare(i, 4, "&gt;") == 0) {
+                text += '>';
+                i += 4;
+            } else {
+                text += html[i];
+                ++i;
+            }
+        }
+        flush();
+    }
+    ImFont* regular = ImGui::GetFont();
+    ImFont* bold = bold_font();
+    const float size = ImGui::GetFontSize();
+    const float line = ImGui::GetTextLineHeight();
+    const float space = regular->CalcTextSizeA(size, FLT_MAX, 0.0f, " ").x;
+    float x = 0.0f;
+    float y = 0.0f;
+    bool line_empty = true;
+    bool pending_space = false;
+    for (const Run& run : runs) {
+        if (run.line_break) {
+            x = 0.0f;
+            y += line;
+            line_empty = true;
+            pending_space = false;
+            continue;
+        }
+        ImFont* font = run.bold && bold != nullptr ? bold : regular;
+        const bool faux = run.bold && bold == nullptr;
+        size_t i = 0;
+        while (i < run.text.size()) {
+            if (std::isspace(static_cast<unsigned char>(run.text[i]))) {
+                pending_space = !line_empty;
+                ++i;
+                continue;
+            }
+            size_t end = i;
+            while (end < run.text.size() &&
+                   !std::isspace(static_cast<unsigned char>(run.text[end]))) {
+                ++end;
+            }
+            const char* begin = run.text.c_str() + i;
+            const char* stop = run.text.c_str() + end;
+            const float width =
+                font->CalcTextSizeA(size, FLT_MAX, 0.0f, begin, stop).x + (faux ? 1.0f : 0.0f);
+            const float gap = pending_space ? space : 0.0f;
+            if (!line_empty && x + gap + width > wrap) {
+                x = 0.0f;
+                y += line;
+            } else {
+                x += gap;
+            }
+            if (draw != nullptr) {
+                const ImVec2 where(at.x + x, at.y + y);
+                draw->AddText(font, size, where, colour, begin, stop);
+                if (faux) draw->AddText(font, size, ImVec2(where.x + 1.0f, where.y), colour, begin, stop);
+            }
+            x += width;
+            line_empty = false;
+            pending_space = false;
+            i = end;
+        }
+    }
+    return y + line;
+}
+
+// The area of the screen a popup must stay inside, in ImGui's
+// coordinates: the monitor's work area with the windows on the desktop,
+// else the main window.
+std::array<int, 4> screen_area() {
+    const ImGuiViewport* main = ImGui::GetMainViewport();
+    if ((ImGui::GetIO().ConfigFlags & ImGuiConfigFlags_ViewportsEnable) != 0) {
+        if (const ImGuiPlatformMonitor* monitor =
+                ImGui::GetViewportPlatformMonitor(ImGui::GetWindowViewport())) {
+            return {static_cast<int>(monitor->WorkPos.x), static_cast<int>(monitor->WorkPos.y),
+                    static_cast<int>(monitor->WorkSize.x), static_cast<int>(monitor->WorkSize.y)};
+        }
+    }
+    return {static_cast<int>(main->Pos.x), static_cast<int>(main->Pos.y),
+            static_cast<int>(main->Size.x), static_cast<int>(main->Size.y)};
+}
+
+// A line between two panes, dragged to move it (QSplitter's handle):
+// true while it is being dragged. ``across``: it runs down, and moves
+// sideways.
+bool divider_drag(const char* id, ImVec2 size, bool across) {
+    const ImVec2 at = ImGui::GetCursorScreenPos();
+    ImGui::InvisibleButton(id, ImVec2(std::max(1.0f, size.x), std::max(1.0f, size.y)));
+    const bool active = ImGui::IsItemActive();
+    if (ImGui::IsItemHovered() || active) {
+        ImGui::SetMouseCursor(across ? ImGuiMouseCursor_ResizeEW : ImGuiMouseCursor_ResizeNS);
+        ImGui::GetWindowDrawList()->AddRectFilled(
+            at, ImVec2(at.x + size.x, at.y + size.y),
+            ImGui::GetColorU32(active ? ImGuiCol_SeparatorActive : ImGuiCol_SeparatorHovered));
+    }
+    return active && ImGui::IsMouseDragging(ImGuiMouseButton_Left, 0.0f);
+}
+
+// Was any key pressed this frame: the description popup is taken down.
+bool any_key_pressed() {
+    for (int key = ImGuiKey_NamedKey_BEGIN; key < ImGuiKey_NamedKey_END; ++key) {
+        if (ImGui::IsKeyPressed(static_cast<ImGuiKey>(key), false)) return true;
+    }
+    return false;
 }
 
 std::string plural(std::int64_t n, const std::string& word) {
@@ -397,8 +606,11 @@ ReviewWindow::ReviewWindow(view::Session& session, Settings& settings, Learning&
       settings_(settings),
       learning_(learning),
       for_picture_(for_picture),
-      loader_(4, {}, {}, std::move(wake)),
-      textures_(render::upload_rgb_texture, render::release_texture) {
+      loader_(4, {}, {}, wake),
+      textures_(render::upload_rgb_texture, render::release_texture),
+      detail_loader_(1, {}, {}, wake),
+      reference_loader_(2, {}, {}, wake),
+      wake_(std::move(wake)) {
     restore_settings();
     make_model();
     seen_epoch_ = session_.project_epoch();
@@ -411,6 +623,9 @@ ReviewWindow::~ReviewWindow() {
     suggest_task_.reset();
     save_task_.reset();
     loader_.shutdown();
+    detail_loader_.shutdown();
+    reference_loader_.shutdown();
+    for (OverviewRead& read : overview_reads_) read.result.wait();
 }
 
 // -- settings ------------------------------------------------------------------------------
@@ -423,6 +638,19 @@ void ReviewWindow::restore_settings() {
     learn_ = settings_.flag(kLearnKey, false);
     tolerance_ = whole_setting(settings_, kToleranceKey,
                                static_cast<int>(kDefaultTolerancePx), 1, 500);
+    const bool details = settings_.flag(view::kReviewDetailsKey, true);
+    detail_ = view::ReviewDetail(
+        whole_setting(settings_, view::kReviewContextKey, view::kDetailDefaultContext,
+                      view::kDetailMinContext, view::kDetailMaxContext),
+        details);
+    reference_ = view::ReviewReference(
+        whole_setting(settings_, view::kReviewReferenceColumnsKey,
+                      view::kReferenceDefaultColumns, 1, view::kReferenceMaxColumns),
+        details);
+    const double right = settings_.number(kRightWidthKey, kRightWidth);
+    if (std::isfinite(right)) right_width_ = static_cast<float>(std::clamp(right, 100.0, 4000.0));
+    const double share = settings_.number(kDetailsShareKey, kDetailsShare);
+    if (std::isfinite(share)) details_share_ = static_cast<float>(std::clamp(share, 0.05, 0.95));
 }
 
 void ReviewWindow::make_model() {
@@ -458,6 +686,15 @@ void ReviewWindow::make_model() {
         sync_classes();
     };
     model_->write_notes = [this](ReviewNotes& notes) { return write_notes(notes, quiet_write_); };
+    // The side parts start afresh with it, their boxes as they were.
+    detail_loader_.cancel_all();
+    reference_loader_.cancel_all();
+    detail_ = view::ReviewDetail(detail_.context(), detail_.shown());
+    reference_ = view::ReviewReference(reference_.columns(), reference_.shown());
+    image_ = view::ReviewImage();
+    detail_picture_.reset();
+    reference_pictures_.clear();
+    overview_pictures_.clear();
     seen_classes_.clear();
     seen_colours_.clear();
     sync_classes();
@@ -482,6 +719,11 @@ void ReviewWindow::save_settings() {
     settings_.set_number(kMinScoreKey, options.score_floor);
     settings_.set_flag(kLabelsKey, labels_panel_);
     settings_.set_number(kAcceptKey, options.accept_floor);
+    settings_.set_flag(view::kReviewDetailsKey, detail_.shown());
+    settings_.set_number(view::kReviewContextKey, detail_.context());
+    settings_.set_number(view::kReviewReferenceColumnsKey, reference_.columns());
+    settings_.set_number(kRightWidthKey, right_width_);
+    settings_.set_number(kDetailsShareKey, details_share_);
 }
 
 // -- shown, hidden, followed -----------------------------------------------------------------
@@ -494,8 +736,12 @@ void ReviewWindow::open() {
         learning_.probe();      // what the Learn row can do, found meanwhile
         // The labels changed while it was hidden: caught up; else the
         // pictures it lacks asked for again (showEvent).
-        model_->shown();
+        if (!model_->shown()) {
+            detail_.shown_again(*model_);
+            reference_.shown_again(*model_, &session_.project());
+        }
         request_page();
+        follow_parts();
     }
     raise_ = true;
 }
@@ -504,7 +750,13 @@ void ReviewWindow::hide() {
     if (!open_) return;
     save_settings();
     loader_.cancel_all();
-    // What was asked for and not read is asked for again when shown.
+    // What was asked for and not read is asked for again when shown: the
+    // side parts ask for theirs again then (shown_again).
+    detail_loader_.cancel_all();
+    reference_loader_.cancel_all();
+    image_.close();
+    popup_dismissed_ = false;
+    script_popup_.reset();
     for (auto it = tiles_.begin(); it != tiles_.end();) {
         it = it->second.picture ? std::next(it) : tiles_.erase(it);
     }
@@ -558,9 +810,15 @@ void ReviewWindow::closing() {
     open_ = false;
     drop_learning();
     loader_.shutdown();
+    detail_loader_.shutdown();
+    reference_loader_.shutdown();
 }
 
-bool ReviewWindow::loading() const { return (open_ && !loader_.idle()) || working(); }
+bool ReviewWindow::loading() const {
+    return (open_ && (!loader_.idle() || !detail_loader_.idle() || !reference_loader_.idle() ||
+                      !overview_reads_.empty())) ||
+           working();
+}
 
 bool ReviewWindow::animating() const {
     if (!open_) return false;
@@ -701,6 +959,7 @@ void ReviewWindow::read_file(const std::string& path) {
     file_text_ = name + ": " + matched.report.summary();
     tiles_.clear();
     loader_.cancel_all();
+    image_.close();             // its chip was the old file's
     // The work was for the file before: its result would land on this
     // file's chips by number. The model stays, for Suggest.
     ++chips_gen_;
@@ -1109,9 +1368,16 @@ void ReviewWindow::sync_tiles() {
         for (auto& [key, tile] : tiles_) tile.fresh = false;
         request_page();
     }
+    const view::ReviewScroll scroll = model_->take_scroll();
+    if (scroll.top) to_top_ = true;
+    if (scroll.key) scroll_to_ = scroll.key;
+}
+
+void ReviewWindow::follow_parts() {
     // A chip whose centre moved: read again around it; meanwhile the mark
     // moves on the old picture.
-    for (const view::ChipKey key : model_->take_reloads()) {
+    const std::vector<view::ChipKey> reloaded = model_->take_reloads();
+    for (const view::ChipKey key : reloaded) {
         const Chip* chip = model_->chip(key);
         if (chip == nullptr || model_->cell(key) == nullptr) continue;
         tiles_[key].fresh = false;
@@ -1119,9 +1385,101 @@ void ReviewWindow::sync_tiles() {
                                chip->pixel_x, chip->pixel_y, display_for(chip->image_path)}},
                              model_->options().chip_px);
     }
-    const view::ReviewScroll scroll = model_->take_scroll();
-    if (scroll.top) to_top_ = true;
-    if (scroll.key) scroll_to_ = scroll.key;
+    const Project* project = &session_.project();
+    detail_.follow(*model_, project, reloaded);
+    reference_.follow(*model_, project);
+    image_.follow(*model_, reloaded);
+    // Details' picture: the newest request wins.
+    if (const std::optional<view::DetailRead> read = detail_.take_read()) {
+        detail_loader_.cancel_all();
+        detail_loader_.request(static_cast<raster::SnippetKey>(read->key), read->path, read->x,
+                               read->y, read->size, display_for(read->path));
+    }
+    // The strip's, a set at a time: one of an older set is not this one's.
+    const std::vector<view::ReferenceRead> reads = reference_.take_reads();
+    if (!reads.empty()) {
+        reference_loader_.cancel_all();
+        reference_pictures_.assign(reference_.examples().size(), nullptr);
+        std::vector<raster::SnippetLoader::Item> items;
+        items.reserve(reads.size());
+        for (const view::ReferenceRead& read : reads) {
+            const auto key = static_cast<raster::SnippetKey>((read.generation << 16) |
+                                                             static_cast<std::uint64_t>(read.index));
+            items.push_back({key, read.path, read.x, read.y, display_for(read.path)});
+        }
+        reference_loader_.request_many(items, reads.front().size);
+    }
+    // The image window's: the whole image, each on a thread of its own.
+    for (const std::string& path : image_.take_reads()) {
+        OverviewRead read;
+        read.path = path;
+        read.display = display_for(path);
+        read.result = std::async(std::launch::async,
+                                 [path, display = read.display, wake = wake_]() {
+                                     std::optional<raster::ImageOverview> overview =
+                                         raster::read_image_overview(path, display,
+                                                                     view::kImageMaxSide);
+                                     if (wake) wake();
+                                     return overview;
+                                 });
+        overview_reads_.push_back(std::move(read));
+    }
+}
+
+void ReviewWindow::take_part_pictures() {
+    for (raster::SnippetDelivery& delivery : detail_loader_.take_ready()) {
+        const auto key = static_cast<view::ChipKey>(delivery.key);
+        std::optional<std::array<int, 2>> size;
+        if (delivery.picture) size = std::array<int, 2>{delivery.picture->width,
+                                                        delivery.picture->height};
+        detail_.take_pixels(key, size, *model_);
+        if (delivery.picture && detail_.key() == key && detail_.has_picture()) {
+            detail_picture_ = std::move(delivery.picture);
+        }
+    }
+    for (raster::SnippetDelivery& delivery : reference_loader_.take_ready()) {
+        const auto generation = static_cast<std::uint64_t>(delivery.key) >> 16;
+        const int index = static_cast<int>(delivery.key & 0xFFFF);
+        reference_.take_pixels(generation, index, delivery.picture != nullptr);
+        if (generation == reference_.generation() && delivery.picture &&
+            index < static_cast<int>(reference_pictures_.size())) {
+            reference_pictures_[static_cast<size_t>(index)] = std::move(delivery.picture);
+        }
+    }
+    for (auto it = overview_reads_.begin(); it != overview_reads_.end();) {
+        if (it->result.wait_for(std::chrono::seconds(0)) != std::future_status::ready) {
+            ++it;
+            continue;
+        }
+        std::optional<raster::ImageOverview> overview = it->result.get();
+        std::optional<view::ImageOverviewSize> size;
+        if (overview) {
+            size = view::ImageOverviewSize{overview->picture.width, overview->picture.height,
+                                           overview->factor};
+            auto picture = std::make_shared<const raster::RgbImage>(std::move(overview->picture));
+            const auto same = std::find_if(
+                overview_pictures_.begin(), overview_pictures_.end(),
+                [&](const OverviewPicture& p) { return p.path == it->path && p.display == it->display; });
+            if (same != overview_pictures_.end()) {
+                same->picture = std::move(picture);
+            } else {
+                overview_pictures_.push_back({it->path, it->display, std::move(picture)});
+            }
+        }
+        image_.read_finished(it->path, size, it->display);
+        it = overview_reads_.erase(it);
+    }
+    // The pictures kept are the model's, and the one up.
+    std::erase_if(overview_pictures_, [this](const OverviewPicture& p) {
+        if (image_.path() && *image_.path() == p.path && image_.display() &&
+            *image_.display() == p.display) {
+            return false;
+        }
+        return std::none_of(image_.kept().begin(), image_.kept().end(),
+                            [&](const view::ReviewImage::Kept& k) {
+                                return k.path == p.path && k.display == p.display;
+                            });
+    });
 }
 
 void ReviewWindow::request_page() {
@@ -1233,7 +1591,9 @@ void ReviewWindow::frame() {
     }
     if (!open_) return;
     sync_tiles();
+    follow_parts();
     take_pictures();
+    take_part_pictures();
 
     const float unit = std::max(1.0f, ImGui::GetStyle().FontScaleDpi);
     const ImGuiViewport* main = ImGui::GetMainViewport();
@@ -1278,13 +1638,55 @@ void ReviewWindow::frame() {
             labels_panel(height);
             ImGui::SameLine();
         }
-        grid(height);
+        // Details and the reference strip in a column of their own at the
+        // right, under the Details tick, its width and their share of its
+        // height set by dragging the lines between (Qt's splitters).
+        const float divider = std::round(kDividerPx * unit);
+        const float avail = ImGui::GetContentRegionAvail().x;
+        const float right =
+            detail_.shown()
+                ? std::round(std::clamp(right_width_ * unit,
+                                        static_cast<float>(view::kDetailMinWidth) * unit,
+                                        std::max(static_cast<float>(view::kDetailMinWidth) * unit,
+                                                 avail - kMinCellPx * unit - divider)))
+                : 0.0f;
+        grid(detail_.shown() ? std::max(kMinCellPx * unit, avail - right - divider) : 0.0f, height);
+        if (detail_.shown()) {
+            ImGui::SameLine(0.0f, 0.0f);
+            if (divider_drag("##split-right", ImVec2(divider, height), true)) {
+                right_width_ = std::max(static_cast<float>(view::kDetailMinWidth),
+                                        right_width_ - ImGui::GetIO().MouseDelta.x / unit);
+            }
+            ImGui::SameLine(0.0f, 0.0f);
+            ImGui::BeginChild("##right", ImVec2(0.0f, height));
+            // Details never less than its words and a little picture (Qt's
+            // splitter keeps a panel's least size); the strip gives way,
+            // down to its own least.
+            const float column = ImGui::GetContentRegionAvail().x;
+            const float strip_least = ImGui::GetFrameHeight() * 2.0f + 60.0f * unit +
+                                      ImGui::GetTextLineHeightWithSpacing() * 2.0f;
+            const float room = height - divider;
+            const float most = std::max(0.0f, room - strip_least);
+            const float least = std::min(most, details_words_height(column) + 120.0f * unit);
+            const float details = std::round(std::clamp(room * details_share_, least, most));
+            details_panel(details);
+            if (divider_drag("##split-details", ImVec2(column, divider), false) && room > 0.0f) {
+                details_share_ = std::clamp(
+                    (details + ImGui::GetIO().MouseDelta.y) / room, 0.05f, 0.95f);
+            }
+            reference_panel(std::max(ImGui::GetFrameHeight() * 3.0f,
+                                     ImGui::GetContentRegionAvail().y));
+            ImGui::EndChild();
+        }
         bottom_row();
         question();
         add_class_box();
         keys();
+        // What this frame's clicks and keys did, followed at once.
+        follow_parts();
     }
     ImGui::End();
+    image_window();
     textures_.end_frame();
     if (!keep) ask_close();
 }
@@ -1386,6 +1788,10 @@ void ReviewWindow::view_row() {
     flow(check_width("Centre mark"), indent, em);
     ImGui::Checkbox("Centre mark", &mark_);
     ImGui::SetItemTooltip("%s", kMarkTip);
+    flow(check_width("Details"), indent);
+    bool details = detail_.shown();
+    if (ImGui::Checkbox("Details", &details)) set_details(details);
+    ImGui::SetItemTooltip("%s", kDetailsTip);
     flow(check_width("Labels"), indent);
     ImGui::Checkbox("Labels", &labels_panel_);
     ImGui::SetItemTooltip("%s", kLabelsTip);
@@ -1601,8 +2007,8 @@ void ReviewWindow::labels_panel(float height) {
     ImGui::EndChild();
 }
 
-void ReviewWindow::grid(float height) {
-    ImGui::BeginChild("##grid", ImVec2(0.0f, height), ImGuiChildFlags_Borders);
+void ReviewWindow::grid(float width, float height) {
+    ImGui::BeginChild("##grid", ImVec2(width, height), ImGuiChildFlags_Borders);
     const ImGuiIO& io = ImGui::GetIO();
     const float unit = std::max(1.0f, ImGui::GetStyle().FontScaleDpi);
     view_width_ = ImGui::GetContentRegionAvail().x;
@@ -1716,10 +2122,17 @@ void ReviewWindow::grid(float height) {
     }
     if (!under) {
         hover_key_.reset();
+        popup_dismissed_ = false;
     } else if (!parked_ && hover_key_ != cells[*under].key) {
         hover_key_ = cells[*under].key;
         hover_since_ = now;
         hover_told_ = false;
+        popup_dismissed_ = false;
+    }
+    // The popup goes on any click, the wheel or a key, until the mouse
+    // rests on another chip.
+    if (ImGui::IsAnyMouseDown() || io.MouseWheel != 0.0f || any_key_pressed()) {
+        popup_dismissed_ = true;
     }
     if (hover_key_ && !hover_told_ && now - hover_since_ >= kHoverSeconds) {
         hover_told_ = true;
@@ -1741,17 +2154,25 @@ void ReviewWindow::grid(float height) {
     }
 
     // The cell's words: a tooltip - or, for a chip with a description, the
-    // words above the description.
-    if (under && hover_key_ && !parked_ && now - hover_since_ >= kTipSeconds) {
-        const view::ReviewCell& over = cells[*under];
-        std::string text = over.tooltip;
-        if (text.empty()) {
-            const Chip* chip = model_->chip(over.key);
-            if (chip != nullptr && !chip->description.empty()) {
-                text = over.hover_text + "\n\n" + chip->description;
-            }
+    // description's popup beside the pointer.
+    if (script_popup_) {
+        const auto at = std::find_if(cells.begin(), cells.end(), [&](const view::ReviewCell& c) {
+            return c.key == *script_popup_;
+        });
+        if (at != cells.end()) {
+            const size_t i = static_cast<size_t>(at - cells.begin());
+            description_popup(at->key, ImVec2(origin.x + (i % columns) * (px + spacing) + px * 0.5f,
+                                              origin.y + (i / columns) * cell_pitch_ + px * 0.5f));
         }
-        if (!text.empty()) ImGui::SetTooltip("%s", text.c_str());
+    } else if (under && hover_key_ && !parked_ && !popup_dismissed_ &&
+               now - hover_since_ >= kTipSeconds) {
+        const view::ReviewCell& over = cells[*under];
+        const Chip* chip = model_->chip(over.key);
+        if (chip != nullptr && !chip->description.empty()) {
+            description_popup(over.key, io.MousePos);
+        } else if (!over.tooltip.empty()) {
+            ImGui::SetTooltip("%s", over.tooltip.c_str());
+        }
     }
 
     // A scroll settles, then the reads still queued go on in its order.
@@ -2057,25 +2478,7 @@ void ReviewWindow::keys() {
         pressed.shift = io.KeyShift;
         pressed.alt = io.KeyAlt;
         pressed.repeat = !ImGui::IsKeyPressed(imgui, false);
-        switch (model_->key_pressed(pressed)) {
-            case view::ReviewKey::OpenFile:
-                open_dialog();
-                break;
-            case view::ReviewKey::Save:
-                if (on_save) on_save();
-                break;
-            case view::ReviewKey::ProjectUndo:
-                if (on_undo) on_undo();
-                break;
-            case view::ReviewKey::ProjectRedo:
-                if (on_redo) on_redo();
-                break;
-            case view::ReviewKey::Import:
-                start_import();
-                break;
-            default:
-                break;
-        }
+        key_done(model_->key_pressed(pressed));
     };
     for (const Name& name : kNames) press(name.snippet, 0, name.key);
     for (int i = 0; i < 26; ++i) {
@@ -2209,18 +2612,10 @@ bool ReviewWindow::run_command(const std::string& command) {
             known = true;
         }
         if (!known) return false;
-        switch (model_->key_pressed(pressed)) {
-            case view::ReviewKey::Import:
-                start_import();
-                break;
-            case view::ReviewKey::ProjectUndo:
-                if (on_undo) on_undo();
-                break;
-            case view::ReviewKey::ProjectRedo:
-                if (on_redo) on_redo();
-                break;
-            default:
-                break;
+        const view::ReviewKey result = model_->key_pressed(pressed);
+        // A picture's run opens no file dialog and saves nothing.
+        if (result != view::ReviewKey::OpenFile && result != view::ReviewKey::Save) {
+            key_done(result);
         }
         return true;
     }
@@ -2292,7 +2687,604 @@ bool ReviewWindow::run_command(const std::string& command) {
         start_import();
         return true;
     }
+    // The side parts.
+    if (verb == "details") return set_details(on()), true;
+    if (verb == "context" && number) {
+        detail_.set_context(static_cast<int>(*number), *model_);
+        return true;
+    }
+    if (verb == "measure") return detail_.toggle_measure(), true;
+    if (verb == "measure_at" || verb == "measure_clear") {
+        // A click on Details' picture as last drawn: "<col>,<row>" in its
+        // pixels for the left button; the right button clears.
+        const int w = static_cast<int>(detail_view_size_.x);
+        const int h = static_cast<int>(detail_view_size_.y);
+        if (verb == "measure_clear") {
+            detail_.press(0.0, 0.0, view::DetailButton::Right, w, h);
+            return true;
+        }
+        const size_t comma = rest.find(',');
+        const auto col = number_in(rest.substr(0, comma));
+        const auto row = comma == std::string::npos ? std::nullopt : number_in(rest.substr(comma + 1));
+        const auto geometry = detail_.geometry(w, h);
+        if (!col || !row || !geometry) return false;
+        detail_.press(geometry->left + *col * geometry->scale,
+                      geometry->top + *row * geometry->scale, view::DetailButton::Left, w, h);
+        return true;
+    }
+    if (verb == "as_new") {
+        if (detail_.tick_as_new(on())) model_->set_as_new(on());
+        return true;
+    }
+    if (verb == "image") {
+        if (rest == "close") {
+            image_.close();
+        } else if (rest.rfind("zoom:", 0) == 0) {
+            const auto zoom = number_in(rest.substr(5));
+            if (!zoom) return false;
+            script_zoom_ = static_cast<float>(*zoom);
+        } else {
+            show_on_image();
+        }
+        return true;
+    }
+    if (verb == "refclass" && number) {
+        reference_.choose(static_cast<int>(*number), *model_, &session_.project());
+        return true;
+    }
+    if (verb == "refcolumns" && number) return reference_.set_columns(static_cast<int>(*number)), true;
+    if (verb == "popup") {
+        if (rest == "off") {
+            script_popup_.reset();
+            return true;
+        }
+        const auto key = key_and_flag(nullptr);
+        if (!key) return false;
+        script_popup_ = *key;
+        return true;
+    }
     return false;
+}
+
+// -- the side parts -----------------------------------------------------------------------------
+
+void ReviewWindow::set_details(bool on) {
+    detail_.set_shown(on, *model_);
+    reference_.set_shown(on, *model_, &session_.project());
+    follow_parts();
+}
+
+void ReviewWindow::show_on_image() {
+    if (!model_->show_on_image()) return;      // it said why
+    const Chip* chip = model_->chip(*model_->detail_key());
+    if (chip == nullptr) return;
+    image_.show_chip(*chip, model_->options().chip_px, standing_of(*chip),
+                     display_for(chip->image_path));
+    image_raise_ = true;
+    follow_parts();
+}
+
+void ReviewWindow::key_done(view::ReviewKey result) {
+    switch (result) {
+        case view::ReviewKey::OpenFile:
+            open_dialog();
+            break;
+        case view::ReviewKey::Save:
+            if (on_save) on_save();
+            break;
+        case view::ReviewKey::ProjectUndo:
+            if (on_undo) on_undo();
+            break;
+        case view::ReviewKey::ProjectRedo:
+            if (on_redo) on_redo();
+            break;
+        case view::ReviewKey::Import:
+            start_import();
+            break;
+        case view::ReviewKey::ShowOnImage:
+            show_on_image();
+            break;
+        case view::ReviewKey::Measure:
+            detail_.toggle_measure();
+            break;
+        default:
+            break;
+    }
+}
+
+float ReviewWindow::details_words_height(float width) const {
+    // What Details holds besides its picture: the title, the words, the
+    // description's box, Measure's line, the tick and the two rows.
+    const ImGuiStyle& style = ImGui::GetStyle();
+    const float line = ImGui::GetTextLineHeight();
+    float height = line + style.ItemSpacing.y;     // the title
+    height += rich_text(detail_.info_text(), width) + style.ItemSpacing.y;
+    if (detail_.description_shown()) {
+        height += std::min(static_cast<float>(view::kDetailDescriptionLines) * line + 6.0f,
+                           rich_text(detail_.description_text(), width - style.ScrollbarSize)) +
+                  style.ItemSpacing.y;
+    }
+    if (!detail_.measure_info().empty()) {
+        height += ImGui::CalcTextSize(detail_.measure_info().c_str(), nullptr, false, width).y +
+                  style.ItemSpacing.y;
+    }
+    if (detail_.as_new_shown()) height += ImGui::GetFrameHeight() + style.ItemSpacing.y;
+    return height + (ImGui::GetFrameHeight() + style.ItemSpacing.y) * 2.0f;
+}
+
+void ReviewWindow::details_panel(float height) {
+    // DetailPanel: the picture takes what the words under it leave.
+    ImGui::BeginChild("##details", ImVec2(0.0f, height));
+    const ImGuiStyle& style = ImGui::GetStyle();
+    const float em = ImGui::GetFontSize();
+    const float width = ImGui::GetContentRegionAvail().x;
+    const float line = ImGui::GetTextLineHeight();
+    const std::string info = detail_.info_text();
+    const float info_height = rich_text(info, width);
+    const float description_height =
+        detail_.description_shown()
+            ? std::min(static_cast<float>(view::kDetailDescriptionLines) * line + 6.0f,
+                       rich_text(detail_.description_text(), width - style.ScrollbarSize))
+            : 0.0f;
+    const float measure_height =
+        detail_.measure_info().empty()
+            ? 0.0f
+            : ImGui::CalcTextSize(detail_.measure_info().c_str(), nullptr, false, width).y;
+    const float under = details_words_height(width) - line - style.ItemSpacing.y;
+    bold_text("Details");
+    detail_view(std::max(line * 4.0f, ImGui::GetContentRegionAvail().y - under));
+
+    const ImVec2 at = ImGui::GetCursorScreenPos();
+    rich_text(info, width, ImGui::GetWindowDrawList(), at, ImGui::GetColorU32(ImGuiCol_Text));
+    ImGui::Dummy(ImVec2(width, info_height));
+    if (detail_.description_shown()) {
+        // A few lines high, scrolling: the popup on the grid shows it whole.
+        ImGui::BeginChild("##description", ImVec2(width, description_height));
+        const float inner = ImGui::GetContentRegionAvail().x;
+        const ImVec2 corner = ImGui::GetCursorScreenPos();
+        const float tall = rich_text(detail_.description_text(), inner, ImGui::GetWindowDrawList(),
+                                     corner, ImGui::GetColorU32(ImGuiCol_Text));
+        ImGui::Dummy(ImVec2(inner, tall));
+        ImGui::EndChild();
+    }
+    if (measure_height > 0.0f) {
+        ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + width);
+        ImGui::TextUnformatted(detail_.measure_info().c_str());
+        ImGui::PopTextWrapPos();
+    }
+    if (detail_.as_new_shown()) {
+        bool as_new = detail_.as_new_checked();
+        if (ImGui::Checkbox("Add as a new label here", &as_new)) {
+            if (detail_.tick_as_new(as_new)) model_->set_as_new(as_new);
+        }
+        ImGui::SetItemTooltip("%s", kAsNewTip);
+    }
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextUnformatted("Context");
+    ImGui::SameLine();
+    if (const auto context =
+            whole_box("##context", detail_.context(), view::kDetailMinContext,
+                      view::kDetailMaxContext, 1, em * 5.5f, "chips", kContextTip)) {
+        detail_.set_context(*context, *model_);
+    }
+    if (toggle_button("Measure (R)", detail_.measuring())) detail_.toggle_measure();
+    ImGui::SetItemTooltip("%s", kMeasureTip);
+    ImGui::SameLine();
+    ImGui::BeginDisabled(!detail_.image_button_enabled());
+    if (ImGui::Button("Show on image (M)")) show_on_image();
+    ImGui::EndDisabled();
+    ImGui::SetItemTooltip("%s", kImageButtonTip);
+    ImGui::EndChild();
+}
+
+void ReviewWindow::detail_view(float height) {
+    // ContextView: the chip's surroundings fitted in, its box, its centre,
+    // the labels already there, and Measure's line.
+    const ImGuiIO& io = ImGui::GetIO();
+    const float unit = std::max(1.0f, ImGui::GetStyle().FontScaleDpi);
+    const float width = std::max(1.0f, ImGui::GetContentRegionAvail().x);
+    height = std::max(1.0f, height);
+    const ImVec2 corner = ImGui::GetCursorScreenPos();
+    ImGui::InvisibleButton("##detail-view", ImVec2(width, height),
+                           ImGuiButtonFlags_MouseButtonLeft | ImGuiButtonFlags_MouseButtonRight);
+    detail_view_size_ = ImVec2(width, height);
+    const int w = static_cast<int>(width);
+    const int h = static_cast<int>(height);
+    if (ImGui::IsItemHovered()) {
+        const double x = io.MousePos.x - corner.x;
+        const double y = io.MousePos.y - corner.y;
+        if (ImGui::IsMouseClicked(ImGuiMouseButton_Left)) {
+            detail_.press(x, y, view::DetailButton::Left, w, h);
+        } else if (ImGui::IsMouseClicked(ImGuiMouseButton_Right)) {
+            detail_.press(x, y, view::DetailButton::Right, w, h);
+        }
+        if (io.MouseDelta.x != 0.0f || io.MouseDelta.y != 0.0f) detail_.move(x, y, w, h);
+    }
+    ImDrawList* draw = ImGui::GetWindowDrawList();
+    const ImVec2 far(corner.x + width, corner.y + height);
+    draw->AddRectFilled(corner, far, colour_of(view::kDetailBackground));
+    const auto geometry = detail_.geometry(w, h);
+    if (!geometry || !detail_.has_picture() || !detail_picture_) {
+        const std::string message = detail_.message();
+        const ImVec2 size = ImGui::CalcTextSize(message.c_str());
+        draw->AddText(ImVec2(corner.x + (width - size.x) / 2.0f, corner.y + (height - size.y) / 2.0f),
+                      colour_of(view::kDetailMessageColour), message.c_str());
+        return;
+    }
+    draw->PushClipRect(corner, far, true);
+    const float left = corner.x + static_cast<float>(geometry->left);
+    const float top = corner.y + static_cast<float>(geometry->top);
+    const float scale = static_cast<float>(geometry->scale);
+    const auto [picture_w, picture_h] = *detail_.picture_size();
+    draw->AddImage(ImTextureRef(static_cast<ImTextureID>(textures_.texture_of(detail_picture_))),
+                   ImVec2(left, top), ImVec2(left + picture_w * scale, top + picture_h * scale));
+    const ImU32 halo = colour_of(view::kDetailHaloColour);
+    if (const auto& box = detail_.box()) {
+        draw->AddRect(ImVec2(left + static_cast<float>((*box)[0]) * scale,
+                             top + static_cast<float>((*box)[1]) * scale),
+                      ImVec2(left + static_cast<float>((*box)[0] + (*box)[2]) * scale,
+                             top + static_cast<float>((*box)[1] + (*box)[3]) * scale),
+                      colour_of(view::kDetailBoxColour), 0.0f, 0, 2.0f * unit);
+    }
+    if (const auto& centre = detail_.centre()) {
+        const ImVec2 c(left + static_cast<float>((*centre)[0] + 0.5) * scale,
+                       top + static_cast<float>((*centre)[1] + 0.5) * scale);
+        const ImU32 light = colour_of(detail_.moved() ? view::kDetailMovedColour
+                                                      : view::kDetailMarkColour);
+        const float ring = view::kDetailMarkRingPx * unit;
+        const float gap = view::kDetailMarkGapPx * unit;
+        const float arm = view::kDetailMarkPx * unit;
+        for (const auto& [colour, line] : {std::pair<ImU32, float>{halo, 4.0f},
+                                            std::pair<ImU32, float>{light, 2.0f}}) {
+            draw->AddCircle(c, ring, colour, 0, line * unit);
+            for (const auto& [dx, dy] : {std::pair<float, float>{1.0f, 0.0f},
+                                         {-1.0f, 0.0f}, {0.0f, 1.0f}, {0.0f, -1.0f}}) {
+                draw->AddLine(ImVec2(c.x + dx * gap, c.y + dy * gap),
+                              ImVec2(c.x + dx * (gap + arm), c.y + dy * (gap + arm)), colour,
+                              line * unit);
+            }
+        }
+    }
+    const ImU32 near = colour_of(view::kDetailNearColour);
+    const ImU32 ground = colour_of(view::kDetailTextBack);
+    for (const view::DetailMark& mark : detail_.marks()) {
+        if (!view::detail_mark_on_picture(picture_w, picture_h, w, h, mark.col, mark.row)) continue;
+        const ImVec2 m(left + static_cast<float>(mark.col + 0.5) * scale,
+                       top + static_cast<float>(mark.row + 0.5) * scale);
+        const float ring = view::kDetailNearRingPx * unit;
+        draw->AddCircle(m, ring, halo, 0, 4.0f * unit);
+        draw->AddCircle(m, ring, near, 0, 2.0f * unit);
+        const ImVec2 text = ImGui::CalcTextSize(mark.text.c_str());
+        boxed_text(draw, ImVec2(m.x + ring + 3.0f * unit, m.y - text.y / 2.0f),
+                   ImVec2(text.x + 6.0f * unit, text.y), mark.text, ground, near);
+    }
+    // Measure's line: dashed while its loose end follows the mouse.
+    const auto& points = detail_.measure_points();
+    if (detail_.measuring() && !points.empty()) {
+        const auto at = [&](const std::array<double, 2>& p) {
+            return ImVec2(left + static_cast<float>(p[0] + 0.5) * scale,
+                          top + static_cast<float>(p[1] + 0.5) * scale);
+        };
+        const ImVec2 start = at(points[0]);
+        std::optional<ImVec2> end;
+        if (points.size() == 2) {
+            end = at(points[1]);
+        } else if (detail_.measure_hover()) {
+            end = at(*detail_.measure_hover());
+        }
+        const ImU32 light = colour_of(view::kDetailMarkColour);
+        for (const auto& [colour, line] : {std::pair<ImU32, float>{halo, 4.0f},
+                                            std::pair<ImU32, float>{light, 2.0f}}) {
+            draw->AddCircle(start, 3.0f * unit, colour, 0, line * unit);
+            if (end) {
+                if (points.size() < 2) {
+                    dashed_line(draw, start, *end, colour, line * unit, 4.0f * line * unit);
+                } else {
+                    draw->AddLine(start, *end, colour, line * unit);
+                }
+                draw->AddCircle(*end, 3.0f * unit, colour, 0, line * unit);
+            }
+        }
+        if (!detail_.measure_text().empty() && end) {
+            const ImVec2 middle((start.x + end->x) / 2.0f, (start.y + end->y) / 2.0f);
+            const ImVec2 text = ImGui::CalcTextSize(detail_.measure_text().c_str());
+            boxed_text(draw, ImVec2(middle.x + 8.0f * unit, middle.y - text.y - 4.0f * unit),
+                       ImVec2(text.x + 8.0f * unit, text.y + 4.0f * unit), detail_.measure_text(),
+                       ground, light);
+        }
+    }
+    draw->PopClipRect();
+}
+
+void ReviewWindow::reference_panel(float height) {
+    // ReferencePanel: the class, chips to a row, the tiles, the count.
+    ImGui::BeginChild("##reference", ImVec2(0.0f, height));
+    const float em = ImGui::GetFontSize();
+    const float unit = std::max(1.0f, ImGui::GetStyle().FontScaleDpi);
+    const ImGuiStyle& style = ImGui::GetStyle();
+    ImGui::AlignTextToFramePadding();
+    bold_text("Reference");
+    ImGui::SameLine();
+    const float columns_box = em * 4.5f;
+    const float columns_width = labelled_width("", columns_box, "per row");
+    const float room = std::max(em * 5.0f, ImGui::GetContentRegionAvail().x - columns_width -
+                                               style.ItemSpacing.x);
+    ImGui::SetNextItemWidth(room);
+    {
+        const std::vector<view::ReviewChoice>& choices = reference_.choices();
+        const int current = reference_.index();
+        const char* preview = current >= 0 && current < static_cast<int>(choices.size())
+                                  ? choices[static_cast<size_t>(current)].text.c_str()
+                                  : "";
+        if (ImGui::BeginCombo("##refclass", preview)) {
+            for (size_t i = 0; i < choices.size(); ++i) {
+                ImGui::PushID(static_cast<int>(i));
+                const bool on = static_cast<int>(i) == current;
+                if (ImGui::Selectable(choices[i].text.c_str(), on)) {
+                    reference_.choose(static_cast<int>(i), *model_, &session_.project());
+                }
+                if (on) ImGui::SetItemDefaultFocus();
+                ImGui::PopID();
+            }
+            ImGui::EndCombo();
+        }
+        ImGui::SetItemTooltip("%s", kReferenceTip);
+    }
+    ImGui::SameLine();
+    if (const auto columns = whole_box("##refcolumns", reference_.columns(), 1,
+                                       view::kReferenceMaxColumns, 1, columns_box, "per row",
+                                       kReferenceColumnsTip)) {
+        reference_.set_columns(*columns);
+    }
+    const std::string& count = reference_.count_text();
+    const float width = ImGui::GetContentRegionAvail().x;
+    const float count_height =
+        count.empty() ? 0.0f : ImGui::CalcTextSize(count.c_str(), nullptr, false, width).y +
+                                   style.ItemSpacing.y;
+    ImGui::BeginChild("##tiles",
+                      ImVec2(0.0f, std::max(40.0f * unit,
+                                            ImGui::GetContentRegionAvail().y - count_height)),
+                      ImGuiChildFlags_Borders);
+    const int columns = reference_.columns();
+    const float viewport = ImGui::GetContentRegionAvail().x;
+    const float side = static_cast<float>(reference_.tile_px(static_cast<int>(viewport / unit))) * unit;
+    const float gap = static_cast<float>(view::kReferenceSpacing) * unit;
+    ImDrawList* draw = ImGui::GetWindowDrawList();
+    const size_t n = reference_.examples().size();
+    for (size_t i = 0; i < n; ++i) {
+        if (i % static_cast<size_t>(columns) != 0) ImGui::SameLine(0.0f, gap);
+        const ImVec2 corner = ImGui::GetCursorScreenPos();
+        ImGui::Dummy(ImVec2(side, side));
+        if (ImGui::IsItemHovered()) ImGui::SetTooltip("%s", reference_.tile_text(i).c_str());
+        if (!ImGui::IsItemVisible()) continue;
+        draw->AddRectFilled(corner, ImVec2(corner.x + side, corner.y + side), IM_COL32(30, 30, 30, 255));
+        const raster::Picture picture =
+            i < reference_pictures_.size() && reference_.has_picture(i) ? reference_pictures_[i]
+                                                                         : nullptr;
+        if (picture) {
+            const float scale = side / static_cast<float>(std::max(picture->width, picture->height));
+            const float w = picture->width * scale;
+            const float h = picture->height * scale;
+            const ImVec2 from(corner.x + (side - w) / 2.0f, corner.y + (side - h) / 2.0f);
+            draw->AddImage(ImTextureRef(static_cast<ImTextureID>(textures_.texture_of(picture))), from,
+                           ImVec2(from.x + w, from.y + h));
+        }
+        if (i + 1 < n && (i + 1) % static_cast<size_t>(columns) == 0) {
+            ImGui::Dummy(ImVec2(0.0f, gap - style.ItemSpacing.y));
+        }
+    }
+    ImGui::EndChild();
+    if (!count.empty()) {
+        ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + width);
+        ImGui::TextUnformatted(count.c_str());
+        ImGui::PopTextWrapPos();
+    }
+    ImGui::EndChild();
+}
+
+void ReviewWindow::description_popup(view::ChipKey key, ImVec2 at) {
+    // DescriptionPopup: a dark box beside the pointer, the chip's words in
+    // grey above its description.
+    const float unit = std::max(1.0f, ImGui::GetStyle().FontScaleDpi);
+    const float wrap = view::kDescriptionWrapPx * unit;
+    const std::array<int, 4> area = screen_area();
+    const auto height_of = [wrap](const std::string& text) {
+        return static_cast<int>(std::ceil(ImGui::CalcTextSize(text.c_str(), nullptr, false, wrap).y));
+    };
+    const view::ReviewCell* over = model_->cell(key);
+    const int heading_height = over != nullptr && !over->hover_text.empty()
+                                   ? height_of(over->hover_text)
+                                   : 0;
+    const std::optional<view::DescriptionPopupText> popup =
+        view::review_description_popup(*model_, key, area[3], heading_height, height_of);
+    if (!popup) return;
+    const auto [left, top, right, bottom] = view::kDescriptionMargins;
+    const float spacing = view::kDescriptionSpacing * unit;
+    const ImVec2 heading = popup->heading.empty()
+                               ? ImVec2(0.0f, 0.0f)
+                               : ImGui::CalcTextSize(popup->heading.c_str(), nullptr, false, wrap);
+    const ImVec2 text = ImGui::CalcTextSize(popup->text.c_str(), nullptr, false, wrap);
+    const ImVec2 size(std::max(heading.x, text.x) + (left + right) * unit,
+                      heading.y + (popup->heading.empty() ? 0.0f : spacing) + text.y +
+                          (top + bottom) * unit);
+    const std::array<int, 2> place = view::review_description_place(
+        {static_cast<int>(at.x), static_cast<int>(at.y)},
+        {static_cast<int>(std::ceil(size.x)), static_cast<int>(std::ceil(size.y))}, area);
+    ImGui::SetNextWindowPos(ImVec2(static_cast<float>(place[0]), static_cast<float>(place[1])));
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(left * unit, top * unit));
+    ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(0.0f, spacing));
+    ImGui::PushStyleColor(ImGuiCol_PopupBg, colour_of(view::kDescriptionBackground));
+    if (ImGui::BeginTooltip()) {
+        if (!popup->heading.empty()) {
+            ImGui::PushStyleColor(ImGuiCol_Text, colour_of(view::kDescriptionHeadingColour));
+            ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + wrap);
+            ImGui::TextUnformatted(popup->heading.c_str());
+            ImGui::PopTextWrapPos();
+            ImGui::PopStyleColor();
+        }
+        ImGui::PushStyleColor(ImGuiCol_Text, colour_of(view::kDescriptionTextColour));
+        ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + wrap);
+        ImGui::TextUnformatted(popup->text.c_str());
+        ImGui::PopTextWrapPos();
+        ImGui::PopStyleColor();
+        ImGui::EndTooltip();
+    }
+    ImGui::PopStyleColor();
+    ImGui::PopStyleVar(2);
+}
+
+void ReviewWindow::image_window() {
+    // ImageWindow: the chip's whole image in a window of its own.
+    if (!open_ || !image_.visible()) return;
+    const float unit = std::max(1.0f, ImGui::GetStyle().FontScaleDpi);
+    const ImGuiViewport* main = ImGui::GetMainViewport();
+    ImGui::SetNextWindowSize(ImVec2(std::min(960.0f * unit, main->Size.x * 0.9f),
+                                    std::min(760.0f * unit, main->Size.y * 0.9f)),
+                             ImGuiCond_FirstUseEver);
+    ImGui::SetNextWindowPos(main->GetCenter(), ImGuiCond_FirstUseEver, ImVec2(0.5f, 0.5f));
+    ImGuiWindowClass own;
+    own.ViewportFlagsOverrideSet = ImGuiViewportFlags_NoAutoMerge;
+    ImGui::SetNextWindowClass(&own);
+    if (image_raise_) {
+        ImGui::SetNextWindowFocus();
+        image_raise_ = false;
+    }
+    bool keep = true;
+    const std::string title = image_.title() + "###review-image";
+    if (ImGui::Begin(title.c_str(), &keep,
+                     ImGuiWindowFlags_NoDocking | ImGuiWindowFlags_NoCollapse |
+                         ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse)) {
+        const float fit = button_width("Fit (F)");
+        const float width = ImGui::GetContentRegionAvail().x;
+        const float x = ImGui::GetCursorPosX();
+        ImGui::AlignTextToFramePadding();
+        ImGui::PushTextWrapPos(x + std::max(40.0f, width - fit - ImGui::GetStyle().ItemSpacing.x));
+        ImGui::TextUnformatted(image_.text().c_str());
+        ImGui::PopTextWrapPos();
+        ImGui::SameLine(x + width - fit);
+        if (ImGui::Button("Fit (F)")) image_fit_due_ = true;
+        ImGui::SetItemTooltip("%s", kFitTip);
+        image_view();
+        if (ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows) &&
+            ImGui::GetTopMostPopupModal() == nullptr) {
+            if (ImGui::IsKeyPressed(ImGuiKey_Escape, false)) keep = false;
+            if (ImGui::IsKeyPressed(ImGuiKey_F, false)) image_fit_due_ = true;
+        }
+    }
+    ImGui::End();
+    if (!keep) image_.close();
+}
+
+void ReviewWindow::image_view() {
+    // OverviewView: the wheel zooms about the pointer, a drag pans.
+    const ImGuiIO& io = ImGui::GetIO();
+    const float unit = std::max(1.0f, ImGui::GetStyle().FontScaleDpi);
+    const ImVec2 corner = ImGui::GetCursorScreenPos();
+    const ImVec2 size(std::max(1.0f, ImGui::GetContentRegionAvail().x),
+                      std::max(1.0f, ImGui::GetContentRegionAvail().y));
+    ImGui::InvisibleButton("##image-view", size);
+    const bool hovered = ImGui::IsItemHovered();
+    const bool dragging = ImGui::IsItemActive();
+    ImDrawList* draw = ImGui::GetWindowDrawList();
+    const ImVec2 far(corner.x + size.x, corner.y + size.y);
+    draw->AddRectFilled(corner, far, colour_of(view::kImageBackground));
+    for (const view::ImageEvent event : image_.take_events()) {
+        if (event == view::ImageEvent::Fit) image_fit_due_ = true;
+        if (event == view::ImageEvent::Bring) image_bring_due_ = true;
+    }
+    raster::Picture picture;
+    if (image_.path() && image_.display()) {
+        for (const OverviewPicture& kept : overview_pictures_) {
+            if (kept.path == *image_.path() && kept.display == *image_.display()) {
+                picture = kept.picture;
+            }
+        }
+    }
+    if (!picture) return;
+    const float pw = static_cast<float>(picture->width);
+    const float ph = static_cast<float>(picture->height);
+    if (image_fit_due_ && pw > 0.0f && ph > 0.0f) {
+        image_zoom_ = std::min(size.x / pw, size.y / ph);
+        image_offset_ = ImVec2((size.x - pw * image_zoom_) / 2.0f, (size.y - ph * image_zoom_) / 2.0f);
+        image_fit_due_ = false;
+    }
+    if (script_zoom_) {
+        // About the middle of the view.
+        const float factor = *script_zoom_ / image_zoom_;
+        const ImVec2 middle(size.x / 2.0f, size.y / 2.0f);
+        image_offset_ = ImVec2(middle.x - (middle.x - image_offset_.x) * factor,
+                               middle.y - (middle.y - image_offset_.y) * factor);
+        image_zoom_ = *script_zoom_;
+        script_zoom_.reset();
+        image_bring_due_ = true;
+    }
+    if (hovered && io.MouseWheel != 0.0f) {
+        const float factor = io.MouseWheel > 0.0f ? static_cast<float>(view::kImageZoomStep)
+                                                  : static_cast<float>(1.0 / view::kImageZoomStep);
+        const float zoom = image_zoom_ * factor;
+        if (zoom >= view::kImageMinZoom && zoom <= view::kImageMaxZoom) {
+            const ImVec2 m(io.MousePos.x - corner.x, io.MousePos.y - corner.y);
+            image_offset_ = ImVec2(m.x - (m.x - image_offset_.x) * factor,
+                                   m.y - (m.y - image_offset_.y) * factor);
+            image_zoom_ = zoom;
+        }
+    }
+    if (dragging && ImGui::IsMouseDragging(ImGuiMouseButton_Left, 0.0f)) {
+        image_offset_ = ImVec2(image_offset_.x + io.MouseDelta.x, image_offset_.y + io.MouseDelta.y);
+    }
+    const auto& box = image_.box_rect();
+    if (image_bring_due_ && image_.box_visible()) {
+        // ensureVisible: the box and a margin round it brought in, as
+        // little moved as will do it.
+        const float margin = kBringMargin * unit;
+        const float x0 = image_offset_.x + static_cast<float>(box[0]) * image_zoom_;
+        const float y0 = image_offset_.y + static_cast<float>(box[1]) * image_zoom_;
+        const float x1 = x0 + static_cast<float>(box[2]) * image_zoom_;
+        const float y1 = y0 + static_cast<float>(box[3]) * image_zoom_;
+        if (x0 - margin < 0.0f) {
+            image_offset_.x += margin - x0;
+        } else if (x1 + margin > size.x) {
+            image_offset_.x -= std::min(x1 + margin - size.x, x0 - margin);
+        }
+        if (y0 - margin < 0.0f) {
+            image_offset_.y += margin - y0;
+        } else if (y1 + margin > size.y) {
+            image_offset_.y -= std::min(y1 + margin - size.y, y0 - margin);
+        }
+    }
+    image_bring_due_ = false;
+    draw->PushClipRect(corner, far, true);
+    const ImVec2 from(corner.x + image_offset_.x, corner.y + image_offset_.y);
+    draw->AddImage(ImTextureRef(static_cast<ImTextureID>(textures_.texture_of(picture))), from,
+                   ImVec2(from.x + pw * image_zoom_, from.y + ph * image_zoom_));
+    if (image_.box_visible()) {
+        draw->AddRect(ImVec2(from.x + static_cast<float>(box[0]) * image_zoom_,
+                             from.y + static_cast<float>(box[1]) * image_zoom_),
+                      ImVec2(from.x + static_cast<float>(box[0] + box[2]) * image_zoom_,
+                             from.y + static_cast<float>(box[1] + box[3]) * image_zoom_),
+                      colour_of(view::kImageBoxColour), 0.0f, 0, 2.0f * unit);
+    }
+    if (image_.mark_visible()) {
+        // Arms only, the same size on the screen at any zoom.
+        const auto& mark = image_.mark_pos();
+        const ImVec2 c(from.x + static_cast<float>(mark[0]) * image_zoom_,
+                       from.y + static_cast<float>(mark[1]) * image_zoom_);
+        const ImU32 light = colour_of(image_.mark_moved() ? view::kImageMovedColour
+                                                          : view::kImageMarkColour);
+        const float gap = view::kImageMarkGapPx * unit;
+        const float arm = view::kImageMarkPx * unit;
+        for (const auto& [colour, line] :
+             {std::pair<ImU32, float>{colour_of(view::kImageHaloColour, 200), 4.0f},
+              std::pair<ImU32, float>{light, 2.0f}}) {
+            for (const auto& [dx, dy] : {std::pair<float, float>{1.0f, 0.0f},
+                                         {-1.0f, 0.0f}, {0.0f, 1.0f}, {0.0f, -1.0f}}) {
+                draw->AddLine(ImVec2(c.x + dx * gap, c.y + dy * gap),
+                              ImVec2(c.x + dx * (gap + arm), c.y + dy * (gap + arm)), colour,
+                              line * unit);
+            }
+        }
+    }
+    draw->PopClipRect();
 }
 
 }  // namespace geolabeller::app
