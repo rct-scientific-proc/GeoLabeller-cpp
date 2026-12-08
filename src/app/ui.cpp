@@ -82,6 +82,56 @@ Ui::Ui(GLFWwindow* window, Settings& settings, raster::TileLoader& loader,
     pixel_values_ = settings_.flag(kPixelValuesKey, true);
     load_hover_settings();
     autosave_serial_ = session_.edit_serial();
+    snippet_editor_ = std::make_unique<SnippetEditor>(
+        session_, settings_, for_picture_,
+        [this](std::function<void()> job) { loader_.post(std::move(job), true); },
+        [] { glfwPostEmptyEvent(); });
+    SnippetEditor& editor = *snippet_editor_;
+    editor.on_show_on_map = [this](LabelId id) {
+        // Zoom to Label, then the map to the front: the editor is often
+        // over it, and the reveal is no use unseen.
+        session_.reveal_label(id);
+        raise_main_window();
+    };
+    editor.on_object_cycle = [this](LabelId id) {
+        session_.start_object_cycle(id);
+        raise_main_window();
+    };
+    editor.on_save = [this] { save_project(); };
+    editor.on_undo = [this] { session_.undo(); };
+    editor.on_redo = [this] { session_.redo(); };
+    editor.save_state = [this] { return editor_save_state(); };
+}
+
+std::pair<std::string, bool> Ui::editor_save_state() const {
+    // MainWindow._push_save_state.
+    const std::filesystem::path& file = session_.project_file();
+    const std::string name = file.empty() ? std::string() : to_utf8(file.filename());
+    if (session_.has_unsaved_changes()) {
+        const std::string where = !name.empty()
+                                      ? "not yet saved to " + name
+                                      : std::string("not yet saved - this project "
+                                                    "has no file yet");
+        return {"\xE2\x9C\x93 Your changes stored in the project, " + where +
+                    ". Press Ctrl+S or Save Project to write it to disk.",
+                false};
+    }
+    if (!name.empty()) {
+        const std::time_t now = std::time(nullptr);
+        std::tm when{};
+        localtime_s(&when, &now);
+        char at[16];
+        std::strftime(at, sizeof at, "%H:%M:%S", &when);
+        return {"\xE2\x9C\x93 All changes saved to " + name + " at " + at + ".",
+                true};
+    }
+    return {"Nothing to save yet.", true};
+}
+
+void Ui::raise_main_window() {
+    if (glfwGetWindowAttrib(window_, GLFW_ICONIFIED)) glfwRestoreWindow(window_);
+    glfwFocusWindow(window_);
+    ImGui::SetWindowFocus(nullptr);
 }
 
 void Ui::open_at_start(const std::string& path) {
@@ -231,6 +281,7 @@ void Ui::frame() {
         ImGui::SetWindowFocus(nullptr);
     }
     draw_cleaner();
+    snippet_editor_->frame();
     draw_release_notes();
     draw_notices();
     draw_debug_console();
@@ -350,7 +401,8 @@ bool Ui::animating() const {
            map_held_[0] || map_held_[1] || probe_in_flight_ ||
            corner_moved_ || reseat_running_ || (locate_ && locate_->search) ||
            export_run_ || hover_.timing || hover_.reading || cleaner_reading() ||
-           display_reading();
+           display_reading() || snippet_editor_->animating() ||
+           snippet_editor_->loading();
 }
 
 bool Ui::loading() const {
@@ -359,7 +411,8 @@ bool Ui::loading() const {
            !loader_.idle() || !deferred_.empty() || probe_in_flight_ ||
            reseat_running_ || (locate_ && locate_->search) ||
            (export_run_ && !export_run_->hold) || hover_.timing ||
-           hover_.reading || cleaner_reading() || display_reading();
+           hover_.reading || cleaner_reading() || display_reading() ||
+           snippet_editor_->loading();
 }
 
 void Ui::files_dropped(std::vector<std::string> paths) {
@@ -591,6 +644,10 @@ void Ui::menu_labels() {
     ImGui::SetItemTooltip(
         "Preset mask names offered by the Snippet Editor when a mask is "
         "added");
+    if (ImGui::MenuItem("Snippet Editor...")) snippet_editor_->open();
+    ImGui::SetItemTooltip(
+        "Orient snippets and paint their masks - one window for everything "
+        "recorded per snippet");
     ImGui::Separator();
     bool warn = session_.warn_before_cross_image_move();
     if (ImGui::MenuItem("Warn Before Moving a Label to Another Image", nullptr,
@@ -641,7 +698,7 @@ void Ui::menu_mode() {
         "Labeled Cycle (Shift+C): step through the selected group's images "
         "that have labels.\nSpace = next, Ctrl+Space = previous.");
     if (ImGui::MenuItem("Object Cycle", "Shift+O", mode == Mode::ObjectCycle)) {
-        session_.object_cycle_key();
+        session_.object_cycle_key(snippet_editor_->in_hand());
     }
     ImGui::SetItemTooltip(
         "Object Cycle (Shift+O): step through the images one linked object "
@@ -976,8 +1033,10 @@ void Ui::status_bar() {
 
 void Ui::keys() {
     const ImGuiIO& io = ImGui::GetIO();
-    // A dialog has the keyboard to itself.
+    // A dialog has the keyboard to itself; so has the Snippet Editor, a
+    // window of its own, while it is the one in front.
     if (ImGui::GetTopMostPopupModal() != nullptr) return;
+    if (snippet_editor_->focused()) return;
 
     const ImGuiInputFlags global = ImGuiInputFlags_RouteGlobal;
     if (ImGui::Shortcut(ImGuiMod_Ctrl | ImGuiKey_N, global)) new_project();
@@ -1041,7 +1100,7 @@ void Ui::keys() {
         ImGuiKey_5, ImGuiKey_6, ImGuiKey_7, ImGuiKey_8, ImGuiKey_9};
     if (io.KeyShift) {
         if (pressed(ImGuiKey_C)) set_mode(Mode::LabeledCycle);
-        if (pressed(ImGuiKey_O)) session_.object_cycle_key();
+        if (pressed(ImGuiKey_O)) session_.object_cycle_key(snippet_editor_->in_hand());
         // Shift+1-9 switch the description preset; Shift+0 clears it.
         for (int number = 0; number <= 9; ++number) {
             if (pressed(kDigits[number])) session_.choose_description(number);
@@ -1594,7 +1653,7 @@ bool Ui::run_command(const std::string& command) {
     if (verb == "mode") {
         if (rest == "object") {
             // Mode > Object Cycle: of the label under the pointer.
-            session_.object_cycle_key();
+            session_.object_cycle_key(snippet_editor_->in_hand());
             return true;
         }
         static const std::pair<const char*, Mode> kModes[] = {
@@ -1890,6 +1949,7 @@ bool Ui::run_command(const std::string& command) {
         }
         return true;
     }
+    if (verb == "editor") return snippet_editor_->run_command(rest);
     if (verb == "clean") {
         // Clean Close Labels, worked as its buttons work it.
         if (!cleaner_) clean_close_labels();

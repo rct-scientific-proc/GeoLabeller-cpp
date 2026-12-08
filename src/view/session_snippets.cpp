@@ -9,19 +9,11 @@
 #include "core/numbers.h"
 #include "core/python_text.h"
 #include "view/session.h"
+#include "view/snippet_entry.h"
 
 namespace geolabeller::view {
 
 namespace {
-
-// Python's size_text: "12.3×4.1 m", with ? for the half not measured.
-std::string size_text(std::optional<double> length_m,
-                      std::optional<double> width_m) {
-    if (!length_m && !width_m) return "";
-    const std::string length = length_m ? fixed(*length_m, 1) : "?";
-    const std::string width = width_m ? fixed(*width_m, 1) : "?";
-    return length + "\xC3\x97" + width + " m";
-}
 
 // Python's f"{value:+.3f}".
 std::string signed_fixed(double value, int digits) {
@@ -352,6 +344,32 @@ int Session::accept_suggested_confidence(
                : "No rating accepted: those labels are rated already",
         4000);
     return static_cast<int>(n);
+}
+
+void Session::move_label_in_image(LabelId id, double pixel_x,
+                                  double pixel_y) {
+    // MainWindow._on_label_position_changed, then _on_label_move_requested
+    // on the label's own image.
+    const auto found = project_.find_label(id);
+    if (!found) return;
+    // The ground there - or, for an image that says nothing of the ground,
+    // the placeholder the label has.
+    const auto ground = found.image->pixel_to_latlon(pixel_x, pixel_y);
+    const std::optional<double> lat =
+        ground ? std::optional<double>(ground->lat) : found.label->lat;
+    const std::optional<double> lon =
+        ground ? std::optional<double>(ground->lon) : found.label->lon;
+    const std::string name = found.image->name;
+    const std::string group = found.image->group;
+    EditScope scope;
+    scope.labels = {id};
+    record("Move label", scope, [&] {
+        project_.move_label(id, pixel_x, pixel_y, lon, lat, {}, name, group);
+        if (const auto moved = project_.find_label(id)) {
+            stamp(*moved.label, "position");
+        }
+    });
+    say("Moved label #" + std::to_string(id), 5000);
 }
 
 void Session::add_mask_name(const std::vector<std::string>& names) {

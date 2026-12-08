@@ -23,15 +23,17 @@ Picture& Picture::operator=(Picture&& other) noexcept {
     return *this;
 }
 
-void Picture::set_rgb(int width, int height, const std::uint8_t* rgb) {
+void Picture::set_rgb(int width, int height, const std::uint8_t* rgb,
+                      bool smooth) {
     if (width <= 0 || height <= 0 || rgb == nullptr) {
         clear();
         return;
     }
     if (texture_ == 0) glGenTextures(1, &texture_);
     glBindTexture(GL_TEXTURE_2D, texture_);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
-    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+    const GLint filter = smooth ? GL_LINEAR : GL_NEAREST;
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, filter);
+    glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, filter);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
     glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
     // Three bytes a pixel: a row need not end on a multiple of four.

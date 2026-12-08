@@ -22,7 +22,10 @@ public:
 
     // Rows top to bottom, three bytes a pixel: red, green, blue. Nothing
     // to draw (no pixels) leaves it empty.
-    void set_rgb(int width, int height, const std::uint8_t* rgb);
+    // ``smooth``: blended between pixels when drawn larger or smaller;
+    // else each pixel a square (a snippet zoomed in to be painted on).
+    void set_rgb(int width, int height, const std::uint8_t* rgb,
+                 bool smooth = true);
     void clear();
     // Give up the texture without deleting it: its name, now the caller's.
     unsigned release();

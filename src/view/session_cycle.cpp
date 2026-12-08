@@ -1035,11 +1035,13 @@ void Session::restart_from_the_top() {
 
 // -- Object Cycle -----------------------------------------------------------------
 
-void Session::object_cycle_key() {
-    // The label it starts from is the one under the pointer. With none:
-    // in the mode, stay (or start the object again, at the end of a run);
-    // out of it, resume the run a detour left.
-    const LabelId label = label_under_pointer();
+void Session::object_cycle_key(std::optional<LabelId> in_hand) {
+    // The label it starts from is the one under the pointer, else the
+    // Snippet Editor's in hand. With neither: in the mode, stay (or start
+    // the object again, at the end of a run); out of it, resume the run a
+    // detour left.
+    LabelId label = label_under_pointer();
+    if (label == 0 && in_hand) label = *in_hand;
     if (label != 0) {
         start_object_cycle(label);
         return;
