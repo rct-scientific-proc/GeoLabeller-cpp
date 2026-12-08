@@ -36,6 +36,7 @@
 #include "core/project.h"
 #include "core/relocate.h"
 #include "core/reseat.h"
+#include "core/review_import.h"
 #include "core/file_seen.h"
 #include "core/gt_import.h"
 #include "core/waypoint_io.h"
@@ -544,9 +545,28 @@ public:
                                             const std::string& source_name,
                                             const DuplicateOptions& options);
     // The answers to ``asked`` carried out, in the undo step of the
-    // import that asked.
+    // import that asked (``step_name``: the import's own step name).
     SettledDuplicates settle_imported(const std::vector<Overlap>& answers,
-                                      std::uint64_t step);
+                                      std::uint64_t step,
+                                      const char* step_name = kImportStepName);
+
+    // Model Review's Import (core/review_import.h): the chips' verdicts
+    // as labels, and the new labels that landed on labels already here
+    // settled by ``options``, as one undo step, kReviewImportStepName.
+    // As with Import Ground Truth, the pairs of an Ask policy come back in
+    // ``asked`` with both of each kept, for settle_imported(answers, step,
+    // kReviewImportStepName). A label asked for beside one already there
+    // is never a duplicate of it. The message ("Model review: " + the
+    // result's summary + the clause) is left to the caller.
+    struct ReviewImported {
+        VerdictImport result;
+        SettledDuplicates settled;
+        std::vector<Overlap> asked;
+        std::uint64_t step = 0;         // for settle_imported
+    };
+    ReviewImported import_model_review(const std::vector<Chip>& chips,
+                                       const std::string& source,
+                                       const DuplicateOptions& options);
     // ``width_m`` across the view on the ground; 0 = as last time.
     void go_to(double lat, double lon, double width_m = 0.0);
     double goto_width_m() const { return goto_width_m_; }

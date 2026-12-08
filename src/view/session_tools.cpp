@@ -4,6 +4,7 @@
 #include <cmath>
 
 #include "core/goto_location.h"
+#include "core/identity.h"
 #include "view/session.h"
 
 namespace geolabeller::view {
@@ -131,7 +132,8 @@ Session::GroundTruthImported Session::import_ground_truth(
 }
 
 SettledDuplicates Session::settle_imported(const std::vector<Overlap>& answers,
-                                           std::uint64_t step) {
+                                           std::uint64_t step,
+                                           const char* step_name) {
     EditScope scope;
     for (const Overlap& overlap : answers) {
         scope.labels.push_back(overlap.old_id);
@@ -139,7 +141,7 @@ SettledDuplicates Session::settle_imported(const std::vector<Overlap>& answers,
     }
     scope.coalesce = step;
     RemovedDuplicates removed;
-    record(kImportStepName, scope,
+    record(step_name, scope,
            [&] { removed = resolve_overlaps(project_, answers); });
     end_gestures_without_a_label();
     SettledDuplicates settled;
@@ -148,6 +150,63 @@ SettledDuplicates Session::settle_imported(const std::vector<Overlap>& answers,
     settled.removed_old = std::move(removed.removed_old);
     settled.removed_new = std::move(removed.removed_new);
     return settled;
+}
+
+Session::ReviewImported Session::import_model_review(
+    const std::vector<Chip>& chips, const std::string& source,
+    const DuplicateOptions& options) {
+    ReviewImported done;
+    if (chips.empty()) return done;
+    done.step = history_.turn_token();
+    // A chip reviewed before may change the label it made, and one
+    // labelled already the label it is near: those labels are the step's
+    // to restore - and so are the labels a new one may displace as a
+    // duplicate.
+    std::set<LabelId> touched;
+    std::vector<ImagePlace> places;
+    places.reserve(chips.size());
+    for (const Chip& chip : chips) {
+        if (chip.earlier && chip.earlier->label_id) {
+            touched.insert(*chip.earlier->label_id);
+        }
+        for (const Near& near : chip.near) touched.insert(near.label_id);
+        places.push_back({chip.image_path, chip.pixel_x, chip.pixel_y});
+    }
+    const std::set<LabelId> nearby =
+        nearby_ids(project_, places, options.distance_px);
+    touched.insert(nearby.begin(), nearby.end());
+    EditScope scope;
+    scope.labels.assign(touched.begin(), touched.end());
+    scope.lists = {ProjectList::Classes};
+    scope.coalesce = done.step;
+    // A window cannot be waited for in the middle of an edit: the pairs
+    // are taken down, both of each kept, and decided afterwards.
+    const AskDuplicates note = [&](std::vector<Overlap>& overlaps,
+                                   const std::string&, const std::string&) {
+        done.asked = overlaps;
+        return false;
+    };
+    record(kReviewImportStepName, scope, [&] {
+        done.result = apply_verdicts(project_, chips, source,
+                                     geolabeller::stamp(user()));
+        // A label asked for beside one already there is not a duplicate
+        // of it: the user said so.
+        const std::set<LabelId> spared = [&] {
+            std::set<LabelId> ids(done.result.changed_ids.begin(),
+                                  done.result.changed_ids.end());
+            ids.insert(done.result.as_new_ids.begin(),
+                       done.result.as_new_ids.end());
+            return ids;
+        }();
+        std::vector<LabelId> added;
+        for (const LabelId id : done.result.label_ids) {
+            if (!spared.contains(id)) added.push_back(id);
+        }
+        done.settled = settle_duplicates(project_, added, options, note,
+                                         "Already here", source);
+    });
+    end_gestures_without_a_label();
+    return done;
 }
 
 void Session::set_waypoints_shown(bool shown) {
