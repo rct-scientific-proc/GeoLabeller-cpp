@@ -99,6 +99,10 @@ public:
     std::function<void()> on_redo;
     // The save line now: what it says, and whether all is on disk.
     std::function<std::pair<std::string, bool>()> save_state;
+    // The Confidence section's Suggest ratings...: the window that
+    // trains on the ratings given; and why it cannot be had, once known.
+    std::function<void()> on_suggest;
+    std::function<std::optional<std::string>()> suggest_why;
 
     // The tools of the Single view, in the order they are offered: each
     // section's, then Move label, which is no section's.
