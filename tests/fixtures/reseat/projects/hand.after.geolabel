@@ -1,0 +1,6519 @@
+{
+  "version": "5.3",
+  "classes": [
+    "vessel",
+    "buoy"
+  ],
+  "images": [
+    {
+      "path": "D:/reseat/hand/crop_left_right.tif",
+      "name": "crop_left_right",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 1,
+          "unique_id": "00000000-0000-4000-8000-000000000001",
+          "class_name": "vessel",
+          "pixel_x": 0.5833333333333334,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000002",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 120,
+              "height": 120,
+              "rle": "6665,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,6645"
+            }
+          ],
+          "geodesic_distance": 35.014
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500015.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468204114,
+          "lon": -74.9998188734097
+        },
+        "top_right": {
+          "lat": 42.002015464774665,
+          "lon": -74.99909436704857
+        },
+        "bottom_right": {
+          "lat": 42.00147506487523,
+          "lon": -74.99909437471148
+        },
+        "bottom_left": {
+          "lat": 42.001475068304615,
+          "lon": -74.99981887494228
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/crop_right.tif",
+      "name": "crop_right",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 4,
+          "unique_id": "00000000-0000-4000-8000-000000000007",
+          "class_name": "vessel",
+          "pixel_x": 0.6666666666666666,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000008",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 150,
+              "height": 120,
+              "rle": "8345,10,140,10,140,10,140,10,140,10,140,10,140,10,140,10,140,10,140,10,8295"
+            }
+          ],
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 5,
+          "unique_id": "00000000-0000-4000-8000-000000000009",
+          "class_name": "vessel",
+          "pixel_x": 0.13333333333333333,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000010",
+          "geodesic_distance": 10.004
+        }
+      ],
+      "original_width": 150,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.002015464774665,
+          "lon": -74.99909436704857
+        },
+        "bottom_right": {
+          "lat": 42.00147506487523,
+          "lon": -74.99909437471148
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 75.03,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/crop_top_bottom.tif",
+      "name": "crop_top_bottom",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 7,
+          "unique_id": "00000000-0000-4000-8000-000000000013",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.47619047619047616,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000014",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 105,
+              "rle": "9095,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,10095"
+            }
+          ],
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 8,
+          "unique_id": "00000000-0000-4000-8000-000000000015",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.19047619047619047,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000016",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 9,
+          "unique_id": "00000000-0000-4000-8000-000000000017",
+          "class_name": "vessel",
+          "pixel_x": 0.95,
+          "pixel_y": 0.8571428571428571,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000018",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 200,
+      "original_height": 105,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4649995.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.001970435023985,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00197042867317,
+          "lon": -74.99879249024958
+        },
+        "bottom_right": {
+          "lat": 42.00149757876029,
+          "lon": -74.99879249918965
+        },
+        "bottom_left": {
+          "lat": 42.001497585111,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 52.521
+    },
+    {
+      "path": "D:/reseat/hand/crop_all_round.tif",
+      "name": "crop_all_round",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 10,
+          "unique_id": "00000000-0000-4000-8000-000000000019",
+          "class_name": "vessel",
+          "pixel_x": 0.5866666666666667,
+          "pixel_y": 0.4375,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000020",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 150,
+              "height": 80,
+              "rle": "4583,10,140,10,140,10,140,10,140,10,140,10,140,10,140,10,140,10,140,10,6057"
+            }
+          ],
+          "geodesic_distance": 44.018
+        },
+        {
+          "id": 11,
+          "unique_id": "00000000-0000-4000-8000-000000000021",
+          "class_name": "vessel",
+          "pixel_x": 0.05333333333333334,
+          "pixel_y": 0.0625,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000022",
+          "geodesic_distance": 4.002
+        }
+      ],
+      "original_width": 150,
+      "original_height": 80,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500006.0,
+        0.0,
+        -0.5,
+        4649987.5
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.00190288501595,
+          "lon": -74.9999275494916
+        },
+        "top_right": {
+          "lat": 42.001902880872045,
+          "lon": -74.99902191813663
+        },
+        "bottom_right": {
+          "lat": 42.00154261427102,
+          "lon": -74.99902192365391
+        },
+        "bottom_left": {
+          "lat": 42.00154261841487,
+          "lon": -74.99992754990029
+        }
+      },
+      "geodesic_width_m": 75.03,
+      "geodesic_height_m": 40.016
+    },
+    {
+      "path": "D:/reseat/hand/one_column.tif",
+      "name": "one_column",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 13,
+          "unique_id": "00000000-0000-4000-8000-000000000025",
+          "class_name": "vessel",
+          "pixel_x": 0.49748743718592964,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000026",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 199,
+              "height": 120,
+              "rle": "11039,10,189,10,189,10,189,10,189,10,189,10,189,10,189,10,189,10,189,10,11040"
+            }
+          ],
+          "geodesic_distance": 49.52
+        },
+        {
+          "id": 14,
+          "unique_id": "00000000-0000-4000-8000-000000000027",
+          "class_name": "vessel",
+          "pixel_x": 0.09547738693467336,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000028",
+          "geodesic_distance": 9.504
+        },
+        {
+          "id": 15,
+          "unique_id": "00000000-0000-4000-8000-000000000029",
+          "class_name": "vessel",
+          "pixel_x": 0.949748743718593,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000030",
+          "geodesic_distance": 94.538
+        }
+      ],
+      "original_width": 199,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.5,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.00201546834685,
+          "lon": -74.999993962447
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.00147506844734,
+          "lon": -74.99999396249808
+        }
+      },
+      "geodesic_width_m": 99.54,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/one_row.tif",
+      "name": "one_row",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 16,
+          "unique_id": "00000000-0000-4000-8000-000000000031",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.4957983193277311,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000032",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 119,
+              "rle": "10895,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,11095"
+            }
+          ],
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 17,
+          "unique_id": "00000000-0000-4000-8000-000000000033",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.24369747899159663,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000034",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 18,
+          "unique_id": "00000000-0000-4000-8000-000000000035",
+          "class_name": "vessel",
+          "pixel_x": 0.95,
+          "pixel_y": 0.8319327731092437,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000036",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 200,
+      "original_height": 119,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4649999.5
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.00201096501471,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.002010958663895,
+          "lon": -74.99879248948328
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 59.524
+    },
+    {
+      "path": "D:/reseat/hand/one_column_added.tif",
+      "name": "one_column_added",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 19,
+          "unique_id": "00000000-0000-4000-8000-000000000037",
+          "class_name": "vessel",
+          "pixel_x": 0.5024875621890548,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000038",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 201,
+              "height": 120,
+              "rle": "11151,10,191,10,191,10,191,10,191,10,191,10,191,10,191,10,191,10,191,10,11150"
+            }
+          ],
+          "geodesic_distance": 50.52
+        },
+        {
+          "id": 20,
+          "unique_id": "00000000-0000-4000-8000-000000000039",
+          "class_name": "vessel",
+          "pixel_x": 0.1044776119402985,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000040",
+          "geodesic_distance": 10.504
+        },
+        {
+          "id": 21,
+          "unique_id": "00000000-0000-4000-8000-000000000041",
+          "class_name": "vessel",
+          "pixel_x": 0.9502487562189055,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000042",
+          "geodesic_distance": 95.538
+        }
+      ],
+      "original_width": 201,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        499999.5,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.00201546834685,
+          "lon": -75.00000603755302
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.00147506844734,
+          "lon": -75.00000603750192
+        }
+      },
+      "geodesic_width_m": 100.54,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/rows_added.tif",
+      "name": "rows_added",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 22,
+          "unique_id": "00000000-0000-4000-8000-000000000043",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5081967213114754,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000044",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 122,
+              "rle": "11495,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,11095"
+            }
+          ],
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 23,
+          "unique_id": "00000000-0000-4000-8000-000000000045",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.26229508196721313,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000046",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 24,
+          "unique_id": "00000000-0000-4000-8000-000000000047",
+          "class_name": "vessel",
+          "pixel_x": 0.95,
+          "pixel_y": 0.8360655737704918,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000048",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 200,
+      "original_height": 122,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650001.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.00202447501157,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00202446866074,
+          "lon": -74.99879248922785
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 61.024
+    },
+    {
+      "path": "D:/reseat/hand/added_all_round.tif",
+      "name": "added_all_round",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 25,
+          "unique_id": "00000000-0000-4000-8000-000000000049",
+          "class_name": "vessel",
+          "pixel_x": 0.5217391304347826,
+          "pixel_y": 0.5357142857142857,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000050",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 230,
+              "height": 140,
+              "rle": "16215,10,220,10,220,10,220,10,220,10,220,10,220,10,220,10,220,10,220,10,13905"
+            }
+          ],
+          "geodesic_distance": 60.024
+        },
+        {
+          "id": 26,
+          "unique_id": "00000000-0000-4000-8000-000000000051",
+          "class_name": "vessel",
+          "pixel_x": 0.17391304347826086,
+          "pixel_y": 0.32142857142857145,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000052",
+          "geodesic_distance": 20.008
+        },
+        {
+          "id": 27,
+          "unique_id": "00000000-0000-4000-8000-000000000053",
+          "class_name": "vessel",
+          "pixel_x": 0.9130434782608695,
+          "pixel_y": 0.8214285714285714,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000054",
+          "geodesic_distance": 105.042
+        }
+      ],
+      "original_width": 230,
+      "original_height": 140,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        499990.0,
+        0.0,
+        -0.5,
+        4650007.5
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.00208301826734,
+          "lon": -75.00012075118792
+        },
+        "top_right": {
+          "lat": 42.00208301132905,
+          "lon": -74.99873211252704
+        },
+        "bottom_right": {
+          "lat": 42.00145254478227,
+          "lon": -74.99873212504313
+        },
+        "bottom_left": {
+          "lat": 42.001452551720405,
+          "lon": -75.0001207499959
+        }
+      },
+      "geodesic_width_m": 115.046,
+      "geodesic_height_m": 70.028
+    },
+    {
+      "path": "D:/reseat/hand/regrid.tif",
+      "name": "regrid",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 28,
+          "unique_id": "00000000-0000-4000-8000-000000000055",
+          "class_name": "vessel",
+          "pixel_x": 0.4999999999941792,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000056",
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 29,
+          "unique_id": "00000000-0000-4000-8000-000000000057",
+          "class_name": "vessel",
+          "pixel_x": 0.10000000000291039,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000058",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 30,
+          "unique_id": "00000000-0000-4000-8000-000000000059",
+          "class_name": "vessel",
+          "pixel_x": 0.9500000000046566,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000060",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 100,
+      "original_height": 60,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        1.0,
+        0.0,
+        500000.0,
+        0.0,
+        -1.0,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/regrid_declined.tif",
+      "name": "regrid_declined",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 31,
+          "unique_id": "00000000-0000-4000-8000-000000000061",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000062",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 120,
+              "rle": "11095,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,11095"
+            }
+          ],
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 32,
+          "unique_id": "00000000-0000-4000-8000-000000000063",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000064",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 33,
+          "unique_id": "00000000-0000-4000-8000-000000000065",
+          "class_name": "vessel",
+          "pixel_x": 0.95,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000066",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/regrid_finer.tif",
+      "name": "regrid_finer",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 34,
+          "unique_id": "00000000-0000-4000-8000-000000000067",
+          "class_name": "vessel",
+          "pixel_x": 0.4999999999941792,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000068",
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 35,
+          "unique_id": "00000000-0000-4000-8000-000000000069",
+          "class_name": "vessel",
+          "pixel_x": 0.10000000000291039,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000070",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 36,
+          "unique_id": "00000000-0000-4000-8000-000000000071",
+          "class_name": "vessel",
+          "pixel_x": 0.9500000000046566,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000072",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 400,
+      "original_height": 240,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.25,
+        0.0,
+        500000.0,
+        0.0,
+        -0.25,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/regrid_one_mask.tif",
+      "name": "regrid_one_mask",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 37,
+          "unique_id": "00000000-0000-4000-8000-000000000073",
+          "class_name": "vessel",
+          "pixel_x": 0.4999999999941792,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000074",
+          "geodesic_distance": 50.02
+        }
+      ],
+      "original_width": 100,
+      "original_height": 60,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        1.0,
+        0.0,
+        500000.0,
+        0.0,
+        -1.0,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/quarter_pixel.tif",
+      "name": "quarter_pixel",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 38,
+          "unique_id": "00000000-0000-4000-8000-000000000075",
+          "class_name": "vessel",
+          "pixel_x": 0.5812499999902987,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000076",
+          "geodesic_distance": 34.889
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500015.125,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468201726,
+          "lon": -74.99981736402145
+        },
+        "top_right": {
+          "lat": 42.00201546476275,
+          "lon": -74.99909285766032
+        },
+        "bottom_right": {
+          "lat": 42.001475064863314,
+          "lon": -74.999092865336
+        },
+        "bottom_left": {
+          "lat": 42.00147506830221,
+          "lon": -74.9998173655668
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/same.tif",
+      "name": "same",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 41,
+          "unique_id": "00000000-0000-4000-8000-000000000081",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000082",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 120,
+              "rle": "11095,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,11095"
+            }
+          ],
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 42,
+          "unique_id": "00000000-0000-4000-8000-000000000083",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000084",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 43,
+          "unique_id": "00000000-0000-4000-8000-000000000085",
+          "class_name": "vessel",
+          "pixel_x": 0.95,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000086",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/unreadable.tif",
+      "name": "unreadable",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 44,
+          "unique_id": "00000000-0000-4000-8000-000000000087",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000088",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 120,
+              "rle": "11095,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,11095"
+            }
+          ],
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 45,
+          "unique_id": "00000000-0000-4000-8000-000000000089",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000090",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 46,
+          "unique_id": "00000000-0000-4000-8000-000000000091",
+          "class_name": "vessel",
+          "pixel_x": 0.95,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000092",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/no_georeferencing.tif",
+      "name": "no_georeferencing",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 47,
+          "unique_id": "00000000-0000-4000-8000-000000000093",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000094",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 120,
+              "rle": "11095,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,11095"
+            }
+          ],
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 48,
+          "unique_id": "00000000-0000-4000-8000-000000000095",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000096",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 49,
+          "unique_id": "00000000-0000-4000-8000-000000000097",
+          "class_name": "vessel",
+          "pixel_x": 0.95,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000098",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/identity_transform.tif",
+      "name": "identity_transform",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 50,
+          "unique_id": "00000000-0000-4000-8000-000000000099",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000100",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 120,
+              "rle": "11095,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,11095"
+            }
+          ],
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 51,
+          "unique_id": "00000000-0000-4000-8000-000000000101",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000102",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 52,
+          "unique_id": "00000000-0000-4000-8000-000000000103",
+          "class_name": "vessel",
+          "pixel_x": 0.95,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000104",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/nearly_identity.tif",
+      "name": "nearly_identity",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 53,
+          "unique_id": "00000000-0000-4000-8000-000000000105",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000106",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 120,
+              "rle": "11095,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,11095"
+            }
+          ],
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 54,
+          "unique_id": "00000000-0000-4000-8000-000000000107",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000108",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 55,
+          "unique_id": "00000000-0000-4000-8000-000000000109",
+          "class_name": "vessel",
+          "pixel_x": 0.95,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000110",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/no_crs.tif",
+      "name": "no_crs",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 56,
+          "unique_id": "00000000-0000-4000-8000-000000000111",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000112",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 120,
+              "rle": "11095,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,11095"
+            }
+          ],
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 57,
+          "unique_id": "00000000-0000-4000-8000-000000000113",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000114",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 58,
+          "unique_id": "00000000-0000-4000-8000-000000000115",
+          "class_name": "vessel",
+          "pixel_x": 0.95,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000116",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/no_transform.tif",
+      "name": "no_transform",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 59,
+          "unique_id": "00000000-0000-4000-8000-000000000117",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000118",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 120,
+              "rle": "11095,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,11095"
+            }
+          ],
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 60,
+          "unique_id": "00000000-0000-4000-8000-000000000119",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000120",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 61,
+          "unique_id": "00000000-0000-4000-8000-000000000121",
+          "class_name": "vessel",
+          "pixel_x": 0.95,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000122",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/same_size_no_georeferencing.tif",
+      "name": "same_size_no_georeferencing",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 62,
+          "unique_id": "00000000-0000-4000-8000-000000000123",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000124",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 120,
+              "rle": "11095,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,11095"
+            }
+          ],
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 63,
+          "unique_id": "00000000-0000-4000-8000-000000000125",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000126",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 64,
+          "unique_id": "00000000-0000-4000-8000-000000000127",
+          "class_name": "vessel",
+          "pixel_x": 0.95,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000128",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/other_crs.tif",
+      "name": "other_crs",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 65,
+          "unique_id": "00000000-0000-4000-8000-000000000129",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000130",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 120,
+              "rle": "11095,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,11095"
+            }
+          ],
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 66,
+          "unique_id": "00000000-0000-4000-8000-000000000131",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000132",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 67,
+          "unique_id": "00000000-0000-4000-8000-000000000133",
+          "class_name": "vessel",
+          "pixel_x": 0.95,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000134",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/other_crs_same_size.tif",
+      "name": "other_crs_same_size",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 68,
+          "unique_id": "00000000-0000-4000-8000-000000000135",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000136",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 120,
+              "rle": "11095,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,11095"
+            }
+          ],
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 69,
+          "unique_id": "00000000-0000-4000-8000-000000000137",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000138",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 70,
+          "unique_id": "00000000-0000-4000-8000-000000000139",
+          "class_name": "vessel",
+          "pixel_x": 0.95,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000140",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/unlabelled_shift.tif",
+      "name": "unlabelled_shift",
+      "group": "reseat/hand",
+      "labels": [],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500015.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468204114,
+          "lon": -74.9998188734097
+        },
+        "top_right": {
+          "lat": 42.002015464774665,
+          "lon": -74.99909436704857
+        },
+        "bottom_right": {
+          "lat": 42.00147506487523,
+          "lon": -74.99909437471148
+        },
+        "bottom_left": {
+          "lat": 42.001475068304615,
+          "lon": -74.99981887494228
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/unlabelled_right.tif",
+      "name": "unlabelled_right",
+      "group": "reseat/hand",
+      "labels": [],
+      "original_width": 150,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.002015464774665,
+          "lon": -74.99909436704857
+        },
+        "bottom_right": {
+          "lat": 42.00147506487523,
+          "lon": -74.99909437471148
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 75.03,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/unlabelled_regrid.tif",
+      "name": "unlabelled_regrid",
+      "group": "reseat/hand",
+      "labels": [],
+      "original_width": 100,
+      "original_height": 60,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        1.0,
+        0.0,
+        500000.0,
+        0.0,
+        -1.0,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/unlabelled_same.tif",
+      "name": "unlabelled_same",
+      "group": "reseat/hand",
+      "labels": [],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/unlabelled_unreadable.tif",
+      "name": "unlabelled_unreadable",
+      "group": "reseat/hand",
+      "labels": [],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/same_size_moved.tif",
+      "name": "same_size_moved",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 71,
+          "unique_id": "00000000-0000-4000-8000-000000000141",
+          "class_name": "vessel",
+          "pixel_x": 0.465,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000142",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 120,
+              "rle": "11088,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,11102"
+            }
+          ],
+          "geodesic_distance": 46.519
+        },
+        {
+          "id": 72,
+          "unique_id": "00000000-0000-4000-8000-000000000143",
+          "class_name": "vessel",
+          "pixel_x": 0.065,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000144",
+          "geodesic_distance": 6.503
+        },
+        {
+          "id": 73,
+          "unique_id": "00000000-0000-4000-8000-000000000145",
+          "class_name": "vessel",
+          "pixel_x": 0.915,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000146",
+          "geodesic_distance": 91.537
+        }
+      ],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500003.5,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.00201546833922,
+          "lon": -74.99995773712894
+        },
+        "top_right": {
+          "lat": 42.00201546154384,
+          "lon": -74.99875022652708
+        },
+        "bottom_right": {
+          "lat": 42.001475061644456,
+          "lon": -74.9987502371019
+        },
+        "bottom_left": {
+          "lat": 42.00147506843971,
+          "lon": -74.99995773748654
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/same_size_under_a_pixel.tif",
+      "name": "same_size_under_a_pixel",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 74,
+          "unique_id": "00000000-0000-4000-8000-000000000147",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000148",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 120,
+              "rle": "11095,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,11095"
+            }
+          ],
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 75,
+          "unique_id": "00000000-0000-4000-8000-000000000149",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000150",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 76,
+          "unique_id": "00000000-0000-4000-8000-000000000151",
+          "class_name": "vessel",
+          "pixel_x": 0.95,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000152",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/same_size_nearly_a_pixel.tif",
+      "name": "same_size_nearly_a_pixel",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 77,
+          "unique_id": "00000000-0000-4000-8000-000000000153",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000154",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 120,
+              "rle": "11095,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,11095"
+            }
+          ],
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 78,
+          "unique_id": "00000000-0000-4000-8000-000000000155",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000156",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 79,
+          "unique_id": "00000000-0000-4000-8000-000000000157",
+          "class_name": "vessel",
+          "pixel_x": 0.95,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000158",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/same_size_one_pixel.tif",
+      "name": "same_size_one_pixel",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 80,
+          "unique_id": "00000000-0000-4000-8000-000000000159",
+          "class_name": "vessel",
+          "pixel_x": 0.495,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000160",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 120,
+              "rle": "11094,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,11096"
+            }
+          ],
+          "geodesic_distance": 49.52
+        },
+        {
+          "id": 81,
+          "unique_id": "00000000-0000-4000-8000-000000000161",
+          "class_name": "vessel",
+          "pixel_x": 0.095,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000162",
+          "geodesic_distance": 9.504
+        },
+        {
+          "id": 82,
+          "unique_id": "00000000-0000-4000-8000-000000000163",
+          "class_name": "vessel",
+          "pixel_x": 0.945,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000164",
+          "geodesic_distance": 94.538
+        }
+      ],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.5,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.00201546834685,
+          "lon": -74.999993962447
+        },
+        "top_right": {
+          "lat": 42.00201546193251,
+          "lon": -74.99878645184513
+        },
+        "bottom_right": {
+          "lat": 42.00147506203312,
+          "lon": -74.99878646211343
+        },
+        "bottom_left": {
+          "lat": 42.00147506844734,
+          "lon": -74.99999396249808
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/same_size_one_pixel_up.tif",
+      "name": "same_size_one_pixel_up",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 83,
+          "unique_id": "00000000-0000-4000-8000-000000000165",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5083333333333333,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000166",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 120,
+              "rle": "11295,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,10895"
+            }
+          ],
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 84,
+          "unique_id": "00000000-0000-4000-8000-000000000167",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.25833333333333336,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000168",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 85,
+          "unique_id": "00000000-0000-4000-8000-000000000169",
+          "class_name": "vessel",
+          "pixel_x": 0.95,
+          "pixel_y": 0.8416666666666667,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000170",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.5
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.00201997167929,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201996532846,
+          "lon": -74.99879248931299
+        },
+        "bottom_right": {
+          "lat": 42.0014795654295,
+          "lon": -74.99879249953021
+        },
+        "bottom_left": {
+          "lat": 42.00147957178021,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/same_size_just_over_a_pixel.tif",
+      "name": "same_size_just_over_a_pixel",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 86,
+          "unique_id": "00000000-0000-4000-8000-000000000171",
+          "class_name": "vessel",
+          "pixel_x": 0.495,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000172",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 120,
+              "rle": "11094,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,11096"
+            }
+          ],
+          "geodesic_distance": 49.5
+        },
+        {
+          "id": 87,
+          "unique_id": "00000000-0000-4000-8000-000000000173",
+          "class_name": "vessel",
+          "pixel_x": 0.095,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000174",
+          "geodesic_distance": 9.484
+        },
+        {
+          "id": 88,
+          "unique_id": "00000000-0000-4000-8000-000000000175",
+          "class_name": "vessel",
+          "pixel_x": 0.945,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000176",
+          "geodesic_distance": 94.518
+        }
+      ],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.52,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.00201546834684,
+          "lon": -74.99999372094487
+        },
+        "top_right": {
+          "lat": 42.002015461929965,
+          "lon": -74.99878621034301
+        },
+        "bottom_right": {
+          "lat": 42.00147506203057,
+          "lon": -74.99878622061335
+        },
+        "bottom_left": {
+          "lat": 42.00147506844733,
+          "lon": -74.999993720998
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/same_size_off_the_grid.tif",
+      "name": "same_size_off_the_grid",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 89,
+          "unique_id": "00000000-0000-4000-8000-000000000177",
+          "class_name": "vessel",
+          "pixel_x": 0.4934999999939464,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000178",
+          "geodesic_distance": 49.37
+        },
+        {
+          "id": 90,
+          "unique_id": "00000000-0000-4000-8000-000000000179",
+          "class_name": "vessel",
+          "pixel_x": 0.09350000000267755,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000180",
+          "geodesic_distance": 9.354
+        },
+        {
+          "id": 91,
+          "unique_id": "00000000-0000-4000-8000-000000000181",
+          "class_name": "vessel",
+          "pixel_x": 0.9435000000044238,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000182",
+          "geodesic_distance": 94.388
+        }
+      ],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.65,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.00201546834674,
+          "lon": -74.99999215118109
+        },
+        "top_right": {
+          "lat": 42.002015461913345,
+          "lon": -74.99878464057923
+        },
+        "bottom_right": {
+          "lat": 42.00147506201397,
+          "lon": -74.99878465086285
+        },
+        "bottom_left": {
+          "lat": 42.00147506844723,
+          "lon": -74.9999921512475
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/tolerance_inside.tif",
+      "name": "tolerance_inside",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 92,
+          "unique_id": "00000000-0000-4000-8000-000000000183",
+          "class_name": "vessel",
+          "pixel_x": 0.5833333333333334,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000184",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 120,
+              "height": 120,
+              "rle": "6665,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,6645"
+            }
+          ],
+          "geodesic_distance": 34.989
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500015.0245,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468203645,
+          "lon": -74.9998185775696
+        },
+        "top_right": {
+          "lat": 42.002015464772334,
+          "lon": -74.99909407120848
+        },
+        "bottom_right": {
+          "lat": 42.0014750648729,
+          "lon": -74.99909407887388
+        },
+        "bottom_left": {
+          "lat": 42.001475068304146,
+          "lon": -74.9998185791047
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/tolerance_rows_inside.tif",
+      "name": "tolerance_rows_inside",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 95,
+          "unique_id": "00000000-0000-4000-8000-000000000189",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.375,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000190",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 80,
+              "rle": "5095,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,9095"
+            }
+          ],
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 96,
+          "unique_id": "00000000-0000-4000-8000-000000000191",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.0,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000192",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 97,
+          "unique_id": "00000000-0000-4000-8000-000000000193",
+          "class_name": "vessel",
+          "pixel_x": 0.95,
+          "pixel_y": 0.875,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000194",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 200,
+      "original_height": 80,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4649984.9755
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.00188014771362,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00188014136283,
+          "lon": -74.99879249195665
+        },
+        "bottom_right": {
+          "lat": 42.00151987476039,
+          "lon": -74.9987924987681
+        },
+        "bottom_left": {
+          "lat": 42.00151988111111,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 40.016
+    },
+    {
+      "path": "D:/reseat/hand/tolerance_outside.tif",
+      "name": "tolerance_outside",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 98,
+          "unique_id": "00000000-0000-4000-8000-000000000195",
+          "class_name": "vessel",
+          "pixel_x": 0.5829083333238183,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000196",
+          "geodesic_distance": 34.988
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500015.0255,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.00201546820363,
+          "lon": -74.99981856549451
+        },
+        "top_right": {
+          "lat": 42.00201546477224,
+          "lon": -74.99909405913337
+        },
+        "bottom_right": {
+          "lat": 42.0014750648728,
+          "lon": -74.99909406679888
+        },
+        "bottom_left": {
+          "lat": 42.00147506830412,
+          "lon": -74.99981856702969
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/tolerance_rows_outside.tif",
+      "name": "tolerance_rows_outside",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 101,
+          "unique_id": "00000000-0000-4000-8000-000000000201",
+          "class_name": "vessel",
+          "pixel_x": 0.4999999999941792,
+          "pixel_y": 0.37436249998863785,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000202",
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 103,
+          "unique_id": "00000000-0000-4000-8000-000000000205",
+          "class_name": "vessel",
+          "pixel_x": 0.9500000000046566,
+          "pixel_y": 0.8743624999886379,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000206",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 200,
+      "original_height": 80,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4649984.9745
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.00188013870695,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00188013235616,
+          "lon": -74.9987924919568
+        },
+        "bottom_right": {
+          "lat": 42.00151986575372,
+          "lon": -74.99879249876827
+        },
+        "bottom_left": {
+          "lat": 42.00151987210444,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 40.016
+    },
+    {
+      "path": "D:/reseat/hand/tolerance_below.tif",
+      "name": "tolerance_below",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 104,
+          "unique_id": "00000000-0000-4000-8000-000000000207",
+          "class_name": "vessel",
+          "pixel_x": 0.5833333333333334,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000208",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 120,
+              "height": 120,
+              "rle": "6665,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,6645"
+            }
+          ],
+          "geodesic_distance": 35.039
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500014.9755,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468204576,
+          "lon": -74.9998191692498
+        },
+        "top_right": {
+          "lat": 42.002015464777,
+          "lon": -74.99909466288865
+        },
+        "bottom_right": {
+          "lat": 42.00147506487755,
+          "lon": -74.99909467054907
+        },
+        "bottom_left": {
+          "lat": 42.00147506830507,
+          "lon": -74.99981917077989
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/tolerance_rows_below.tif",
+      "name": "tolerance_rows_below",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 107,
+          "unique_id": "00000000-0000-4000-8000-000000000213",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.375,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000214",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 80,
+              "rle": "5095,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,9095"
+            }
+          ],
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 108,
+          "unique_id": "00000000-0000-4000-8000-000000000215",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.0,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000216",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 109,
+          "unique_id": "00000000-0000-4000-8000-000000000217",
+          "class_name": "vessel",
+          "pixel_x": 0.95,
+          "pixel_y": 0.875,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000218",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 200,
+      "original_height": 80,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4649985.0245
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.001880589040205,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00188058268942,
+          "lon": -74.9987924919483
+        },
+        "bottom_right": {
+          "lat": 42.00152031608699,
+          "lon": -74.99879249875976
+        },
+        "bottom_left": {
+          "lat": 42.0015203224377,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 40.016
+    },
+    {
+      "path": "D:/reseat/hand/tolerance_too_far_below.tif",
+      "name": "tolerance_too_far_below",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 110,
+          "unique_id": "00000000-0000-4000-8000-000000000219",
+          "class_name": "vessel",
+          "pixel_x": 0.5837583333234458,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000220",
+          "geodesic_distance": 35.04
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500014.9745,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.0020154682046,
+          "lon": -74.99981918132491
+        },
+        "top_right": {
+          "lat": 42.0020154647771,
+          "lon": -74.99909467496376
+        },
+        "bottom_right": {
+          "lat": 42.001475064877646,
+          "lon": -74.99909468262408
+        },
+        "bottom_left": {
+          "lat": 42.0014750683051,
+          "lon": -74.99981918285489
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/tolerance_rows_too_far_below.tif",
+      "name": "tolerance_rows_too_far_below",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 113,
+          "unique_id": "00000000-0000-4000-8000-000000000225",
+          "class_name": "vessel",
+          "pixel_x": 0.4999999999941792,
+          "pixel_y": 0.37563750001136215,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000226",
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 114,
+          "unique_id": "00000000-0000-4000-8000-000000000227",
+          "class_name": "vessel",
+          "pixel_x": 0.10000000000291039,
+          "pixel_y": 0.0006375000113621355,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000228",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 115,
+          "unique_id": "00000000-0000-4000-8000-000000000229",
+          "class_name": "vessel",
+          "pixel_x": 0.9500000000046566,
+          "pixel_y": 0.8756375000113621,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000230",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 200,
+      "original_height": 80,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4649985.0255
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.001880598046874,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00188059169607,
+          "lon": -74.99879249194814
+        },
+        "bottom_right": {
+          "lat": 42.00152032509366,
+          "lon": -74.99879249875958
+        },
+        "bottom_left": {
+          "lat": 42.00152033144437,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 40.016
+    },
+    {
+      "path": "D:/reseat/hand/scale_1_0000005.tif",
+      "name": "scale_1_0000005",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 116,
+          "unique_id": "00000000-0000-4000-8000-000000000231",
+          "class_name": "vessel",
+          "pixel_x": 0.5833333333333334,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000232",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 120,
+              "height": 120,
+              "rle": "6665,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,6645"
+            }
+          ],
+          "geodesic_distance": 35.014
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.50000025,
+        0.0,
+        500015.0,
+        0.0,
+        -0.50000025,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468204114,
+          "lon": -74.9998188734097
+        },
+        "top_right": {
+          "lat": 42.002015464774665,
+          "lon": -74.99909436668631
+        },
+        "bottom_right": {
+          "lat": 42.00147506460502,
+          "lon": -74.99909437434923
+        },
+        "bottom_left": {
+          "lat": 42.0014750680344,
+          "lon": -74.99981887494228
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/scale_1_000002.tif",
+      "name": "scale_1_000002",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 119,
+          "unique_id": "00000000-0000-4000-8000-000000000237",
+          "class_name": "vessel",
+          "pixel_x": 0.5833321666597233,
+          "pixel_y": 0.49999900000790753,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000238",
+          "geodesic_distance": 35.014
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.500001,
+        0.0,
+        500015.0,
+        0.0,
+        -0.500001,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468204114,
+          "lon": -74.9998188734097
+        },
+        "top_right": {
+          "lat": 42.00201546477466,
+          "lon": -74.99909436559956
+        },
+        "bottom_right": {
+          "lat": 42.001475063794416,
+          "lon": -74.9990943732625
+        },
+        "bottom_left": {
+          "lat": 42.00147506722381,
+          "lon": -74.99981887494229
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/scale_0_9999995.tif",
+      "name": "scale_0_9999995",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 122,
+          "unique_id": "00000000-0000-4000-8000-000000000243",
+          "class_name": "vessel",
+          "pixel_x": 0.5833333333333334,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000244",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 120,
+              "height": 120,
+              "rle": "6665,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,6645"
+            }
+          ],
+          "geodesic_distance": 35.014
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.49999975,
+        0.0,
+        500015.0,
+        0.0,
+        -0.49999975,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468204114,
+          "lon": -74.9998188734097
+        },
+        "top_right": {
+          "lat": 42.00201546477467,
+          "lon": -74.99909436741082
+        },
+        "bottom_right": {
+          "lat": 42.00147506514542,
+          "lon": -74.99909437507371
+        },
+        "bottom_left": {
+          "lat": 42.0014750685748,
+          "lon": -74.99981887494228
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/scale_0_999998.tif",
+      "name": "scale_0_999998",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 125,
+          "unique_id": "00000000-0000-4000-8000-000000000249",
+          "class_name": "vessel",
+          "pixel_x": 0.5833344999923914,
+          "pixel_y": 0.5000010000076145,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000250",
+          "geodesic_distance": 35.014
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.499999,
+        0.0,
+        500015.0,
+        0.0,
+        -0.499999,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468204114,
+          "lon": -74.9998188734097
+        },
+        "top_right": {
+          "lat": 42.00201546477468,
+          "lon": -74.99909436849758
+        },
+        "bottom_right": {
+          "lat": 42.00147506595604,
+          "lon": -74.99909437616046
+        },
+        "bottom_left": {
+          "lat": 42.00147506938541,
+          "lon": -74.99981887494228
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/far_away.tif",
+      "name": "far_away",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 128,
+          "unique_id": "00000000-0000-4000-8000-000000000255",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000256",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 120,
+              "rle": "11095,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,11095"
+            }
+          ],
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 129,
+          "unique_id": "00000000-0000-4000-8000-000000000257",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000258",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 130,
+          "unique_id": "00000000-0000-4000-8000-000000000259",
+          "class_name": "vessel",
+          "pixel_x": 0.95,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000260",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/rectangular_pixels.tif",
+      "name": "rectangular_pixels",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 131,
+          "unique_id": "00000000-0000-4000-8000-000000000261",
+          "class_name": "vessel",
+          "pixel_x": 0.583333333323632,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000262",
+          "geodesic_distance": 35.014
+        }
+      ],
+      "original_width": 120,
+      "original_height": 60,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500015.0,
+        0.0,
+        -1.0,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468204114,
+          "lon": -74.9998188734097
+        },
+        "top_right": {
+          "lat": 42.002015464774665,
+          "lon": -74.99909436704857
+        },
+        "bottom_right": {
+          "lat": 42.00147506487523,
+          "lon": -74.99909437471148
+        },
+        "bottom_left": {
+          "lat": 42.001475068304615,
+          "lon": -74.99981887494228
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/edges.tif",
+      "name": "edges",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 134,
+          "unique_id": "00000000-0000-4000-8000-000000000267",
+          "class_name": "vessel",
+          "pixel_x": 0.0,
+          "pixel_y": 0.0,
+          "lon": -74.99981887353742,
+          "lat": 42.0019704348811,
+          "object_id": "00000000-0000-4000-8000-000000000268",
+          "geodesic_distance": 0.0
+        },
+        {
+          "id": 136,
+          "unique_id": "00000000-0000-4000-8000-000000000271",
+          "class_name": "vessel",
+          "pixel_x": 0.9958333333333333,
+          "pixel_y": 0.5,
+          "lon": -74.99909738964378,
+          "lat": 42.0017452648551,
+          "object_id": "00000000-0000-4000-8000-000000000272",
+          "geodesic_distance": 59.774
+        },
+        {
+          "id": 140,
+          "unique_id": "00000000-0000-4000-8000-000000000279",
+          "class_name": "vessel",
+          "pixel_x": 0.5833333333333334,
+          "pixel_y": 0.9999899999999999,
+          "lon": -74.99939624938187,
+          "lat": 42.001520104690066,
+          "object_id": "00000000-0000-4000-8000-000000000280",
+          "geodesic_distance": 35.014
+        },
+        {
+          "id": 141,
+          "unique_id": "00000000-0000-4000-8000-000000000281",
+          "class_name": "vessel",
+          "pixel_x": 0.0,
+          "pixel_y": 0.995,
+          "lon": -74.99981887480818,
+          "lat": 42.00152235329785,
+          "object_id": "00000000-0000-4000-8000-000000000282",
+          "geodesic_distance": 0.0
+        }
+      ],
+      "original_width": 120,
+      "original_height": 100,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500015.0,
+        0.0,
+        -0.5,
+        4649995.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.0019704348811,
+          "lon": -74.99981887353742
+        },
+        "top_right": {
+          "lat": 42.00197043145165,
+          "lon": -74.99909436768715
+        },
+        "bottom_right": {
+          "lat": 42.00152009820213,
+          "lon": -74.99909437407291
+        },
+        "bottom_left": {
+          "lat": 42.00152010163151,
+          "lon": -74.99981887481458
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 50.02
+    },
+    {
+      "path": "D:/reseat/hand/all_dropped.tif",
+      "name": "all_dropped",
+      "group": "reseat/hand",
+      "labels": [],
+      "original_width": 100,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500050.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015466759296,
+          "lon": -74.99939624469903
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.00147506685982,
+          "lon": -74.99939624980763
+        }
+      },
+      "geodesic_width_m": 50.02,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/one_dropped.tif",
+      "name": "one_dropped",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 145,
+          "unique_id": "00000000-0000-4000-8000-000000000289",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5,
+          "lon": -74.99909437088004,
+          "lat": 42.00174526483132,
+          "object_id": "00000000-0000-4000-8000-000000000290",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 100,
+              "height": 120,
+              "rle": "5500,5,95,5,95,5,95,5,95,5,95,5,95,5,95,5,95,5,95,5,5595"
+            }
+          ],
+          "geodesic_distance": 25.01
+        }
+      ],
+      "original_width": 100,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500050.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015466759296,
+          "lon": -74.99939624469903
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.00147506685982,
+          "lon": -74.99939624980763
+        }
+      },
+      "geodesic_width_m": 50.02,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/regrid_dropped.tif",
+      "name": "regrid_dropped",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 146,
+          "unique_id": "00000000-0000-4000-8000-000000000291",
+          "class_name": "vessel",
+          "pixel_x": 0.833333333323632,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000292",
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 148,
+          "unique_id": "00000000-0000-4000-8000-000000000295",
+          "class_name": "vessel",
+          "pixel_x": 0.1666666666715173,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000296",
+          "geodesic_distance": 10.004
+        }
+      ],
+      "original_width": 60,
+      "original_height": 60,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        1.0,
+        0.0,
+        500000.0,
+        0.0,
+        -1.0,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201546606071,
+          "lon": -74.99927549363885
+        },
+        "bottom_right": {
+          "lat": 42.00147506616124,
+          "lon": -74.99927549976917
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/masks.tif",
+      "name": "masks",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 149,
+          "unique_id": "00000000-0000-4000-8000-000000000297",
+          "class_name": "vessel",
+          "pixel_x": 0.6363636363636364,
+          "pixel_y": 0.55,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000298",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 110,
+              "height": 100,
+              "rle": "5565,10,100,10,100,10,100,10,100,10,100,10,100,10,100,10,100,10,100,10,4435"
+            },
+            {
+              "name": "wake",
+              "x0": 0,
+              "y0": 0,
+              "width": 110,
+              "height": 100,
+              "rle": "5010,30,80,30,80,30,80,30,5630"
+            }
+          ],
+          "geodesic_distance": 35.014
+        },
+        {
+          "id": 150,
+          "unique_id": "00000000-0000-4000-8000-000000000299",
+          "class_name": "vessel",
+          "pixel_x": 0.09090909090909091,
+          "pixel_y": 0.35,
+          "lon": -74.99975849856077,
+          "lat": 42.001835334798805,
+          "object_id": "00000000-0000-4000-8000-000000000300",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 110,
+              "height": 100,
+              "rle": "3300,20,90,20,90,20,90,20,90,20,90,20,90,20,90,20,90,20,90,20,6690"
+            }
+          ],
+          "geodesic_distance": 5.002
+        }
+      ],
+      "original_width": 110,
+      "original_height": 100,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500015.0,
+        0.0,
+        -0.5,
+        4649997.5
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.001992951542654,
+          "lon": -74.99981887347357
+        },
+        "top_right": {
+          "lat": 42.001992948573644,
+          "lon": -74.99915474287666
+        },
+        "bottom_right": {
+          "lat": 42.00154261532587,
+          "lon": -74.9991547488367
+        },
+        "bottom_left": {
+          "lat": 42.001542618294835,
+          "lon": -74.99981887475072
+        }
+      },
+      "geodesic_width_m": 55.022,
+      "geodesic_height_m": 50.02
+    },
+    {
+      "path": "D:/reseat/hand/masks_regrid.tif",
+      "name": "masks_regrid",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 152,
+          "unique_id": "00000000-0000-4000-8000-000000000303",
+          "class_name": "vessel",
+          "pixel_x": 0.4999999999941792,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000304",
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 153,
+          "unique_id": "00000000-0000-4000-8000-000000000305",
+          "class_name": "vessel",
+          "pixel_x": 0.19999999999650753,
+          "pixel_y": 0.3333333333488554,
+          "lon": -74.99975849856077,
+          "lat": 42.001835334798805,
+          "object_id": "00000000-0000-4000-8000-000000000306",
+          "geodesic_distance": 20.008
+        }
+      ],
+      "original_width": 100,
+      "original_height": 60,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        1.0,
+        0.0,
+        500000.0,
+        0.0,
+        -1.0,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/no_ground_shift.tif",
+      "name": "no_ground_shift",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 154,
+          "unique_id": "00000000-0000-4000-8000-000000000307",
+          "class_name": "vessel",
+          "pixel_x": 0.5833333333333334,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000308",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 120,
+              "height": 120,
+              "rle": "6665,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,6645"
+            }
+          ],
+          "geodesic_distance": 35.014
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500015.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468204114,
+          "lon": -74.9998188734097
+        },
+        "top_right": {
+          "lat": 42.002015464774665,
+          "lon": -74.99909436704857
+        },
+        "bottom_right": {
+          "lat": 42.00147506487523,
+          "lon": -74.99909437471148
+        },
+        "bottom_left": {
+          "lat": 42.001475068304615,
+          "lon": -74.99981887494228
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/no_ground_regrid.tif",
+      "name": "no_ground_regrid",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 157,
+          "unique_id": "00000000-0000-4000-8000-000000000313",
+          "class_name": "vessel",
+          "pixel_x": 0.4999999999941792,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725336,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000314",
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 158,
+          "unique_id": "00000000-0000-4000-8000-000000000315",
+          "class_name": "vessel",
+          "pixel_x": 0.10000000000291039,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000316",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 159,
+          "unique_id": "00000000-0000-4000-8000-000000000317",
+          "class_name": "vessel",
+          "pixel_x": 0.9500000000046566,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000318",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 100,
+      "original_height": 60,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        1.0,
+        0.0,
+        500000.0,
+        0.0,
+        -1.0,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/rotated_shift.tif",
+      "name": "rotated_shift",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 160,
+          "unique_id": "00000000-0000-4000-8000-000000000319",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5,
+          "lon": 14.177799627755267,
+          "lat": 41.38754685640302,
+          "object_id": "00000000-0000-4000-8000-000000000320",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 150,
+              "height": 100,
+              "rle": "6820,10,140,10,140,10,140,10,140,10,140,10,140,10,140,10,140,10,140,10,6820"
+            }
+          ],
+          "geodesic_distance": 37.513
+        }
+      ],
+      "original_width": 150,
+      "original_height": 100,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.4,
+        0.3,
+        431213.0,
+        0.3,
+        -0.4,
+        4582103.5
+      ],
+      "crs_epsg": 32633,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 41.38752049280765,
+          "lon": 14.177261734704636
+        },
+        "top_right": {
+          "lat": 41.3879309229446,
+          "lon": 14.177974198440477
+        },
+        "bottom_right": {
+          "lat": 41.38757321748767,
+          "lon": 14.178337521281264
+        },
+        "bottom_left": {
+          "lat": 41.387162789590114,
+          "lon": 14.177625059092417
+        }
+      },
+      "geodesic_width_m": 75.026,
+      "geodesic_height_m": 50.017
+    },
+    {
+      "path": "D:/reseat/hand/rotated_turned.tif",
+      "name": "rotated_turned",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 163,
+          "unique_id": "00000000-0000-4000-8000-000000000325",
+          "class_name": "vessel",
+          "pixel_x": 0.5230769230764754,
+          "pixel_y": 0.03333333333333333,
+          "lon": 14.177799627755267,
+          "lat": 41.38754685640302,
+          "object_id": "00000000-0000-4000-8000-000000000326",
+          "geodesic_distance": 68.023
+        },
+        {
+          "id": 164,
+          "unique_id": "00000000-0000-4000-8000-000000000327",
+          "class_name": "vessel",
+          "pixel_x": 0.20769230769185995,
+          "pixel_y": 0.13333333332557232,
+          "lon": 14.177310651275876,
+          "lat": 41.387435271195955,
+          "object_id": "00000000-0000-4000-8000-000000000328",
+          "geodesic_distance": 27.009
+        }
+      ],
+      "original_width": 260,
+      "original_height": 240,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        431190.0,
+        0.0,
+        -0.5,
+        4582110.0
+      ],
+      "crs_epsg": 32633,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 41.38757706922034,
+          "lon": 14.176985928324129
+        },
+        "top_right": {
+          "lat": 41.387588179190224,
+          "lon": 14.17854066264144
+        },
+        "bottom_right": {
+          "lat": 41.3865073747093,
+          "lon": 14.178554266914066
+        },
+        "bottom_left": {
+          "lat": 41.38649626515913,
+          "lon": 14.17699955833779
+        }
+      },
+      "geodesic_width_m": 130.044,
+      "geodesic_height_m": 120.041
+    },
+    {
+      "path": "D:/reseat/hand/turned.tif",
+      "name": "turned",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 166,
+          "unique_id": "00000000-0000-4000-8000-000000000331",
+          "class_name": "vessel",
+          "pixel_x": 0.5444983297999716,
+          "pixel_y": 0.34769706178146104,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000332",
+          "geodesic_distance": 54.472
+        },
+        {
+          "id": 167,
+          "unique_id": "00000000-0000-4000-8000-000000000333",
+          "class_name": "vessel",
+          "pixel_x": 0.12452800195314921,
+          "pixel_y": 0.21726057531001666,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000334",
+          "geodesic_distance": 12.458
+        }
+      ],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.492403876506104,
+        -0.08682408883346517,
+        500000.0,
+        -0.08682408883346517,
+        -0.492403876506104,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.001859063096695,
+          "lon": -74.99881083710954
+        },
+        "bottom_right": {
+          "lat": 42.00132687430617,
+          "lon": -74.99893665487146
+        },
+        "bottom_left": {
+          "lat": 42.00148327826768,
+          "lon": -75.00012580816099
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/custom_crs.tif",
+      "name": "custom_crs",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 169,
+          "unique_id": "00000000-0000-4000-8000-000000000337",
+          "class_name": "vessel",
+          "pixel_x": 0.5833333333333334,
+          "pixel_y": 0.5,
+          "lon": -74.00178316172034,
+          "lat": 41.00513313966449,
+          "object_id": "00000000-0000-4000-8000-000000000338",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 120,
+              "height": 120,
+              "rle": "6665,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,6645"
+            }
+          ],
+          "geodesic_distance": 35.004
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        815.0,
+        0.0,
+        -0.5,
+        2600.0
+      ],
+      "crs_wkt": "PROJCS[\"unknown\",GEOGCS[\"unknown\",DATUM[\"Unknown based on GRS 1980 ellipsoid\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",41],PARAMETER[\"central_meridian\",-74],PARAMETER[\"scale_factor\",0.9999],PARAMETER[\"false_easting\",1000],PARAMETER[\"false_northing\",2000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 41.005403298321475,
+          "lon": -74.0021992417699
+        },
+        "top_right": {
+          "lat": 41.00540330972295,
+          "lon": -74.00148597416913
+        },
+        "bottom_right": {
+          "lat": 41.00486297802173,
+          "lon": -74.00148596203175
+        },
+        "bottom_left": {
+          "lat": 41.00486296662048,
+          "lon": -74.00219922380656
+        }
+      },
+      "geodesic_width_m": 60.006,
+      "geodesic_height_m": 60.006
+    },
+    {
+      "path": "D:/reseat/hand/custom_crs_regrid.tif",
+      "name": "custom_crs_regrid",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 172,
+          "unique_id": "00000000-0000-4000-8000-000000000343",
+          "class_name": "vessel",
+          "pixel_x": 0.5000000000025727,
+          "pixel_y": 0.499999999988745,
+          "lon": -74.00178316172034,
+          "lat": 41.00513313966449,
+          "object_id": "00000000-0000-4000-8000-000000000344",
+          "geodesic_distance": 50.005
+        },
+        {
+          "id": 173,
+          "unique_id": "00000000-0000-4000-8000-000000000345",
+          "class_name": "vessel",
+          "pixel_x": 0.09999999998806289,
+          "pixel_y": 0.24999999999435354,
+          "lon": -74.00225867612436,
+          "lat": 41.00526821425166,
+          "object_id": "00000000-0000-4000-8000-000000000346",
+          "geodesic_distance": 10.001
+        },
+        {
+          "id": 174,
+          "unique_id": "00000000-0000-4000-8000-000000000347",
+          "class_name": "vessel",
+          "pixel_x": 0.9499999999992451,
+          "pixel_y": 0.8333333333618157,
+          "lon": -74.00124820980594,
+          "lat": 41.00495303612846,
+          "object_id": "00000000-0000-4000-8000-000000000348",
+          "geodesic_distance": 95.01
+        }
+      ],
+      "original_width": 100,
+      "original_height": 60,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        1.0,
+        0.0,
+        800.0,
+        0.0,
+        -1.0,
+        2600.0
+      ],
+      "crs_wkt": "PROJCS[\"unknown\",GEOGCS[\"unknown\",DATUM[\"Unknown based on GRS 1980 ellipsoid\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",41],PARAMETER[\"central_meridian\",-74],PARAMETER[\"scale_factor\",0.9999],PARAMETER[\"false_easting\",1000],PARAMETER[\"false_northing\",2000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 41.005403294781516,
+          "lon": -74.00237755867002
+        },
+        "top_right": {
+          "lat": 41.00540331317097,
+          "lon": -74.00118877933538
+        },
+        "bottom_right": {
+          "lat": 41.004862981469685,
+          "lon": -74.00118876962546
+        },
+        "bottom_left": {
+          "lat": 41.00486296308057,
+          "lon": -74.00237753925019
+        }
+      },
+      "geodesic_width_m": 100.01,
+      "geodesic_height_m": 60.006
+    },
+    {
+      "path": "D:/reseat/hand/custom_against_code.tif",
+      "name": "custom_against_code",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 175,
+          "unique_id": "00000000-0000-4000-8000-000000000349",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5,
+          "lon": -74.00178316172034,
+          "lat": 41.00513313966449,
+          "object_id": "00000000-0000-4000-8000-000000000350",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 120,
+              "rle": "11095,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,11095"
+            }
+          ],
+          "geodesic_distance": 50.005
+        },
+        {
+          "id": 176,
+          "unique_id": "00000000-0000-4000-8000-000000000351",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.25,
+          "lon": -74.00225867612436,
+          "lat": 41.00526821425166,
+          "object_id": "00000000-0000-4000-8000-000000000352",
+          "geodesic_distance": 10.001
+        },
+        {
+          "id": 177,
+          "unique_id": "00000000-0000-4000-8000-000000000353",
+          "class_name": "vessel",
+          "pixel_x": 0.95,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.00124820980594,
+          "lat": 41.00495303612846,
+          "object_id": "00000000-0000-4000-8000-000000000354",
+          "geodesic_distance": 95.01
+        }
+      ],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        800.0,
+        0.0,
+        -0.5,
+        2600.0
+      ],
+      "crs_wkt": "PROJCS[\"unknown\",GEOGCS[\"unknown\",DATUM[\"Unknown based on GRS 1980 ellipsoid\",SPHEROID[\"GRS 1980\",6378137,298.257222101,AUTHORITY[\"EPSG\",\"7019\"]]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",41],PARAMETER[\"central_meridian\",-74],PARAMETER[\"scale_factor\",0.9999],PARAMETER[\"false_easting\",1000],PARAMETER[\"false_northing\",2000],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH]]",
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 41.005403294781516,
+          "lon": -74.00237755867002
+        },
+        "top_right": {
+          "lat": 41.00540331317097,
+          "lon": -74.00118877933538
+        },
+        "bottom_right": {
+          "lat": 41.004862981469685,
+          "lon": -74.00118876962546
+        },
+        "bottom_left": {
+          "lat": 41.00486296308057,
+          "lon": -74.00237753925019
+        }
+      },
+      "geodesic_width_m": 100.01,
+      "geodesic_height_m": 60.006
+    },
+    {
+      "path": "D:/reseat/hand/code_against_custom.tif",
+      "name": "code_against_custom",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 178,
+          "unique_id": "00000000-0000-4000-8000-000000000355",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000356",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 120,
+              "rle": "11095,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,11095"
+            }
+          ],
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 179,
+          "unique_id": "00000000-0000-4000-8000-000000000357",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000358",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 180,
+          "unique_id": "00000000-0000-4000-8000-000000000359",
+          "class_name": "vessel",
+          "pixel_x": 0.95,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000360",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/degrees.tif",
+      "name": "degrees",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 181,
+          "unique_id": "00000000-0000-4000-8000-000000000361",
+          "class_name": "vessel",
+          "pixel_x": 0.5833333333333334,
+          "pixel_y": 0.5,
+          "lon": 12.41,
+          "lat": 41.794,
+          "object_id": "00000000-0000-4000-8000-000000000362",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 120,
+              "height": 120,
+              "rle": "6665,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,6645"
+            }
+          ],
+          "geodesic_distance": 581.822
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.0001,
+        0.0,
+        12.403,
+        0.0,
+        -0.0001,
+        41.8
+      ],
+      "crs_epsg": 4326,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 41.8,
+          "lon": 12.403
+        },
+        "top_right": {
+          "lat": 41.8,
+          "lon": 12.415000000000001
+        },
+        "bottom_right": {
+          "lat": 41.788,
+          "lon": 12.415000000000001
+        },
+        "bottom_left": {
+          "lat": 41.788,
+          "lon": 12.403
+        }
+      },
+      "geodesic_width_m": 997.316,
+      "geodesic_height_m": 1332.831
+    },
+    {
+      "path": "D:/reseat/hand/degrees_regrid.tif",
+      "name": "degrees_regrid",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 184,
+          "unique_id": "00000000-0000-4000-8000-000000000367",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5000000000004851,
+          "lon": 12.41,
+          "lat": 41.794,
+          "object_id": "00000000-0000-4000-8000-000000000368",
+          "geodesic_distance": 831.174
+        },
+        {
+          "id": 185,
+          "unique_id": "00000000-0000-4000-8000-000000000369",
+          "class_name": "vessel",
+          "pixel_x": 0.10000000000007275,
+          "pixel_y": 0.25000000000048506,
+          "lon": 12.402000000000001,
+          "lat": 41.797,
+          "object_id": "00000000-0000-4000-8000-000000000370",
+          "geodesic_distance": 166.227
+        },
+        {
+          "id": 186,
+          "unique_id": "00000000-0000-4000-8000-000000000371",
+          "class_name": "vessel",
+          "pixel_x": 0.95,
+          "pixel_y": 0.8333333333333334,
+          "lon": 12.419,
+          "lat": 41.79,
+          "object_id": "00000000-0000-4000-8000-000000000372",
+          "geodesic_distance": 1579.33
+        }
+      ],
+      "original_width": 100,
+      "original_height": 60,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.0002,
+        0.0,
+        12.4,
+        0.0,
+        -0.0002,
+        41.8
+      ],
+      "crs_epsg": 4326,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 41.8,
+          "lon": 12.4
+        },
+        "top_right": {
+          "lat": 41.8,
+          "lon": 12.42
+        },
+        "bottom_right": {
+          "lat": 41.788,
+          "lon": 12.42
+        },
+        "bottom_left": {
+          "lat": 41.788,
+          "lon": 12.4
+        }
+      },
+      "geodesic_width_m": 1662.194,
+      "geodesic_height_m": 1332.831
+    },
+    {
+      "path": "D:/reseat/hand/dateline.tif",
+      "name": "dateline",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 187,
+          "unique_id": "00000000-0000-4000-8000-000000000373",
+          "class_name": "vessel",
+          "pixel_x": 0.5833333333333334,
+          "pixel_y": 0.5,
+          "lon": 180.0,
+          "lat": -17.006,
+          "object_id": "00000000-0000-4000-8000-000000000374",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 120,
+              "height": 120,
+              "rle": "6665,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,6645"
+            }
+          ],
+          "geodesic_distance": 745.377
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.0001,
+        0.0,
+        179.993,
+        0.0,
+        -0.0001,
+        -17.0
+      ],
+      "crs_epsg": 4326,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": -17.0,
+          "lon": 179.993
+        },
+        "top_right": {
+          "lat": -17.0,
+          "lon": -179.995
+        },
+        "bottom_right": {
+          "lat": -17.012,
+          "lon": -179.995
+        },
+        "bottom_left": {
+          "lat": -17.012,
+          "lon": 179.993
+        }
+      },
+      "geodesic_width_m": 1277.83,
+      "geodesic_height_m": 1328.032
+    },
+    {
+      "path": "D:/reseat/hand/dateline_regrid.tif",
+      "name": "dateline_regrid",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 190,
+          "unique_id": "00000000-0000-4000-8000-000000000379",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5,
+          "lon": 180.0,
+          "lat": -17.006,
+          "object_id": "00000000-0000-4000-8000-000000000380",
+          "geodesic_distance": 1064.824
+        },
+        {
+          "id": 191,
+          "unique_id": "00000000-0000-4000-8000-000000000381",
+          "class_name": "vessel",
+          "pixel_x": 0.10000000000116416,
+          "pixel_y": 0.25,
+          "lon": 179.99200000000002,
+          "lat": -17.003,
+          "object_id": "00000000-0000-4000-8000-000000000382",
+          "geodesic_distance": 212.968
+        },
+        {
+          "id": 192,
+          "unique_id": "00000000-0000-4000-8000-000000000383",
+          "class_name": "vessel",
+          "pixel_x": 0.9500000000011641,
+          "pixel_y": 0.8333333333335758,
+          "lon": -179.99099999999999,
+          "lat": -17.01,
+          "object_id": "00000000-0000-4000-8000-000000000384",
+          "geodesic_distance": 2023.123
+        }
+      ],
+      "original_width": 100,
+      "original_height": 60,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.0002,
+        0.0,
+        179.99,
+        0.0,
+        -0.0002,
+        -17.0
+      ],
+      "crs_epsg": 4326,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": -17.0,
+          "lon": 179.99
+        },
+        "top_right": {
+          "lat": -17.0,
+          "lon": -179.99
+        },
+        "bottom_right": {
+          "lat": -17.012,
+          "lon": -179.99
+        },
+        "bottom_left": {
+          "lat": -17.012,
+          "lon": 179.99
+        }
+      },
+      "geodesic_width_m": 2129.717,
+      "geodesic_height_m": 1328.032
+    },
+    {
+      "path": "D:/reseat/hand/feet.tif",
+      "name": "feet",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 193,
+          "unique_id": "00000000-0000-4000-8000-000000000385",
+          "class_name": "vessel",
+          "pixel_x": 0.5833333333333334,
+          "pixel_y": 0.5,
+          "lon": -74.01515063171944,
+          "lat": 40.715547158300524,
+          "object_id": "00000000-0000-4000-8000-000000000386",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 120,
+              "height": 120,
+              "rle": "6665,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,6645"
+            }
+          ],
+          "geodesic_distance": 10.668
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        980015.0,
+        0.0,
+        -0.5,
+        200000.0
+      ],
+      "crs_epsg": 2263,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 40.71562948443666,
+          "lon": -74.01527690585452
+        },
+        "top_right": {
+          "lat": 40.71562951295428,
+          "lon": -74.01506046799547
+        },
+        "bottom_right": {
+          "lat": 40.71546482731162,
+          "lon": -74.0150604307837
+        },
+        "bottom_left": {
+          "lat": 40.71546479879408,
+          "lon": -74.01527686810797
+        }
+      },
+      "geodesic_width_m": 18.288,
+      "geodesic_height_m": 18.288
+    },
+    {
+      "path": "D:/reseat/hand/feet_regrid.tif",
+      "name": "feet_regrid",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 196,
+          "unique_id": "00000000-0000-4000-8000-000000000391",
+          "class_name": "vessel",
+          "pixel_x": 0.5000000000104774,
+          "pixel_y": 0.4999999999951494,
+          "lon": -74.01515063171944,
+          "lat": 40.715547158300524,
+          "object_id": "00000000-0000-4000-8000-000000000392",
+          "geodesic_distance": 15.24
+        },
+        {
+          "id": 197,
+          "unique_id": "00000000-0000-4000-8000-000000000393",
+          "class_name": "vessel",
+          "pixel_x": 0.100000000015134,
+          "pixel_y": 0.24999999998156758,
+          "lon": -74.01529493289496,
+          "lat": 40.71558831063152,
+          "object_id": "00000000-0000-4000-8000-000000000394",
+          "geodesic_distance": 3.048
+        },
+        {
+          "id": 198,
+          "unique_id": "00000000-0000-4000-8000-000000000395",
+          "class_name": "vessel",
+          "pixel_x": 0.9499999999883585,
+          "pixel_y": 0.8333333333202366,
+          "lon": -74.01498829118114,
+          "lat": 40.715492284334424,
+          "object_id": "00000000-0000-4000-8000-000000000396",
+          "geodesic_distance": 28.956
+        }
+      ],
+      "original_width": 100,
+      "original_height": 60,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        1.0,
+        0.0,
+        980000.0,
+        0.0,
+        -1.0,
+        200000.0
+      ],
+      "crs_epsg": 2263,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 40.715629477243674,
+          "lon": -74.01533101531926
+        },
+        "top_right": {
+          "lat": 40.715629524716526,
+          "lon": -74.01497028555414
+        },
+        "bottom_right": {
+          "lat": 40.715464839073846,
+          "lon": -74.0149702485652
+        },
+        "bottom_left": {
+          "lat": 40.715464791601114,
+          "lon": -74.01533097743902
+        }
+      },
+      "geodesic_width_m": 30.48,
+      "geodesic_height_m": 18.288
+    },
+    {
+      "path": "D:/reseat/hand/consensus.tif",
+      "name": "consensus",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 199,
+          "unique_id": "00000000-0000-4000-8000-000000000397",
+          "class_name": "vessel",
+          "pixel_x": 0.5833333333333334,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000398",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 120,
+              "height": 120,
+              "rle": "6665,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,6645"
+            }
+          ],
+          "geodesic_distance": 35.014
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500015.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468204114,
+          "lon": -74.9998188734097
+        },
+        "top_right": {
+          "lat": 42.002015464774665,
+          "lon": -74.99909436704857
+        },
+        "bottom_right": {
+          "lat": 42.00147506487523,
+          "lon": -74.99909437471148
+        },
+        "bottom_left": {
+          "lat": 42.001475068304615,
+          "lon": -74.99981887494228
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/consensus_rows.tif",
+      "name": "consensus_rows",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 202,
+          "unique_id": "00000000-0000-4000-8000-000000000403",
+          "class_name": "vessel",
+          "pixel_x": 0.509090909090909,
+          "pixel_y": 0.52,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000404",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 220,
+              "height": 100,
+              "rle": "10447,10,210,10,210,10,210,10,210,10,210,10,210,10,210,10,210,10,210,10,9563"
+            }
+          ],
+          "geodesic_distance": 56.022
+        },
+        {
+          "id": 203,
+          "unique_id": "00000000-0000-4000-8000-000000000405",
+          "class_name": "vessel",
+          "pixel_x": 0.14545454545454545,
+          "pixel_y": 0.22,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000406",
+          "geodesic_distance": 16.006
+        },
+        {
+          "id": 204,
+          "unique_id": "00000000-0000-4000-8000-000000000407",
+          "class_name": "vessel",
+          "pixel_x": 0.9181818181818182,
+          "pixel_y": 0.92,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000408",
+          "geodesic_distance": 101.04
+        }
+      ],
+      "original_width": 220,
+      "original_height": 100,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        499994.0,
+        0.0,
+        -0.5,
+        4649996.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.00197944166575,
+          "lon": -75.00007245059525
+        },
+        "top_right": {
+          "lat": 42.001979434819575,
+          "lon": -74.99874418968248
+        },
+        "bottom_right": {
+          "lat": 42.00152910157081,
+          "lon": -74.9987441985374
+        },
+        "bottom_left": {
+          "lat": 42.00152910841688,
+          "lon": -75.0000724500844
+        }
+      },
+      "geodesic_width_m": 110.044,
+      "geodesic_height_m": 50.02
+    },
+    {
+      "path": "D:/reseat/hand/consensus_none.tif",
+      "name": "consensus_none",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 205,
+          "unique_id": "00000000-0000-4000-8000-000000000409",
+          "class_name": "vessel",
+          "pixel_x": 0.6666666666666666,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000410",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 150,
+              "height": 120,
+              "rle": "8345,10,140,10,140,10,140,10,140,10,140,10,140,10,140,10,140,10,140,10,8295"
+            }
+          ],
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 206,
+          "unique_id": "00000000-0000-4000-8000-000000000411",
+          "class_name": "vessel",
+          "pixel_x": 0.13333333333333333,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000412",
+          "geodesic_distance": 10.004
+        }
+      ],
+      "original_width": 150,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.002015464774665,
+          "lon": -74.99909436704857
+        },
+        "bottom_right": {
+          "lat": 42.00147506487523,
+          "lon": -74.99909437471148
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 75.03,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/consensus_spread.tif",
+      "name": "consensus_spread",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 208,
+          "unique_id": "00000000-0000-4000-8000-000000000415",
+          "class_name": "vessel",
+          "pixel_x": 0.4999999999941792,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000416",
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 209,
+          "unique_id": "00000000-0000-4000-8000-000000000417",
+          "class_name": "vessel",
+          "pixel_x": 0.10000000000291039,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000418",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 210,
+          "unique_id": "00000000-0000-4000-8000-000000000419",
+          "class_name": "vessel",
+          "pixel_x": 0.9500000000046566,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000420",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 100,
+      "original_height": 60,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        1.0,
+        0.0,
+        500000.0,
+        0.0,
+        -1.0,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/consensus_quarter.tif",
+      "name": "consensus_quarter",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 211,
+          "unique_id": "00000000-0000-4000-8000-000000000421",
+          "class_name": "vessel",
+          "pixel_x": 0.5812499999902987,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000422",
+          "geodesic_distance": 34.889
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500015.125,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468201726,
+          "lon": -74.99981736402145
+        },
+        "top_right": {
+          "lat": 42.00201546476275,
+          "lon": -74.99909285766032
+        },
+        "bottom_right": {
+          "lat": 42.001475064863314,
+          "lon": -74.999092865336
+        },
+        "bottom_left": {
+          "lat": 42.00147506830221,
+          "lon": -74.9998173655668
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/consensus_within.tif",
+      "name": "consensus_within",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 214,
+          "unique_id": "00000000-0000-4000-8000-000000000427",
+          "class_name": "vessel",
+          "pixel_x": 0.5833333333333334,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000428",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 120,
+              "height": 120,
+              "rle": "6665,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,6645"
+            }
+          ],
+          "geodesic_distance": 34.994
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500015.02,
+        0.0,
+        -0.5,
+        4649999.98
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.00201528807044,
+          "lon": -74.9998186319081
+        },
+        "top_right": {
+          "lat": 42.00201528463946,
+          "lon": -74.999094125549
+        },
+        "bottom_right": {
+          "lat": 42.00147488474002,
+          "lon": -74.99909413321396
+        },
+        "bottom_left": {
+          "lat": 42.001474888170925,
+          "lon": -74.99981863344273
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/consensus_beyond.tif",
+      "name": "consensus_beyond",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 217,
+          "unique_id": "00000000-0000-4000-8000-000000000433",
+          "class_name": "vessel",
+          "pixel_x": 0.5828333333231664,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000434",
+          "geodesic_distance": 34.984
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500015.03,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468203545,
+          "lon": -74.99981851115652
+        },
+        "top_right": {
+          "lat": 42.002015464771816,
+          "lon": -74.99909400479538
+        },
+        "bottom_right": {
+          "lat": 42.001475064872366,
+          "lon": -74.99909401246136
+        },
+        "bottom_left": {
+          "lat": 42.00147506830403,
+          "lon": -74.99981851269217
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/consensus_unlabelled.tif",
+      "name": "consensus_unlabelled",
+      "group": "reseat/hand",
+      "labels": [],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500015.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468204114,
+          "lon": -74.9998188734097
+        },
+        "top_right": {
+          "lat": 42.002015464774665,
+          "lon": -74.99909436704857
+        },
+        "bottom_right": {
+          "lat": 42.00147506487523,
+          "lon": -74.99909437471148
+        },
+        "bottom_left": {
+          "lat": 42.001475068304615,
+          "lon": -74.99981887494228
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/consensus_no_ground.tif",
+      "name": "consensus_no_ground",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 220,
+          "unique_id": "00000000-0000-4000-8000-000000000439",
+          "class_name": "vessel",
+          "pixel_x": 0.8333333333333334,
+          "pixel_y": 0.5,
+          "lon": -74.99921512142936,
+          "lat": 42.00174526572044,
+          "object_id": "00000000-0000-4000-8000-000000000440",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 120,
+              "height": 120,
+              "rle": "6695,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,6615"
+            }
+          ],
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 221,
+          "unique_id": "00000000-0000-4000-8000-000000000441",
+          "class_name": "vessel",
+          "pixel_x": 0.16666666666666666,
+          "pixel_y": 0.25,
+          "lon": -74.99969812298808,
+          "lat": 42.00188036797999,
+          "object_id": "00000000-0000-4000-8000-000000000442",
+          "geodesic_distance": 10.004
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500015.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468204114,
+          "lon": -74.9998188734097
+        },
+        "top_right": {
+          "lat": 42.002015464774665,
+          "lon": -74.99909436704857
+        },
+        "bottom_right": {
+          "lat": 42.00147506487523,
+          "lon": -74.99909437471148
+        },
+        "bottom_left": {
+          "lat": 42.001475068304615,
+          "lon": -74.99981887494228
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/consensus_one.tif",
+      "name": "consensus_one",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 223,
+          "unique_id": "00000000-0000-4000-8000-000000000445",
+          "class_name": "vessel",
+          "pixel_x": 0.5833333333333334,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000446",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 120,
+              "height": 120,
+              "rle": "6665,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,6645"
+            }
+          ],
+          "geodesic_distance": 35.014
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500015.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468204114,
+          "lon": -74.9998188734097
+        },
+        "top_right": {
+          "lat": 42.002015464774665,
+          "lon": -74.99909436704857
+        },
+        "bottom_right": {
+          "lat": 42.00147506487523,
+          "lon": -74.99909437471148
+        },
+        "bottom_left": {
+          "lat": 42.001475068304615,
+          "lon": -74.99981887494228
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/consensus_mixed.tif",
+      "name": "consensus_mixed",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 224,
+          "unique_id": "00000000-0000-4000-8000-000000000447",
+          "class_name": "vessel",
+          "pixel_x": 0.5833333333333334,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000448",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 120,
+              "height": 120,
+              "rle": "6665,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,6645"
+            }
+          ],
+          "geodesic_distance": 35.014
+        },
+        {
+          "id": 227,
+          "unique_id": "00000000-0000-4000-8000-000000000453",
+          "class_name": "vessel",
+          "pixel_x": 0.25,
+          "pixel_y": 0.75,
+          "lon": -74.99963774911829,
+          "lat": 42.001610167855596,
+          "object_id": "00000000-0000-4000-8000-000000000454",
+          "geodesic_distance": 15.006
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500015.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468204114,
+          "lon": -74.9998188734097
+        },
+        "top_right": {
+          "lat": 42.002015464774665,
+          "lon": -74.99909436704857
+        },
+        "bottom_right": {
+          "lat": 42.00147506487523,
+          "lon": -74.99909437471148
+        },
+        "bottom_left": {
+          "lat": 42.001475068304615,
+          "lon": -74.99981887494228
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/consensus_mixed_regrid.tif",
+      "name": "consensus_mixed_regrid",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 228,
+          "unique_id": "00000000-0000-4000-8000-000000000455",
+          "class_name": "vessel",
+          "pixel_x": 0.4999999999941792,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000456",
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 230,
+          "unique_id": "00000000-0000-4000-8000-000000000459",
+          "class_name": "vessel",
+          "pixel_x": 0.9500000000046566,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000460",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 100,
+      "original_height": 60,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        1.0,
+        0.0,
+        500000.0,
+        0.0,
+        -1.0,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": -75.0
+        },
+        "top_right": {
+          "lat": 42.00201546199618,
+          "lon": -74.99879248939814
+        },
+        "bottom_right": {
+          "lat": 42.001475062096794,
+          "lon": -74.99879249961536
+        },
+        "bottom_left": {
+          "lat": 42.0014750684475,
+          "lon": -75.0
+        }
+      },
+      "geodesic_width_m": 100.04,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/consensus_split.tif",
+      "name": "consensus_split",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 231,
+          "unique_id": "00000000-0000-4000-8000-000000000461",
+          "class_name": "vessel",
+          "pixel_x": 0.583333333323632,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000462",
+          "geodesic_distance": 35.014
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500015.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468204114,
+          "lon": -74.9998188734097
+        },
+        "top_right": {
+          "lat": 42.002015464774665,
+          "lon": -74.99909436704857
+        },
+        "bottom_right": {
+          "lat": 42.00147506487523,
+          "lon": -74.99909437471148
+        },
+        "bottom_left": {
+          "lat": 42.001475068304615,
+          "lon": -74.99981887494228
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/consensus_even.tif",
+      "name": "consensus_even",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 233,
+          "unique_id": "00000000-0000-4000-8000-000000000465",
+          "class_name": "vessel",
+          "pixel_x": 0.5833333333333334,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000466",
+          "geodesic_distance": 35.014
+        },
+        {
+          "id": 236,
+          "unique_id": "00000000-0000-4000-8000-000000000471",
+          "class_name": "vessel",
+          "pixel_x": 0.25,
+          "pixel_y": 0.75,
+          "lon": -74.99963793024449,
+          "lat": 42.00161003275619,
+          "object_id": "00000000-0000-4000-8000-000000000472",
+          "geodesic_distance": 14.991
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500015.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468204114,
+          "lon": -74.9998188734097
+        },
+        "top_right": {
+          "lat": 42.002015464774665,
+          "lon": -74.99909436704857
+        },
+        "bottom_right": {
+          "lat": 42.00147506487523,
+          "lon": -74.99909437471148
+        },
+        "bottom_left": {
+          "lat": 42.001475068304615,
+          "lon": -74.99981887494228
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/consensus_outlier.tif",
+      "name": "consensus_outlier",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 237,
+          "unique_id": "00000000-0000-4000-8000-000000000473",
+          "class_name": "vessel",
+          "pixel_x": 0.583333333323632,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000474",
+          "geodesic_distance": 35.014
+        },
+        {
+          "id": 240,
+          "unique_id": "00000000-0000-4000-8000-000000000479",
+          "class_name": "vessel",
+          "pixel_x": 0.27500000000388053,
+          "pixel_y": 0.75,
+          "lon": -74.9996196365742,
+          "lat": 42.001610167797004,
+          "object_id": "00000000-0000-4000-8000-000000000480",
+          "geodesic_distance": 16.507
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500015.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468204114,
+          "lon": -74.9998188734097
+        },
+        "top_right": {
+          "lat": 42.002015464774665,
+          "lon": -74.99909436704857
+        },
+        "bottom_right": {
+          "lat": 42.00147506487523,
+          "lon": -74.99909437471148
+        },
+        "bottom_left": {
+          "lat": 42.001475068304615,
+          "lon": -74.99981887494228
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/consensus_site_grid.tif",
+      "name": "consensus_site_grid",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 241,
+          "unique_id": "00000000-0000-4000-8000-000000000481",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000482",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 120,
+              "rle": "11095,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,11095"
+            }
+          ]
+        },
+        {
+          "id": 242,
+          "unique_id": "00000000-0000-4000-8000-000000000483",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000484"
+        },
+        {
+          "id": 243,
+          "unique_id": "00000000-0000-4000-8000-000000000485",
+          "class_name": "vessel",
+          "pixel_x": 0.95,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000486"
+        }
+      ],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "D:/reseat/hand/consensus_no_georeferencing.tif",
+      "name": "consensus_no_georeferencing",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 244,
+          "unique_id": "00000000-0000-4000-8000-000000000487",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000488",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 120,
+              "rle": "11095,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,11095"
+            }
+          ]
+        },
+        {
+          "id": 245,
+          "unique_id": "00000000-0000-4000-8000-000000000489",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000490"
+        },
+        {
+          "id": 246,
+          "unique_id": "00000000-0000-4000-8000-000000000491",
+          "class_name": "vessel",
+          "pixel_x": 0.95,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000492"
+        }
+      ],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "D:/reseat/hand/consensus_same.tif",
+      "name": "consensus_same",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 247,
+          "unique_id": "00000000-0000-4000-8000-000000000493",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000494",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 200,
+              "height": 120,
+              "rle": "11095,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,190,10,11095"
+            }
+          ]
+        },
+        {
+          "id": 248,
+          "unique_id": "00000000-0000-4000-8000-000000000495",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.25,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000496"
+        },
+        {
+          "id": 249,
+          "unique_id": "00000000-0000-4000-8000-000000000497",
+          "class_name": "vessel",
+          "pixel_x": 0.95,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000498"
+        }
+      ],
+      "original_width": 200,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "D:/reseat/hand/consensus_degrees.tif",
+      "name": "consensus_degrees",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 250,
+          "unique_id": "00000000-0000-4000-8000-000000000499",
+          "class_name": "vessel",
+          "pixel_x": 0.5833333333333334,
+          "pixel_y": 0.5,
+          "lon": 180.0,
+          "lat": -17.006,
+          "object_id": "00000000-0000-4000-8000-000000000500",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 120,
+              "height": 120,
+              "rle": "6665,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,6645"
+            }
+          ],
+          "geodesic_distance": 745.377
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.0001,
+        0.0,
+        179.993,
+        0.0,
+        -0.0001,
+        -17.0
+      ],
+      "crs_epsg": 4326,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": -17.0,
+          "lon": 179.993
+        },
+        "top_right": {
+          "lat": -17.0,
+          "lon": -179.995
+        },
+        "bottom_right": {
+          "lat": -17.012,
+          "lon": -179.995
+        },
+        "bottom_left": {
+          "lat": -17.012,
+          "lon": 179.993
+        }
+      },
+      "geodesic_width_m": 1277.83,
+      "geodesic_height_m": 1328.032
+    },
+    {
+      "path": "D:/reseat/hand/affine_only.tif",
+      "name": "affine_only",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 253,
+          "unique_id": "00000000-0000-4000-8000-000000000505",
+          "class_name": "vessel",
+          "pixel_x": 0.5833333333333334,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000506",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 120,
+              "height": 120,
+              "rle": "6665,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,6645"
+            }
+          ],
+          "geodesic_distance": 35.014
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500015.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468204114,
+          "lon": -74.9998188734097
+        },
+        "top_right": {
+          "lat": 42.002015464774665,
+          "lon": -74.99909436704857
+        },
+        "bottom_right": {
+          "lat": 42.00147506487523,
+          "lon": -74.99909437471148
+        },
+        "bottom_left": {
+          "lat": 42.001475068304615,
+          "lon": -74.99981887494228
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/crs_only.tif",
+      "name": "crs_only",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 256,
+          "unique_id": "00000000-0000-4000-8000-000000000511",
+          "class_name": "vessel",
+          "pixel_x": 0.5833333333333334,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000512",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 120,
+              "height": 120,
+              "rle": "6665,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,6645"
+            }
+          ],
+          "geodesic_distance": 35.014
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500015.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468204114,
+          "lon": -74.9998188734097
+        },
+        "top_right": {
+          "lat": 42.002015464774665,
+          "lon": -74.99909436704857
+        },
+        "bottom_right": {
+          "lat": 42.00147506487523,
+          "lon": -74.99909437471148
+        },
+        "bottom_left": {
+          "lat": 42.001475068304615,
+          "lon": -74.99981887494228
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/crs_only_other.tif",
+      "name": "crs_only_other",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 259,
+          "unique_id": "00000000-0000-4000-8000-000000000517",
+          "class_name": "vessel",
+          "pixel_x": 0.5833333333333334,
+          "pixel_y": 0.5,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000518",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 120,
+              "height": 120,
+              "rle": "6665,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,110,10,6645"
+            }
+          ],
+          "geodesic_distance": 35.014
+        }
+      ],
+      "original_width": 120,
+      "original_height": 120,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500015.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468204114,
+          "lon": -74.9998188734097
+        },
+        "top_right": {
+          "lat": 42.002015464774665,
+          "lon": -74.99909436704857
+        },
+        "bottom_right": {
+          "lat": 42.00147506487523,
+          "lon": -74.99909437471148
+        },
+        "bottom_left": {
+          "lat": 42.001475068304615,
+          "lon": -74.99981887494228
+        }
+      },
+      "geodesic_width_m": 60.024,
+      "geodesic_height_m": 60.024
+    },
+    {
+      "path": "D:/reseat/hand/no_size.tif",
+      "name": "no_size",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 262,
+          "unique_id": "00000000-0000-4000-8000-000000000523",
+          "class_name": "vessel",
+          "pixel_x": 100.0,
+          "pixel_y": 60.0,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000524",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 0,
+              "height": 0,
+              "rle": "0"
+            }
+          ],
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 263,
+          "unique_id": "00000000-0000-4000-8000-000000000525",
+          "class_name": "vessel",
+          "pixel_x": 20.0,
+          "pixel_y": 30.0,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000526",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 264,
+          "unique_id": "00000000-0000-4000-8000-000000000527",
+          "class_name": "vessel",
+          "pixel_x": 190.0,
+          "pixel_y": 100.0,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000528",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 0,
+      "original_height": 0,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618
+    },
+    {
+      "path": "D:/reseat/hand/no_size_no_file_size.tif",
+      "name": "no_size_no_file_size",
+      "group": "reseat/hand",
+      "labels": [
+        {
+          "id": 265,
+          "unique_id": "00000000-0000-4000-8000-000000000529",
+          "class_name": "vessel",
+          "pixel_x": 100.0,
+          "pixel_y": 60.0,
+          "lon": -74.99939624725334,
+          "lat": 42.001745266815945,
+          "object_id": "00000000-0000-4000-8000-000000000530",
+          "masks": [
+            {
+              "name": "hull",
+              "x0": 0,
+              "y0": 0,
+              "width": 0,
+              "height": 0,
+              "rle": "0"
+            }
+          ],
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 266,
+          "unique_id": "00000000-0000-4000-8000-000000000531",
+          "class_name": "vessel",
+          "pixel_x": 20.0,
+          "pixel_y": 30.0,
+          "lon": -74.99987924919523,
+          "lat": 42.00188036831341,
+          "object_id": "00000000-0000-4000-8000-000000000532",
+          "geodesic_distance": 10.004
+        },
+        {
+          "id": 267,
+          "unique_id": "00000000-0000-4000-8000-000000000533",
+          "class_name": "vessel",
+          "pixel_x": 190.0,
+          "pixel_y": 100.0,
+          "lon": -74.99885287301686,
+          "lat": 42.00156512936943,
+          "object_id": "00000000-0000-4000-8000-000000000534",
+          "geodesic_distance": 95.038
+        }
+      ],
+      "original_width": 0,
+      "original_height": 0,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618
+    },
+    {
+      "path": "D:/reseat/hand/no_height.tif",
+      "name": "no_height",
+      "group": "reseat/hand",
+      "labels": [],
+      "original_width": 200,
+      "original_height": 0,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32618
+    }
+  ],
+  "waypoints": [],
+  "_next_id": 268,
+  "_next_waypoint_id": 1,
+  "mask_names": [
+    "hull",
+    "wake"
+  ]
+}
