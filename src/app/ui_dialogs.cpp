@@ -263,6 +263,12 @@ void Ui::dialogs() {
         draw_goto();
     } else if (import_options_) {
         draw_import_options();
+    } else if (duplicate_review_) {
+        draw_duplicate_review();
+    } else if (gt_preview_) {
+        draw_gt_preview();
+    } else if (combine_) {
+        draw_combine();
     } else if (about_open_) {
         draw_about();
     }

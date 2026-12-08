@@ -36,6 +36,7 @@
 #include "core/project.h"
 #include "core/relocate.h"
 #include "core/reseat.h"
+#include "core/gt_import.h"
 #include "core/waypoint_io.h"
 #include "core/settings.h"
 #include "view/camera.h"
@@ -443,6 +444,26 @@ public:
     // plan_import), added as one undo step. How many were added.
     int import_waypoints(const std::vector<FoundWaypoint>& fresh,
                          const std::string& source_name);
+
+    // Import Ground Truth's last step (core/gt_import.h): the plan's
+    // labels added and those that landed on labels already here settled
+    // by ``options``, as one undo step. When the policy is to ask, both
+    // of every pair are kept for now and the pairs come back in
+    // ``asked``, for the window that decides them: settle_imported takes
+    // its answers. The status bar is left to the caller
+    // (ImportOutcome::message), whose sentence an answer changes.
+    struct GroundTruthImported {
+        ImportOutcome outcome;
+        std::vector<Overlap> asked;
+        std::uint64_t step = 0;         // for settle_imported
+    };
+    GroundTruthImported import_ground_truth(const ImportPlan& plan,
+                                            const std::string& source_name,
+                                            const DuplicateOptions& options);
+    // The answers to ``asked`` carried out, in the undo step of the
+    // import that asked.
+    SettledDuplicates settle_imported(const std::vector<Overlap>& answers,
+                                      std::uint64_t step);
     // ``width_m`` across the view on the ground; 0 = as last time.
     void go_to(double lat, double lon, double width_m = 0.0);
     double goto_width_m() const { return goto_width_m_; }

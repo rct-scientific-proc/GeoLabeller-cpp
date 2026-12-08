@@ -189,11 +189,29 @@ private:
     void draw_shortcuts();
     void apply_list_edit();
 
-    // ui_exchange.cpp: waypoints to and from other files
+    // ui_exchange.cpp: what goes to and from other files
     void import_waypoints();
     void import_waypoints_file(const std::string& path);
     void export_waypoints();
     bool write_gpx_file(const std::string& path);
+    void import_ground_truth();
+    void import_ground_truth_file(const std::string& path);
+    void draw_gt_preview();
+    void run_gt_import();
+    using DuplicatesDecided =
+        std::function<void(bool answered, const std::vector<Overlap>&)>;
+    void review_duplicates(const Project& project,
+                           std::vector<Overlap> overlaps, std::string old_name,
+                           std::string new_name, double distance_px,
+                           DuplicatesDecided then);
+    void answer_duplicates(bool answered);
+    void draw_duplicate_review();
+    void combine_projects();
+    void draw_combine();
+    void run_combine(const std::string& first, const std::string& second,
+                     const std::string& output);
+    void export_ground_truth(bool labelled_only);
+    bool write_ground_truth_file(const std::string& path, bool labelled_only);
 
     // ui_help.cpp: the Help menu's windows
     void open_document(const char* name, const std::string& title,
@@ -405,6 +423,40 @@ private:
         DuplicateOptions options;
     };
     std::optional<ImportOptionsEdit> import_options_;
+    // Import Ground Truth: what the file would bring in, shown before
+    // anything changes.
+    struct GtPreview {
+        std::string name;                   // the file's
+        std::shared_ptr<Project> gt;        // the plan points at it
+        ImportPlan plan;
+        std::string summary;
+        std::vector<ImportRow> rows;
+        bool can_import = false;
+    };
+    std::optional<GtPreview> gt_preview_;
+    // "Possible duplicate labels": each pair, and what to keep of it.
+    struct DuplicateReview {
+        struct Row {
+            std::string image;
+            std::string old_label;
+            std::string new_label;
+            std::string distance;
+        };
+        std::vector<Overlap> overlaps;
+        std::vector<Row> rows;
+        std::string old_name;
+        std::string new_name;
+        std::string note;
+        DuplicatesDecided then;
+    };
+    std::optional<DuplicateReview> duplicate_review_;
+    // Combine Projects: the two files and where their sum is saved.
+    struct CombineForm {
+        std::string first;
+        std::string second;
+        std::string output;
+    };
+    std::optional<CombineForm> combine_;
     // Clean Close Labels: a window beside the map, not a dialog.
     struct Cleaner {
         CloseLabelOptions options;

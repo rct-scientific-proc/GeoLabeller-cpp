@@ -10,13 +10,18 @@ and writes the same project files (format 5.3), so a project can go back and
 forth between the two programs.
 
 - In this draft: projects (new, open, save, recent, auto-save and recovery),
-  adding images and directories, the layer tree, Display Settings, pixel
-  values under the pointer, labelling with classes and descriptions, linking,
-  moving and removing labels, undo and redo, the ruler, the Cycle, View
-  Cycle, Labeled Cycle, Object Cycle and Waterfall modes with their stops at
-  objects labelled on other images, Go to Coordinates and waypoints, Locate
-  and Remove Missing Images, Re-seat Labels to Imagery, Rename Class, Clean
-  Close Labels, Import Options and the KML export.
+  adding images and directories, the layer tree with Preload Group and Free
+  Group, Display Settings, pixel values under the pointer, the rulers round
+  the map, labelling with classes and descriptions, linking, moving and
+  removing labels, undo and redo, the ruler, the Cycle, View Cycle, Labeled
+  Cycle, Object Cycle and Waterfall modes with their stops at objects
+  labelled on other images, Go to Coordinates and waypoints, Locate and
+  Remove Missing Images, Re-seat Labels to Imagery, Rename Class, Clean
+  Close Labels, Import Ground Truth, Combine Projects, Import Waypoints,
+  Import Options with its window for possible duplicate labels, and the
+  Ground Truth, KML and GPX exports.
+- Combine Projects asks for its three files on one form, where the Python
+  app asks for them one after another.
 - Not in this draft: the Snippet Editor, Model Review, Suggest Confidence
   Ratings and the HDF5 export. They stay in the Python app, which works on
   the same project files.

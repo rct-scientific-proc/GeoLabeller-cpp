@@ -108,6 +108,48 @@ int Session::import_waypoints(const std::vector<FoundWaypoint>& fresh,
     return static_cast<int>(added);
 }
 
+Session::GroundTruthImported Session::import_ground_truth(
+    const ImportPlan& plan, const std::string& source_name,
+    const DuplicateOptions& options) {
+    GroundTruthImported done;
+    done.step = history_.turn_token();
+    EditScope scope = import_edit_scope(plan);
+    scope.coalesce = done.step;
+    // A window cannot be waited for in the middle of an edit: the pairs
+    // are taken down, both of each kept, and decided afterwards.
+    const AskDuplicates note = [&](std::vector<Overlap>& overlaps,
+                                   const std::string&, const std::string&) {
+        done.asked = overlaps;
+        return false;
+    };
+    record(kImportStepName, scope, [&] {
+        done.outcome = geolabeller::import_ground_truth(
+            project_, plan, source_name, options, note, read_header_);
+    });
+    end_gestures_without_a_label();
+    return done;
+}
+
+SettledDuplicates Session::settle_imported(const std::vector<Overlap>& answers,
+                                           std::uint64_t step) {
+    EditScope scope;
+    for (const Overlap& overlap : answers) {
+        scope.labels.push_back(overlap.old_id);
+        scope.labels.push_back(overlap.new_id);
+    }
+    scope.coalesce = step;
+    RemovedDuplicates removed;
+    record(kImportStepName, scope,
+           [&] { removed = resolve_overlaps(project_, answers); });
+    end_gestures_without_a_label();
+    SettledDuplicates settled;
+    settled.clause = describe_duplicates(removed.removed_old,
+                                         removed.removed_new, answers.size());
+    settled.removed_old = std::move(removed.removed_old);
+    settled.removed_new = std::move(removed.removed_new);
+    return settled;
+}
+
 void Session::set_waypoints_shown(bool shown) {
     if (waypoints_shown_ == shown) return;
     waypoints_shown_ = shown;

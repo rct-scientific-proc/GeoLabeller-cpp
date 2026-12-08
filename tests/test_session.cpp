@@ -1143,6 +1143,87 @@ TEST_CASE("Waypoints of another file come in as one undo step", "[session]") {
     REQUIRE(b.session.project().waypoints.size() == 3);
 }
 
+TEST_CASE("Ground truth comes in as one undo step, its close pairs decided "
+          "after",
+          "[session]") {
+    Bench b;
+    const LayerId a = b.add("a", "g", 10.0, 50.0);
+    b.session.set_classes({"vessel"});
+    const LabelId here = b.label(a, 300.0, 300.0);
+    b.session.end_turn();
+    const std::string path = Bench::path_of("a", "g");
+
+    // Another machine's file: one label on the object labelled here, one
+    // somewhere else, and a class this project has not got.
+    Project gt;
+    gt.classes = {"vessel", "buoy"};
+    gt.add_image(path, "a", "g", kSide, kSide);
+    gt.add_label("vessel", 305.0, 300.0, std::nullopt, std::nullopt, "a", "g",
+                 path);
+    gt.add_label("buoy", 700.0, 700.0, std::nullopt, std::nullopt, "a", "g",
+                 path);
+    const ImportPlan plan =
+        plan_import(b.session.project(), gt, b.session.header_reader());
+    REQUIRE(plan.new_labels() == 2);
+
+    SECTION("asked: both kept until the answer, which joins the step") {
+        DuplicateOptions options;
+        options.policy = kAskDuplicates;
+        const Session::GroundTruthImported done =
+            b.session.import_ground_truth(plan, "gt.json", options);
+        REQUIRE(done.outcome.result.labels_added == 2);
+        REQUIRE(done.asked.size() == 1);
+        REQUIRE(done.asked[0].old_id == here);
+        REQUIRE(b.session.project().label_count() == 3);
+        b.session.end_turn();
+
+        // The answer comes turns later, from a window.
+        std::vector<Overlap> answers = done.asked;
+        answers[0].keep = kKeepOld;
+        const SettledDuplicates settled =
+            b.session.settle_imported(answers, done.step);
+        REQUIRE(settled.removed_old.empty());
+        REQUIRE(settled.removed_new == std::vector<LabelId>{answers[0].new_id});
+        REQUIRE_FALSE(settled.clause.empty());
+        REQUIRE(b.session.project().label_count() == 2);
+        REQUIRE(b.session.project().find_label(here));
+        REQUIRE(b.session.project().classes ==
+                std::vector<std::string>{"vessel", "buoy"});
+        b.session.end_turn();
+
+        // One step takes the whole import back, and one puts it back.
+        REQUIRE(b.session.undo());
+        REQUIRE(b.session.project().label_count() == 1);
+        REQUIRE(b.session.project().find_label(here));
+        REQUIRE(b.session.project().classes ==
+                std::vector<std::string>{"vessel"});
+        REQUIRE(b.session.redo());
+        REQUIRE(b.session.project().label_count() == 2);
+        REQUIRE(b.session.project().find_label(here));
+        REQUIRE_FALSE(b.session.project().find_label(answers[0].new_id));
+        // The step before it is the label placed by hand.
+        REQUIRE(b.session.undo());
+        REQUIRE(b.session.undo());
+        REQUIRE(b.session.project().label_count() == 0);
+    }
+
+    SECTION("a standing answer: nothing to ask") {
+        DuplicateOptions options;
+        options.policy = kKeepNew;
+        const Session::GroundTruthImported done =
+            b.session.import_ground_truth(plan, "gt.json", options);
+        REQUIRE(done.asked.empty());
+        REQUIRE(done.outcome.duplicates.removed_old ==
+                std::vector<LabelId>{here});
+        REQUIRE(b.session.project().label_count() == 2);
+        REQUIRE_FALSE(b.session.project().find_label(here));
+        b.session.end_turn();
+        REQUIRE(b.session.undo());
+        REQUIRE(b.session.project().label_count() == 1);
+        REQUIRE(b.session.project().find_label(here));
+    }
+}
+
 TEST_CASE("The readout says where the pointer is", "[session]") {
     Bench b;
     const LayerId a = b.add("a", "g", 10.0, 50.0);

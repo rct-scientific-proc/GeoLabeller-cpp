@@ -14,6 +14,7 @@
 #include "app/file_dialogs.h"
 #include "core/kml_export.h"
 #include "core/paths.h"
+#include "core/tool_settings.h"
 #include "core/version.h"
 
 namespace geolabeller::app {
@@ -393,6 +394,14 @@ void Ui::menu_file() {
     if (ImGui::MenuItem("Add GeoTIFF...", "Ctrl+O")) add_images();
     if (ImGui::MenuItem("Add Directory...", "Ctrl+Shift+O")) add_directory();
     ImGui::Separator();
+    if (ImGui::MenuItem("Combine Projects...")) combine_projects();
+    ImGui::SetItemTooltip(
+        "Merge two project files into a third; the open project is not "
+        "changed");
+    if (ImGui::MenuItem("Import Ground Truth...")) import_ground_truth();
+    ImGui::SetItemTooltip(
+        "Add the labels from a GT file made on another computer, matched "
+        "to the images loaded here by filename");
     if (ImGui::MenuItem("Import Waypoints...")) import_waypoints();
     ImGui::SetItemTooltip(
         "Add the waypoints in a GPX file or another GeoLabeller project");
@@ -607,6 +616,15 @@ void Ui::menu_view() {
 
 void Ui::menu_export() {
     if (!ImGui::BeginMenu("Export")) return;
+    if (ImGui::MenuItem("Ground Truth...")) export_ground_truth(false);
+    ImGui::SetItemTooltip(
+        "Write the project's images and labels to a JSON file another "
+        "computer can import");
+    if (ImGui::MenuItem("Ground Truth (Labeled Only)...")) {
+        export_ground_truth(true);
+    }
+    ImGui::SetItemTooltip(
+        "The same file, without the images that carry no label");
     if (ImGui::MenuItem("Labels (KML)...")) export_kml();
     ImGui::SetItemTooltip(
         "Write every label with ground to a KML file for Google Earth or a "
@@ -1166,6 +1184,8 @@ bool Ui::run_command(const std::string& command) {
         locate_.reset();
         remove_missing_.reset();
         import_options_.reset();
+        gt_preview_.reset();
+        combine_.reset();
         return true;
     }
     if (verb == "show") {
@@ -1323,6 +1343,8 @@ bool Ui::run_command(const std::string& command) {
             reseat_labels();
         } else if (rest == "importoptions") {
             edit_import_options();
+        } else if (rest == "combine") {
+            combine_projects();
         } else if (rest == "clean") {
             clean_close_labels();
         } else if (rest == "releasenotes") {
@@ -1339,6 +1361,53 @@ bool Ui::run_command(const std::string& command) {
         return true;
     }
     if (verb == "gpx") return write_gpx_file(rest);
+    if (verb == "gt") {
+        // The preview of a ground truth file; "gt:import" is its button.
+        if (rest == "import") {
+            if (!gt_preview_ || !gt_preview_->can_import) return false;
+            run_gt_import();
+        } else {
+            import_ground_truth_file(rest);
+        }
+        return true;
+    }
+    if (verb == "duplicates") {
+        // The review that is up, answered: ok, cancel, or all one way.
+        if (!duplicate_review_) return false;
+        if (rest == "old" || rest == "new" || rest == "both") {
+            const char* keep = rest == "old"   ? kKeepOld
+                               : rest == "new" ? kKeepNew
+                                               : kKeepBoth;
+            for (Overlap& overlap : duplicate_review_->overlaps) {
+                overlap.keep = keep;
+            }
+            return true;
+        }
+        answer_duplicates(rest == "ok");
+        return true;
+    }
+    if (verb == "policy") {
+        // File > Import Options: the standing answer, and the distance.
+        DuplicateOptions options = geolabeller::import_options(settings_);
+        if (!numbers.empty()) {
+            options.distance_px = numbers[0];
+        } else {
+            options.policy = rest;
+        }
+        remember_import_options(settings_, options.checked());
+        return true;
+    }
+    if (verb == "combine") {
+        // first|second|output
+        const size_t one = rest.find('|');
+        const size_t two = rest.find('|', one == std::string::npos ? 0 : one + 1);
+        if (one == std::string::npos || two == std::string::npos) return false;
+        run_combine(rest.substr(0, one), rest.substr(one + 1, two - one - 1),
+                    rest.substr(two + 1));
+        return true;
+    }
+    if (verb == "exportgt") return write_ground_truth_file(rest, false);
+    if (verb == "exportgtlabelled") return write_ground_truth_file(rest, true);
     if (verb == "importwaypoints") {
         import_waypoints_file(rest);
         return true;
