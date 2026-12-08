@@ -2014,3 +2014,99 @@ TEST_CASE("An image is drawn as its file is, whatever the project recorded",
     b.session.layer_read(late);
     REQUIRE(b.layer(late).width == kSide - 60);
 }
+
+TEST_CASE("A georeferenced image dragged among the plain pictures stays on "
+          "the map",
+          "[session]") {
+    // Nothing refuses the drag in the Python app either: the tree is where
+    // an image is listed, and its own georeferencing is where it is drawn.
+    Bench b;
+    const LayerId a = b.add("a", "survey", 10.0, 50.0);
+    const LayerId other = b.add("b", "survey", 10.2, 50.0);
+    const LayerId scan = b.add_plain("scan", "");
+    TreeNode* plain = b.session.tree().node_of(scan)->parent;
+    REQUIRE(plain != nullptr);
+    REQUIRE(plain->nongeo_root);
+    const double west = b.layer(a).bounds.west;
+
+    b.session.move_node(b.session.tree().node_of(a), plain, std::nullopt);
+    REQUIRE(b.session.tree().under_nongeo(b.session.tree().node_of(a)));
+    // Still an image of the map, where it was, and labelled by its ground.
+    REQUIRE(b.layer(a).placeable);
+    REQUIRE(b.layer(a).bounds.west == Approx(west));
+    REQUIRE_FALSE(in_pixel_zone(b.layer(a).bounds.west));
+    // The root names no group: the image is in none now, in the project
+    // as in the tree. The other image of its folder is left alone.
+    REQUIRE(b.layer(a).group.empty());
+    REQUIRE(b.image(a).group.empty());
+    REQUIRE(b.image(other).group == "survey");
+    REQUIRE_FALSE(b.session.tree().under_nongeo(b.session.tree().node_of(other)));
+
+    b.session.set_classes({"vessel"});
+    b.session.set_mode(Mode::Label);
+    b.click(a, 200.0, 300.0);
+    REQUIRE(b.image(a).labels.size() == 1);
+    REQUIRE(*b.image(a).labels.front().lon ==
+            Approx(10.0 + 200.0 * kStep).margin(1e-8));
+}
+
+TEST_CASE("A file that has come back is found when its label is asked for",
+          "[session]") {
+    // The Python app asks the disk each time a label is to be shown; a
+    // drive connected since the project opened needs no Locate.
+    const std::filesystem::path dir = scratch_dir("back_again");
+    Bench b;
+    FileHeader header;
+    header.width = kSide;
+    header.height = kSide;
+    header.crs.epsg = 4326;
+    std::vector<LayerId> layers;
+    for (const char* name : {"a", "m"}) {
+        header.affine = {kStep, 0.0, 10.0, 0.0, -kStep, 50.0};
+        const std::string path =
+            canonical_path(to_utf8(dir / (std::string(name) + ".tif")));
+        b.files[path] = header;
+        b.session.add_images({path}, "g", false);
+        layers.push_back(b.session.scene().id_of(path));
+    }
+    const LayerId a = layers[0];
+    const LayerId m = layers[1];
+    b.session.set_classes({"vessel"});
+    const LabelId on_a = b.label(a, 300.0, 400.0);
+    const LabelId on_m = b.label(m, 310.0, 405.0);
+    b.session.link_labels(on_a, on_m);
+    b.session.end_turn();
+    b.session.set_layers_visible({a, m}, false);
+
+    // Neither file is on the disk.
+    REQUIRE(b.session.look_for_missing().size() == 2);
+    b.session.reveal_label(on_a);
+    REQUIRE_THAT(b.session.status(), StartsWith("Image not found: "));
+    REQUIRE(b.layer(a).missing);
+    b.session.start_object_cycle(on_a);
+    REQUIRE_THAT(b.session.status(),
+                 StartsWith("Object Cycle: none of this object's images is "
+                            "on this machine"));
+    b.session.set_mode(Mode::Pan);
+
+    // One of them comes back: its label is shown, nothing asked.
+    { std::ofstream file(from_utf8(b.layer(a).path)); }
+    const int version = b.layer(a).pixels_version;
+    b.session.reveal_label(on_a);
+    REQUIRE_FALSE(b.layer(a).missing);
+    REQUIRE(b.layer(a).visible);
+    REQUIRE(b.layer(a).pixels_version != version);
+    REQUIRE(b.layer(m).missing);
+    REQUIRE(b.session.missing_images().size() == 1);
+
+    // Object Cycle counts the one still away, and takes it in at the step
+    // after it is back.
+    b.session.start_object_cycle(on_a);
+    REQUIRE(b.session.mode() == Mode::ObjectCycle);
+    REQUIRE(b.session.group_label() ==
+            "Object Cycle: vessel - 1 images, 1 not found");
+    { std::ofstream file(from_utf8(b.layer(m).path)); }
+    b.session.cycle_next();
+    REQUIRE_FALSE(b.layer(m).missing);
+    REQUIRE(b.session.group_label() == "Object Cycle: vessel - 2 images");
+}

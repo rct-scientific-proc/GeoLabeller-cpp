@@ -21,11 +21,23 @@ forth between the two programs.
   Import Options with its window for possible duplicate labels, the hover
   snippet (hold Ctrl on a label), and the Ground Truth, KML, GPX,
   Sub-images and Optimized GeoTIFFs exports.
+- Display Settings is the Python app's window: a histogram of each band
+  with its curve, Auto and Auto All, the stretch (percentiles, or one value
+  range, with what the imagery holds said and "Sampled range"), the colour
+  table's tick and its Legend, and OK or Cancel, the map following each
+  change meanwhile.
+- A turning mark in the corner of the map says imagery is being read.
+  Preload Group has Cancel beside its count on the status bar and names the
+  files that failed; an image that cannot be read is said once on the
+  status bar.
 - The Sub-images and Optimized GeoTIFFs exports run beside the window, not
   in it: the progress window's Cancel answers at once, and an export that
   is cancelled leaves no half-written file behind.
 - Combine Projects asks for its three files on one form, where the Python
   app asks for them one after another.
+- The left column has Layers above and Labeled Images, Waypoints and Hard
+  Negatives as tabs under it, where the Python app folds four sections.
+  View > Reset Panel Layout puts the arrangement back.
 - Not in this draft: the Snippet Editor, Model Review, Suggest Confidence
   Ratings and the HDF5 export. They stay in the Python app, which works on
   the same project files.

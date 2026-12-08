@@ -286,6 +286,10 @@ public:
     // The records whose files are not at their paths, looked for now: a
     // drive may have been connected since the project opened.
     std::vector<const ImageEntry*> look_for_missing();
+    // Whether this layer's file is there, asked of the disk for one that
+    // was not there when last looked for: an image whose label is to be
+    // shown is looked for at that moment, as the Python app does.
+    bool there_now(Layer& layer);
     // The missing files the look after a project opened found, once, for
     // the window to offer the search for them.
     std::optional<std::vector<std::string>> take_missing_found();

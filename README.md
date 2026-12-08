@@ -8,7 +8,8 @@ hook.
 
 The plan is in [PLAN.md](PLAN.md), and what the draft does and does not do
 is in [docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md) (the app shows it under
-Help > Release Notes). In short: the labelling side - projects, the map and
+Help > Release Notes). The list for running it beside the Python app is
+[docs/SIGNOFF.md](docs/SIGNOFF.md). In short: the labelling side - projects, the map and
 layer tree, labelling, the cycle modes, the project tools and the exchange
 formats - reading and writing the same project files as the Python app
 (format 5.3). The Snippet Editor, Model Review and the HDF5 export stay in

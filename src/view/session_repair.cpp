@@ -62,6 +62,16 @@ std::vector<const ImageEntry*> Session::look_for_missing() {
     return missing;
 }
 
+bool Session::there_now(Layer& layer) {
+    if (!layer.missing) return true;
+    if (!file_exists(layer.path)) return false;
+    // Found again: its picture is read from the file after all.
+    layer.missing = false;
+    scene_.pixels_changed(layer.id);
+    touch();
+    return true;
+}
+
 std::optional<std::vector<std::string>> Session::take_missing_found() {
     auto found = std::move(missing_found_);
     missing_found_.reset();

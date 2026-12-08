@@ -1132,8 +1132,9 @@ Session::ObjectStops Session::object_cycle_stops(const std::string& object_id) {
     std::set<std::string> seen;
     for (const View& view : views) {
         if (!seen.insert(view.image->path).second) continue;
-        const Layer* layer = scene_.by_path(view.image->path);
-        if (layer == nullptr || layer->missing) {
+        // A file that has come back since it was last looked for joins in.
+        Layer* layer = scene_.by_path(view.image->path);
+        if (layer == nullptr || !there_now(*layer)) {
             ++out.missing;
             continue;
         }

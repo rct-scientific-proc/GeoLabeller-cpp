@@ -753,9 +753,10 @@ void Session::cancel_move_question() {
 void Session::reveal_label(LabelId id) {
     const auto found = project_.find_label(id);
     if (!found) return;
-    const Layer* layer = scene_.by_path(found.image->path);
-    if (layer == nullptr) return;
-    if (layer->missing) {
+    Layer* shown = scene_.by_path(found.image->path);
+    if (shown == nullptr) return;
+    const Layer* layer = shown;
+    if (!there_now(*shown)) {
         say("Image not found: " + found.image->path +
                 " - use File > Locate Missing Images",
             6000);
