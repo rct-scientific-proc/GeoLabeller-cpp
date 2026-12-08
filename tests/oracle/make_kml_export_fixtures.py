@@ -2,9 +2,9 @@
 
 Run from the repository root with the app's own environment:
 
-    .venv/Scripts/python.exe cpp/tests/oracle/make_kml_export_fixtures.py
+    ../python/.venv/Scripts/python.exe tests/oracle/make_kml_export_fixtures.py
 
-It writes cpp/tests/fixtures/kml_export/. The files are committed, so a
+It writes tests/fixtures/kml_export/. The files are committed, so a
 C++ test run needs no Python; run this again only when app/kml_export.py
 changes.
 
@@ -36,7 +36,8 @@ from datetime import datetime, timezone
 from pathlib import Path, PurePath
 
 os.environ.setdefault("GEOLABELLER_SETTINGS_DIR", tempfile.mkdtemp())
-ROOT = Path(__file__).resolve().parents[3]
+CPP = Path(__file__).resolve().parents[2]     # this repository
+ROOT = CPP.parent / "python"                  # the Python app, beside it
 sys.path.insert(0, str(ROOT))
 
 from affine import Affine                                   # noqa: E402
@@ -45,7 +46,7 @@ from rasterio.crs import CRS                                # noqa: E402
 from app import kml_export as K                             # noqa: E402
 from app import labels as L                                 # noqa: E402
 
-OUT = ROOT / "cpp" / "tests" / "fixtures" / "kml_export"
+OUT = CPP / "tests" / "fixtures" / "kml_export"
 OUT.mkdir(parents=True, exist_ok=True)
 
 _uuid_count = [0]

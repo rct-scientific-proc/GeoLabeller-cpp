@@ -1,10 +1,13 @@
-"""Builds the How-To guide of the C++ draft: cpp/docs/GeoLabeller-HowTo.pdf.
+"""Builds the How-To guide of the C++ draft: docs/GeoLabeller-HowTo.pdf.
 
-    .venv\\Scripts\\python.exe cpp\\docs\\build_howto.py              everything
-    .venv\\Scripts\\python.exe cpp\\docs\\build_howto.py --pdf-only   the PDF again,
-                                                from the last run's pictures
-    .venv\\Scripts\\python.exe cpp\\docs\\build_howto.py --only a,b   pictures a
-                                                and b again, then the PDF
+From this repository's root, with the Python app's environment (its
+repository sits beside this one):
+
+    ..\\python\\.venv\\Scripts\\python.exe docs\\build_howto.py             everything
+    ..\\python\\.venv\\Scripts\\python.exe docs\\build_howto.py --pdf-only  the PDF
+                                                again, from the last pictures
+    ..\\python\\.venv\\Scripts\\python.exe docs\\build_howto.py --only a,b  pictures
+                                                a and b again, then the PDF
 
 Every picture in the guide is taken from the running program, by this script,
 so the pictures show the build they were taken from:
@@ -14,7 +17,7 @@ so the pictures show the build they were taken from:
  2. the built GeoLabeller.exe is run once for each picture, always as
     ``--screenshot <png> --do <steps>`` - a run that keeps its settings in
     memory and writes nothing outside the scratch folder. The steps are the
-    ones Ui::run_command knows (cpp/src/app/ui.cpp);
+    ones Ui::run_command knows (src/app/ui.cpp);
  3. the guide is laid out by howto/pdf.py (fpdf2).
 
 The program is run from inside the scratch folder and given paths relative to
@@ -44,7 +47,7 @@ one of the projects ``prepare`` makes, or from nothing. ``--only name`` takes
 that one picture again while its steps are being got right; a crop alone needs
 only ``--pdf-only``.
 
-Needs: fpdf2, Pillow, numpy, rasterio (the repository's .venv has them).
+Needs: fpdf2, Pillow, numpy, rasterio (the Python app's .venv has them).
 """
 from __future__ import annotations
 
@@ -58,8 +61,8 @@ import tempfile
 import time
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent              # cpp/docs
-CPP = HERE.parent
+HERE = Path(__file__).resolve().parent              # docs
+CPP = HERE.parent                                   # this repository
 EXE = CPP / "out" / "build" / "bin" / "RelWithDebInfo" / "GeoLabeller.exe"
 SHOTS = HERE / "howto" / "shots"
 OUT_PDF = HERE / "GeoLabeller-HowTo.pdf"
@@ -79,11 +82,11 @@ def fail(message: str):
 
 
 def project_version() -> str:
-    """The version cpp/CMakeLists.txt gives the build."""
+    """The version CMakeLists.txt gives the build."""
     text = (CPP / "CMakeLists.txt").read_text(encoding="utf-8")
     found = re.search(r"project\(\s*GeoLabeller\s+VERSION\s+([0-9.]+)", text)
     if not found:
-        fail("no version in cpp/CMakeLists.txt")
+        fail("no version in CMakeLists.txt")
     return found.group(1)
 
 
@@ -109,7 +112,8 @@ def run_app(folder: Path, script: str, picture: Path, start: str | None = None,
     folder), do the script's steps, save the picture. Seconds it took."""
     if not EXE.exists():
         fail(f"the program is not built: {EXE}\n"
-             "  build it first (cmake --build --preset dev, in cpp/)")
+             "  build it first (cmake --build --preset dev, in this "
+             "repository)")
     picture.parent.mkdir(parents=True, exist_ok=True)
     if picture.exists():
         picture.unlink()
@@ -2203,7 +2207,8 @@ def main():
                 fail("no such picture: " + ", ".join(sorted(unknown)))
         if not EXE.exists():
             fail(f"the program is not built: {EXE}\n"
-                 "  build it first (cmake --build --preset dev, in cpp/)")
+                 "  build it first (cmake --build --preset dev, in this "
+                 "repository)")
         work = Path(tempfile.mkdtemp(prefix="geolabeller-howto-"))
         try:
             print("Making the demonstration...")

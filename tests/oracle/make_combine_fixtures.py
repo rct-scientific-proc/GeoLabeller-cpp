@@ -4,9 +4,9 @@ MainWindow._combine_projects, run for real on a stand-in window.
 
 Run from the repository root with the app's own environment:
 
-    .venv/Scripts/python.exe cpp/tests/oracle/make_combine_fixtures.py
+    ../python/.venv/Scripts/python.exe tests/oracle/make_combine_fixtures.py
 
-It writes cpp/tests/fixtures/combine/. The files are committed, so a C++
+It writes tests/fixtures/combine/. The files are committed, so a C++
 test run needs no Python; run this again only when combine_projects or the
 action changes.
 
@@ -39,7 +39,8 @@ os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 # The main window's module makes its recovery folder under APPDATA when it
 # is imported: not the user's own.
 os.environ["APPDATA"] = tempfile.mkdtemp()
-ROOT = Path(__file__).resolve().parents[3]
+CPP = Path(__file__).resolve().parents[2]     # this repository
+ROOT = CPP.parent / "python"                  # the Python app, beside it
 sys.path.insert(0, str(ROOT))
 
 from affine import Affine                                   # noqa: E402
@@ -53,7 +54,7 @@ from app import labels as L                                 # noqa: E402
 from app import main_window as mw                           # noqa: E402
 from app.display_settings import DisplaySettings            # noqa: E402
 
-OUT = ROOT / "cpp" / "tests" / "fixtures" / "combine"
+OUT = CPP / "tests" / "fixtures" / "combine"
 OUT.mkdir(parents=True, exist_ok=True)
 TMP = Path(tempfile.mkdtemp(prefix="geolabeller-combine-"))
 

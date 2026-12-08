@@ -116,7 +116,7 @@ class Guide(FPDF):
         self.set_margins(MARGIN, MARGIN, MARGIN)
         self.set_auto_page_break(True, margin=20)
         self.set_title(running_title)
-        self.set_creator("cpp/docs/build_howto.py")
+        self.set_creator("docs/build_howto.py")
         self.figures = 0
         self.after_part = False
         # A heading is not drawn when it is asked for, but with the block

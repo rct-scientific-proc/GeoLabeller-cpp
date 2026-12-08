@@ -2,9 +2,9 @@
 
 Run from the repository root with the app's own environment:
 
-    .venv/Scripts/python.exe cpp/tests/oracle/make_reseat_fixtures.py
+    ../python/.venv/Scripts/python.exe tests/oracle/make_reseat_fixtures.py
 
-It writes cpp/tests/fixtures/reseat/:
+It writes tests/fixtures/reseat/:
 
   projects/<name>.geolabel        projects built through the Python API and
                                   saved by LabelProject.save, one image per
@@ -40,7 +40,8 @@ from types import SimpleNamespace
 
 os.environ.setdefault("GEOLABELLER_SETTINGS_DIR", tempfile.mkdtemp())
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-ROOT = Path(__file__).resolve().parents[3]
+CPP = Path(__file__).resolve().parents[2]     # this repository
+ROOT = CPP.parent / "python"                  # the Python app, beside it
 sys.path.insert(0, str(ROOT))
 
 import numpy as np                                          # noqa: E402
@@ -51,7 +52,7 @@ from app import labels as L                                 # noqa: E402
 from app import masks as M                                  # noqa: E402
 from app import reseat as R                                 # noqa: E402
 
-OUT = ROOT / "cpp" / "tests" / "fixtures" / "reseat"
+OUT = CPP / "tests" / "fixtures" / "reseat"
 (OUT / "projects").mkdir(parents=True, exist_ok=True)
 
 # Fixed identifiers, so a regenerated fixture differs only when the app

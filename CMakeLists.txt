@@ -51,16 +51,24 @@ endfunction()
 # The documents the Help menu opens, in <exe folder>/docs: the C++ app's
 # own release notes and How-To (docs/build_howto.py makes the guide from
 # pictures of the running program), and the ICD kept with the Python app,
-# when this tree sits beside it: the project file the ICD describes is the
-# same for both.
+# whose repository sits beside this one (GeoLabeller_global/python): the
+# project file the ICD describes is the same for both.
+set(GEOLABELLER_PYTHON_DIR "${CMAKE_SOURCE_DIR}/../python" CACHE PATH
+    "The Python app's repository, for the ICD the C++ app ships")
 set(GEOLABELLER_DOCUMENTS "${CMAKE_SOURCE_DIR}/docs/RELEASE_NOTES.md")
 foreach(name GeoLabeller-HowTo.pdf GeoLabeller-ICD.pdf)
     set(document "${CMAKE_SOURCE_DIR}/docs/${name}")
     if(NOT EXISTS "${document}")
-        set(document "${CMAKE_SOURCE_DIR}/../docs/${name}")
+        set(document "${GEOLABELLER_PYTHON_DIR}/docs/${name}")
     endif()
     if(EXISTS "${document}")
         list(APPEND GEOLABELLER_DOCUMENTS "${document}")
+    else()
+        # Left out without a word, the ICD went missing from the app and
+        # its installer whenever the Python repository was not beside this.
+        message(WARNING "${name} not found in docs/ or in "
+                "${GEOLABELLER_PYTHON_DIR}/docs: Help will not have it. "
+                "Set GEOLABELLER_PYTHON_DIR to the Python app's repository.")
     endif()
 endforeach()
 # Copied beside the executable by a target of their own that the program

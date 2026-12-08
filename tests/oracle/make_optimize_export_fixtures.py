@@ -1,8 +1,8 @@
 """Export > Optimized GeoTIFFs as the Python app does it, for the C++ port.
 
-    .venv/Scripts/python.exe cpp/tests/oracle/make_optimize_export_fixtures.py
+    ../python/.venv/Scripts/python.exe tests/oracle/make_optimize_export_fixtures.py
 
-Writes cpp/tests/fixtures/optimize_export/cases.json:
+Writes tests/fixtures/optimize_export/cases.json:
 
   images       the recipes of the test images (raster_recipes.py) and what
                each holds once written - the C++ tests write the same
@@ -29,7 +29,8 @@ from unittest import mock
 
 os.environ.setdefault("GEOLABELLER_SETTINGS_DIR", tempfile.mkdtemp())
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-ROOT = Path(__file__).resolve().parents[3]
+CPP = Path(__file__).resolve().parents[2]     # this repository
+ROOT = CPP.parent / "python"                  # the Python app, beside it
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
@@ -45,7 +46,7 @@ import raster_recipes as rr                                 # noqa: E402
 
 _app = QApplication.instance() or QApplication(sys.argv)
 
-OUT = ROOT / "cpp" / "tests" / "fixtures" / "optimize_export"
+OUT = CPP / "tests" / "fixtures" / "optimize_export"
 OUT.mkdir(parents=True, exist_ok=True)
 WORK = Path(tempfile.mkdtemp(prefix="geolabeller_optimize_oracle_"))
 SRC = WORK / "src"

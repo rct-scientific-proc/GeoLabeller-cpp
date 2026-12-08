@@ -3,9 +3,9 @@
 
 Run from the repository root with the app's own environment:
 
-    .venv/Scripts/python.exe cpp/tests/oracle/make_duplicates_fixtures.py
+    ../python/.venv/Scripts/python.exe tests/oracle/make_duplicates_fixtures.py
 
-It writes cpp/tests/fixtures/duplicates/. The files are committed, so a C++
+It writes tests/fixtures/duplicates/. The files are committed, so a C++
 test run needs no Python; run this again only when app/duplicates.py
 changes.
 
@@ -33,14 +33,15 @@ from pathlib import Path
 
 os.environ.setdefault("GEOLABELLER_SETTINGS_DIR", tempfile.mkdtemp())
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-ROOT = Path(__file__).resolve().parents[3]
+CPP = Path(__file__).resolve().parents[2]     # this repository
+ROOT = CPP.parent / "python"                  # the Python app, beside it
 sys.path.insert(0, str(ROOT))
 
 from app import duplicates                                  # noqa: E402
 from app import labels as L                                 # noqa: E402
 from app.settings_scope import settings as app_settings     # noqa: E402
 
-OUT = ROOT / "cpp" / "tests" / "fixtures" / "duplicates"
+OUT = CPP / "tests" / "fixtures" / "duplicates"
 OUT.mkdir(parents=True, exist_ok=True)
 
 # Fixed identifiers, so a regenerated fixture differs only when the answers

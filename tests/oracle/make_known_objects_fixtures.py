@@ -3,9 +3,9 @@ written by the Python app's app/known_objects.py.
 
 Run from the repository root with the app's own environment:
 
-    .venv/Scripts/python.exe cpp/tests/oracle/make_known_objects_fixtures.py
+    ../python/.venv/Scripts/python.exe tests/oracle/make_known_objects_fixtures.py
 
-It writes cpp/tests/fixtures/known_objects/. The files are committed, so a
+It writes tests/fixtures/known_objects/. The files are committed, so a
 C++ test run needs no Python; run this again only when app/known_objects.py
 changes.
 
@@ -30,7 +30,8 @@ import tempfile
 from pathlib import Path
 
 os.environ.setdefault("GEOLABELLER_SETTINGS_DIR", tempfile.mkdtemp())
-ROOT = Path(__file__).resolve().parents[3]
+CPP = Path(__file__).resolve().parents[2]     # this repository
+ROOT = CPP.parent / "python"                  # the Python app, beside it
 sys.path.insert(0, str(ROOT))
 
 import numpy as np                                          # noqa: E402
@@ -40,7 +41,7 @@ from rasterio.crs import CRS                                # noqa: E402
 from app import known_objects as ko                         # noqa: E402
 from app import labels as L                                 # noqa: E402
 
-OUT = ROOT / "cpp" / "tests" / "fixtures" / "known_objects"
+OUT = CPP / "tests" / "fixtures" / "known_objects"
 OUT.mkdir(parents=True, exist_ok=True)
 
 # Fixed identifiers, so a regenerated fixture differs only when the answers

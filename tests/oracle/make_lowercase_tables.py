@@ -2,9 +2,9 @@
 
 Run from the repository root with the app's own environment:
 
-    .venv/Scripts/python.exe cpp/tests/oracle/make_lowercase_tables.py
+    ../python/.venv/Scripts/python.exe tests/oracle/make_lowercase_tables.py
 
-It writes cpp/src/core/python_lower_tables.h. The relocation logic compares
+It writes src/core/python_lower_tables.h. The relocation logic compares
 path components and file names by str.lower(), so the C++ lower-cases text
 as this Python does: run this again when the Python app moves to a Python
 with a newer Unicode (make_relocate_fixtures.py writes the expected
@@ -23,8 +23,9 @@ import sys
 import unicodedata
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
-OUT = ROOT / "cpp" / "src" / "core" / "python_lower_tables.h"
+CPP = Path(__file__).resolve().parents[2]     # this repository
+ROOT = CPP.parent / "python"                  # the Python app, beside it
+OUT = CPP / "src" / "core" / "python_lower_tables.h"
 
 SIGMA = "Σ"
 FINAL = "ς"

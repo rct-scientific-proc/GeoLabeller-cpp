@@ -1,10 +1,20 @@
 # GeoLabeller, C++ draft
 
-**Private.** This folder and its branch (`cpp-port`) are not published. The
-repository's `origin` is the public GitHub repository of the Python app: do
-not push this branch there, and do not merge it into `master`. A local
-`pre-push` hook refuses such a push, but a fresh clone does not have the
-hook.
+**Private.** This repository is private (`rct-scientific-proc/GeoLabeller-cpp`
+on GitHub). The Python app is a separate, public repository: never copy
+this code into it or push it there.
+
+It is kept beside the Python app's repository, which it uses as the
+reference its tests are made from and whose ICD it ships:
+
+```
+GeoLabeller_global/
+  python/     the Python app (public: rct-scientific-proc/GeoLabeller)
+  cpp/        this repository
+```
+
+Until 2026-12-08 this code lived in a `cpp/` folder on a local branch
+(`cpp-port`) of the Python repository; its history came across whole.
 
 The plan is in [PLAN.md](PLAN.md), and what the draft does and does not do
 is in [docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md) (the app shows it under
@@ -100,7 +110,7 @@ out\build\bin\RelWithDebInfo\GeoLabeller.exe --about --screenshot about.png
   measured ([docs/SIGNOFF.md](docs/SIGNOFF.md) has the figures).
 
 The How-To (`docs/GeoLabeller-HowTo.pdf`) is made by
-`..\.venv\Scripts\python.exe docs\build_howto.py` from pictures the built
+`..\python\.venv\Scripts\python.exe docs\build_howto.py` from pictures the built
 program takes of itself with `--screenshot`: about a minute, on invented
 imagery. Rebuild it after a change the guide shows or describes, read the
 chapters the change touches (nothing checks the words), and build again so
@@ -141,7 +151,7 @@ The version is the one in `project(GeoLabeller VERSION ...)`.
 ## Layout
 
 ```
-cpp/
+GeoLabeller-cpp/
   CMakeLists.txt, CMakePresets.json
   vcpkg.json                    the dependencies
   triplets/                     how they are built (see below)
@@ -152,14 +162,14 @@ cpp/
     render/                     the OpenGL drawing of imagery
     app/                        the window (Dear ImGui)
   tests/                        Catch2; tests/oracle makes fixtures from the Python app
+                                (run with ..\python\.venv\Scripts\python.exe)
   docs/                         the draft's release notes, sign-off list and How-To
     build_howto.py              makes the How-To from pictures of the running program
   packaging/                    the installer
 ```
 
-The repository's root `.gitignore` ignores every folder named `tests/` or
-`lib/`. [.gitignore](.gitignore) here re-includes `cpp/tests/`; do not name
-a source folder `lib`.
+[.gitignore](.gitignore) keeps imagery (`*.tif`) out, apart from the small
+images under `tests/fixtures/` that the display tests read.
 
 ## How the dependencies are built
 

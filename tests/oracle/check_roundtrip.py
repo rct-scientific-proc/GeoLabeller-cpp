@@ -1,7 +1,7 @@
 """The other direction: projects the C++ program saved, read by the Python app.
 
-    .venv/Scripts/python.exe cpp/tests/oracle/check_roundtrip.py \
-        cpp/out/build/bin/Release/GeoLabeller.exe [more.geolabel ...]
+    ../python/.venv/Scripts/python.exe tests/oracle/check_roundtrip.py \
+        out/build/bin/Release/GeoLabeller.exe [more.geolabel ...]
 
 For every fixture project (and any file named on the command line; older
 formats are first brought to the current one by the Python app, as a user
@@ -22,13 +22,14 @@ import tempfile
 from pathlib import Path
 
 os.environ.setdefault("GEOLABELLER_SETTINGS_DIR", tempfile.mkdtemp())
-ROOT = Path(__file__).resolve().parents[3]
+CPP = Path(__file__).resolve().parents[2]     # this repository
+ROOT = CPP.parent / "python"                  # the Python app, beside it
 sys.path.insert(0, str(ROOT))
 
 from app import labels as L                                 # noqa: E402
 
 exe = str(Path(sys.argv[1]).resolve())
-fixtures = ROOT / "cpp" / "tests" / "fixtures" / "project"
+fixtures = CPP / "tests" / "fixtures" / "project"
 work = Path(tempfile.mkdtemp(prefix="geolabeller_roundtrip_"))
 
 DERIVED = {"geodesic_distance": 0.0015, "geodesic_width_m": 0.0015,

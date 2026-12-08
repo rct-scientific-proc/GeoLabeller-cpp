@@ -3,18 +3,23 @@
 /vcpkg_installed/
 # A developer's own presets
 CMakeUserPresets.json
-# Visual Studio / VS Code droppings
+# Helper worktrees (git worktree add .worktrees/<name>)
+/.worktrees/
+# Visual Studio / VS Code / IDE droppings
 /.vs/
+/.vscode/
+/.idea/
 
-# The repository's own .gitignore ignores every folder named tests/ (the
-# Python tests are a separate, local repository). These tests belong here.
-!/tests/
-
-# The repository ignores every *.tif (imagery never belongs in it). The
-# small images the display tests read do belong here.
+# Imagery never belongs in the repository. The small images the display
+# tests read do.
+*.tif
+*.tiff
 !/tests/fixtures/**/*.tif
 
 # The pictures the How-To guide is built from: docs/build_howto.py takes
 # them again from the running program at every build.
 /docs/howto/shots/
+
+# Python (the oracle scripts and the How-To builder)
 __pycache__/
+*.py[cod]

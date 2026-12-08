@@ -2,9 +2,9 @@
 
 Run from the repository root with the app's own environment:
 
-    .venv/Scripts/python.exe cpp/tests/oracle/make_waypoint_io_fixtures.py
+    ../python/.venv/Scripts/python.exe tests/oracle/make_waypoint_io_fixtures.py
 
-It writes cpp/tests/fixtures/waypoint_io/. The files are committed, so a
+It writes tests/fixtures/waypoint_io/. The files are committed, so a
 C++ test run needs no Python; run this again only when app/waypoint_io.py
 changes, or the Python the app ships with (its XML parser and its JSON
 reader word the refusals).
@@ -74,13 +74,14 @@ from pathlib import Path
 from types import SimpleNamespace
 
 os.environ.setdefault("GEOLABELLER_SETTINGS_DIR", tempfile.mkdtemp())
-ROOT = Path(__file__).resolve().parents[3]
+CPP = Path(__file__).resolve().parents[2]     # this repository
+ROOT = CPP.parent / "python"                  # the Python app, beside it
 sys.path.insert(0, str(ROOT))
 
 from app import labels as L                                 # noqa: E402
 from app import waypoint_io as W                            # noqa: E402
 
-OUT = ROOT / "cpp" / "tests" / "fixtures" / "waypoint_io"
+OUT = CPP / "tests" / "fixtures" / "waypoint_io"
 (OUT / "written").mkdir(parents=True, exist_ok=True)
 SCRATCH = Path(tempfile.mkdtemp(prefix="geolabeller_waypoints_"))
 PROBE = SCRATCH / "probe.dat"

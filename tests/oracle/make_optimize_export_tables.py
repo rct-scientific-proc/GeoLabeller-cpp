@@ -1,8 +1,8 @@
 """The Unicode tables behind raster/optimize_export.cpp, read out of Python.
 
-    .venv/Scripts/python.exe cpp/tests/oracle/make_optimize_export_tables.py
+    ../python/.venv/Scripts/python.exe tests/oracle/make_optimize_export_tables.py
 
-It writes cpp/src/raster/optimize_export_tables.h. The planner of output
+It writes src/raster/optimize_export_tables.h. The planner of output
 paths tells two names apart by str.casefold(), and the dialog reads its
 "Pyramid levels" box with int(), which takes the digits of every script.
 Run this again when the Python app moves to a Python with a newer Unicode
@@ -18,8 +18,9 @@ import sys
 import unicodedata
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
-OUT = ROOT / "cpp" / "src" / "raster" / "optimize_export_tables.h"
+CPP = Path(__file__).resolve().parents[2]     # this repository
+ROOT = CPP.parent / "python"                  # the Python app, beside it
+OUT = CPP / "src" / "raster" / "optimize_export_tables.h"
 
 
 def code_points():

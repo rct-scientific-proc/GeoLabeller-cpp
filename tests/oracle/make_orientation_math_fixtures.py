@@ -2,9 +2,9 @@
 
 Run from the repository root with the app's own environment:
 
-    .venv/Scripts/python.exe cpp/tests/oracle/make_orientation_math_fixtures.py
+    ../python/.venv/Scripts/python.exe tests/oracle/make_orientation_math_fixtures.py
 
-It writes cpp/tests/fixtures/orientation_math/cases.json. The file is
+It writes tests/fixtures/orientation_math/cases.json. The file is
 committed, so a C++ test run needs no Python; run this again only when
 app/orientation_math.py changes.
 
@@ -37,7 +37,8 @@ import tempfile
 from pathlib import Path
 
 os.environ.setdefault("GEOLABELLER_SETTINGS_DIR", tempfile.mkdtemp())
-ROOT = Path(__file__).resolve().parents[3]
+CPP = Path(__file__).resolve().parents[2]     # this repository
+ROOT = CPP.parent / "python"                  # the Python app, beside it
 sys.path.insert(0, str(ROOT))
 
 from affine import Affine                                   # noqa: E402
@@ -46,7 +47,7 @@ from rasterio.crs import CRS                                # noqa: E402
 from app import labels as L                                 # noqa: E402
 from app import orientation_math as O                       # noqa: E402
 
-OUT = ROOT / "cpp" / "tests" / "fixtures" / "orientation_math"
+OUT = CPP / "tests" / "fixtures" / "orientation_math"
 OUT.mkdir(parents=True, exist_ok=True)
 rng = random.Random(20261207)
 

@@ -2,9 +2,9 @@
 
 Run from the repository root with the app's own environment:
 
-    .venv/Scripts/python.exe cpp/tests/oracle/make_mask_shift_fixtures.py
+    ../python/.venv/Scripts/python.exe tests/oracle/make_mask_shift_fixtures.py
 
-It writes cpp/tests/fixtures/mask_shift/cases.json: mask entries, the call
+It writes tests/fixtures/mask_shift/cases.json: mask entries, the call
 made on each (app.masks.shift_entry or entry_to_full_image) and what the
 Python app answered - the entry that came back, or null where it raised,
 with the error it raised for a reader of the file.
@@ -17,14 +17,15 @@ import tempfile
 from pathlib import Path
 
 os.environ.setdefault("GEOLABELLER_SETTINGS_DIR", tempfile.mkdtemp())
-ROOT = Path(__file__).resolve().parents[3]
+CPP = Path(__file__).resolve().parents[2]     # this repository
+ROOT = CPP.parent / "python"                  # the Python app, beside it
 sys.path.insert(0, str(ROOT))
 
 import numpy as np                                          # noqa: E402
 
 from app import masks as M                                  # noqa: E402
 
-OUT = ROOT / "cpp" / "tests" / "fixtures" / "mask_shift"
+OUT = CPP / "tests" / "fixtures" / "mask_shift"
 OUT.mkdir(parents=True, exist_ok=True)
 
 cases = []

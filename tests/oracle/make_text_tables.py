@@ -2,9 +2,9 @@
 
 Run from the repository root with the app's own environment:
 
-    .venv/Scripts/python.exe cpp/tests/oracle/make_text_tables.py
+    ../python/.venv/Scripts/python.exe tests/oracle/make_text_tables.py
 
-It writes three headers under cpp/src/core/ (they are committed; run this
+It writes three headers under src/core/ (they are committed; run this
 again only when the Python the app ships with changes its Unicode data,
 its codecs or its XML parser):
 
@@ -32,8 +32,9 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from xml.parsers import expat
 
-ROOT = Path(__file__).resolve().parents[3]
-CORE = ROOT / "cpp" / "src" / "core"
+CPP = Path(__file__).resolve().parents[2]     # this repository
+ROOT = CPP.parent / "python"                  # the Python app, beside it
+CORE = CPP / "src" / "core"
 SOURCE = (f"Python {sys.version.split()[0]} (Unicode "
           f"{unicodedata.unidata_version}, {expat.EXPAT_VERSION})")
 

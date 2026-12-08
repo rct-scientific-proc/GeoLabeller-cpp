@@ -1,11 +1,11 @@
 """Pixels as the Python app draws them, for the C++ raster library to match.
 
-    .venv/Scripts/python.exe cpp/tests/oracle/make_display_fixtures.py
+    ../python/.venv/Scripts/python.exe tests/oracle/make_display_fixtures.py
 
 Writes small GeoTIFFs of every kind the display path tells apart (8-bit,
 16-bit, float with NaN and infinities, a nodata value, an alpha band, a
 fourth band GDAL only calls alpha, a mask band, a colour table, files with
-and without overviews) into cpp/tests/fixtures/display/, and with them what
+and without overviews) into tests/fixtures/display/, and with them what
 the app's own functions make of each:
 
   manifest.json   the files, their per-band stretch tables and limits, how
@@ -28,7 +28,8 @@ import tempfile
 from pathlib import Path
 
 os.environ.setdefault("GEOLABELLER_SETTINGS_DIR", tempfile.mkdtemp())
-ROOT = Path(__file__).resolve().parents[3]
+CPP = Path(__file__).resolve().parents[2]     # this repository
+ROOT = CPP.parent / "python"                  # the Python app, beside it
 sys.path.insert(0, str(ROOT))
 
 import numpy as np                                          # noqa: E402
@@ -41,7 +42,7 @@ from app import display_settings as D                       # noqa: E402
 from app import snippets as S                               # noqa: E402
 from app.canvas import data_fraction                        # noqa: E402
 
-OUT = ROOT / "cpp" / "tests" / "fixtures" / "display"
+OUT = CPP / "tests" / "fixtures" / "display"
 OUT.mkdir(parents=True, exist_ok=True)
 for old in OUT.iterdir():
     old.unlink()

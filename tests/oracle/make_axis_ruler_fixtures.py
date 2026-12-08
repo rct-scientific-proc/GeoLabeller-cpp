@@ -2,9 +2,9 @@
 
 Run from the repository root with the app's own environment:
 
-    .venv/Scripts/python.exe cpp/tests/oracle/make_axis_ruler_fixtures.py
+    ../python/.venv/Scripts/python.exe tests/oracle/make_axis_ruler_fixtures.py
 
-It writes cpp/tests/fixtures/axis_ruler/cases.json. The file is committed,
+It writes tests/fixtures/axis_ruler/cases.json. The file is committed,
 so a C++ test run needs no Python; run this again only when
 app/axis_ruler.py, or what the canvas tells the rulers, changes.
 
@@ -42,7 +42,8 @@ from pathlib import Path
 
 os.environ.setdefault("GEOLABELLER_SETTINGS_DIR", tempfile.mkdtemp())
 os.environ["QT_QPA_PLATFORM"] = "offscreen"
-ROOT = Path(__file__).resolve().parents[3]
+CPP = Path(__file__).resolve().parents[2]     # this repository
+ROOT = CPP.parent / "python"                  # the Python app, beside it
 sys.path.insert(0, str(ROOT))
 
 import numpy as np                                          # noqa: E402
@@ -58,7 +59,7 @@ _app = QApplication.instance() or QApplication(sys.argv)
 from app import axis_ruler as AR                            # noqa: E402
 from app import canvas as C                                 # noqa: E402
 
-OUT = ROOT / "cpp" / "tests" / "fixtures" / "axis_ruler"
+OUT = CPP / "tests" / "fixtures" / "axis_ruler"
 OUT.mkdir(parents=True, exist_ok=True)
 TMP = Path(tempfile.mkdtemp(prefix="geolabeller_rulers_"))
 rng = random.Random(20261207)

@@ -2,9 +2,9 @@
 
 Run from the repository root with the app's own environment:
 
-    .venv/Scripts/python.exe cpp/tests/oracle/make_goto_location_fixtures.py
+    ../python/.venv/Scripts/python.exe tests/oracle/make_goto_location_fixtures.py
 
-It writes cpp/tests/fixtures/goto_location/cases.json. The file is
+It writes tests/fixtures/goto_location/cases.json. The file is
 committed, so a C++ test run needs no Python; run this again only when
 app/goto_location.py changes what it reads.
 
@@ -28,12 +28,13 @@ from pathlib import Path
 
 os.environ.setdefault("GEOLABELLER_SETTINGS_DIR", tempfile.mkdtemp())
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-ROOT = Path(__file__).resolve().parents[3]
+CPP = Path(__file__).resolve().parents[2]     # this repository
+ROOT = CPP.parent / "python"                  # the Python app, beside it
 sys.path.insert(0, str(ROOT))
 
 from app import goto_location as G                          # noqa: E402
 
-OUT = ROOT / "cpp" / "tests" / "fixtures" / "goto_location"
+OUT = CPP / "tests" / "fixtures" / "goto_location"
 OUT.mkdir(parents=True, exist_ok=True)
 rng = random.Random(20261207)
 

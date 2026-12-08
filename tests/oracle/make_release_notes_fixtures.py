@@ -2,9 +2,9 @@
 
 Run from the repository root with the app's own environment:
 
-    .venv/Scripts/python.exe cpp/tests/oracle/make_release_notes_fixtures.py
+    ../python/.venv/Scripts/python.exe tests/oracle/make_release_notes_fixtures.py
 
-It writes cpp/tests/fixtures/release_notes/cases.json. The file is
+It writes tests/fixtures/release_notes/cases.json. The file is
 committed, so a C++ test run needs no Python; run this again only when
 app/release_notes.py changes how it reads the notes.
 
@@ -20,12 +20,13 @@ from pathlib import Path
 
 os.environ.setdefault("GEOLABELLER_SETTINGS_DIR", tempfile.mkdtemp())
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
-ROOT = Path(__file__).resolve().parents[3]
+CPP = Path(__file__).resolve().parents[2]     # this repository
+ROOT = CPP.parent / "python"                  # the Python app, beside it
 sys.path.insert(0, str(ROOT))
 
 from app import release_notes as R                          # noqa: E402
 
-OUT = ROOT / "cpp" / "tests" / "fixtures" / "release_notes"
+OUT = CPP / "tests" / "fixtures" / "release_notes"
 OUT.mkdir(parents=True, exist_ok=True)
 
 NBSP = chr(0xA0)

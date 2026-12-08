@@ -3,7 +3,7 @@
 The repository ignores *.tif, so no test image is committed. An image is a
 recipe instead - a small dict, kept in a fixture's JSON - that this module
 writes with rasterio (as the app's users' files are written) and that the
-C++ tests write with GDAL from the same recipe (cpp/tests/raster_fixture.h).
+C++ tests write with GDAL from the same recipe (tests/raster_fixture.h).
 ``describe`` is what both sides say a file holds, pixels by SHA-256: the C++
 tests first check their own image against the oracle's description of it,
 so both programs are known to start from the same file.
@@ -177,7 +177,7 @@ SAMPLE_SPOTS = ((0.0, 0.0), (0.5, 0.5), (0.999, 0.25), (0.3, 0.999),
 
 def describe(path) -> dict:
     """What the GeoTIFF at ``path`` holds, as the C++ tests' describe()
-    says it too (cpp/tests/raster_fixture.h): same fields, same order."""
+    says it too (tests/raster_fixture.h): same fields, same order."""
     with rasterio.open(path) as src:
         out = {
             "width": src.width, "height": src.height, "count": src.count,

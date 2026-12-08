@@ -2,9 +2,9 @@
 
 Run from the repository root with the app's own environment:
 
-    .venv/Scripts/python.exe cpp/tests/oracle/make_python_text_fixtures.py
+    ../python/.venv/Scripts/python.exe tests/oracle/make_python_text_fixtures.py
 
-It writes cpp/tests/fixtures/python_text/cases.json. The file is
+It writes tests/fixtures/python_text/cases.json. The file is
 committed, so a C++ test run needs no Python; run this again only when
 the Python the app ships with changes.
 
@@ -28,8 +28,9 @@ import sys
 import unicodedata
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[3]
-OUT = ROOT / "cpp" / "tests" / "fixtures" / "python_text"
+CPP = Path(__file__).resolve().parents[2]     # this repository
+ROOT = CPP.parent / "python"                  # the Python app, beside it
+OUT = CPP / "tests" / "fixtures" / "python_text"
 OUT.mkdir(parents=True, exist_ok=True)
 rng = random.Random(20261207)
 
