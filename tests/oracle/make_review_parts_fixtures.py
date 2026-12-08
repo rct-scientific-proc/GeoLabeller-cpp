@@ -25,6 +25,17 @@ have ground under them (UTM, geographic, Web Mercator, an affine with no
 CRS, a scene across 180 degrees), so Details gives latitude and longitude
 and Measure metres.
 
+Scripted sessions besides reach what the random steps reach too seldom
+(edge_session, order_session): a chip with more labels near it than
+Details lists, a press exactly on the picture's corner, a picture failing
+to read again under a Measure line, the chip in hand re-centred onto its
+own centre, its move taken back while another page is up, a strip example
+moved within and across its rounding, Show on image hopping back before a
+read is done, suggestions taken for a page, the classes or the file
+changing while Details is hidden, the window shown before any file is
+open, and a strip class with more examples than a sort keeps in order by
+luck.
+
 After every step it records what the parts show: Details' every line, its
 description, the tick, the button, the Context box, Measure's state and
 words, the picture's frame, box, centre and the marks of the labels near;
@@ -36,8 +47,12 @@ the same as at the step before is left out.
 
 Beside the sessions, cases for the pure rules: the picture point under a
 widget position, which near marks fall on the picture, the reference
-tiles' side, the description popup's cut and place, a chip's frame, and
-the image window's box and mark.
+tiles' side, the description popup's cut and place (some exactly at the
+edge of fitting), a chip's frame, the image window's box and mark, and
+Details' words for chips made up with every field set some way.
+
+tests/oracle/mutate_review_parts.py checks that these cases catch changes
+to the models: one change at a time, rebuilt and tested.
 
 The window's settings live in a temporary folder (the grid script sets
 GEOLABELLER_SETTINGS_DIR before the app is imported), cleared before each
@@ -376,7 +391,8 @@ class PartsSession(G.Session):
     state recorded."""
 
     def __init__(self, seed, kind="random", project=None, records=None,
-                 options=None, mix=0.4):
+                 options=None, mix=0.4, shown_first=False):
+        self.shown_first = shown_first
         self.parts_last = {}
         self.detail_all = []        # every Details read asked for
         self.ref_all = []           # every reference read asked for
@@ -389,6 +405,15 @@ class PartsSession(G.Session):
         super().__init__(seed, kind, project, records, options)
         fake_popup_metrics(self.w._description)
         self.view_size(self.rng.choice([(300, 240), (200, 400), (521, 263)]))
+
+    def open(self, records):
+        if self.shown_first:
+            # Shown with no file open: the strip holds the project's
+            # labels and none of their pictures, and nothing is asked for.
+            self.shown_first = False
+            w = self.w
+            self.do({"op": "shown"}, lambda: w.showEvent(QShowEvent()))
+        super().open(records)
 
     def view_size(self, size):
         """The picture's widget resized; the size it took (it is held to
@@ -833,6 +858,242 @@ def description_session(seed):
     return s.finish()
 
 
+def press_at(s, col, row, button="left"):
+    """A press exactly on a picture pixel's corner (col, row)."""
+    v = s.w.detail.view
+    off_x, off_y, scale = v._geometry()
+    x, y = off_x + col * scale, off_y + row * scale
+    b = BUTTONS[button]
+    event = QMouseEvent(QEvent.MouseButtonPress, QPointF(x, y), b, b,
+                        Qt.NoModifier)
+    s.do({"op": "press", "x": x, "y": y, "button": button,
+          "w": v.width(), "h": v.height()},
+         lambda: v.mousePressEvent(event))
+
+
+def page_to(s, key):
+    """Pages turned until the chip is on the one shown."""
+    w = s.w
+    for _ in range(20):
+        if key in w.shown_keys():
+            return
+        delta = 1 if w.listed_keys().index(key) > w.listed_keys().index(
+            w.shown_keys()[0]) else -1
+        s.do({"op": "page", "delta": delta}, lambda: w._step_page(delta))
+    raise AssertionError("the chip never came on a page")
+
+
+def verdict_digit(w, name):
+    """The digit key that makes ``name`` the active class."""
+    index = w._classes.index(name)
+    assert index < 9
+    return str(index + 1)
+
+
+def rounding_step(x):
+    """A step that moves ``x`` across a rounding boundary but not a whole
+    pixel's (``int(round())`` changes, ``int()`` does not), or across a
+    whole pixel but not a rounding boundary - whichever a small step
+    reaches."""
+    for k in range(1, 20):
+        dx = k * 0.05
+        new = x + dx
+        if (int(round(new)) != int(round(x))) != (int(new) != int(x)):
+            return dx
+    raise AssertionError("no step")
+
+
+def edge_session(seed):
+    """What the random sessions reach too seldom: a chip with more labels
+    near it than Details lists; a press exactly on the picture's corner;
+    the picture read again and failing under a Measure line; the chip in
+    hand re-centred onto its own centre (read again all the same); its
+    move taken back while another page is up; a strip example moved within
+    and across its rounding, then read again where it is; Show on image
+    hopping back before a read is done; the window shown before any file
+    is open."""
+    rng = random.Random(seed)
+    project = make_project(rng, n_classes=3, n_images=2)
+    image = list(project.images.values())[0]
+    for k in range(7):
+        G.add_label(project, image, project.classes[k % 3],
+                    300 + 0.7 * k, 300 - 0.4 * k)
+    records = G.make_records(rng, project, 17, noted=0.0, near=0.0)
+    records.insert(rng.randrange(len(records)),
+                   {"image": Path(image.path).name, "x": 300.5, "y": 300.5,
+                    "class": project.classes[0], "score": 0.99})
+    s = PartsSession(seed, "edge", project, records,
+                     options={"per_page": 6, "labelled_px": 20,
+                              "show_labelled": True,
+                              "parts": {"context": 3}},
+                     mix=0.5, shown_first=True)
+    w = s.w
+
+    # Seven labels round one chip: Details names four, "and 3 more".
+    clump = next(c.key for c in w._chips if len(c.near) >= 5)
+    page_to(s, clump)
+    s.hover(clump)
+    s.detail_pixels(late=False, fail=False)
+    assert "more" in w.detail.info.text()
+    s.random_key("0")
+    G.click(s, clump)
+    s.as_new_tick()
+
+    # Measure from the picture's very corner; then the picture is read
+    # again (the Context box) and that read fails: the line goes too.
+    a = next(k for k in w.shown_keys() if k != clump)
+    s.hover(a)
+    s.detail_pixels(late=False, fail=False)
+    s.random_key("R")
+    press_at(s, 0, 0)
+    assert len(w.detail.view._measure) == 1
+    press_at(s, 7, 5)
+    assert len(w.detail.view._measure) == 2
+    s.context(5)
+    s.detail_pixels(late=False, fail=True)
+    assert not w.detail.view._measure
+    s.random_key("R")
+
+    # The chip in hand put back onto its own centre: read again.
+    before = (w._by_key[a].pixel_x, w._by_key[a].pixel_y)
+    s.recentre(a, 0.0, 0.0)
+    assert (w._by_key[a].pixel_x, w._by_key[a].pixel_y) == before
+    assert "detail_reads" in s.steps[-1]["state"]
+    s.detail_pixels(late=False, fail=False)
+
+    # Its move taken back while the next page is up: read again there.
+    s.recentre(a, 3.5, -2.25)
+    s.detail_pixels(late=False, fail=False)
+    s.do({"op": "page", "delta": 1}, lambda: w._step_page(1))
+    assert w.detail_key() == a and a not in w.shown_keys()
+    s.random_key("Z", ctrl=True)
+    assert "detail_reads" in s.steps[-1]["state"]
+    s.do({"op": "page", "delta": -1}, lambda: w._step_page(-1))
+
+    # A strip example moved a fraction of a pixel: a new set of tiles
+    # only when its rounded place changed.
+    shown = [k for k in w.shown_keys() if k not in (clump, a)]
+    c, d = shown[0], shown[1]
+    s.hover(c)
+    chosen = w.reference.chosen()
+    if chosen is None or chosen == "ignore":
+        chosen = w._classes[0]
+    s.random_key(verdict_digit(w, chosen))
+    G.click(s, c)
+    s.ref_class(w.reference.class_combo.findData(chosen))
+    other = next(name for name in w._classes if name != chosen)
+    for i in range(4):
+        dx = rounding_step(w._by_key[c].pixel_x)
+        s.recentre(c, dx, 0.0)
+        # Another verdict elsewhere, not of the class shown: the strip
+        # gathers, and only the moved example can make its set new.
+        s.random_key("0" if i % 2 == 0 else verdict_digit(w, other))
+        G.click(s, d)
+        assert not w._reference_dirty
+
+    # Moved within its rounding, then the chip size changed: the set is
+    # the same and keeps its tiles, but they are read where the examples
+    # are now.
+    x = w._by_key[c].pixel_x
+    dx = next(sign * k * 0.05 for k in range(1, 10) for sign in (1, -1)
+              if int(round(x + sign * k * 0.05)) == int(round(x)))
+    s.recentre(c, dx, 0.0)
+    size = next(v for v in (32, 64, 128) if v != w.chip_spin.value())
+    s.do({"op": "chip_px", "value": size}, lambda: w.chip_spin.setValue(size))
+    assert any(r[3] == w._by_key[c].pixel_x
+               for r in s.steps[-1]["state"]["ref_reads"])
+
+    # Show on image, hopping: image A up; a chip on B asked for; back to a
+    # chip on A before B's read is done. B's picture, arriving, is not
+    # put under A's chip.
+    paths = sorted({w._by_key[k].image_path for k in w.listed_keys()})
+    assert len(paths) == 2
+    ka, kb = (next(k for k in w.listed_keys()
+                   if w._by_key[k].image_path == p) for p in paths)
+    for key in (ka, kb, ka):
+        page_to(s, key)
+        s.hover(key)
+        s.do({"op": "show_on_image"}, w.show_on_image)
+        if key == ka and w._image_window._path is None:
+            while PENDING:
+                s.overview(index=0, fail=False)
+    assert PENDING and w._image_window._path == paths[0]
+    s.overview(index=len(PENDING) - 1, fail=False)
+    assert w._image_window._path == paths[0]
+
+    # Suggestions taken for the whole page at once: the strip gathers the
+    # verdicts they give.
+    s.suggest(every=True, sure=True)
+    s.do({"op": "accept_page", "floor": 0.5},
+         lambda: (w.accept_spin.setValue(0.5), w.accept_page()))
+
+    # Details hidden while a class is added, and again while another file
+    # opens: the strip gathers nothing then, but owes a gathering.
+    for change in ("class", "file"):
+        s.do({"op": "details", "on": False},
+             lambda: w.details_check.setChecked(False))
+        assert not w._reference_dirty
+        if change == "class":
+            s.add_class("a new kind")
+        else:
+            s.open(G.make_records(rng, s.host.project, 8, noted=0.2,
+                                  near=0.2))
+        assert w._reference_dirty
+        s.do({"op": "details", "on": True},
+             lambda: w.details_check.setChecked(True))
+    for _ in range(40):
+        s.random_step()
+    return s.finish()
+
+
+def order_session(seed):
+    """A class with more examples than a sort can keep in order by luck:
+    verdicts given in no order, then the project's labels and earlier
+    rounds' notes, many alike in rank and age - the strip keeps them in
+    the order they were gathered (a stable sort)."""
+    rng = random.Random(seed)
+    project = make_project(rng, n_classes=3, n_images=2)
+    many = project.classes[0]
+    images = list(project.images.values())
+    for i in range(45):
+        image = images[i % 2]
+        G.add_label(project, image, many, 20 + (i * 41) % 600,
+                    20 + (i * 67) % 400)
+    records = []
+    for i in range(60):
+        image = images[rng.randrange(2)]
+        record = {"image": Path(image.path).name,
+                  "x": round(rng.uniform(0, image.original_width - 1), 1),
+                  "y": round(rng.uniform(0, image.original_height - 1), 1),
+                  "class": rng.choice(project.classes),
+                  "score": round(rng.random(), 3)}
+        if i % 3 == 0:
+            record["review"] = {"became": "ignore", "by": "Ann",
+                                "at": "2026-11-01T09:00:00Z"}
+        records.append(record)
+    s = PartsSession(seed, "order", project, records,
+                     options={"per_page": 700, "show_reviewed": True,
+                              "parts": {}},
+                     mix=0.0)
+    w = s.w
+    plain = [k for k in w.shown_keys() if not w._by_key[k].reviewed_before()]
+    rng.shuffle(plain)
+    s.random_key(verdict_digit(w, many))
+    for key in plain[:24]:
+        G.click(s, key)
+    s.random_key("0")
+    for key in plain[24:42]:
+        G.click(s, key)
+    for name in (many, "ignore"):
+        index = w.reference.class_combo.findData(name)
+        assert index >= 0
+        s.ref_class(index)
+        assert len(w.reference.examples()) > 32
+    for _ in range(20):
+        s.random_step()
+    return s.finish()
+
+
 # -- the pure rules --------------------------------------------------------------------------
 
 def pure_cases(rng):
@@ -864,6 +1125,20 @@ def pure_cases(rng):
         shown = target.contains(QPointF(off_x + (col + 0.5) * scale,
                                         off_y + (row + 0.5) * scale))
         marks.append([pw, ph, ww, wh, col, row, shown])
+    # Exactly on the picture's edges: its first column and row are on it,
+    # the column and row past its last are not.
+    for _ in range(300):
+        pw, ph = rng.randint(1, 400), rng.randint(1, 400)
+        view._pixmap = QPixmap(pw, ph)
+        view.resize(rng.randint(1, 700), rng.randint(1, 700))
+        ww, wh = view.width(), view.height()
+        off_x, off_y, scale = view._geometry()
+        col = rng.choice([0, 0, pw, rng.randint(0, pw)])
+        row = rng.choice([0, 0, ph, rng.randint(0, ph)])
+        x, y = off_x + col * scale, off_y + row * scale
+        point = view.picture_point(QPointF(x, y))
+        picture_points.append([pw, ph, ww, wh, x, y,
+                               [off_x, off_y, scale], pair(point)])
     # A widget of no width or no height: the picture is drawn in a
     # rectangle of no size, which holds no mark (there is no point on it
     # to press: the scale is 0).
@@ -920,6 +1195,34 @@ def pure_cases(rng):
         popup.heading.setVisible(bool(heading))
         fits.append([text, screen_h, bool(heading),
                      popup._fitted(text, QPoint(0, 0))])
+    # A screen as high as makes the room exactly the text's height, or a
+    # pixel either side of it (whole when it fits to the pixel), or
+    # exactly some lines fewer (cut where the cut fits to the pixel).
+    for _ in range(400):
+        n = rng.choice([1, 5, 30, 120])
+        text = " ".join(rng.choice(words) for _ in range(n))
+        if rng.random() < 0.4:
+            text = text.replace(" ", "\n", rng.randint(0, 6))
+        heading = rng.choice(["", "img0  (1.0, 2.0)\nmodel: rock 0.90"])
+        taken = 6 + 6 + 4 + (HEADING_PX if heading else 0)
+        height = fake_height(text)
+        lines = height // LINE_PX
+        room = rng.choice([height, height, height - 1, height + 1, None])
+        if room is None:
+            if lines < 2:
+                continue
+            room = LINE_PX * rng.randint(1, lines - 1)
+        want = room + taken
+        screen_h = next((h for h in range(int(want / 0.6) - 3,
+                                          int(want / 0.6) + 4)
+                         if int(h * DP.SCREEN_SHARE) == want), None)
+        if screen_h is None:
+            continue
+        _App.screen = _Screen(QRect(0, 0, 1280, screen_h))
+        popup.heading.setText(heading)
+        popup.heading.setVisible(bool(heading))
+        fits.append([text, screen_h, bool(heading),
+                     popup._fitted(text, QPoint(0, 0))])
     cases["fit"] = fits
     places = []
     for _ in range(600):
@@ -928,6 +1231,22 @@ def pure_cases(rng):
         where = QPoint(ax + rng.randint(-50, aw + 50),
                        ay + rng.randint(-50, ah + 50))
         size = QSize(rng.randint(10, 900), rng.randint(10, 900))
+        _App.screen = _Screen(QRect(ax, ay, aw, ah))
+        at = DP.DescriptionPopup._place(where, size)
+        places.append([where.x(), where.y(), size.width(), size.height(),
+                       ax, ay, aw, ah, at.x(), at.y()])
+    # The popup's far edge on the screen's last pixel, or one past it.
+    for _ in range(300):
+        ax, ay = rng.choice([0, -1920, 100]), rng.choice([0, 40, -1080])
+        aw, ah = rng.choice([(1920, 1040), (800, 600), (300, 200)])
+        size = QSize(rng.randint(10, 280), rng.randint(10, 180))
+        x = ax + aw - size.width() - DP.OFFSET_PX + rng.choice([-1, 0, 1])
+        y = ay + ah - size.height() - DP.OFFSET_PX + rng.choice([-1, 0, 1])
+        if rng.random() < 0.5:
+            y = ay + rng.randint(0, ah // 3)
+        elif rng.random() < 0.5:
+            x = ax + rng.randint(0, aw // 3)
+        where = QPoint(x, y)
         _App.screen = _Screen(QRect(ax, ay, aw, ah))
         at = DP.DescriptionPopup._place(where, size)
         places.append([where.x(), where.y(), size.width(), size.height(),
@@ -976,7 +1295,74 @@ def pure_cases(rng):
                        list(window.mark_pos())])
     cases["image_place"] = places
     window.deleteLater()
+    cases["info"] = info_cases(rng)
     return cases
+
+
+def info_cases(rng):
+    """Details' words for chips made here, every field the words read
+    set some way - among them what no file or import gives today: an
+    earlier note naming its source file (Verdict.source is only ever
+    read from an old project's memory, and never handed on to a chip)."""
+    from app.model_review.labelled import Near
+    from app.model_review.ledger import IGNORE, Verdict
+    from app.model_review.source import Chip
+    panel = D.DetailPanel()
+    out = []
+    for i in range(400):
+        x, y = round(rng.uniform(0, 900), 2), round(rng.uniform(0, 700), 2)
+        moved = rng.random() < 0.3
+        chip = Chip(
+            key=i, image_path=f"C:/review/img{i % 3}.tif",
+            image_name=rng.choice(["img0.tif", "b<1>&.tif", "Ögat.tif"]),
+            group=rng.choice(["", "north"]), pixel_x=x, pixel_y=y,
+            predicted=rng.choice(["rock", "wake", "Ögat"]),
+            score=rng.choice([0.5, 0.987, round(rng.random(), 3)]),
+            rescaled=rng.random() < 0.2,
+            verdict=rng.choice([None, None, "rock", "wake", IGNORE]),
+            as_new=rng.random() < 0.3,
+            source_x=x + (rng.uniform(-9, 9) if moved else 0.0),
+            source_y=y + (rng.uniform(-9, 9) if moved else 0.0),
+            description=rng.choice(["", "", "two\nlines", "a <b> & c",
+                                    "x\r\ny\u2028z"]))
+        chip.anchor_x, chip.anchor_y = chip.source_x, chip.source_y
+        if rng.random() < 0.5:
+            chip.earlier = Verdict(
+                image=chip.image_name, pixel_x=chip.source_x,
+                pixel_y=chip.source_y, predicted=chip.predicted,
+                score=float(chip.score),
+                became=rng.choice(["rock", "wake", IGNORE]),
+                source=rng.choice(["", "round1.json", "r (2).json"]),
+                label_id=rng.choice([None, 7]),
+                by=rng.choice(["", "Ann"]),
+                at=rng.choice(["", "2026-11-01T09:00:00Z", "2026", "Ö" * 12]),
+                group=chip.group)
+            chip.label_gone = rng.random() < 0.2
+        n_near = rng.choice([0, 0, 1, 3, 4, 5, 9])
+        chip.near = [Near(label_id=100 + k, class_name=rng.choice(["rock", "wake"]),
+                          pixel_x=x + rng.uniform(-8, 8),
+                          pixel_y=y + rng.uniform(-8, 8),
+                          distance=rng.uniform(0, 12)) for k in range(n_near)]
+        panel.show_chip(chip, None, None, image=None, near=chip.near)
+        out.append({
+            "chip": {"key": i, "image_path": chip.image_path,
+                     "image_name": chip.image_name, "group": chip.group,
+                     "x": x, "y": y, "predicted": chip.predicted,
+                     "score": float(chip.score), "rescaled": chip.rescaled,
+                     "verdict": chip.verdict, "as_new": chip.as_new,
+                     "source": [chip.source_x, chip.source_y],
+                     "description": chip.description,
+                     "earlier": G.verdict_out(chip.earlier),
+                     "label_gone": chip.label_gone,
+                     "near": [G.near_out(n) for n in chip.near]},
+            "info": panel.info.text(),
+            "description": [panel.description.text(),
+                            not panel.description_box.isHidden()],
+            "as_new": [not panel.as_new_check.isHidden(),
+                       panel.as_new_check.isChecked()],
+        })
+    panel.deleteLater()
+    return out
 
 
 def python_constants():
@@ -1018,6 +1404,8 @@ def main():
     sessions += [reference_session(seed) for seed in range(410, 413)]
     sessions += [image_session(seed) for seed in range(420, 423)]
     sessions += [description_session(seed) for seed in range(430, 432)]
+    sessions += [edge_session(seed) for seed in range(440, 444)]
+    sessions += [order_session(seed) for seed in range(450, 453)]
     cases = pure_cases(random.Random(7))
     OUT.mkdir(parents=True, exist_ok=True)
     path = OUT / "sessions.json"

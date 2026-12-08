@@ -539,6 +539,49 @@ TEST_CASE("The description popup is cut to the screen and placed beside the curs
     }
 }
 
+TEST_CASE("Details' words for chips of every kind", "[review_parts]") {
+    // Chips made by the oracle, every field the words read set some way -
+    // among them an earlier note naming its source file, which no file or
+    // import gives a chip today.
+    size_t sourced = 0;
+    size_t crowded = 0;
+    for (const Json& c : fixture().at("cases").at("info")) {
+        const Json& j = c.at("chip");
+        Chip chip;
+        chip.key = j.at("key").get<ChipKey>();
+        chip.image_path = j.at("image_path").get<std::string>();
+        chip.image_name = j.at("image_name").get<std::string>();
+        chip.group = j.at("group").get<std::string>();
+        chip.pixel_x = j.at("x").get<double>();
+        chip.pixel_y = j.at("y").get<double>();
+        chip.predicted = j.at("predicted").get<std::string>();
+        chip.score = j.at("score").get<double>();
+        chip.rescaled = j.at("rescaled").get<bool>();
+        if (!j.at("verdict").is_null()) chip.verdict = j.at("verdict").get<std::string>();
+        chip.as_new = j.at("as_new").get<bool>();
+        chip.source_x = chip.anchor_x = j.at("source")[0].get<double>();
+        chip.source_y = chip.anchor_y = j.at("source")[1].get<double>();
+        chip.description = j.at("description").get<std::string>();
+        if (!j.at("earlier").is_null()) chip.earlier = verdict_of(j.at("earlier"));
+        chip.label_gone = j.at("label_gone").get<bool>();
+        for (const Json& n : j.at("near")) {
+            chip.near.push_back({n[0].get<LabelId>(), n[1].get<std::string>(),
+                                 n[2].get<double>(), n[3].get<double>(), n[4].get<double>()});
+        }
+        INFO("chip " << chip.key);
+        ReviewDetail detail;
+        detail.show_chip(chip, nullptr, nullptr);
+        CHECK(detail.info_text() == c.at("info").get<std::string>());
+        CHECK(Json::array({detail.description_text(), detail.description_shown()}) ==
+              c.at("description"));
+        CHECK(Json::array({detail.as_new_shown(), detail.as_new_checked()}) == c.at("as_new"));
+        if (chip.reviewed_before() && !chip.earlier->source.empty()) ++sourced;
+        if (chip.near.size() > 4) ++crowded;
+    }
+    CHECK(sourced > 20);
+    CHECK(crowded > 20);
+}
+
 TEST_CASE("A chip's frame and its box on the whole image", "[review_parts]") {
     const Json& cases = fixture().at("cases");
     for (const Json& c : cases.at("frame_of")) {
