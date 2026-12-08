@@ -36,6 +36,7 @@
 #include "core/project.h"
 #include "core/relocate.h"
 #include "core/reseat.h"
+#include "core/waypoint_io.h"
 #include "core/settings.h"
 #include "view/camera.h"
 #include "view/scene.h"
@@ -438,6 +439,10 @@ public:
     void go_to_waypoint(std::int64_t id);
     void rename_waypoint(std::int64_t id, std::string_view name);
     void remove_waypoint(std::int64_t id);
+    // The waypoints of a file that are new here (core/waypoint_io's
+    // plan_import), added as one undo step. How many were added.
+    int import_waypoints(const std::vector<FoundWaypoint>& fresh,
+                         const std::string& source_name);
     // ``width_m`` across the view on the ground; 0 = as last time.
     void go_to(double lat, double lon, double width_m = 0.0);
     double goto_width_m() const { return goto_width_m_; }

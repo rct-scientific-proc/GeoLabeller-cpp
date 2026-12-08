@@ -96,6 +96,18 @@ void Session::remove_waypoint(std::int64_t id) {
     say("Removed waypoint '" + name + "'");
 }
 
+int Session::import_waypoints(const std::vector<FoundWaypoint>& fresh,
+                              const std::string& source_name) {
+    if (fresh.empty()) return 0;
+    size_t added = 0;
+    record("Import waypoints", waypoint_scope(),
+           [&] { added = apply_import(project_, fresh).size(); });
+    say("Imported " + std::to_string(added) + " waypoint(s) from " +
+            source_name,
+        5000);
+    return static_cast<int>(added);
+}
+
 void Session::set_waypoints_shown(bool shown) {
     if (waypoints_shown_ == shown) return;
     waypoints_shown_ = shown;

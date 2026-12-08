@@ -389,13 +389,17 @@ void Ui::menu_file() {
     ImGui::SetItemTooltip(
         "Open a recovery copy as an unsaved session: one set aside when "
         "its offer was declined");
-    if (ImGui::MenuItem("Import Options...")) edit_import_options();
-    ImGui::SetItemTooltip(
-        "What to do when an imported label lands on an object already "
-        "labelled here, and how close counts");
     ImGui::Separator();
     if (ImGui::MenuItem("Add GeoTIFF...", "Ctrl+O")) add_images();
     if (ImGui::MenuItem("Add Directory...", "Ctrl+Shift+O")) add_directory();
+    ImGui::Separator();
+    if (ImGui::MenuItem("Import Waypoints...")) import_waypoints();
+    ImGui::SetItemTooltip(
+        "Add the waypoints in a GPX file or another GeoLabeller project");
+    if (ImGui::MenuItem("Import Options...")) edit_import_options();
+    ImGui::SetItemTooltip(
+        "What becomes of an imported label that lands on a label already "
+        "here: keep the old, the new, both, or ask");
     ImGui::Separator();
     if (ImGui::MenuItem("Switch User...")) switch_user();
     ImGui::SetItemTooltip(
@@ -607,6 +611,9 @@ void Ui::menu_export() {
     ImGui::SetItemTooltip(
         "Write every label with ground to a KML file for Google Earth or a "
         "GIS");
+    if (ImGui::MenuItem("Waypoints (GPX)...")) export_waypoints();
+    ImGui::SetItemTooltip(
+        "Write every waypoint to a GPX file for another user or tool");
     ImGui::EndMenu();
 }
 
@@ -1329,6 +1336,11 @@ bool Ui::run_command(const std::string& command) {
         } else {
             return false;
         }
+        return true;
+    }
+    if (verb == "gpx") return write_gpx_file(rest);
+    if (verb == "importwaypoints") {
+        import_waypoints_file(rest);
         return true;
     }
     if (verb == "preload" || verb == "free") {

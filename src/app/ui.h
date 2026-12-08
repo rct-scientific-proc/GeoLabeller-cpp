@@ -10,7 +10,7 @@
 // ui_dialogs.cpp (everything modal), ui_repair.cpp (images that are not
 // where, or what, the project recorded), ui_tidy.cpp (Import Options,
 // Clean Close Labels), ui_help.cpp (the documents, the release notes,
-// the debug console).
+// the debug console), ui_exchange.cpp (what goes to and from other files).
 
 #include <array>
 #include <atomic>
@@ -185,6 +185,12 @@ private:
     void draw_report();
     void draw_shortcuts();
     void apply_list_edit();
+
+    // ui_exchange.cpp: waypoints to and from other files
+    void import_waypoints();
+    void import_waypoints_file(const std::string& path);
+    void export_waypoints();
+    bool write_gpx_file(const std::string& path);
 
     // ui_help.cpp: the Help menu's windows
     void open_document(const char* name, const std::string& title,

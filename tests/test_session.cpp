@@ -1114,6 +1114,35 @@ TEST_CASE("Waypoints and Go to Coordinates", "[session]") {
     REQUIRE(b.session.project().waypoints.size() == 1);
 }
 
+TEST_CASE("Waypoints of another file come in as one undo step", "[session]") {
+    Bench b;
+    b.add("a", "", 10.0, 50.0);
+    b.session.add_waypoint(49.95, 10.05, "harbour");
+
+    // What the file held; the one already here is not asked for again.
+    const std::vector<FoundWaypoint> found = {
+        {"harbour", 49.95, 10.05}, {"quay", 49.96, 10.06}, {"", 49.97, 10.07}};
+    const WaypointImportPlan plan = plan_import(b.session.project(), found);
+    REQUIRE(plan.already == 1);
+    REQUIRE(plan.fresh.size() == 2);
+
+    REQUIRE(b.session.import_waypoints(plan.fresh, "other.gpx") == 2);
+    REQUIRE(b.session.project().waypoints.size() == 3);
+    REQUIRE(b.session.status() == "Imported 2 waypoint(s) from other.gpx");
+    REQUIRE(b.session.project().waypoints[1].name == "quay");
+
+    // The same file again holds nothing new.
+    REQUIRE(plan_import(b.session.project(), found).fresh.empty());
+    REQUIRE(b.session.import_waypoints({}, "other.gpx") == 0);
+
+    // One step takes all of them back, and one puts them back.
+    REQUIRE(b.session.undo());
+    REQUIRE(b.session.project().waypoints.size() == 1);
+    REQUIRE(b.session.project().waypoints.front().name == "harbour");
+    REQUIRE(b.session.redo());
+    REQUIRE(b.session.project().waypoints.size() == 3);
+}
+
 TEST_CASE("The readout says where the pointer is", "[session]") {
     Bench b;
     const LayerId a = b.add("a", "g", 10.0, 50.0);
