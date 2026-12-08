@@ -34,9 +34,10 @@ void write(const std::filesystem::path& file, const std::string& text) {
 }
 
 // A later time than the file has, as a save from elsewhere would leave.
-void move_time_on(const std::filesystem::path& file) {
+void move_time_on(const std::filesystem::path& file, int seconds) {
     std::filesystem::last_write_time(
-        file, std::filesystem::last_write_time(file) + std::chrono::seconds(5));
+        file,
+        std::filesystem::last_write_time(file) + std::chrono::seconds(seconds));
 }
 
 }  // namespace
@@ -69,14 +70,17 @@ TEST_CASE("A file is changed when its bytes are, not when only its time is",
 
     // Touched, or copied back as it was: the same file, and what is
     // remembered follows its new time.
-    move_time_on(file);
+    move_time_on(file, 5);
     REQUIRE_FALSE(changed_since(file, seen));
     REQUIRE(seen.modified != opened->modified);
     REQUIRE(seen.digest == opened->digest);
 
     // Saved from somewhere else: other bytes, of the same length even.
+    // (At another time than the one remembered: written within one tick
+    // of the first write and moved on by the same five seconds, it would
+    // have the same size and time, and those are trusted unread.)
     write(file, "as it was 0pened");
-    move_time_on(file);
+    move_time_on(file, 11);
     REQUIRE(changed_since(file, seen));
     // Asked again, the answer is the same: nothing was taken as seen.
     REQUIRE(changed_since(file, seen));
