@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <chrono>
+#include <cmath>
 #include <cstdio>
 #include <ctime>
 #include <filesystem>
@@ -364,6 +365,32 @@ std::string Ui::take_unanswered() {
     script_pick_.clear();
     script_row_ = nullptr;
     return left;
+}
+
+std::string Ui::drawn_windows() const {
+    std::string lines;
+    const ImGuiContext& context = *ImGui::GetCurrentContext();
+    const ImVec2 scale = ImGui::GetIO().DisplayFramebufferScale;
+    for (const ImGuiWindow* window : context.Windows) {     // back to front
+        if (!window->Active || window->Hidden) continue;
+        // Not the scrolled regions inside a window; a docked panel and a
+        // menu inside a menu are children to ImGui and windows to the eye.
+        if ((window->Flags & ImGuiWindowFlags_ChildWindow) != 0 &&
+            (window->Flags & ImGuiWindowFlags_ChildMenu) == 0 &&
+            !window->DockIsActive) {
+            continue;
+        }
+        char line[512];
+        std::snprintf(
+            line, sizeof line, "window %d %d %d %d %s\n",
+            static_cast<int>(std::floor(window->Pos.x * scale.x)),
+            static_cast<int>(std::floor(window->Pos.y * scale.y)),
+            static_cast<int>(std::ceil((window->Pos.x + window->Size.x) * scale.x)),
+            static_cast<int>(std::ceil((window->Pos.y + window->Size.y) * scale.y)),
+            window->Name);
+        lines += line;
+    }
+    return lines;
 }
 
 void Ui::menu_bar() {

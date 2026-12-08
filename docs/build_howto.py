@@ -23,16 +23,25 @@ thing in the pictures is that machine's: the graphics driver and card that
 Help > About names.
 
 A run stops at the first thing that goes wrong: the program not built, a run
-that fails, a step the program does not know, a picture the text asks for and
-no run took, a picture taken and never shown, a chapter referred to that does
-not exist, a character the PDF's fonts cannot write.
+that fails, a step the program does not know, a project to start from that is
+not there, a dialog or a menu that is to be shown and did not open, a picture
+the text asks for and no run took, a picture taken and never shown, a chapter
+referred to that does not exist, a character the PDF's fonts cannot write.
+
+A dialog or a menu is cut out of its picture by where the program says the
+window is (it lists its windows as it saves a picture; ``around`` below), not
+by measurements: one that grows or moves is still shown whole. What nothing
+checks is the text: after a change to the program, read the chapters it
+touches, and add a new menu item to its chapter and to "Every menu, item by
+item".
 
 To add a chapter: write a function under ``@chapter("key", "Title")`` where it
 belongs among the others (they are written in the order they are defined, and
 numbered by it; ``ref("key")`` gives "chapter 12" wherever one is mentioned),
 and a ``shot(...)`` above it for each picture it shows. A picture starts from
 one of the projects ``prepare`` makes, or from nothing. ``--only name`` takes
-that one picture again while its steps and its crop are being got right.
+that one picture again while its steps are being got right; a crop alone needs
+only ``--pdf-only``.
 
 Needs: fpdf2, Pillow, numpy, rasterio (the repository's .venv has them).
 """
@@ -126,6 +135,12 @@ def run_app(folder: Path, script: str, picture: Path, start: str | None = None,
                      f"\n  {said or 'nothing on stderr'}")
     if not picture.exists():
         raise Failed(f"{what}: no picture was written")
+    # Beside the picture, where the program says each of its windows lies
+    # in it: what ``around`` cuts dialogs and menus out by.
+    windows = [line for line in (done.stdout or "").splitlines()
+               if line.startswith("window ")]
+    picture.with_suffix(".txt").write_text("\n".join(windows) + "\n",
+                                           encoding="utf-8")
     return taken
 
 
@@ -262,11 +277,56 @@ def shot(name: str, script: str = "", start: str | None = None, size=WINDOW,
     """A picture: the program started on ``start`` (a project ``prepare``
     made; none: an empty window), the script's steps done, the window
     saved. ``crop``: the part of it the guide shows unless a figure asks for
-    another - (left, top, right, bottom) in the window's pixels, or
-    ("middle", width, height) for a dialog, which the program centres."""
+    another - ``around(...)`` for a dialog or a menu, or (left, top, right,
+    bottom) in the window's pixels."""
     if name in SHOT_LIST:
         fail(f"two pictures are called '{name}'")
     SHOT_LIST[name] = Shot(name, script, start, size, crop, folder)
+
+
+# In ``around``: every menu that is open, a right-click menu included.
+MENUS = "(menus)"
+
+
+def around(*names: str, margin: int = 16):
+    """A crop that follows the program: the windows named, and ``margin``
+    pixels round them. A name is the start of a window's title ("Import
+    Options"; "Layers"), or MENUS. The program says where its windows are
+    as it saves a picture, so a dialog that has grown is still shown whole,
+    and one that did not open stops the build."""
+    return ("around", names, margin)
+
+
+def box_around(item: Shot, crop) -> tuple[int, int, int, int]:
+    """``around(...)`` as (left, top, right, bottom) in ``item``'s picture."""
+    _kind, names, margin = crop
+    listed = item.path.with_suffix(".txt")
+    if not listed.exists():
+        fail(f"picture '{item.name}' has no list of its windows: take it "
+             "again (without --pdf-only)")
+    windows = []
+    for line in listed.read_text(encoding="utf-8").splitlines():
+        parts = line.split(" ", 5)
+        if len(parts) == 6 and parts[0] == "window":
+            windows.append((*(int(value) for value in parts[1:5]), parts[5]))
+    boxes = []
+    for name in names:
+        if name == MENUS:
+            found = [w for w in windows
+                     if "##Menu_" in w[4] or w[4].startswith("##Popup_")]
+        else:
+            # A title, without the "##id" ImGui lets follow it.
+            found = [w for w in windows
+                     if w[4].split("##")[0].startswith(name)]
+        if not found:
+            there = ", ".join(sorted({w[4] for w in windows})) or "none"
+            fail(f"picture '{item.name}': no window '{name}' in it "
+                 f"(there are: {there})")
+        boxes += found
+    return (max(0, min(b[0] for b in boxes) - margin),
+            max(0, min(b[1] for b in boxes) - margin),
+            min(item.size[0], max(b[2] for b in boxes) + margin),
+            min(item.size[1], max(b[3] for b in boxes) + margin))
 
 
 def part(title: str):
@@ -339,7 +399,10 @@ class Page:
             fail(f"picture '{name}' has not been taken: run without "
                  "--pdf-only")
         item.used = True
-        return item.path, (item.crop if crop is None else crop)
+        crop = item.crop if crop is None else crop
+        if isinstance(crop, tuple) and crop and crop[0] == "around":
+            crop = box_around(item, crop)
+        return item.path, crop
 
     def figure(self, name: str, caption: str, crop=None, width=None):
         """A picture and its caption. ``crop`` overrides the shot's own
@@ -370,12 +433,9 @@ class Page:
 
 
 # The parts of the window, in its pixels.
-MENU_BAR = (0, 0, 1280, 24)
 MENU_BAR_RIGHT = (560, 0, 1280, 24)
 STATUS_BAR = (0, 756, 1280, 780)
-LAYERS_PANEL = (0, 22, 307, 478)
 LISTS_PANEL = (0, 478, 307, 757)
-ROW_MENU = (0, 22, 330, 478)
 MAP_LEFT, MAP_TOP = 307, 22
 
 # The finished project open, passes 1 and 2 on the map.
@@ -550,14 +610,14 @@ def _adding(g):
         the ground, and no waypoint can be added there.""")
 
 
-shot("layers_group_menu", SEEN + "; rowmenu:harbour", crop=ROW_MENU, **FULL)
-shot("layers_image_menu", SEEN + "; rowmenu:pass_2", crop=ROW_MENU, **FULL)
-shot("layers_multi_menu", SEEN + "; rowmenu:pass_3,pass_4", crop=ROW_MENU,
+shot("layers_group_menu", SEEN + "; rowmenu:harbour", crop=around("Layers", MENUS, margin=0), **FULL)
+shot("layers_image_menu", SEEN + "; rowmenu:pass_2", crop=around("Layers", MENUS, margin=0), **FULL)
+shot("layers_multi_menu", SEEN + "; rowmenu:pass_3,pass_4", crop=around("Layers", MENUS, margin=0),
      **FULL)
 shot("remove_question", SEEN + "; rowmenu:harbour; pick:Remove",
-     crop=("middle", 260, 150), **FULL)
+     crop=around("Remove from Project"), **FULL)
 shot("set_location", SEEN + "; rowmenu:harbour; pick:Set Location...; "
-     "type:Hudson approaches", crop=("middle", 490, 146), **FULL)
+     "type:Hudson approaches", crop=around("Set Location"), **FULL)
 
 
 @chapter("layers", "The Layers panel")
@@ -626,7 +686,7 @@ def _layers(g):
         back.""", "Note")
 
 
-shot("map_menu", SEEN + "; rclick:150,300@pass_1", crop=(360, 250, 900, 450),
+shot("map_menu", SEEN + "; rclick:150,300@pass_1", crop=around(MENUS, margin=70),
      **FULL)
 shot("pixel_values", ALEX + "; show:1; zoomlayer:1; move:300,200@landcover",
      **FULL)
@@ -680,13 +740,13 @@ def _map(g):
 
 shot("display", ALEX + "; rowmenu:radar; pick:Select all children; "
      "zoomlayer:7; leave; rowmenu:radar; pick:Display Settings...; leave",
-     crop=(300, 60, 1280, 600), **FULL)
+     crop=around("Display Settings", margin=70), **FULL)
 shot("display_range", ALEX + "; rowmenu:radar; pick:Select all children; "
      "zoomlayer:7; leave; rowmenu:radar; pick:Display Settings...; leave; "
-     "display:values:0,20000", crop=(300, 60, 1280, 600), **FULL)
+     "display:values:0,20000", crop=around("Display Settings", margin=70), **FULL)
 shot("display_chart", ALEX + "; show:1; zoomlayer:1; rowmenu:chart; "
      "pick:Display Settings...; leave; display:single; display:band:1",
-     crop=(300, 60, 1280, 600), **FULL)
+     crop=around("Display Settings", margin=70), **FULL)
 
 
 @chapter("display", "Display Settings")
@@ -735,13 +795,13 @@ def _display(g):
 part("Labelling")
 # -----------------------------------------------------------------------------
 
-shot("edit_classes", SEEN + "; dialog:classes", crop=("middle", 522, 432),
+shot("edit_classes", SEEN + "; dialog:classes", crop=around("Edit Classes"),
      **FULL)
 shot("edit_descriptions", SEEN + "; dialog:descriptions",
-     crop=("middle", 522, 432), **FULL)
+     crop=around("Edit Descriptions"), **FULL)
 shot("rename_class", SEEN + "; dialog:rename; type:ship",
-     crop=("middle", 412, 172), **FULL)
-shot("switch_user", SEEN + "; dialog:user", crop=("middle", 488, 162), **FULL)
+     crop=around("Rename Class"), **FULL)
+shot("switch_user", SEEN + "; dialog:user", crop=around("User Name"), **FULL)
 
 
 @chapter("classes", "Classes, descriptions and the user name")
@@ -806,14 +866,14 @@ shot("label_placed", ALEX + """
     class:1; description:2; click:1040,260@pass_2; move:1040,260@pass_2
 """, **STARTED)
 shot("label_menu", SEEN + "; mode:label; rclick:300,670@pass_1",
-     crop=(380, 440, 1000, 780), **LABELLED)
+     crop=around(MENUS, margin=60), **LABELLED)
 shot("change_class", SEEN + "; mode:label; rclick:300,670@pass_1; "
-     "menu:Change Class", crop=(380, 440, 1000, 780), **LABELLED)
+     "menu:Change Class", crop=around(MENUS, margin=60), **LABELLED)
 shot("description_prompt", SEEN + "; mode:label; rclick:300,670@pass_1; "
      "pick:Description...; type:Moored at the coal quay, hold empty",
-     crop=("middle", 488, 262), **LABELLED)
+     crop=around("Label Description"), **LABELLED)
 shot("move_question", SEEN + "; mode:label; rclick:995,370@pass_1; pick:Move; "
-     "click:980,400@pass_2", crop=("middle", 354, 182), **LABELLED)
+     "click:980,400@pass_2", crop=around("Move Label to Another Image"), **LABELLED)
 
 
 @chapter("placing", "Placing and changing labels")
@@ -892,9 +952,9 @@ shot("link_box", SEEN + "; mode:label; rclick:995,370@pass_1; "
 shot("chain_link", SEEN + "; mode:label; chain:on; click:490,180@pass_1; "
      "click:230,330@pass_2; leave", **LABELLED)
 shot("label_menu_linked", SEEN + "; mode:label; rclick:670,500@pass_1",
-     crop=(640, 380, 1280, 740), **FULL)
+     crop=around(MENUS, margin=70), **FULL)
 shot("view_menu_markers", SEEN + "; menu:View/Label Markers",
-     crop=(120, 0, 760, 240), **FULL)
+     crop=around(MENUS, margin=50), **FULL)
 MARKERS = (820, 320, 1240, 500)
 shot("markers_every", SEEN + "; markers:every", crop=MARKERS, **FULL)
 shot("markers_dots", SEEN + "; markers:dots", crop=MARKERS, **FULL)
@@ -978,7 +1038,7 @@ def _linking(g):
 
 shot("edit_menu", SEEN + "; mode:label; class:3; click:540,420@pass_2; "
      "rclick:300,670@pass_1; pick:Remove Label; undo; leave; menu:Edit",
-     crop=(0, 0, 420, 90), **LABELLED)
+     crop=around(MENUS, margin=24), **LABELLED)
 
 
 @chapter("undo", "Undo and redo")
@@ -1013,7 +1073,7 @@ def _undo(g):
 
 shot("hard_negative_menu", ALEX + "; rowmenu:pass_3,pass_4; "
      "pick:Turn on layers; select:survey/harbour; zoomlayer:5; leave; "
-     "rclick:400,450@pass_4", crop=(520, 330, 1160, 600), **FULL)
+     "rclick:400,450@pass_4", crop=around(MENUS, margin=60), **FULL)
 shot("hard_negatives_panel", SEEN + "; panel:Hard Negatives",
      crop=LISTS_PANEL, **FULL)
 
@@ -1060,9 +1120,9 @@ def _panels(g):
         flag** takes the flag off.""")
 
 
-shot("labels_menu", SEEN + "; menu:Labels", crop=(0, 0, 560, 200), **FULL)
+shot("labels_menu", SEEN + "; menu:Labels", crop=around(MENUS, margin=50), **FULL)
 shot("clean", SEEN + "; mode:label; class:1; click:416,655@pass_2; leave; "
-     "dialog:clean; clean:find", crop=(200, 60, 1080, 720), **LABELLED)
+     "dialog:clean; clean:find", crop=around("Clean Close Labels"), **LABELLED)
 
 
 @chapter("tidy", "Clean Close Labels")
@@ -1103,7 +1163,7 @@ def _tidy(g):
 part("Working through many images")
 # -----------------------------------------------------------------------------
 
-shot("mode_menu", SEEN + "; menu:Mode", crop=(0, 0, 560, 280), **FULL)
+shot("mode_menu", SEEN + "; menu:Mode", crop=around(MENUS, margin=50), **FULL)
 shot("cycle", ALEX + "; select:survey/harbour; mode:cycle; next", **FULL)
 shot("cycle_end", ALEX + "; select:survey/harbour; mode:cycle; next; next; "
      "next; next", **FULL)
@@ -1280,7 +1340,7 @@ def _waterfall(g):
 
 
 shot("cycling_menu", SEEN + "; stops:on; menu:View/Cycling",
-     crop=(120, 0, 780, 230), **FULL)
+     crop=around(MENUS, margin=50), **FULL)
 STOPS = ALEX + "; stops:on; select:survey/harbour; mode:cycle; next; next"
 shot("stop", STOPS, **LINKED)
 shot("stop_linked", STOPS + "; click:454.5,147.9@pass_3; leave", **LINKED)
@@ -1374,7 +1434,7 @@ def _ruler(g):
 
 
 shot("goto_dialog", SEEN + "; dialog:goto; type:40 42 30 N, 74 00 40 W",
-     crop=("middle", 420, 192), **FULL)
+     crop=around("Go to Coordinates"), **FULL)
 shot("goto_marker", SEEN + "; goto:40.7083,-74.0111,400", **FULL)
 
 
@@ -1402,12 +1462,12 @@ def _goto(g):
 
 
 shot("add_waypoint", SEEN + "; dialog:waypoint; "
-     "type:Fuel berth|40.7102, -74.0131", crop=("middle", 420, 214), **FULL)
+     "type:Fuel berth|40.7102, -74.0131", crop=around("Add Waypoint"), **FULL)
 shot("waypoints_panel", SEEN + "; panel:Waypoints", crop=LISTS_PANEL, **FULL)
 shot("waypoint_menu", SEEN + "; rclick:" + pixel_of(40.7067, -74.0122),
-     crop=(610, 470, 930, 636), **FULL)
+     crop=around(MENUS, margin=50), **FULL)
 shot("import_waypoints", SEEN + "; importwaypoints:waypoints.gpx",
-     crop=("middle", 270, 118), **STARTED)
+     crop=around("Import Waypoints"), **STARTED)
 
 
 @chapter("waypoints", "Waypoints")
@@ -1455,12 +1515,12 @@ def _waypoints(g):
 part("Projects and files")
 # -----------------------------------------------------------------------------
 
-shot("file_menu", SEEN + "; menu:File/Open Recent", crop=(0, 0, 640, 440),
+shot("file_menu", SEEN + "; menu:File/Open Recent", crop=around(MENUS, margin=50),
      **FULL)
 shot("unsaved", SEEN + "; mode:label; class:3; click:540,420@pass_2; leave; "
-     "dialog:unsaved", crop=("middle", 548, 142), **FULL)
+     "dialog:unsaved", crop=around("Unsaved Changes"), **FULL)
 shot("changed_on_disk", SEEN + "; mode:label; class:3; click:540,420@pass_2; "
-     "leave; outside:shared.geolabel; saveproject", crop=("middle", 538, 134),
+     "leave; outside:shared.geolabel; saveproject", crop=around("Save Project"),
      start="shared.geolabel")
 
 
@@ -1534,12 +1594,12 @@ def _recovery(g):
         pictures keep no recovery copy.""", "Note")
 
 
-shot("locate", ALEX, crop=("middle", 828, 472),
+shot("locate", ALEX, crop=around("Locate Missing Images"),
      start="elsewhere/moved.geolabel")
-shot("locate_found", ALEX + "; locatedir:survey", crop=("middle", 828, 472),
+shot("locate_found", ALEX + "; locatedir:survey", crop=around("Locate Missing Images"),
      start="elsewhere/moved.geolabel")
 shot("remove_missing", ALEX + "; close; dialog:removemissing",
-     crop=("middle", 828, 488), start="elsewhere/moved.geolabel")
+     crop=around("Remove Missing Images"), start="elsewhere/moved.geolabel")
 
 
 @chapter("missing", "Images that are not where the project says")
@@ -1595,9 +1655,9 @@ def _missing(g):
         path in the project resolves on this machine.""")
 
 
-shot("reseat_offer", ALEX, crop=("middle", 556, 186), start="full.geolabel",
+shot("reseat_offer", ALEX, crop=around("Re-seat Labels to Imagery"), start="full.geolabel",
      folder="cropped")
-shot("reseat_done", ALEX + "; answer:yes", crop=("middle", 828, 168),
+shot("reseat_done", ALEX + "; answer:yes", crop=around("Re-seat Labels to Imagery"),
      start="full.geolabel", folder="cropped")
 
 
@@ -1629,20 +1689,20 @@ def _reseat(g):
 
 
 shot("import_options", SEEN + "; dialog:importoptions",
-     crop=("middle", 586, 296), **FULL)
-shot("gt_preview", SEEN + "; gt:truth.json", crop=("middle", 998, 440),
+     crop=around("Import Options"), **FULL)
+shot("gt_preview", SEEN + "; gt:truth.json", crop=around("Import Ground Truth"),
      **STARTED)
 shot("duplicates", ALEX + """
     select:survey/harbour; mode:cycle; next; next
     class:1; click:414,653@pass_2; click:234,333@pass_2
     mode:pan; policy:ask; gt:truth.json; gt:import
-""", crop=("middle", 1066, 468), **STARTED)
+""", crop=around("Possible duplicate labels"), **STARTED)
 shot("combine", SEEN + "; dialog:combine; "
      "type:labelled.geolabel|full.geolabel|combined.geolabel",
-     crop=("middle", 766, 234), **FULL)
+     crop=around("Combine Projects"), **FULL)
 shot("combine_done", SEEN + "; "
      "combine:labelled.geolabel|full.geolabel|combined.geolabel",
-     crop=("middle", 430, 270), **FULL)
+     crop=around("Projects Combined"), **FULL)
 
 
 @chapter("importing", "Bringing in other people's work")
@@ -1708,7 +1768,7 @@ def _importing(g):
         waypoints, in {ref("waypoints")}.""")
 
 
-shot("export_menu", SEEN + "; menu:Export", crop=(150, 0, 700, 130), **FULL)
+shot("export_menu", SEEN + "; menu:Export", crop=around(MENUS, margin=50), **FULL)
 shot("export_kml", SEEN + "; kml:labels.kml", **FULL)
 
 
@@ -1741,12 +1801,12 @@ def _exporting(g):
 part("Help and reference")
 # -----------------------------------------------------------------------------
 
-shot("help_menu", SEEN + "; menu:Help", crop=(200, 0, 760, 180), **FULL)
+shot("help_menu", SEEN + "; menu:Help", crop=around(MENUS, margin=50), **FULL)
 shot("release_notes", SEEN + "; dialog:releasenotes",
-     crop=(150, 40, 1130, 740), **FULL)
-shot("about", SEEN + "; dialog:about", crop=("middle", 392, 270), **FULL)
-shot("notices", SEEN + "; dialog:notices", crop=(150, 40, 1130, 740), **FULL)
-shot("debug_console", SEEN + "; dialog:debug", crop=(220, 160, 1060, 620),
+     crop=around("Release Notes"), **FULL)
+shot("about", SEEN + "; dialog:about", crop=around("About GeoLabeller"), **FULL)
+shot("notices", SEEN + "; dialog:notices", crop=around("Third-Party Notices"), **FULL)
+shot("debug_console", SEEN + "; dialog:debug", crop=around("Debug Console"),
      **FULL)
 
 
@@ -1879,7 +1939,7 @@ def _menus(g):
 
 
 shot("shortcuts", "dialog:shortcuts", size=(1280, 1360),
-     crop=(40, 104, 1240, 1258))
+     crop=around("Keyboard Shortcuts", margin=12))
 
 
 @chapter("keys", "Keyboard shortcuts")

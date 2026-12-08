@@ -87,6 +87,12 @@ public:
     // menu was drawn, no such item was in it - and forgets it. Empty when
     // every step was taken up.
     std::string take_unanswered();
+    // The windows drawn in the last frame - panels, dialogs, menus, tips -
+    // back to front, a line each: "window <left> <top> <right> <bottom>
+    // <name>", in the pixels of a picture of that frame. What a script
+    // that takes pictures cuts out of them by, in place of measurements
+    // that a changed dialog would leave wrong.
+    std::string drawn_windows() const;
 
 private:
     using Then = std::function<void()>;

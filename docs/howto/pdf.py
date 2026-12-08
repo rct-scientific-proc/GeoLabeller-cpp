@@ -77,22 +77,16 @@ class Pictures:
 
     def prepared(self, source: Path, crop) -> tuple[Path, int, int]:
         """The file to embed for ``source`` cut to ``crop``, and its size in
-        pixels. ``crop``: None for the whole window, (left, top, right,
-        bottom), or ("middle", width, height)."""
+        pixels. ``crop``: None for the whole window, or (left, top, right,
+        bottom)."""
         key = (source, crop)
         if key in self.made:
             return self.made[key]
         image = Image.open(source).convert("RGB")
         width, height = image.size
         if crop is not None:
-            if crop[0] == "middle":
-                w, h = min(crop[1], width), min(crop[2], height)
-                left, top = (width - w) // 2, (height - h) // 2
-                box = (left, top, left + w, top + h)
-            else:
-                box = (max(0, crop[0]), max(0, crop[1]),
-                       min(width, crop[2]), min(height, crop[3]))
-            image = image.crop(box)
+            image = image.crop((max(0, crop[0]), max(0, crop[1]),
+                                min(width, crop[2]), min(height, crop[3])))
         # Imagery compresses best as a JPEG; a dialog of flat colours is
         # smaller, and sharper, as a PNG of its few colours.
         jpeg = io.BytesIO()

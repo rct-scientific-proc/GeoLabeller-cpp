@@ -231,6 +231,10 @@ int run(const Options& options) {
                                               height)) {
                         exit_code = 3;
                     }
+                    // Where each window lies in the picture, for whoever
+                    // asked for it.
+                    std::fputs(ui->drawn_windows().c_str(), stdout);
+                    std::fflush(stdout);
                     picture_taken = true;
                 }
             }
