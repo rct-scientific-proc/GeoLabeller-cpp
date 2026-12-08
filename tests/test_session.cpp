@@ -4,6 +4,7 @@
 
 #include <cmath>
 #include <filesystem>
+#include <fstream>
 #include <map>
 #include <string>
 
@@ -903,6 +904,44 @@ TEST_CASE("Waterfall shows a group's images as stored, one at a time",
     REQUIRE(b.session.cycle_shown() == m);
 }
 
+TEST_CASE("Zoom to Layer in Waterfall goes to the image, as Space would",
+          "[session]") {
+    Bench b;
+    const LayerId a = b.add("a", "g", 10.0, 50.0, true);
+    const LayerId m = b.add("m", "g", 10.05, 50.0, false);
+    const LayerId z = b.add("z", "g", 10.1, 50.0, false);
+    const LayerId outside = b.add("o", "h", 10.3, 50.0, false);
+    b.select_group("g");
+    b.session.set_mode(Mode::Waterfall);
+    REQUIRE(b.session.cycle_shown() == z);
+
+    // An image of the run: it is the one shown, the others are not, and
+    // the view is on it.
+    b.session.zoom_to_layer_asked(a, true);
+    REQUIRE(b.session.cycle_shown() == a);
+    REQUIRE(b.layer(a).visible);
+    REQUIRE_FALSE(b.layer(z).visible);
+    REQUIRE_FALSE(b.layer(m).visible);
+    REQUIRE(b.session.camera().bounds().contains(b.layer(a).bounds));
+    REQUIRE(b.session.status() ==
+            "Waterfall: Layer 3/3 - Space=next, Ctrl+Space=prev");
+    // The same image again changes nothing.
+    b.session.zoom_to_layer_asked(a, true);
+    REQUIRE(b.session.cycle_shown() == a);
+
+    // An image that is not of the run is not gone to: the run stays.
+    b.session.zoom_to_layer_asked(outside);
+    REQUIRE(b.session.cycle_shown() == a);
+    REQUIRE(b.layer(a).visible);
+
+    // Out of Waterfall it is the plain zoom, the image turned on when
+    // the panel asks for that.
+    b.session.set_mode(Mode::Pan);
+    b.session.zoom_to_layer_asked(outside, true);
+    REQUIRE(b.layer(outside).visible);
+    REQUIRE(b.session.camera().bounds().contains(b.layer(outside).bounds));
+}
+
 TEST_CASE("Waterfall needs a group with no groups under it", "[session]") {
     Bench b;
     b.add("a", "top/one", 10.0, 50.0, false);
@@ -1277,6 +1316,68 @@ TEST_CASE("A group's display settings reach its images", "[session]") {
     REQUIRE(b.session.display_of(b.layer(a)).is_default());
 }
 
+TEST_CASE("Settings a group would inherit anyway are not kept as its own",
+          "[session]") {
+    Bench b;
+    const LayerId a = b.add("a", "g/sub", 10.0, 50.0);
+    const DisplayByGroup& kept = b.session.project().display_settings;
+
+    // The default, on a group with nothing above it.
+    b.session.set_group_display("g", DisplaySettings{});
+    REQUIRE(kept.empty());
+
+    DisplaySettings bright;
+    bright.channels[0].brightness = 30;
+    b.session.set_group_display("g", bright);
+    REQUIRE(kept.count("g") == 1);
+    // The sub-group given what its group has: still no entry of its own.
+    b.session.set_group_display("g/sub", bright);
+    REQUIRE(kept.count("g/sub") == 0);
+    REQUIRE(b.session.display_of(b.layer(a)) == bright);
+    // The default under a group with settings is said outright.
+    b.session.set_group_display("g/sub", DisplaySettings{});
+    REQUIRE(kept.count("g/sub") == 1);
+    REQUIRE(b.session.display_of(b.layer(a)).is_default());
+    // Back to the group's: the entry goes again.
+    b.session.set_group_display("g/sub", bright);
+    REQUIRE(kept.count("g/sub") == 0);
+
+    // A window's Cancel puts back exactly what was there.
+    b.session.set_group_display("g/sub", bright, true);
+    REQUIRE(kept.count("g/sub") == 1);
+}
+
+TEST_CASE("A removed group takes its display settings with it", "[session]") {
+    Bench b;
+    b.add("a", "g/sub", 10.0, 50.0);
+    b.add("m", "g", 10.1, 50.0);
+    b.add("z", "h", 10.2, 50.0);
+    DisplaySettings bright;
+    bright.channels[0].brightness = 30;
+    DisplaySettings dark;
+    dark.channels[0].brightness = -30;
+    b.session.set_group_display("g", bright);
+    b.session.set_group_display("g/sub", dark);
+    b.session.set_group_display("h", dark);
+    const DisplayByGroup& kept = b.session.project().display_settings;
+    REQUIRE(kept.size() == 3);
+
+    // The sub-group goes: its entry with it, its parent's stays.
+    b.session.remove_nodes({b.session.tree().ensure_group("g/sub")});
+    REQUIRE(kept.count("g/sub") == 0);
+    REQUIRE(kept.count("g") == 1);
+    REQUIRE(kept.count("h") == 1);
+
+    // An image removed alone leaves its group's settings be.
+    b.session.remove_nodes({b.session.tree().node_of(
+        b.session.scene().by_path(b.session.project().images().back()->path)->id)});
+    REQUIRE(kept.count("h") == 1);
+
+    b.session.remove_nodes({b.session.tree().ensure_group("g")});
+    REQUIRE(kept.count("g") == 0);
+    REQUIRE(kept.count("h") == 1);
+}
+
 TEST_CASE("Moving an image to another group follows through to the project",
           "[session]") {
     Bench b;
@@ -1436,6 +1537,27 @@ TEST_CASE("Unsaved work is kept in a recovery copy", "[session]") {
         // Saved, the copy has done its work.
         REQUIRE_FALSE(session.recovery_waiting().has_value());
     }
+    std::error_code ignored;
+    std::filesystem::remove_all(dir, ignored);
+}
+
+TEST_CASE("A recovery copy that cannot be written is said once", "[session]") {
+    const std::filesystem::path dir = scratch_dir("session_no_recovery");
+    // A file where the settings folder should be: nothing can be made in it.
+    { std::ofstream(dir / "blocked") << "x"; }
+    Settings settings(dir / "blocked" / "settings.json");
+    Session session(settings, {});
+    session.set_classes({"vessel"});
+    REQUIRE_FALSE(session.autosave());
+    REQUIRE(session.status().find("crash recovery is NOT active") !=
+            std::string::npos);
+    REQUIRE(session.status().find("Save your project manually") !=
+            std::string::npos);
+    // The next failure does not say it again over whatever is said since.
+    session.add_waypoint(49.95, 10.05, "harbour");
+    session.say("something else");
+    REQUIRE_FALSE(session.autosave());
+    REQUIRE(session.status() == "something else");
     std::error_code ignored;
     std::filesystem::remove_all(dir, ignored);
 }

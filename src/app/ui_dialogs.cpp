@@ -129,8 +129,11 @@ const std::vector<ShortcutSection>& shortcut_sections() {
           {"Right-click marker", "Go to / Rename / Remove"},
           {"Double-click in panel", "Fly to that waypoint"},
           {"Show on map", "Hide or show every waypoint marker"},
+          {"Export > Waypoints (GPX)...", "Write every waypoint to a GPX file"},
           {"Export > Labels (KML)...",
-           "Write every label with ground to a KML file"}}},
+           "Write every label with ground to a KML file"},
+          {"File > Import Waypoints...",
+           "Add the waypoints in a GPX file or another project"}}},
         {"Layer Panel",
          {{"Checkbox", "Toggle layer/group visibility"},
           {"Right-click group", "Select/Unselect, Expand/Collapse all"},
@@ -144,9 +147,20 @@ const std::vector<ShortcutSection>& shortcut_sections() {
          {{"Labels > Rename Class...",
            "A new name for a class on every label that has it; a name "
            "already there merges the two"},
+          {"Labels > Clean Close Labels...",
+           "Every two labels within a distance on one image, side by side: "
+           "keep both, remove one, or both"},
+          {"Left / Right", "Clean Close Labels: the previous / next pair"},
+          {"K", "Clean Close Labels: keep both, then the next pair"},
+          {"1 / 2 / 3",
+           "Clean Close Labels: remove the left / the right / both (one undo "
+           "step each)"},
           {"View > Label Markers",
            "A linked object as one marker (counting its views), the other "
-           "views as dots or not drawn; or every label"}}},
+           "views as dots or not drawn; or every label"},
+          {"Ctrl + rest on a label",
+           "Its snippet beside the cursor (View > Hover Snippet sets the "
+           "size, or Off)"}}},
         {"Help", {{"F1", "Show this help"}}},
     };
     return sections;
@@ -437,20 +451,29 @@ void Ui::draw_move_question() {
 void Ui::draw_list_edit() {
     ListEdit& edit = *list_edit_;
     const char* title = "Edit Classes###list_edit";
-    const char* hint = "A class's place in the list is its key: 1-9.";
+    const char* hint =
+        "A class's place in the list is its key: 1-9. Removing a class "
+        "deletes all its labels. A changed name is a class removed and "
+        "another added: to rename a class and keep its labels, use Labels > "
+        "Rename Class...";
     const char* add = "Add class";
     if (edit.kind == ListEdit::Kind::Descriptions) {
         title = "Edit Descriptions###list_edit";
-        hint = "Applied to newly placed labels: Shift+1-9 to switch, Shift+0 "
-               "for none.";
+        hint = "The active preset (the Description box, or Shift+1-9; "
+               "Shift+0 for none) is applied to every newly placed label. "
+               "The first nine map to Shift+1-9. Removing a preset never "
+               "changes existing labels.";
         add = "Add description";
     } else if (edit.kind == ListEdit::Kind::MaskNames) {
         title = "Edit Mask Names###list_edit";
-        hint = "Offered by the Snippet Editor when a mask is added.";
+        hint = "The Snippet Editor offers these when a mask is added, and a "
+               "name typed there joins the list. Renaming or removing a name "
+               "never changes a mask already painted - it only changes what "
+               "is offered next.";
         add = "Add name";
     }
     if (!begin_dialog(title)) return;
-    ImGui::TextDisabled("%s", hint);
+    wrapped(hint, 28.0f);
     ImGui::Spacing();
 
     const float width = ImGui::GetFontSize() * 18.0f;
@@ -503,10 +526,20 @@ void Ui::draw_list_edit() {
     ImGui::Spacing();
     ImGui::Separator();
     ImGui::Spacing();
-    const bool accepted = ImGui::Button("OK", button_size());
+    bool accepted = ImGui::Button("OK", button_size()) || script_accept();
     ImGui::SameLine();
     const bool cancelled =
         ImGui::Button("Cancel", button_size()) || escape_pressed();
+    if (accepted && edit.kind == ListEdit::Kind::Classes) {
+        // Not with a class of the export's own name: said, and the list
+        // stays open to put right.
+        const std::vector<std::string> names = cleaned(edit.items);
+        if (std::find(names.begin(), names.end(), kReservedClass) !=
+            names.end()) {
+            message(kReservedClassTitle, reserved_class_text());
+            accepted = false;
+        }
+    }
     end_dialog(accepted || cancelled);
     if (accepted) {
         apply_list_edit();
@@ -560,6 +593,11 @@ void Ui::draw_rename_class() {
         std::clamp(rename.index, 0, static_cast<int>(project.classes.size()) - 1);
     const std::string old_name = project.classes[static_cast<size_t>(rename.index)];
     const float width = ImGui::GetFontSize() * 16.0f;
+    wrapped("Every label of the class takes the new name, on every image. "
+            "The class keeps its place in the list, and so its colour. A name "
+            "the project already has merges the two classes under it.",
+            26.0f);
+    ImGui::Spacing();
     ImGui::AlignTextToFramePadding();
     ImGui::TextUnformatted("Class:");
     ImGui::SameLine(ImGui::GetFontSize() * 6.0f);
@@ -583,16 +621,32 @@ void Ui::draw_rename_class() {
                                      ImGuiInputTextFlags_EnterReturnsTrue);
     const std::string new_name = trimmed(rename.name);
     const int count = session_.labels_of_classes({old_name});
-    ImGui::TextDisabled("%d label(s) have this class", count);
-    ImGui::Spacing();
+    ImGui::TextDisabled("%d label%s of this class", count,
+                        count == 1 ? "" : "s");
     const bool usable = !new_name.empty() && new_name != old_name;
+    const bool joins =
+        usable && std::find(project.classes.begin(), project.classes.end(),
+                            new_name) != project.classes.end();
+    if (joins) {
+        wrapped("'" + new_name + "' is a class already: the " + old_name +
+                    " labels will join it, and the project will have one "
+                    "class, " + new_name + ".",
+                26.0f);
+    }
+    ImGui::Spacing();
     ImGui::BeginDisabled(!usable);
     if (ImGui::Button("Rename", button_size())) accepted = true;
     ImGui::EndDisabled();
+    if (script_accept()) accepted = true;
     ImGui::SameLine();
     const bool cancelled =
         ImGui::Button("Cancel", button_size()) || escape_pressed();
     accepted = accepted && usable;
+    if (accepted && new_name == kReservedClass) {
+        // Said, and the dialog stays for another name.
+        message(kReservedClassTitle, reserved_class_text());
+        accepted = false;
+    }
     if (accepted || cancelled) rename_class_.reset();
     end_dialog(accepted || cancelled);
     if (!accepted) return;
@@ -606,7 +660,8 @@ void Ui::draw_rename_class() {
     const int there = session_.labels_of_classes({new_name});
     ask("Merge Classes",
         "'" + new_name + "' is a class already. The " + std::to_string(count) +
-            " " + old_name + " label(s) will become " + new_name +
+            " " + old_name + (count == 1 ? " label" : " labels") +
+            " will become " + new_name +
             ", beside the " + std::to_string(there) +
             " it has, and the project will have one class, " + new_name +
             ". Merge them?",
@@ -865,6 +920,11 @@ std::vector<std::string> Ui::about_lines() const {
             std::to_string(glfw_minor) + "." + std::to_string(glfw_patch),
         "OpenGL " + gl_text(GL_VERSION),
         gl_text(GL_RENDERER),
+        "Operating system: " + operating_system(),
+        "Install folder: " + to_utf8(executable_dir()),
+        "Settings file: " + (settings_.file().empty()
+                                 ? std::string("none (a test picture)")
+                                 : to_utf8(settings_.file())),
     };
 }
 
@@ -979,6 +1039,8 @@ void Ui::draw_shortcuts() {
     ImGui::SeparatorText("Tips");
     ImGui::BulletText("Layers default to hidden when loading - expand groups "
                       "and check to display");
+    ImGui::BulletText("Turning on a layer automatically checks its parent "
+                      "groups");
     ImGui::BulletText("Add Directory creates a root group named after the "
                       "selected folder");
     ImGui::BulletText("Visibility syncs between Layer Panel and Labeled Images "

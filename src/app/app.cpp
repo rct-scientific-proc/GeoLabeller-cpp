@@ -90,11 +90,17 @@ int run(const Options& options) {
     static std::string layout_file;
     io.IniFilename = nullptr;
     std::unique_ptr<Settings> settings;
+    // Why nothing can be kept for this user, when the folder cannot be made.
+    std::string no_settings_folder;
     if (for_picture) {
         settings = std::make_unique<Settings>();
     } else {
-        std::error_code ignored;
-        std::filesystem::create_directories(settings_dir(), ignored);
+        std::error_code failed;
+        std::filesystem::create_directories(settings_dir(), failed);
+        if (!std::filesystem::is_directory(settings_dir(), failed)) {
+            no_settings_folder = to_utf8(settings_dir()) +
+                                 " cannot be made or written";
+        }
         layout_file = to_utf8(settings_dir() / "layout.ini");
         io.IniFilename = layout_file.c_str();
         settings = std::make_unique<Settings>(settings_dir() / "settings.json");
@@ -145,6 +151,10 @@ int run(const Options& options) {
 
         if (options.open_path) ui->open_at_start(*options.open_path);
         if (!for_picture) {
+            // Said at once, not at the first edit lost.
+            if (!no_settings_folder.empty()) {
+                session->recovery_not_active(no_settings_folder);
+            }
             ui->offer_recovery();
             if (session->user().empty()) ui->run_command("dialog:user");
         }

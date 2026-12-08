@@ -789,6 +789,10 @@ void Ui::status_bar() {
                                 .c_str(),
                             thousands(static_cast<int>(preloading_->total))
                                 .c_str());
+                if (ImGui::SmallButton("Cancel")) cancel_preload();
+                ImGui::SetItemTooltip(
+                    "Stop reading ahead. What is read already stays in "
+                    "memory.");
             } else {
                 ImGui::TextUnformatted(session_.status().c_str());
             }
@@ -1213,6 +1217,37 @@ bool Ui::run_command(const std::string& command) {
         apply_located();
         return true;
     }
+    if (verb == "spinner") {
+        script_spinner_ = rest == "on";
+        return rest == "on" || rest == "off";
+    }
+    if (verb == "listset") {
+        // The list being edited (classes, descriptions, mask names), set.
+        if (!list_edit_) return false;
+        list_edit_->items.clear();
+        size_t at = 0;
+        while (at <= rest.size()) {
+            size_t end = rest.find(',', at);
+            if (end == std::string::npos) end = rest.size();
+            list_edit_->items.push_back(rest.substr(at, end - at));
+            at = end + 1;
+        }
+        return true;
+    }
+    if (verb == "renameto") {
+        // Rename Class: the new name typed.
+        if (!rename_class_) return false;
+        rename_class_->name = rest;
+        // The box has the keyboard and its own copy of the text: let go, so
+        // it shows this one.
+        ImGui::ClearActiveID();
+        return true;
+    }
+    if (verb == "accept") {
+        // The OK of the list or of Rename Class, pressed.
+        script_accept_ = list_edit_.has_value() || rename_class_.has_value();
+        return script_accept_;
+    }
     if (verb == "answer") {
         // The question that is up, answered.
         if (!question_) return false;
@@ -1506,7 +1541,12 @@ bool Ui::run_command(const std::string& command) {
         // Preload Group / Free Group, on the group that is selected.
         view::TreeNode* group = session_.tree().selected_group();
         if (group == nullptr) return false;
-        if (verb == "preload") {
+        if (verb == "preload" && rest == "cancel") {
+            // Begun and cancelled before the next frame: a step that waited
+            // would find the reading done.
+            if (!preloading_) preload_group(group);
+            cancel_preload();
+        } else if (verb == "preload") {
             preload_group(group);
         } else {
             free_group(group);

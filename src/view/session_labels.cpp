@@ -27,7 +27,6 @@ constexpr Colour kRingPalette[] = {
     {0, 128, 128},  {230, 190, 60}, {250, 140, 160}, {140, 220, 130},
 };
 
-constexpr const char* kHardNegative = "hard_negative";
 constexpr const char* kWarnMoveKey = "labels/warn_move_other_image";
 
 std::string plural(size_t count, const char* one, const char* many) {
@@ -577,8 +576,8 @@ void Session::set_label_class(LabelId id, std::string_view class_name,
     const bool new_class =
         std::find(project_.classes.begin(), project_.classes.end(), wanted) ==
         project_.classes.end();
-    if (new_class && wanted == kHardNegative) {
-        say(std::string("'") + kHardNegative +
+    if (new_class && wanted == kReservedClass) {
+        say(std::string("'") + kReservedClass +
                 "' is reserved for the HDF5 export's negatives and cannot "
                 "be a class.",
             6000);

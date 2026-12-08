@@ -444,12 +444,18 @@ bool Session::autosave() {
         note += ".about";
         write_json_file(about, note);
     } catch (const std::exception& problem) {
-        say(std::string("The recovery copy could not be written: ") +
-                problem.what(),
-            8000);
+        recovery_not_active(problem.what());
         return false;
     }
     return true;
+}
+
+void Session::recovery_not_active(const std::string& reason) {
+    if (recovery_warned_) return;
+    recovery_warned_ = true;
+    say("Auto-save is failing - crash recovery is NOT active (" + reason +
+            "). Save your project manually.",
+        15000);
 }
 
 std::optional<std::filesystem::path> Session::recovery_waiting() const {
@@ -748,6 +754,13 @@ void Session::remove_nodes(const std::vector<TreeNode*>& nodes) {
         }
         if (!covered) tops.push_back(node);
     }
+    // The groups that go, by their paths in the project.
+    std::vector<std::string> groups;
+    for (const TreeNode* node : tops) {
+        if (!node->is_group) continue;
+        std::string group = tree_.project_group(node);
+        if (!group.empty()) groups.push_back(std::move(group));
+    }
     std::vector<std::string> paths;
     int images = 0;
     int labels = 0;
@@ -765,7 +778,34 @@ void Session::remove_nodes(const std::vector<TreeNode*>& nodes) {
             paths.push_back(path);
         }
     }
+    // A group's Display Settings go with it - once no image is left under
+    // it: one filed there and shown elsewhere goes on being drawn as it
+    // was.
+    bool settings_dropped = false;
+    for (auto entry = project_.display_settings.begin();
+         entry != project_.display_settings.end();) {
+        const std::string& key = entry->first;
+        const bool removed = std::any_of(
+            groups.begin(), groups.end(),
+            [&](const std::string& group) { return at_or_under(key, group); });
+        const bool in_use =
+            removed && std::any_of(project_.images().begin(),
+                                   project_.images().end(),
+                                   [&](const std::unique_ptr<ImageEntry>& image) {
+                                       return at_or_under(image->group, key);
+                                   });
+        if (removed && !in_use) {
+            entry = project_.display_settings.erase(entry);
+            settings_dropped = true;
+        } else {
+            ++entry;
+        }
+    }
     if (paths.empty()) {
+        if (settings_dropped) {
+            changed_outside_history_ = true;
+            edited();
+        }
         tree_.changed();
         touch();
         return;
@@ -857,7 +897,7 @@ const DisplaySettings& Session::display_of(const Layer& layer) const {
 
 void Session::set_group_display(
     std::string_view group_path,
-    const std::optional<DisplaySettings>& settings) {
+    const std::optional<DisplaySettings>& settings, bool as_given) {
     // What each image under the group is drawn with now, to tell which
     // need their pixels read again and which only another lookup table.
     std::vector<std::pair<LayerId, DisplaySettings>> before;
@@ -868,16 +908,21 @@ void Session::set_group_display(
         }
     }
     const std::string key(group_path);
-    if (settings && !settings->is_default()) {
-        project_.display_settings[key] = *settings;
-    } else if (settings && group_path.empty()) {
+    if (!settings) {
         project_.display_settings.erase(key);
-    } else if (settings) {
-        // The default, said outright: a group under one with settings of
-        // its own does not inherit them.
+    } else if (as_given) {
         project_.display_settings[key] = *settings;
     } else {
-        project_.display_settings.erase(key);
+        // Simply what the group would inherit - from a group above it, or
+        // the default - is no entry of its own. The default under a group
+        // with settings is said outright: it does not inherit them.
+        DisplayByGroup others = project_.display_settings;
+        others.erase(key);
+        if (*settings == resolve(others, group_path)) {
+            project_.display_settings.erase(key);
+        } else {
+            project_.display_settings[key] = *settings;
+        }
     }
     for (const auto& [id, was] : before) {
         const Layer* layer = scene_.get(id);
@@ -912,6 +957,11 @@ void Session::zoom_to_layer(LayerId id) {
     }
     markers_stale_ = true;
     touch();
+}
+
+void Session::zoom_to_layer_asked(LayerId id, bool show) {
+    if (!waterfall_go_to(id) && show) set_layer_visible(id, true);
+    zoom_to_layer(id);
 }
 
 void Session::hold_layers(const std::vector<LayerId>& ids) {

@@ -488,6 +488,32 @@ void Ui::map_overlays() {
                       IM_COL32(255, 255, 255, static_cast<int>(alpha * 255.0f)),
                       session_.notice_text().c_str());
     }
+
+    // -- imagery the view shows is still being read: a turning arc ---------------
+    if (renderer_.waiting() || script_spinner_) {
+        const float dpi = ImGui::GetStyle().FontScaleDpi;
+        const float side = 44.0f * dpi;
+        const ImVec2 centre(low.x + 12.0f * dpi + side / 2.0f,
+                            low.y + 12.0f * dpi + side / 2.0f);
+        draw->AddCircleFilled(centre, side / 2.0f, IM_COL32(0, 0, 0, 120), 48);
+        // A twelfth of a turn every 80 ms, three quarters of a ring.
+        constexpr float kPi = 3.14159265f;
+        const int step = script_spinner_
+                             ? 1
+                             : static_cast<int>(ImGui::GetTime() / 0.08) % 12;
+        const float from = static_cast<float>(step) * kPi / 6.0f;
+        const float to = from + 1.5f * kPi;
+        const float ring = 11.0f * dpi;
+        const float stroke = 4.0f * dpi;
+        const ImU32 white = IM_COL32(255, 255, 255, 235);
+        draw->PathArcTo(centre, ring, from, to, 32);
+        draw->PathStroke(white, 0, stroke);
+        for (const float end : {from, to}) {        // round ends
+            draw->AddCircleFilled(ImVec2(centre.x + std::cos(end) * ring,
+                                         centre.y + std::sin(end) * ring),
+                                  stroke / 2.0f, white, 12);
+        }
+    }
     draw->PopClipRect();
 }
 

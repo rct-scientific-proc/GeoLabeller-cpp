@@ -656,4 +656,14 @@ bool MapRenderer::has_picture(const Layer& layer) const {
     return false;
 }
 
+bool MapRenderer::picture_failed(const Layer& layer) const {
+    const int levels = view::level_count(layer.width, layer.height);
+    for (int level = view::whole_level(layer.width, layer.height);
+         level < levels; ++level) {
+        const Tile* tile = find(TileKey{layer.id, level, 0, 0});
+        if (current(tile, layer)) return tile->failed;
+    }
+    return false;
+}
+
 }  // namespace geolabeller::render

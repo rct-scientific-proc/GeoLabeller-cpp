@@ -15,6 +15,9 @@ std::filesystem::path from_utf8(std::string_view text);
 // The folder the running executable is in.
 std::filesystem::path executable_dir();
 
+// "Windows 11 (10.0.26100)": what a problem report wants to know.
+std::string operating_system();
+
 // The command line as UTF-8, program name first. Not argv: on Windows that
 // is in the ANSI code page and loses characters outside it.
 std::vector<std::string> utf8_args();

@@ -236,6 +236,9 @@ public:
     // A copy for recovery, when there are changes it does not hold yet.
     // True when one was written.
     bool autosave();
+    // Said once in a run, and then no more: the recovery copy cannot be
+    // written, so a crash would lose the unsaved work.
+    void recovery_not_active(const std::string& reason);
     static std::filesystem::path recovery_file(const Settings& settings);
     // The recovery copy a crash left, if any.
     std::optional<std::filesystem::path> recovery_waiting() const;
@@ -265,8 +268,13 @@ public:
                    std::optional<size_t> position = std::nullopt);
     void set_group_location(TreeNode* group, std::string_view location);
     const DisplaySettings& display_of(const Layer& layer) const;
+    // A group's own settings: none (nullopt), or these - which, when they
+    // are simply what the group would inherit, are no entry of its own
+    // either. ``as_given`` keeps them whatever the group would inherit: a
+    // window's Cancel putting back what was there.
     void set_group_display(std::string_view group_path,
-                           const std::optional<DisplaySettings>& settings);
+                           const std::optional<DisplaySettings>& settings,
+                           bool as_given = false);
     // The images the files of which are not where the project says.
     std::vector<std::string> missing_images() const;
     const HeaderReader& header_reader() const { return read_header_; }
@@ -316,6 +324,11 @@ public:
 
     // -- the view -------------------------------------------------------------
     void zoom_to_layer(LayerId id);
+    // Zoom to Layer as a panel asks for it. In Waterfall an image of the
+    // run is gone to, as Space would: framed where it lies switched off,
+    // the view would show an empty rectangle. Elsewhere ``show`` turns the
+    // image on first.
+    void zoom_to_layer_asked(LayerId id, bool show = false);
     void zoom_to_world(const Rect& bounds);
     // ``size_m`` across on the ground; ``layer`` when the place is on one.
     void zoom_to_point(double lon, double lat, double size_m = 10.0,
@@ -649,6 +662,7 @@ private:
     mutable std::uint64_t unsaved_serial_ = 0;
     bool changed_outside_history_ = false;
     std::uint64_t autosaved_serial_ = 0;
+    bool recovery_warned_ = false;
     bool recovered_ = false;
 
     std::string status_;

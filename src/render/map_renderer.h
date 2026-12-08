@@ -78,6 +78,8 @@ public:
                                 double py) const;
     // True once a picture of the whole layer is in memory.
     bool has_picture(const view::Layer& layer) const;
+    // ...and that picture is the note of a read that failed.
+    bool picture_failed(const view::Layer& layer) const;
     // True while any of the layer's pixels are in memory.
     bool holds(view::LayerId id) const;
 

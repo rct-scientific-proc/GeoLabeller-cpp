@@ -42,6 +42,13 @@ TEST_CASE("The executable's folder holds the PROJ and GDAL data", "[core]") {
     CHECK(std::filesystem::is_directory(here / "share" / "gdal"));
 }
 
+TEST_CASE("The operating system is named with its build", "[core]") {
+    const std::string system = operating_system();
+    CHECK(system.rfind("Windows", 0) == 0);
+    CHECK(system.find('(') != std::string::npos);
+    CHECK(system.find("0.0.0") == std::string::npos);
+}
+
 TEST_CASE("The settings folder can be pointed elsewhere", "[core]") {
     // A test run must never read or write the user's own settings.
     const std::filesystem::path elsewhere =

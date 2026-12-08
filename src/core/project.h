@@ -95,6 +95,15 @@ struct Waypoint {
     bool operator==(const Waypoint&) const = default;
 };
 
+// The HDF5 export writes its sliding-window negatives under a class of
+// this name. A label class of the same name would come out as a second
+// class the reader of an exported dataset cannot tell from the first, so
+// the name is refused wherever a class is named.
+inline constexpr const char* kReservedClass = "hard_negative";
+inline constexpr const char* kReservedClassTitle = "Reserved class name";
+// What is said when it is refused.
+std::string reserved_class_text();
+
 // One image and the labels on it.
 struct ImageEntry {
     std::string path;           // canonical (canonical_path.h)

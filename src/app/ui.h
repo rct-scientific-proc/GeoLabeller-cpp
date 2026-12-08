@@ -26,6 +26,7 @@
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
+#include <utility>
 #include <vector>
 
 #include <imgui.h>
@@ -163,6 +164,7 @@ private:
     void preload_group(view::TreeNode* group);
     void free_group(view::TreeNode* group);
     void preload_housekeeping();
+    void cancel_preload();
 
     // -- ui_dialogs.cpp ------------------------------------------------------------
     void dialogs();
@@ -306,6 +308,12 @@ private:
     bool map_was_over_ = false;
     ImVec2 script_pointer_{-1e9f, -1e9f};
     bool script_ctrl_ = false;
+    // A script's "spinner:on": the reading mark drawn for a picture, which
+    // is otherwise taken only once nothing is being read.
+    bool script_spinner_ = false;
+    // A script's "accept": the dialog that is up takes it as its OK, once.
+    bool script_accept_ = false;
+    bool script_accept() { return std::exchange(script_accept_, false); }
     // How wide the menu bar's right end came out, to place it next frame.
     float corner_width_ = 0.0f;
     // Frames left of bringing the Labeled Images tab to the front, after
@@ -630,6 +638,7 @@ private:
     struct Preloading {
         std::vector<view::LayerId> waiting;
         size_t total = 0;
+        std::vector<std::string> failed;    // file names, as they fail
     };
     std::optional<Preloading> preloading_;
     bool about_fresh_ = false;

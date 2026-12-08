@@ -46,6 +46,28 @@ std::filesystem::path executable_dir() {
     return std::filesystem::path(buffer).parent_path();
 }
 
+std::string operating_system() {
+    // Asked of the system itself: the documented calls answer with the
+    // version a program without a manifest is told it runs on.
+    using Asked = LONG(WINAPI*)(OSVERSIONINFOW*);
+    OSVERSIONINFOW info{};
+    info.dwOSVersionInfoSize = sizeof(info);
+    const HMODULE system = GetModuleHandleW(L"ntdll.dll");
+    const Asked ask =
+        system == nullptr
+            ? nullptr
+            : reinterpret_cast<Asked>(reinterpret_cast<void*>(
+                  GetProcAddress(system, "RtlGetVersion")));
+    if (ask == nullptr || ask(&info) != 0) return "Windows";
+    const char* name = "Windows";
+    if (info.dwMajorVersion == 10) {
+        name = info.dwBuildNumber >= 22000 ? "Windows 11" : "Windows 10";
+    }
+    return std::string(name) + " (" + std::to_string(info.dwMajorVersion) +
+           "." + std::to_string(info.dwMinorVersion) + "." +
+           std::to_string(info.dwBuildNumber) + ")";
+}
+
 std::vector<std::string> utf8_args() {
     std::vector<std::string> args;
     int count = 0;

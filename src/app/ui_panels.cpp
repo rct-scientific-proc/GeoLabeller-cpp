@@ -7,6 +7,7 @@
 
 #include "app/ui.h"
 #include "core/goto_location.h"
+#include "core/paths.h"
 
 namespace geolabeller::app {
 
@@ -181,7 +182,7 @@ void Ui::layer_row(const view::Tree::Row& row) {
                     node->expanded = !node->expanded;
                     session_.tree().changed();
                 } else {
-                    session_.zoom_to_layer(node->layer);
+                    session_.zoom_to_layer_asked(node->layer);
                 }
             });
         }
@@ -335,7 +336,9 @@ void Ui::layer_row_menu() {
 
     if (node != nullptr && !node->is_group) {
         ImGui::Separator();
-        if (ImGui::MenuItem("Zoom to Layer")) session_.zoom_to_layer(node->layer);
+        if (ImGui::MenuItem("Zoom to Layer")) {
+            session_.zoom_to_layer_asked(node->layer);
+        }
     }
     if (node != nullptr && node->is_group) {
         ImGui::Separator();
@@ -435,8 +438,22 @@ void Ui::preload_group(TreeNode* group) {
             }
         }
     } else {
-        preloading_ = Preloading{waiting, waiting.size()};
+        preloading_ = Preloading{waiting, waiting.size(), {}};
     }
+}
+
+void Ui::cancel_preload() {
+    if (!preloading_) return;
+    // What is read stays, and stays held; the rest is not read ahead.
+    const size_t total = preloading_->total;
+    const size_t read = total - preloading_->waiting.size();
+    session_.release_layers(preloading_->waiting);
+    preloading_.reset();
+    session_.say("Preloading cancelled: " + std::to_string(read) + " of " +
+                     std::to_string(total) + " image(s) read",
+                 6000);
+    debug("Preloading cancelled at " + std::to_string(read) + " of " +
+          std::to_string(total));
 }
 
 void Ui::free_group(TreeNode* group) {
@@ -474,20 +491,46 @@ void Ui::preload_housekeeping() {
     if (!preloading_) return;
     const view::Scene& scene = session_.scene();
     auto& waiting = preloading_->waiting;
+    std::vector<std::string>& failed = preloading_->failed;
     waiting.erase(
         std::remove_if(waiting.begin(), waiting.end(),
                        [&](LayerId id) {
                            // Read, or no longer there to read.
                            const view::Layer* layer = scene.get(id);
-                           return layer == nullptr || layer->missing ||
-                                  renderer_.has_picture(*layer);
+                           if (layer == nullptr || layer->missing) return true;
+                           if (!renderer_.has_picture(*layer)) return false;
+                           // The count runs to the end whatever happened:
+                           // what did not load is kept to be said.
+                           if (renderer_.picture_failed(*layer)) {
+                               failed.push_back(to_utf8(
+                                   from_utf8(layer->path).filename()));
+                           }
+                           return true;
                        }),
         waiting.end());
     if (!waiting.empty()) return;
     const size_t total = preloading_->total;
+    const std::vector<std::string> not_read = std::move(preloading_->failed);
     preloading_.reset();
-    session_.say("Preloaded " + std::to_string(total) + " image(s)", 4000);
-    debug("Preloaded " + std::to_string(total) + " image(s)");
+    if (not_read.empty()) {
+        session_.say("Preloaded " + std::to_string(total) + " image(s)", 4000);
+        debug("Preloaded " + std::to_string(total) + " image(s)");
+        return;
+    }
+    std::string names;
+    for (size_t i = 0; i < not_read.size() && i < 3; ++i) {
+        if (i > 0) names += ", ";
+        names += not_read[i];
+    }
+    if (not_read.size() > 3) {
+        names += " and " + std::to_string(not_read.size() - 3) + " more";
+    }
+    const std::string said =
+        std::to_string(total - not_read.size()) + " of " +
+        std::to_string(total) + " layers preloaded - " +
+        std::to_string(not_read.size()) + " failed (" + names + ")";
+    session_.say(said, 10000);
+    debug(said);
 }
 
 // -- Labeled Images -----------------------------------------------------------------
@@ -678,8 +721,7 @@ void Ui::labeled_panel() {
                     }
                     if (ImGui::MenuItem("Zoom to Layer")) {
                         actions.push_back([this, id] {
-                            session_.set_layer_visible(id, true);
-                            session_.zoom_to_layer(id);
+                            session_.zoom_to_layer_asked(id, true);
                         });
                     }
                     ImGui::EndPopup();
@@ -814,16 +856,14 @@ void Ui::hard_negatives_panel() {
                                       ImGuiSelectableFlags_AllowDoubleClick) &&
                 ImGui::IsMouseDoubleClicked(ImGuiMouseButton_Left)) {
                 actions.push_back([this, id] {
-                    session_.set_layer_visible(id, true);
-                    session_.zoom_to_layer(id);
+                    session_.zoom_to_layer_asked(id, true);
                 });
             }
             ImGui::SetItemTooltip("%s", image->path.c_str());
             if (ImGui::BeginPopupContextItem("##hard_negative_menu")) {
                 if (ImGui::MenuItem("Zoom to Layer")) {
                     actions.push_back([this, id] {
-                        session_.set_layer_visible(id, true);
-                        session_.zoom_to_layer(id);
+                        session_.zoom_to_layer_asked(id, true);
                     });
                 }
                 ImGui::Separator();

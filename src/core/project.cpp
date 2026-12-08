@@ -348,6 +348,16 @@ const ImageEntry* Project::image_of_label(LabelId id) const {
     return entry == by_path_.end() ? nullptr : entry->second;
 }
 
+std::string reserved_class_text() {
+    return std::string("'") + kReservedClass +
+           "' is reserved: the HDF5 export writes its sliding-window "
+           "negatives under that name, and a label class with the same name "
+           "would appear as a second, ambiguous 'hard_negative' in every "
+           "exported dataset.\n\nTo give the model confusers, flag whole "
+           "images instead: right click an image on the canvas and choose "
+           "\"Hard negative source\".";
+}
+
 size_t Project::label_count() const {
     size_t count = 0;
     for (const auto& entry : images_) count += entry->labels.size();
