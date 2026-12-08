@@ -197,6 +197,10 @@ public:
     // The model's suggestions are in: the grid goes over to them, the
     // surest first. The host's note follows (note()).
     void take_suggestions(std::vector<std::pair<ChipKey, ReviewSuggestion>> suggestions);
+    // The one write an open makes (_note_places): ``notes`` (notes_to_place
+    // of the open's chips) take their labels' places and go out through
+    // write_notes. True when written.
+    bool write_open_notes(ReviewNotes& notes) { return write_outcomes(notes); }
 
     // -- the boxes and settings --------------------------------------------------------
     // Each applies only a change, as Qt's boxes emit only on one; values

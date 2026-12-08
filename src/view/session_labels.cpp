@@ -820,6 +820,24 @@ void Session::sync_layers_with_project() {
 }
 
 void Session::after_history(const Step& step, std::string_view verb) {
+    if (on_class_renamed && step.carries(ProjectList::Classes)) {
+        // A rename undone or redone: the one step that changes a single
+        // name of the class list in place.
+        const ListStates& before =
+            verb == "Undid" ? step.lists_after : step.lists_before;
+        const std::vector<std::string>& now = project_.classes;
+        if (before.classes && before.classes->size() == now.size()) {
+            std::vector<std::pair<std::string, std::string>> changed;
+            for (size_t i = 0; i < now.size(); ++i) {
+                if ((*before.classes)[i] != now[i]) {
+                    changed.emplace_back((*before.classes)[i], now[i]);
+                }
+            }
+            if (changed.size() == 1) {
+                on_class_renamed(changed.front().first, changed.front().second);
+            }
+        }
+    }
     if (!step.images.empty() || step.image_order) sync_layers_with_project();
     if (step.carries(ProjectList::Classes)) refresh_class_box();
     if (step.carries(ProjectList::Descriptions) &&
@@ -974,6 +992,7 @@ int Session::rename_class(std::string_view old_name, std::string_view new_name) 
     }
     // What the old review memory says a chip became is renamed too.
     scope.lists = {ProjectList::Classes, ProjectList::ModelReview};
+    if (on_class_renamed) on_class_renamed(from, to);
     const bool was_current = current_class_ == from;
     int count = 0;
     record("Rename class", scope,
