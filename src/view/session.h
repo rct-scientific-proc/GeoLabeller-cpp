@@ -36,6 +36,7 @@
 #include "core/project.h"
 #include "core/relocate.h"
 #include "core/reseat.h"
+#include "core/file_seen.h"
 #include "core/gt_import.h"
 #include "core/waypoint_io.h"
 #include "core/settings.h"
@@ -219,6 +220,15 @@ public:
     bool open_project(const std::filesystem::path& file, std::string* error);
     bool save(std::string* error);
     bool save_as(const std::filesystem::path& file, std::string* error);
+    // Has ``target`` - the open project's own file - been saved from
+    // somewhere else since this session read or wrote it
+    // (core/file_seen.h)? Never for another path, a new project or a
+    // recovered session: those have nothing remembered to compare with.
+    bool changed_on_disk(const std::filesystem::path& target);
+    // The app itself just wrote ``file`` (Combine's output, a ground
+    // truth export). When that is the open project's file, what is there
+    // now is what this session last wrote: Save does not ask about it.
+    void wrote_file(const std::filesystem::path& file);
     const std::filesystem::path& project_file() const { return file_; }
     bool has_unsaved_changes() const;
     // "survey.geolabel*" for the window's title.
@@ -617,6 +627,8 @@ private:
     Camera camera_;
     EditHistory history_;
     std::filesystem::path file_;
+    // The project's file as last read or written here.
+    std::optional<FileSeen> file_seen_;
 
     Scene::DataAt data_at_;
     DataInFile data_in_file_;

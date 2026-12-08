@@ -1355,6 +1355,57 @@ TEST_CASE("A project saved is opened as it was left", "[session]") {
     std::filesystem::remove_all(dir, ignored);
 }
 
+TEST_CASE("A project file saved from elsewhere is noticed before it is "
+          "replaced",
+          "[session]") {
+    const std::filesystem::path dir = scratch_dir("session_changed_on_disk");
+    const std::filesystem::path file = dir / "survey.geolabel";
+    const std::filesystem::path other = dir / "other.geolabel";
+    const auto saved_elsewhere = [&] {
+        // Another window's save: the same project with one more class.
+        Project theirs = load_project(file);
+        theirs.classes.push_back("added elsewhere");
+        save_project(theirs, file);
+        std::filesystem::last_write_time(
+            file,
+            std::filesystem::last_write_time(file) + std::chrono::seconds(5));
+    };
+    std::string error;
+    Bench b;
+    const LayerId a = b.add("a", "g", 10.0, 50.0);
+    b.session.set_classes({"vessel"});
+    b.label(a, 250.0, 700.0);
+
+    // Nothing remembered yet: a new project has no file to compare with.
+    REQUIRE_FALSE(b.session.changed_on_disk(file));
+    REQUIRE(b.session.save_as(file, &error));
+    REQUIRE_FALSE(b.session.changed_on_disk(file));
+
+    saved_elsewhere();
+    REQUIRE(b.session.changed_on_disk(file));
+    // Only the project's own file is asked about.
+    REQUIRE_FALSE(b.session.changed_on_disk(other));
+    // Replaced: the file is this session's again.
+    REQUIRE(b.session.save_as(file, &error));
+    REQUIRE_FALSE(b.session.changed_on_disk(file));
+
+    // A file the app wrote itself over the project's (an export, the
+    // output of Combine) is not somebody else's save.
+    saved_elsewhere();
+    b.session.wrote_file(file);
+    REQUIRE_FALSE(b.session.changed_on_disk(file));
+
+    // Opened: what was read is what is remembered.
+    Bench c;
+    REQUIRE(c.session.open_project(file, &error));
+    REQUIRE_FALSE(c.session.changed_on_disk(file));
+    saved_elsewhere();
+    REQUIRE(c.session.changed_on_disk(file));
+    // A new project forgets it.
+    c.session.new_project();
+    REQUIRE_FALSE(c.session.changed_on_disk(file));
+}
+
 TEST_CASE("Unsaved work is kept in a recovery copy", "[session]") {
     const std::filesystem::path dir = scratch_dir("session_recovery");
     std::string error;

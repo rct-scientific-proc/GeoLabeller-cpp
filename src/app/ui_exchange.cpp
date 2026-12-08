@@ -544,6 +544,7 @@ void Ui::run_combine(const std::string& first, const std::string& second,
             message(kCombineErrorTitle, combine_failed_text(problem.what()));
             return;
         }
+        session_.wrote_file(from_utf8(output));
         const std::string output_name = name_of(output);
         debug("projects combined into " + output);
         message(kCombinedTitle,
@@ -598,6 +599,7 @@ bool Ui::write_ground_truth_file(const std::string& path, bool labelled_only) {
         message(kExportTitle, done.message);
         return false;
     }
+    session_.wrote_file(from_utf8(path));
     debug("ground truth exported: " + std::to_string(done.labels) +
           " labels of " + std::to_string(done.images) + " images to " + path);
     session_.say(done.message, 3000);

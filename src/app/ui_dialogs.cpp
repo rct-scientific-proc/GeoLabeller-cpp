@@ -243,6 +243,8 @@ void Ui::dialogs() {
         draw_message();
     } else if (question_) {
         draw_question();
+    } else if (changed_on_disk_) {
+        draw_changed_on_disk();
     } else if (unsaved_) {
         draw_unsaved();
     } else if (prompt_) {
@@ -340,6 +342,35 @@ void Ui::draw_unsaved() {
     // cancels, or a save that fails, keeps the project open.
     if (choice == 1) save_project(std::move(then));
     if (choice == 2 && then) then();
+}
+
+// Save is about to replace the project's file, and it is not the file
+// this window last read or wrote.
+void Ui::draw_changed_on_disk() {
+    if (!begin_dialog("Save Project###changedondisk")) return;
+    wrapped(to_utf8(changed_on_disk_->file.filename()) +
+            " was changed on disk since you opened it - another window or "
+            "another person saved it.");
+    ImGui::Spacing();
+    int choice = 0;     // 1 replace, 2 save as, 3 cancel
+    if (ImGui::Button("Replace it", button_size())) choice = 1;
+    ImGui::SameLine();
+    if (ImGui::Button("Save As...", button_size())) choice = 2;
+    ImGui::SameLine();
+    // Cancel is the safe answer, and the one Enter and Escape give.
+    if (ImGui::Button("Cancel", button_size()) || escape_pressed() ||
+        ImGui::IsKeyPressed(ImGuiKey_Enter, false)) {
+        choice = 3;
+    }
+    ImGui::SetItemDefaultFocus();
+    ChangedOnDisk asked;
+    if (choice != 0) {
+        asked = std::move(*changed_on_disk_);
+        changed_on_disk_.reset();
+    }
+    end_dialog(choice != 0);
+    if (choice == 1) save_to(asked.file, std::move(asked.then), true);
+    if (choice == 2) save_project_as(std::move(asked.then));
 }
 
 void Ui::draw_prompt() {

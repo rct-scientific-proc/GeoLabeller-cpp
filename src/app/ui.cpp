@@ -5,6 +5,7 @@
 #include <cstdio>
 #include <ctime>
 #include <filesystem>
+#include <fstream>
 #include <system_error>
 
 #define GLFW_INCLUDE_NONE
@@ -954,13 +955,23 @@ void Ui::save_project(Then then) {
         save_project_as(std::move(then));
         return;
     }
+    save_to(session_.project_file(), std::move(then), false);
+}
+
+void Ui::save_to(const std::filesystem::path& file, Then then, bool sure) {
+    if (!sure && session_.changed_on_disk(file)) {
+        // Another window, or another person, saved it since it was
+        // opened here: replacing it is the user's to decide.
+        changed_on_disk_ = ChangedOnDisk{file, std::move(then)};
+        return;
+    }
     std::string problem;
-    if (!session_.save(&problem)) {
+    if (!session_.save_as(file, &problem)) {
         message("Save Project", "Failed to save project:\n" + problem);
         return;
     }
     autosave_pending_ = false;
-    debug("Saved project " + to_utf8(session_.project_file()));
+    debug("Saved project " + to_utf8(file));
     if (then) then();
 }
 
@@ -980,15 +991,8 @@ void Ui::save_project_as(Then then) {
             !has_extension(*path, ".json")) {
             *path += ".geolabel";
         }
-        std::string problem;
-        if (!session_.save_as(from_utf8(*path), &problem)) {
-            message("Save Project", "Failed to save project:\n" + problem);
-            return;
-        }
         settings_.set_text(kProjectDirKey, folder_of(*path));
-        autosave_pending_ = false;
-        debug("Saved project " + *path);
-        if (then) then();
+        save_to(from_utf8(*path), then, false);
     });
 }
 
@@ -1310,6 +1314,36 @@ bool Ui::run_command(const std::string& command) {
     if (verb == "save") {
         std::string problem;
         return session_.save_as(from_utf8(rest), &problem);
+    }
+    if (verb == "saveproject") {
+        // File > Save Project, with whatever it asks first.
+        save_project();
+        return true;
+    }
+    if (verb == "changed") {
+        // The "changed on disk" question that is up, answered.
+        if (!changed_on_disk_) return false;
+        ChangedOnDisk asked = std::move(*changed_on_disk_);
+        changed_on_disk_.reset();
+        if (rest == "replace") save_to(asked.file, std::move(asked.then), true);
+        return true;
+    }
+    if (verb == "outside") {
+        // A file as another window's save would leave it: other bytes,
+        // a later time.
+        const std::filesystem::path file = from_utf8(rest);
+        {
+            std::ofstream out(file, std::ios::binary | std::ios::app);
+            if (!out) return false;
+            out << ' ';
+        }
+        std::error_code failed;
+        std::filesystem::last_write_time(
+            file,
+            std::filesystem::last_write_time(file, failed) +
+                std::chrono::seconds(5),
+            failed);
+        return !failed;
     }
     if (verb == "dialog") {
         if (rest == "about") {

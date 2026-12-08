@@ -108,6 +108,10 @@ private:
     void open_project_file(const std::string& path);
     void save_project(Then then = {});
     void save_project_as(Then then = {});
+    // The save itself, once the file is known. ``sure``: do not ask about
+    // a file somebody else saved meanwhile.
+    void save_to(const std::filesystem::path& file, Then then, bool sure);
+    void draw_changed_on_disk();
     void add_images();
     void add_directory();
     void open_recovery();
@@ -337,6 +341,12 @@ private:
         bool fresh = true;
     };
     std::optional<Unsaved> unsaved_;
+    // Save is about to replace a file saved from somewhere else.
+    struct ChangedOnDisk {
+        std::filesystem::path file;
+        Then then;
+    };
+    std::optional<ChangedOnDisk> changed_on_disk_;
     struct Prompt {
         std::string title, label;
         std::string text;

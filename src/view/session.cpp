@@ -230,6 +230,7 @@ void Session::reset_for_project() {
     scene_.clear();
     tree_.clear();
     history_.clear();
+    file_seen_.reset();
     ++project_epoch_;
     missing_found_.reset();
     sizes_checked_.reset();
@@ -346,6 +347,9 @@ void Session::look_for_files(
 
 bool Session::open_project(const std::filesystem::path& file,
                            std::string* error) {
+    // Taken before the read: a save from elsewhere during it must not
+    // pass for what this session opened.
+    std::optional<FileSeen> seen = file_state(file);
     Project loaded;
     try {
         loaded = load_project(file);
@@ -356,6 +360,7 @@ bool Session::open_project(const std::filesystem::path& file,
     project_ = std::move(loaded);
     file_ = file;
     reset_for_project();
+    file_seen_ = std::move(seen);
     layers_from_project();
     zoom_to_everything();
     remember_project(settings_, to_utf8(file));
@@ -376,6 +381,8 @@ bool Session::save_as(const std::filesystem::path& file, std::string* error) {
         if (error != nullptr) *error = problem.what();
         return false;
     }
+    // At once: whatever comes next, the file is this session's.
+    file_seen_ = file_state(file);
     file_ = file;
     saved_position_ = history_.position();
     changed_outside_history_ = false;
@@ -386,6 +393,22 @@ bool Session::save_as(const std::filesystem::path& file, std::string* error) {
     remember_project(settings_, to_utf8(file));
     say("Saved " + to_utf8(file.filename()), 3000);
     return true;
+}
+
+bool Session::changed_on_disk(const std::filesystem::path& target) {
+    if (!file_seen_ || file_.empty()) return false;
+    const std::string key = file_key(target);
+    if (file_seen_->key != key || key != file_key(file_)) return false;
+    // The recovery copy is the app's own to rewrite.
+    const std::filesystem::path recovery = recovery_file(settings_);
+    if (!recovery.empty() && key == file_key(recovery)) return false;
+    return changed_since(target, *file_seen_);
+}
+
+void Session::wrote_file(const std::filesystem::path& file) {
+    if (file_seen_ && file_seen_->key == file_key(file)) {
+        file_seen_ = file_state(file);
+    }
 }
 
 bool Session::save(std::string* error) {
