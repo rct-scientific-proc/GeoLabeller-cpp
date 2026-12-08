@@ -23,6 +23,8 @@
     "picosha2",
     "stb",
     "onnxruntime",
+    { "name": "hdf5", "default-features": false, "features": ["zlib"] },
+    "h5py-lzf",
     "catch2"
   ]
 }
