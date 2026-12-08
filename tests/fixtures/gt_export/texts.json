@@ -1,0 +1,99 @@
+{
+ "captions": [
+  "Export Ground Truth",
+  "Export Ground Truth (Labeled Only)"
+ ],
+ "filters": [
+  "JSON Files (*.json)"
+ ],
+ "cases": [
+  {
+   "project": "survey",
+   "labelled_only": false,
+   "chosen": "exports/survey gt",
+   "file": "exports/survey gt.json",
+   "expected": "survey.all.json",
+   "status": "Exported 8 labels to exports/survey gt.json",
+   "labels": 8,
+   "images": 6
+  },
+  {
+   "project": "survey",
+   "labelled_only": true,
+   "chosen": "exports/survey gt",
+   "file": "exports/survey gt.json",
+   "expected": "survey.labelled.json",
+   "status": "Exported 8 labels from 4 images to exports/survey gt.json",
+   "labels": 8,
+   "images": 4
+  },
+  {
+   "project": "plain",
+   "labelled_only": false,
+   "chosen": "exports/plain.json",
+   "file": "exports/plain.json",
+   "expected": "plain.all.json",
+   "status": "Exported 4 labels to exports/plain.json",
+   "labels": 4,
+   "images": 3
+  },
+  {
+   "project": "plain",
+   "labelled_only": true,
+   "chosen": "exports/plain.json",
+   "file": "exports/plain.json",
+   "expected": "plain.labelled.json",
+   "status": "Exported 4 labels from 2 images to exports/plain.json",
+   "labels": 4,
+   "images": 2
+  },
+  {
+   "project": "labelled",
+   "labelled_only": false,
+   "chosen": "exports/labelled.JSON",
+   "file": "exports/labelled.JSON.json",
+   "expected": "labelled.all.json",
+   "status": "Exported 2 labels to exports/labelled.JSON.json",
+   "labels": 2,
+   "images": 2
+  },
+  {
+   "project": "labelled",
+   "labelled_only": true,
+   "chosen": "exports/labelled.JSON",
+   "file": "exports/labelled.JSON.json",
+   "expected": "labelled.labelled.json",
+   "status": "Exported 2 labels from 2 images to exports/labelled.JSON.json",
+   "labels": 2,
+   "images": 2
+  }
+ ],
+ "refusals": [
+  {
+   "project": "unlabelled",
+   "labelled_only": false,
+   "title": "Export",
+   "text": "No labels to export."
+  },
+  {
+   "project": "unlabelled",
+   "labelled_only": true,
+   "title": "Export",
+   "text": "No labels to export."
+  }
+ ],
+ "failures": [
+  {
+   "labelled_only": false,
+   "title": "Error",
+   "why": "[Errno 2] No such file or directory: 'nowhere\\\\out.json.tmp'",
+   "text": "Failed to export ground truth: [Errno 2] No such file or directory: 'nowhere\\\\out.json.tmp'"
+  },
+  {
+   "labelled_only": true,
+   "title": "Error",
+   "why": "[Errno 2] No such file or directory: 'nowhere/out.json'",
+   "text": "Failed to export ground truth: [Errno 2] No such file or directory: 'nowhere/out.json'"
+  }
+ ]
+}
