@@ -7,6 +7,9 @@
 #include <sstream>
 #include <tuple>
 
+#include <imgui_stdlib.h>
+
+#include "core/orientation_math.h"
 #include "core/python_text.h"
 #include "raster/display_read.h"
 #include "raster/image_header.h"
@@ -31,10 +34,15 @@ constexpr const char* kContextKey = "snippet_editor/context_on";
 constexpr const char* kContextFactorKey = "snippet_editor/context_factor";
 constexpr const char* kPointKey = "snippet_editor/label_point";
 constexpr const char* kToleranceKey = "snippet_editor/wand_tolerance";
+constexpr const char* kSizeLinkedKey = "snippet_editor/size_linked";
+constexpr const char* kAdvanceRatingKey = "snippet_editor/advance_after_rating";
+constexpr const char* kRemoveTitle = "Remove Label";
 
 constexpr const char* kToolNone = "none";
 constexpr const char* kToolMove = "move";
 constexpr const char* kToolPaint = "paint";
+constexpr const char* kToolOrient = "orient";
+constexpr const char* kToolMeasure = "measure";
 
 constexpr int kDefaultBrushPx = 12;
 constexpr int kDefaultTolerance = 16;
@@ -106,6 +114,11 @@ constexpr ImU32 kDerivedColour = IM_COL32(175, 110, 255, 255);
 constexpr ImU32 kAccepted = IM_COL32(70, 200, 100, 255);
 constexpr ImU32 kRejected = IM_COL32(235, 70, 70, 255);
 constexpr ImU32 kRecheck = IM_COL32(255, 200, 60, 255);
+// Measured lines wear the cyan the map's measured labels do; a line being
+// drawn, a lighter one.
+constexpr ImU32 kMeasureColour = IM_COL32(0, 200, 255, 255);
+constexpr ImU32 kLinePreview = IM_COL32(0, 220, 255, 255);
+constexpr ImVec4 kNoteInk{0xb2 / 255.0f, 0x6a / 255.0f, 0x00 / 255.0f, 1.0f};
 constexpr ImVec4 kSavedInk{0x2e / 255.0f, 0x7d / 255.0f, 0x32 / 255.0f, 1.0f};
 constexpr ImVec4 kUnsavedInk{0xb2 / 255.0f, 0x6a / 255.0f, 0x00 / 255.0f, 1.0f};
 constexpr int kPointRingPx = 6;
@@ -180,6 +193,29 @@ void draw_arrow(ImDrawList* draw, ImVec2 start, ImVec2 end, ImU32 colour) {
     draw->AddTriangleFilled(end, left, right, colour);
 }
 
+// A measured line: no head - a length has no direction - with a tick at
+// each end and what it measures just past the far end (a length and a
+// width usually cross at the middle, and two captions on one spot read as
+// neither).
+void draw_measure(ImDrawList* draw, ImVec2 start, ImVec2 end, const std::string& caption) {
+    draw->AddLine(start, end, kMeasureColour, 2.0f);
+    const float length = std::hypot(end.x - start.x, end.y - start.y);
+    if (length <= 0.0f) return;
+    const float nx = -(end.y - start.y) / length * 5.0f;
+    const float ny = (end.x - start.x) / length * 5.0f;
+    for (const ImVec2& point : {start, end}) {
+        draw->AddLine(ImVec2(point.x - nx, point.y - ny), ImVec2(point.x + nx, point.y + ny),
+                      kMeasureColour, 2.0f);
+    }
+    if (caption.empty()) return;
+    const float ux = (end.x - start.x) / length;
+    const float uy = (end.y - start.y) / length;
+    // Qt draws text from its baseline; ImGui from its top.
+    draw->AddText(ImVec2(end.x + ux * 8.0f + 2.0f,
+                         end.y + uy * 8.0f + 4.0f - ImGui::GetFontSize() * 0.8f),
+                  kMeasureColour, caption.c_str());
+}
+
 }  // namespace
 
 const std::vector<SnippetEditor::Tool>& SnippetEditor::tools() {
@@ -226,6 +262,7 @@ SnippetEditor::SnippetEditor(view::Session& session, Settings& settings,
       for_picture_(for_picture),
       post_(std::move(post)),
       grid_(strip_),
+      sections_(strip_, [this](const std::string& path) { return geo_of(path); }),
       thumbs_(4, {}, {}, wake),
       cells_(4, {}, {}, wake),
       textures_(render::upload_rgb_texture, render::release_texture) {
@@ -253,6 +290,7 @@ SnippetEditor::SnippetEditor(view::Session& session, Settings& settings,
     grid_.on_open_requested = [this](LabelId id) {
         if (strip_.select(id)) set_view(true);
     };
+    wire_sections();
     for (const SectionName& section : kSections) sections_shown_[section.key] = true;
     restore_settings();
 }
@@ -364,6 +402,137 @@ void SnippetEditor::own_edit() {
     seen_serial_ = session_.edit_serial();
 }
 
+void SnippetEditor::in_place(const std::function<void()>& edit) {
+    const bool current = seen_epoch_ == session_.project_epoch() &&
+                         seen_serial_ == session_.edit_serial();
+    edit();
+    if (current) own_edit();
+}
+
+// -- the sections ---------------------------------------------------------------------------
+
+void SnippetEditor::wire_sections() {
+    // Each value to the Session as the Python main window's handler of it:
+    // one undo step, or one for the reports made in one turn (a heading or
+    // a size carried to the linked labels).
+    view::SectionOut& out = sections_.out;
+    out.orientation_changed = [this](LabelId id, std::optional<double> rad,
+                                     std::optional<double> deg, bool derived) {
+        in_place([&] { session_.set_label_orientation(id, rad, deg, derived); });
+    };
+    out.size_changed = [this](LabelId id, std::optional<double> length,
+                              std::optional<double> width) {
+        in_place([&] { session_.set_label_size(id, length, width); });
+    };
+    out.confidence_changed = [this](LabelId id, int value) {
+        in_place([&] { session_.set_label_confidence(id, value); });
+    };
+    out.confidences_changed = [this](const std::vector<LabelId>& ids, int value) {
+        in_place([&] { session_.set_labels_confidence(ids, value); });
+    };
+    out.review_changed = [this](LabelId id, const std::string& status) {
+        in_place([&] { session_.set_label_review(id, status); });
+    };
+    out.reviews_changed = [this](const std::vector<LabelId>& ids,
+                                 const std::string& status) {
+        in_place([&] { session_.set_labels_review(ids, status); });
+    };
+    out.description_changed = [this](LabelId id, const std::string& text) {
+        in_place([&] { session_.set_description(id, text); });
+    };
+    // Every linked label takes the name, and the list shows it on each:
+    // filled again, as the Python window's refresh after it.
+    out.group_id_changed = [this](LabelId id, const std::string& text) {
+        session_.set_group_id(id, text);
+    };
+    // The list follows, and lands on the next snippet.
+    out.remove_requested = [this](LabelId id) { session_.remove_label(id); };
+    out.advance_requested = [this] { strip_.cycle(1); };
+    sections_.after_edit = [this](const std::vector<LabelId>& ids) {
+        for (LabelId id : ids) {
+            grid_.refresh_caption(id);
+            grid_.refresh_review(id);
+        }
+        linked_.show_for(strip_.current_entry(), strip_.entries());
+    };
+}
+
+bool SnippetEditor::section_on(const char* key) const {
+    const auto found = sections_shown_.find(key);
+    return found != sections_shown_.end() && found->second;
+}
+
+const ImageEntry* SnippetEditor::geo_of(const std::string& path) {
+    // Read from the file rather than trusted from the project's record, so
+    // a heading is right even for labels written before the project kept
+    // transforms. A CRS with no way to the ground (a site grid) is no CRS
+    // here: the pixel angle only, and no metres.
+    auto found = geo_cache_.find(path);
+    if (found == geo_cache_.end()) {
+        std::optional<ImageEntry> image;
+        const HeaderReader& read = session_.header_reader();
+        std::optional<FileHeader> header;
+        if (read) header = read(path);
+        if (header) {
+            ImageEntry entry;
+            entry.path = path;
+            entry.original_width = header->width;
+            entry.original_height = header->height;
+            if (header->affine && !header->crs.empty() && crs_has_ground(header->crs)) {
+                entry.affine = header->affine;
+                entry.crs_epsg = header->crs.epsg;
+                if (!header->crs.epsg) entry.crs_wkt = header->crs.wkt;
+            }
+            image = std::move(entry);
+        }
+        found = geo_cache_.emplace(path, std::move(image)).first;
+    }
+    return found->second ? &*found->second : nullptr;
+}
+
+std::array<int, 2> SnippetEditor::shown_corner(const view::SnippetEntry& entry) {
+    // The file's own size; a file that will not open, the size the project
+    // recorded - as the read itself places the window.
+    const int shown = view::shown_size(snippet_size_, context_factor());
+    std::optional<std::array<int, 2>> dims = entry.image_size;
+    if (const ImageEntry* image = geo_of(entry.image_path)) {
+        dims = std::array<int, 2>{image->original_width, image->original_height};
+    }
+    if (!dims || (*dims)[0] <= 0 || (*dims)[1] <= 0) return {0, 0};
+    const raster::Window window =
+        raster::snippet_frame(entry.pixel_x, entry.pixel_y, shown, (*dims)[0], (*dims)[1]);
+    return {window.x, window.y};
+}
+
+std::array<int, 2> SnippetEditor::window_corner() const {
+    return {shown_.window.x, shown_.window.y};
+}
+
+void SnippetEditor::remove_in_hand() {
+    if (!sections_.review.enabled()) return;
+    if (sections_.review.removal_losses().empty()) {
+        sections_.review.remove();
+        return;
+    }
+    remove_asked_ = sections_.orientation.in_hand();
+    remove_question_ = sections_.review.removal_question();
+    remove_open_ = true;
+}
+
+bool SnippetEditor::section_key(char letter, bool delete_key) {
+    switch (sections_.key(letter, delete_key, section_on("size"),
+                          section_on("confidence"), section_on("review"))) {
+        case view::SnippetSections::KeyResult::Taken:
+            return true;
+        case view::SnippetSections::KeyResult::AskRemove:
+            remove_in_hand();
+            return true;
+        case view::SnippetSections::KeyResult::NotMine:
+            break;
+    }
+    return false;
+}
+
 void SnippetEditor::entry_picked(const view::SnippetEntry* entry) {
     scroll_to_current_ = true;
     show_class();
@@ -389,6 +558,13 @@ DisplaySettings SnippetEditor::display_for(const view::SnippetEntry& entry) cons
 void SnippetEditor::show_entry(const view::SnippetEntry* entry) {
     const std::uint64_t ticket = ++tickets_;
     shown_.ticket = ticket;
+    line_start_.reset();
+    // The sections show it too - after a note still being typed is stored
+    // on the snippet it was typed on - whenever the snippet is shown again
+    // (another size, the context window), as the Python window's.
+    sections_.show_entry(entry != nullptr ? strip_.entry(entry->label_id) : nullptr,
+                         entry != nullptr ? shown_corner(*entry)
+                                          : std::array<int, 2>{0, 0});
     if (entry == nullptr) {
         shown_.id = 0;
         shown_.reading = false;
@@ -448,6 +624,7 @@ void SnippetEditor::show_entry(const view::SnippetEntry* entry) {
             shown_.window = read->window;
             shown_.source = read->picture;
             const raster::Window& window = read->window;
+            sections_.size.set_corner({window.x, window.y});
             view_.set_snippet(window.width, window.height,
                               std::make_pair(px - window.x, py - window.y));
             view_.set_frame(read->frame);
@@ -541,6 +718,7 @@ bool SnippetEditor::tool_enabled(const Tool& tool) const {
 void SnippetEditor::set_tool(const std::string& tool) {
     tool_ = tool;
     pan_from_.reset();
+    line_start_.reset();
 }
 
 std::vector<std::string> SnippetEditor::sections_on() const {
@@ -566,6 +744,7 @@ void SnippetEditor::apply_sections() {
     };
     grid_.set_orientation_shown(shown("orientation"));
     grid_.set_review_shown(shown("review"));
+    sections_.size.shown = shown("size");
     // Each tool goes with its section; with the one in hand gone, the
     // first section tool left - never Move label unasked.
     const Tool* in_hand = nullptr;
@@ -675,6 +854,8 @@ void SnippetEditor::restore_settings() {
         0, std::min(255, static_cast<int>(settings_.number(kToleranceKey,
                                                            kDefaultTolerance))));
     brush_px_ = kDefaultBrushPx;
+    sections_.size.share_with_linked = settings_.flag(kSizeLinkedKey, false);
+    sections_.confidence.advance = settings_.flag(kAdvanceRatingKey, false);
     apply_sections();
     // After the sections: Review mode needs the Review section on.
     grid_.set_mode(settings_.text(kGridModeKey, ""));
@@ -700,6 +881,7 @@ void SnippetEditor::save_settings() {
     settings_.set_number(kContextFactorKey, context_factor_);
     settings_.set_flag(kPointKey, point_shown_);
     settings_.set_number(kToleranceKey, tolerance_);
+    settings_.set_flag(kAdvanceRatingKey, sections_.confidence.advance);
 }
 
 // -- pictures ------------------------------------------------------------------------------------------
@@ -1248,6 +1430,7 @@ void SnippetEditor::canvas_area(float width, float height) {
         draw->AddRectFilled(ImVec2(b.x, a.y), ImVec2(far.x, b.y), kSurroundShade);
         draw->AddRect(a, b, kFrameLine, 0.0f, 0, 2.0f);
     }
+    canvas_overlays(draw, origin, scale);
     if (point_shown_ && view_.focus()) {
         // A ring and four ticks, open in the middle: dark under light, to
         // read on any imagery.
@@ -1305,6 +1488,49 @@ void SnippetEditor::canvas_area(float width, float height) {
         const auto [x, y] = view_.to_snippet(cx, cy);
         move_label_to(x, y);
     }
+    // Orient and Measure: a line from a left drag, gone at a right-click.
+    // Only over the snippet in hand as read - not the last one's picture,
+    // still up while the next is read.
+    const std::optional<LabelId> in_hand = sections_.orientation.in_hand();
+    const bool ready = !shown_.reading && in_hand && *in_hand == shown_.id;
+    const bool line_tool = tool_ == kToolOrient || tool_ == kToolMeasure;
+    if (line_tool && ready && on_canvas && !pan_from_ && !line_start_) {
+        if (ImGui::IsMouseClicked(ImGuiMouseButton_Left) && !io.KeyShift &&
+            view_.in_frame(cx, cy)) {
+            line_start_ = line_now_ = ImVec2(static_cast<float>(cx), static_cast<float>(cy));
+        } else if (ImGui::IsMouseClicked(ImGuiMouseButton_Right)) {
+            if (tool_ == kToolMeasure) {
+                sections_.size.clear();
+            } else {
+                sections_.orientation.clear_in_hand();
+            }
+        }
+    }
+    if (line_start_ && !ready) line_start_.reset();
+    if (line_start_) {
+        const double s = view_.scale();
+        const ImVec2 start = *line_start_;
+        const ImVec2 now(std::floor(mouse.x - origin.x), std::floor(mouse.y - origin.y));
+        if (ImGui::IsMouseDown(ImGuiMouseButton_Left)) {
+            if (now.x != line_now_.x || now.y != line_now_.y) {
+                line_now_ = now;
+                if (tool_ == kToolMeasure) {
+                    sections_.size.line_moved(start.x / s, start.y / s, now.x / s, now.y / s);
+                }
+            }
+        } else {
+            // Let go: a line long enough on the screen to be one.
+            line_start_.reset();
+            if (std::hypot(now.x - start.x, now.y - start.y) >= kMinDragPx) {
+                if (tool_ == kToolMeasure) {
+                    sections_.size.line_drawn(start.x / s, start.y / s, now.x / s, now.y / s);
+                } else {
+                    sections_.orientation.single_line(start.x / s, start.y / s, now.x / s,
+                                                      now.y / s, window_corner());
+                }
+            }
+        }
+    }
     if (pan_from_) {
         if (ImGui::IsMouseDown(ImGuiMouseButton_Left) ||
             ImGui::IsMouseDown(ImGuiMouseButton_Middle)) {
@@ -1361,6 +1587,41 @@ void SnippetEditor::canvas_area(float width, float height) {
     scroll_bar(0);
     scroll_bar(1);
     ImGui::EndChild();
+}
+
+void SnippetEditor::canvas_overlays(ImDrawList* draw, ImVec2 origin, float scale) {
+    // Only over the snippet in hand as read (see canvas_area).
+    const std::optional<LabelId> in_hand = sections_.orientation.in_hand();
+    if (shown_.reading || !in_hand || *in_hand != shown_.id) return;
+    const auto at = [&](double x, double y) {
+        return ImVec2(origin.x + static_cast<float>(x) * scale,
+                      origin.y + static_cast<float>(y) * scale);
+    };
+    // The lengths and widths measured this session, then a line being
+    // drawn, or else the heading through the label's own pixel.
+    for (const view::SizeSection::Line& line : sections_.size.lines()) {
+        draw_measure(draw, at(line.sx, line.sy), at(line.ex, line.ey), line.caption);
+    }
+    if (line_start_) {
+        const ImVec2 start(origin.x + line_start_->x, origin.y + line_start_->y);
+        const ImVec2 now(origin.x + line_now_.x, origin.y + line_now_.y);
+        if (tool_ == kToolMeasure) {
+            draw_measure(draw, start, now, "");
+        } else {
+            draw_arrow(draw, start, now, kLinePreview);
+        }
+    } else if (const auto arrow =
+                   sections_.orientation.arrow(window_corner(), section_on("orientation"))) {
+        // A fixed length on the screen, through the label's pixel; the
+        // minus because the angle's y grows up and the screen's down.
+        const float half = static_cast<float>(view_.arrow_half_px());
+        const ImVec2 centre = at(arrow->x, arrow->y);
+        const float dx = static_cast<float>(std::cos(arrow->angle_rad)) * half;
+        const float dy = -static_cast<float>(std::sin(arrow->angle_rad)) * half;
+        draw_arrow(draw, ImVec2(centre.x - dx, centre.y - dy),
+                   ImVec2(centre.x + dx, centre.y + dy),
+                   arrow->derived ? kDerivedColour : kManualColour);
+    }
 }
 
 void SnippetEditor::linked_row_pane(float width) {
@@ -1587,11 +1848,13 @@ void SnippetEditor::grid_cell(LabelId id, float side) {
     const bool hovered = ImGui::IsItemHovered();
     ImDrawList* draw = ImGui::GetWindowDrawList();
     const ImVec2 far(corner.x + side, corner.y + side);
+    // Screen pixels per snippet pixel: the cell is its snippet 1:1, larger
+    // on a screen scaled up.
+    const float unit = side / view::SnippetGrid::kCellPx;
     draw->AddRectFilled(corner, far, kCanvasGround);
     const auto found = cell_pictures_.find(id);
     if (found != cell_pictures_.end() && found->second) {
         const raster::RgbImage& picture = *found->second;
-        const float unit = side / view::SnippetGrid::kCellPx;
         draw->AddImage(ImTextureRef(static_cast<ImTextureID>(texture_of(found->second))),
                        corner,
                        ImVec2(corner.x + picture.width * unit,
@@ -1599,9 +1862,19 @@ void SnippetEditor::grid_cell(LabelId id, float side) {
     }
     const view::SnippetEntry* entry = strip_.entry(id);
     const bool review = grid_.mode() == view::kGridReview;
-    // The heading: a centred arrow, and a border in its colour while not
-    // in Review mode.
-    if (entry != nullptr && grid_.orientation_shown() && entry->orientation_px_rad) {
+    const ImGuiIO& io = ImGui::GetIO();
+    // A heading being drawn on this cell: its arrow, from the press to the
+    // pointer, in place of the one stored.
+    if (press_ && press_->id == id && press_->drags &&
+        ImGui::IsMouseDown(ImGuiMouseButton_Left)) {
+        draw->PushClipRect(corner, far, true);
+        draw_arrow(draw,
+                   ImVec2(corner.x + press_->local.x * unit, corner.y + press_->local.y * unit),
+                   io.MousePos, kLinePreview);
+        draw->PopClipRect();
+    } else if (entry != nullptr && grid_.orientation_shown() &&
+               entry->orientation_px_rad) {
+        // The heading: a centred arrow.
         const ImU32 colour = entry->orientation_derived ? kDerivedColour : kManualColour;
         const float half = side * 0.35f;
         const ImVec2 centre(corner.x + side / 2.0f, corner.y + side / 2.0f);
@@ -1610,6 +1883,10 @@ void SnippetEditor::grid_cell(LabelId id, float side) {
         const float dy = -std::sin(rad) * half;
         draw_arrow(draw, ImVec2(centre.x - dx, centre.y - dy),
                    ImVec2(centre.x + dx, centre.y + dy), colour);
+    }
+    // A border in the heading's colour while not in Review mode.
+    if (entry != nullptr && grid_.orientation_shown() && entry->orientation_px_rad) {
+        const ImU32 colour = entry->orientation_derived ? kDerivedColour : kManualColour;
         if (!review) {
             draw->AddRect(ImVec2(corner.x + 1, corner.y + 1),
                           ImVec2(far.x - 2, far.y - 2), colour, 0.0f, 0, 3.0f);
@@ -1660,18 +1937,33 @@ void SnippetEditor::grid_cell(LabelId id, float side) {
     // The clicks, as the Python cell takes them: judged at the release, a
     // click picks (or, in Review mode, rejects) and a drag draws; Ctrl or
     // Shift can only pick; a double-click opens the snippet.
-    const ImGuiIO& io = ImGui::GetIO();
+    // In Orient mode, with the Orientation section on, a plain left drag
+    // draws the heading and a right-click clears it.
+    const bool orients = !review && grid_.orientation_shown();
     if (hovered && ImGui::IsMouseClicked(ImGuiMouseButton_Left)) {
         if (ImGui::IsMouseDoubleClicked(ImGuiMouseButton_Left)) {
             press_.reset();
             grid_.open_requested(id);
         } else {
-            press_ = Press{id, io.MousePos, io.KeyCtrl, io.KeyShift,
-                           review && !io.KeyCtrl && !io.KeyShift};
+            const bool mods = io.KeyCtrl || io.KeyShift;
+            Press press;
+            press.id = id;
+            press.at = io.MousePos;
+            press.local = ImVec2(std::floor(io.MousePos.x - corner.x) / unit,
+                                 std::floor(io.MousePos.y - corner.y) / unit);
+            press.ctrl = io.KeyCtrl;
+            press.shift = io.KeyShift;
+            press.armed = review && !mods;
+            press.drags = orients && !mods;
+            press_ = press;
         }
     }
-    if (hovered && ImGui::IsMouseClicked(ImGuiMouseButton_Right) && review) {
-        grid_.review_clicked(id, kReviewRecheck, ImGui::GetTime());
+    if (hovered && ImGui::IsMouseClicked(ImGuiMouseButton_Right)) {
+        if (review) {
+            grid_.review_clicked(id, kReviewRecheck, ImGui::GetTime());
+        } else if (orients) {
+            sections_.orientation.clear(id);
+        }
     }
     if (press_ && press_->id == id && ImGui::IsMouseReleased(ImGuiMouseButton_Left)) {
         const Press press = *press_;
@@ -1686,6 +1978,12 @@ void SnippetEditor::grid_cell(LabelId id, float side) {
             grid_.pick(id, false, false);
         } else if (review && press.armed && inside) {
             grid_.review_clicked(id, kReviewRejected, ImGui::GetTime());
+        } else if (press.drags && std::hypot(dx, dy) >= kMinDragPx) {
+            // Let go anywhere - off the cell too: the heading is the line.
+            sections_.orientation.grid_line(
+                id, press.local.x, press.local.y,
+                std::floor(io.MousePos.x - corner.x) / unit,
+                std::floor(io.MousePos.y - corner.y) / unit);
         }
     }
     const std::string caption = grid_.caption(id);
@@ -1718,9 +2016,294 @@ void SnippetEditor::section_column(float width, float height) {
             ImGui::TextDisabled("%s", note);
             ImGui::PopTextWrapPos();
         }
+        if (on) {
+            ImGui::Indent();
+            section_panel(section.key);
+            ImGui::Unindent();
+        }
         ImGui::PopID();
     }
     ImGui::EndChild();
+    remove_dialog();
+}
+
+namespace {
+
+void wrapped(const char* text) {
+    ImGui::PushTextWrapPos(0.0f);
+    ImGui::TextUnformatted(text);
+    ImGui::PopTextWrapPos();
+}
+
+void hint(const char* text) {
+    ImGui::PushTextWrapPos(0.0f);
+    ImGui::TextDisabled("%s", text);
+    ImGui::PopTextWrapPos();
+}
+
+// A text field left this frame (a click elsewhere, Enter, Escape): true,
+// and whether by Escape.
+bool left_field(bool* escaped) {
+    if (!ImGui::IsItemDeactivated()) return false;
+    *escaped = ImGui::IsKeyPressed(ImGuiKey_Escape, false);
+    return true;
+}
+
+}  // namespace
+
+void SnippetEditor::section_panel(const std::string& key) {
+    if (key == "notes") {
+        notes_panel();
+    } else if (key == "orientation") {
+        orientation_panel();
+    } else if (key == "size") {
+        size_panel();
+    } else if (key == "confidence") {
+        confidence_panel();
+    } else if (key == "review") {
+        review_panel();
+    }
+}
+
+void SnippetEditor::notes_panel() {
+    view::NotesSection& notes = sections_.notes;
+    // Written about the snippet in hand, which the Grid does not show.
+    ImGui::BeginDisabled(!single_);
+    // The fields are the snippet's own: another snippet, other fields, so
+    // one still being typed in is not carried over to it.
+    ImGui::PushID(static_cast<int>(sections_.orientation.in_hand().value_or(0)));
+    ImGui::BeginDisabled(!notes.enabled());
+    ImGui::TextUnformatted("Description:");
+    const ImGuiStyle& style = ImGui::GetStyle();
+    const float three_lines = ImGui::GetTextLineHeight() * 3.0f + style.FramePadding.y * 2.0f;
+    ImGui::InputTextMultiline("##description", &notes.description,
+                              ImVec2(-FLT_MIN, three_lines),
+                              ImGuiInputTextFlags_EnterReturnsTrue);
+    if (ImGui::IsItemEdited()) notes.description_typed = true;
+    text_active_ = text_active_ || ImGui::IsItemActive() || ImGui::IsItemDeactivated();
+    if (notes.description.empty() && !ImGui::IsItemActive()) {
+        const ImVec2 at = ImGui::GetItemRectMin();
+        ImGui::GetWindowDrawList()->AddText(
+            ImVec2(at.x + style.FramePadding.x, at.y + style.FramePadding.y),
+            ImGui::GetColorU32(ImGuiCol_TextDisabled), "Nothing written yet.");
+    }
+    bool escaped = false;
+    if (left_field(&escaped)) {
+        // Escape puts back what is stored; leaving stores what is there.
+        if (escaped) notes.put_back();
+        notes.store_description();
+    }
+    ImGui::SetItemTooltip(
+        "A note on this label alone. Stored when you click elsewhere or press "
+        "Ctrl+Enter; Escape puts back what was stored.");
+    ImGui::TextUnformatted("Group ID:");
+    ImGui::SetNextItemWidth(-FLT_MIN);
+    ImGui::InputTextWithHint("##group", "No shared name", &notes.group_id,
+                             ImGuiInputTextFlags_EnterReturnsTrue);
+    if (ImGui::IsItemEdited()) notes.group_typed = true;
+    text_active_ = text_active_ || ImGui::IsItemActive() || ImGui::IsItemDeactivated();
+    if (left_field(&escaped)) {
+        if (escaped) notes.put_back();
+        notes.store_group_id();
+    }
+    ImGui::SetItemTooltip(
+        "One name for the whole object: every label linked to this one takes "
+        "it.\nStored when you click elsewhere or press Enter; Escape puts back "
+        "what was stored.");
+    ImGui::EndDisabled();
+    ImGui::PopID();
+    hint("Stored when you click away, or with Ctrl+Enter (Enter for the Group "
+         "ID). The Group ID is shared by linked labels; the description is not.");
+    ImGui::EndDisabled();
+}
+
+void SnippetEditor::orientation_panel() {
+    view::OrientationSection& orientation = sections_.orientation;
+    wrapped(orientation.readout().c_str());
+    ImGui::BeginDisabled(!orientation.can_clear());
+    if (ImGui::Button("Clear##orientation")) orientation.clear_in_hand();
+    ImGui::EndDisabled();
+    ImGui::SetItemTooltip(
+        "Remove this snippet's orientation (right-click on it in the\ngrid does "
+        "the same).");
+    ImGui::Checkbox("Apply heading to linked labels", &orientation.propagate);
+    ImGui::SetItemTooltip(
+        "When a label has linked labels (same object on other images),\ngive them "
+        "the drawn TRUE-NORTH heading too - each one's pixel\nangle is derived "
+        "through its own image's georeferencing.\nPropagated orientations show "
+        "violet until drawn over.");
+    hint("Draw from the object's tail to its nose - on a snippet in the Grid view, "
+         "or with the Orient tool in the Single view. Right-click clears it.");
+}
+
+void SnippetEditor::size_panel() {
+    view::SizeSection& size = sections_.size;
+    using Target = view::SizeSection::Target;
+    // Measured on the snippet in hand, which the Grid does not show.
+    ImGui::BeginDisabled(!single_);
+    wrapped("With the Measure tool, draw the length, then the width. The next "
+            "line sets:");
+    ImGui::BeginDisabled(!size.available());
+    const std::string length = size.length_text() + "##length";
+    if (ImGui::RadioButton(length.c_str(), size.target() == Target::Length)) {
+        size.set_target(Target::Length);
+    }
+    ImGui::SetItemTooltip("The next line drawn sets the length (key L).");
+    const std::string width = size.width_text() + "##width";
+    if (ImGui::RadioButton(width.c_str(), size.target() == Target::Width)) {
+        size.set_target(Target::Width);
+    }
+    ImGui::SetItemTooltip("The next line drawn sets the width (key W).");
+    ImGui::EndDisabled();
+    if (!size.live_text().empty()) ImGui::TextUnformatted(size.live_text().c_str());
+    const std::string note = size.note();
+    if (!note.empty()) {
+        ImGui::PushStyleColor(ImGuiCol_Text, kNoteInk);
+        wrapped(note.c_str());
+        ImGui::PopStyleColor();
+    }
+    if (ImGui::Checkbox("Apply size to linked labels", &size.share_with_linked) &&
+        !for_picture_) {
+        settings_.set_flag(kSizeLinkedKey, size.share_with_linked);
+    }
+    ImGui::SetItemTooltip(
+        "On: every label of the same object gets this size - measure\nits best "
+        "view once. Off: each view is measured on its own.");
+    ImGui::BeginDisabled(!size.can_clear());
+    if (ImGui::Button("Clear##size")) size.clear();
+    ImGui::EndDisabled();
+    ImGui::SetItemTooltip(
+        "Take the length and width off this label (or right-click the snippet "
+        "with the Measure tool).");
+    hint("Metres on the ground, measured on the ellipsoid. Right-click clears; L "
+         "and W choose the line.");
+    ImGui::EndDisabled();
+}
+
+void SnippetEditor::confidence_panel() {
+    view::ConfidenceSection& confidence = sections_.confidence;
+    // Rated on the snippet in hand, which the Grid does not show - all but
+    // Suggest ratings..., which is not about it.
+    ImGui::BeginDisabled(!single_);
+    wrapped("How sure are you of this label?  1 lowest, 5 highest.");
+    ImGui::BeginDisabled(!confidence.enabled());
+    const float spacing = ImGui::GetStyle().ItemSpacing.x;
+    const float button = std::max(ImGui::GetFrameHeight(),
+                                  (ImGui::GetContentRegionAvail().x - spacing * 4.0f) / 5.0f);
+    for (int value = 1; value <= 5; ++value) {
+        if (value > 1) ImGui::SameLine();
+        const bool on = confidence.value() == value;
+        if (on) {
+            ImGui::PushStyleColor(ImGuiCol_Button,
+                                  ImGui::GetStyleColorVec4(ImGuiCol_ButtonActive));
+        }
+        const std::string label = std::to_string(value);
+        if (ImGui::Button(label.c_str(), ImVec2(button, 0.0f))) confidence.rate(value);
+        if (on) ImGui::PopStyleColor();
+        ImGui::SetItemTooltip("Rate this label %d of 5 (key %d).", value, value);
+    }
+    ImGui::EndDisabled();
+    ImGui::BeginDisabled(!confidence.can_clear());
+    if (ImGui::Button("Clear##confidence")) confidence.rate(0);
+    ImGui::EndDisabled();
+    ImGui::SetItemTooltip("Leave this label unrated (key 0).");
+    ImGui::Checkbox("Advance after rating", &confidence.advance);
+    ImGui::SetItemTooltip(
+        "After a key 1-5, move to the next snippet - a rating pass without the "
+        "mouse.\nClearing with 0, and the buttons, stay on the snippet.");
+    hint("Keys 1-5 rate the snippet in hand; 0 clears. Unrated labels export as 0.");
+    ImGui::EndDisabled();
+    // Suggest Confidence Ratings comes with the learning windows.
+    ImGui::BeginDisabled(true);
+    ImGui::Button("Suggest ratings...");
+    ImGui::EndDisabled();
+    ImGui::SetItemTooltip(
+        "Train on the ratings given so far and suggest a rating for every label "
+        "without one - to look over, correct and accept.\nNot in this build yet.");
+}
+
+void SnippetEditor::review_panel() {
+    view::ReviewSection& review = sections_.review;
+    // In the Grid view, Review mode marks a page at a time instead.
+    ImGui::BeginDisabled(!single_);
+    ImGui::TextUnformatted(review.status_text().c_str());
+    ImGui::BeginDisabled(!review.enabled());
+    struct Mark {
+        const char* status;
+        const char* text;
+        const char* tip;
+    };
+    const Mark marks[] = {
+        {kReviewAccepted, "Accept", "The label is right. (key A)"},
+        {kReviewRejected, "Reject",
+         "The label is wrong: kept in the project, left out of the HDF5 and "
+         "sub-image exports, drawn dimmed. (key X)"},
+        {kReviewRecheck, "Look again", "Not sure: stays on the Needs review list. (key F)"},
+    };
+    bool first = true;
+    for (const Mark& mark : marks) {
+        if (!first) flow(button_width(mark.text));
+        first = false;
+        if (toggle_button(mark.text, review.status() == mark.status)) review.mark(mark.status);
+        ImGui::SetItemTooltip("%s", mark.tip);
+    }
+    ImGui::EndDisabled();
+    ImGui::BeginDisabled(!review.can_clear());
+    if (ImGui::Button("Clear##review")) review.mark("");
+    ImGui::EndDisabled();
+    ImGui::SetItemTooltip("Back to not reviewed.");
+    ImGui::Checkbox("Advance after marking", &review.advance);
+    ImGui::SetItemTooltip(
+        "After A, X or F, move to the next snippet - a review pass without the "
+        "mouse.");
+    ImGui::BeginDisabled(!review.enabled());
+    if (ImGui::Button("Remove label")) remove_in_hand();
+    ImGui::EndDisabled();
+    ImGui::SetItemTooltip(
+        "Take the label out of the project - masks and links too; one undo step, "
+        "Ctrl+Z puts it back. The editor moves to the next snippet. (key Delete)");
+    hint("Keys: A accept, X reject, F look again; Delete removes the label.");
+    ImGui::EndDisabled();
+}
+
+void SnippetEditor::remove_dialog() {
+    // A label with something a glance might miss - painted masks, a linked
+    // object - is asked about first; No is the default.
+    if (remove_open_) {
+        ImGui::OpenPopup(kRemoveTitle);
+        remove_open_ = false;
+    }
+    ImGui::SetNextWindowPos(ImGui::GetWindowViewport()->GetCenter(), ImGuiCond_Appearing,
+                            ImVec2(0.5f, 0.5f));
+    if (!ImGui::BeginPopupModal(kRemoveTitle, nullptr,
+                                ImGuiWindowFlags_AlwaysAutoResize |
+                                    ImGuiWindowFlags_NoSavedSettings)) {
+        return;
+    }
+    ImGui::PushTextWrapPos(ImGui::GetFontSize() * 28.0f);
+    ImGui::TextUnformatted(remove_question_.c_str());
+    ImGui::PopTextWrapPos();
+    ImGui::Spacing();
+    bool answered = false;
+    bool yes = false;
+    if (ImGui::Button("Yes", ImVec2(ImGui::GetFontSize() * 5.0f, 0.0f))) {
+        answered = yes = true;
+    }
+    ImGui::SameLine();
+    if (ImGui::IsWindowAppearing()) ImGui::SetKeyboardFocusHere();
+    if (ImGui::Button("No", ImVec2(ImGui::GetFontSize() * 5.0f, 0.0f)) ||
+        ImGui::IsKeyPressed(ImGuiKey_Escape, false)) {
+        answered = true;
+    }
+    if (answered) {
+        // Still the label asked about: the answer is for it alone.
+        if (yes && remove_asked_ && sections_.orientation.in_hand() == remove_asked_) {
+            sections_.review.remove();
+        }
+        remove_asked_.reset();
+        ImGui::CloseCurrentPopup();
+    }
+    ImGui::EndPopup();
 }
 
 void SnippetEditor::class_box() {
@@ -1866,7 +2449,12 @@ void SnippetEditor::keys() {
         switch (action.kind) {
             case Kind::None:
             case Kind::Swallowed:
-            case Kind::Sections:        // the sections: next phase
+                break;
+            case Kind::Sections:
+                // In the sections' order; the Masks section's keys come
+                // with its tools.
+                section_key(key == view::SnippetKey::Character ? character : '\0',
+                            key == view::SnippetKey::Delete);
                 break;
             case Kind::Undo:
                 grid_.flush_review();
@@ -2008,6 +2596,62 @@ bool SnippetEditor::run_command(const std::string& command) {
                       std::strtod(rest.c_str() + comma + 1, nullptr));
     } else if (what == "linked") {
         pick_linked(static_cast<LabelId>(number()));
+    } else if (what == "describe" || what == "group_id") {
+        // Typed into the Notes field and left.
+        view::NotesSection& notes = sections_.notes;
+        if (what == "describe") {
+            notes.description = rest;
+            notes.description_typed = true;
+            notes.store_description();
+        } else {
+            notes.group_id = rest;
+            notes.group_typed = true;
+            notes.store_group_id();
+        }
+    } else if (what == "orient" || what == "measure" || what == "grid_orient") {
+        // A line, "sx,sy,ex,ey" in snippet pixels (the Grid's: "id:...").
+        std::string numbers = rest;
+        LabelId id = 0;
+        if (what == "grid_orient") {
+            const size_t at = rest.find(':');
+            if (at == std::string::npos) return false;
+            id = static_cast<LabelId>(std::strtoll(rest.c_str(), nullptr, 10));
+            numbers = rest.substr(at + 1);
+        }
+        double v[4] = {0, 0, 0, 0};
+        const char* cursor = numbers.c_str();
+        for (double& value : v) {
+            char* end = nullptr;
+            value = std::strtod(cursor, &end);
+            if (end == cursor) return false;
+            cursor = *end == ',' ? end + 1 : end;
+        }
+        if (what == "orient") {
+            sections_.orientation.single_line(v[0], v[1], v[2], v[3], window_corner());
+        } else if (what == "measure") {
+            sections_.size.line_moved(v[0], v[1], v[2], v[3]);
+            sections_.size.line_drawn(v[0], v[1], v[2], v[3]);
+        } else {
+            sections_.orientation.grid_line(id, v[0], v[1], v[2], v[3]);
+        }
+    } else if (what == "rate") {
+        sections_.confidence.rate(static_cast<int>(number()));
+    } else if (what == "review") {
+        sections_.review.mark(rest);
+    } else if (what == "key") {
+        // A section's key: a letter or digit, or "Delete".
+        if (rest.empty()) return false;
+        section_key(rest == "Delete" ? '\0' : rest[0], rest == "Delete");
+    } else if (what == "remove") {
+        remove_in_hand();
+    } else if (what == "propagate") {
+        sections_.orientation.propagate = on();
+    } else if (what == "size_linked") {
+        sections_.size.share_with_linked = on();
+    } else if (what == "advance_rating") {
+        sections_.confidence.advance = on();
+    } else if (what == "advance_review") {
+        sections_.review.advance = on();
     } else if (what == "panes") {
         // "strip,column" widths, for a picture.
         const size_t comma = rest.find(',');

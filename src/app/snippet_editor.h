@@ -50,6 +50,7 @@
 #include "view/single_view.h"
 #include "view/snippet_grid.h"
 #include "view/snippet_keys.h"
+#include "view/snippet_sections.h"
 #include "view/snippet_strip.h"
 #include "view/texture_cache.h"
 
@@ -115,6 +116,9 @@ private:
     void reseat();
     // An edit made here, already shown: the list is not filled again for it.
     void own_edit();
+    // ``edit`` made here and already shown - unless the list was behind
+    // the project before it, when the refill it was owed still comes.
+    void in_place(const std::function<void()>& edit);
     void entry_picked(const view::SnippetEntry* entry);
     void strip_rebuilt(bool chosen_anew);
 
@@ -129,6 +133,14 @@ private:
     void grid_pane(float width, float height);
     void grid_cell(LabelId id, float side);
     void section_column(float width, float height);
+    void section_panel(const std::string& key);
+    void notes_panel();
+    void orientation_panel();
+    void size_panel();
+    void confidence_panel();
+    void review_panel();
+    void remove_dialog();
+    void canvas_overlays(ImDrawList* draw, ImVec2 origin, float scale);
     void class_box();
     void footer();
     void map_menu(LabelId id);
@@ -158,6 +170,21 @@ private:
     void save_settings();
     void restore_settings();
 
+    // -- the sections ---------------------------------------------------------------------
+    void wire_sections();
+    bool section_on(const char* key) const;
+    // Where an image lies on the ground, read from its file once.
+    const ImageEntry* geo_of(const std::string& path);
+    // The corner in the image of the window the Single view shows for
+    // ``entry``: the snippet's, or the context window's.
+    std::array<int, 2> shown_corner(const view::SnippetEntry& entry);
+    // The Single view's snippet, as read: its corner in the image.
+    std::array<int, 2> window_corner() const;
+    // Delete, or Remove label: at once, or asked first.
+    void remove_in_hand();
+    // A key for the sections on; true when one took it.
+    bool section_key(char letter, bool delete_key);
+
     // -- pictures -------------------------------------------------------------------------
     void take_pictures();
     void request_thumbnail(LabelId id);
@@ -185,6 +212,9 @@ private:
     view::SnippetGrid grid_;
     view::LinkedRow linked_;
     view::SingleView view_;
+    // path -> the image as its file says (nullopt: it would not open).
+    std::unordered_map<std::string, std::optional<ImageEntry>> geo_cache_;
+    view::SnippetSections sections_;
     raster::SnippetLoader thumbs_;      // the list's and the linked row's
     raster::SnippetLoader cells_;       // the Grid's
     view::TextureCache textures_;
@@ -234,6 +264,13 @@ private:
     int tolerance_ = 16;
     // A pan under way: where the pointer was, on the screen.
     std::optional<ImVec2> pan_from_;
+    // A line being drawn with Orient or Measure, in canvas pixels.
+    std::optional<ImVec2> line_start_;
+    ImVec2 line_now_{0.0f, 0.0f};
+    // Remove label asked about: the question, until it is answered.
+    std::optional<LabelId> remove_asked_;
+    std::string remove_question_;
+    bool remove_open_ = false;
     // Where the canvas's viewport was drawn last, on the screen.
     ImVec2 viewport_corner_{0.0f, 0.0f};
 
@@ -241,9 +278,11 @@ private:
     struct Press {
         LabelId id = 0;
         ImVec2 at{0.0f, 0.0f};
+        ImVec2 local{0.0f, 0.0f};   // in the cell, in its snippet pixels
         bool ctrl = false;
         bool shift = false;
         bool armed = false;     // Review mode: a left press to mark
+        bool drags = false;     // Orient mode: a heading being drawn
     };
     std::optional<Press> press_;
     std::optional<LabelId> drag_cell_;
