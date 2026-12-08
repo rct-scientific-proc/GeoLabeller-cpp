@@ -1,0 +1,109 @@
+{
+  "version": "5.3",
+  "classes": [
+    "vessel",
+    "buoy"
+  ],
+  "images": [
+    {
+      "path": "C:/pictures/one.png",
+      "name": "one",
+      "group": "",
+      "labels": [
+        {
+          "id": 1,
+          "unique_id": "00000000-0000-4000-8000-000000000017",
+          "class_name": "vessel",
+          "pixel_x": 0.15640625,
+          "pixel_y": 0.4170833333333333,
+          "lon": -75.5,
+          "lat": 40.25,
+          "object_id": "00000000-0000-4000-8000-000000000018",
+          "length_m": 0.1,
+          "width_m": 1e-07,
+          "description": "moored",
+          "confidence": 5
+        },
+        {
+          "id": 2,
+          "unique_id": "00000000-0000-4000-8000-000000000019",
+          "class_name": "buoy",
+          "pixel_x": 0.9998437499999999,
+          "pixel_y": 0.000625,
+          "lon": -75.5,
+          "lat": 40.25,
+          "object_id": "00000000-0000-4000-8000-000000000020",
+          "orientation_px_rad": 3.141592653589793,
+          "orientation_deg": 1e-05
+        }
+      ],
+      "original_width": 640,
+      "original_height": 480,
+      "reader": {
+        "png": "default"
+      }
+    },
+    {
+      "path": "C:/pictures/two.jpg",
+      "name": "two",
+      "group": "pics",
+      "labels": [
+        {
+          "id": 3,
+          "unique_id": "00000000-0000-4000-8000-000000000021",
+          "class_name": "vessel",
+          "pixel_x": 0.001001001001001001,
+          "pixel_y": 0.9995709995709995,
+          "lon": -75.5,
+          "lat": 40.25,
+          "object_id": "00000000-0000-4000-8000-000000000022"
+        },
+        {
+          "id": 4,
+          "unique_id": "00000000-0000-4000-8000-000000000023",
+          "class_name": "vessel",
+          "pixel_x": 0.3707411081081081,
+          "pixel_y": 0.00038610038610038615,
+          "lon": -75.5,
+          "lat": 40.25,
+          "object_id": "00000000-0000-4000-8000-000000000024"
+        }
+      ],
+      "original_width": 333,
+      "original_height": 777,
+      "reader": {
+        "jpg": "default"
+      }
+    },
+    {
+      "path": "C:/pictures/none.png",
+      "name": "none",
+      "group": "pics",
+      "labels": [],
+      "original_width": 10,
+      "original_height": 10,
+      "reader": {
+        "png": "default"
+      }
+    }
+  ],
+  "waypoints": [
+    {
+      "id": 1,
+      "name": "far",
+      "lat": 1e-07,
+      "lon": 123456789.125
+    },
+    {
+      "id": 2,
+      "name": "WP 2",
+      "lat": -33.3,
+      "lon": 151.2
+    }
+  ],
+  "_next_id": 5,
+  "_next_waypoint_id": 3,
+  "descriptions": [
+    "moored"
+  ]
+}

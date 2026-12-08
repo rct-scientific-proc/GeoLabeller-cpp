@@ -1,0 +1,62 @@
+{
+ "version": "5.3",
+ "classes": [
+  "vessel"
+ ],
+ "images": [
+  {
+   "path": "D:/survey/one.tif",
+   "name": "one",
+   "group": "survey",
+   "labels": [],
+   "original_width": 400,
+   "original_height": 300,
+   "reader": {
+    "tif": "default"
+   },
+   "affine_coeffs": [
+    1.0,
+    0.0,
+    500000.0,
+    0.0,
+    -1.0,
+    4650000.0
+   ],
+   "crs_epsg": 32618,
+   "corners_wgs84": {
+    "top_left": {
+     "lat": 42.002015468347004,
+     "lon": -75.0
+    },
+    "top_right": {
+     "lat": 42.00201536673381,
+     "lon": -74.99516995760033
+    },
+    "bottom_right": {
+     "lat": 41.9993133667353,
+     "lon": -74.99517016193337
+    },
+    "bottom_left": {
+     "lat": 41.99931346833894,
+     "lon": -75.0
+    }
+   },
+   "geodesic_width_m": 400.16,
+   "geodesic_height_m": 300.12
+  },
+  {
+   "path": "D:/survey/two.tif",
+   "name": "two",
+   "group": "survey",
+   "labels": [],
+   "original_width": 400,
+   "original_height": 300,
+   "reader": {
+    "tif": "default"
+   }
+  }
+ ],
+ "waypoints": [],
+ "_next_id": 1,
+ "_next_waypoint_id": 1
+}
