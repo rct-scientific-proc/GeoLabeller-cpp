@@ -6,7 +6,9 @@ barges and buoys at the same places on the ground, one of open water. The
 third pass is stored turned (a rotated geotransform), so the map draws it
 north-up and Waterfall draws it as stored. Beside the harbour: a 16-bit
 single-band radar scene, a paletted land-cover chart in latitude and
-longitude, and a picture with no georeferencing.
+longitude, and a picture with no georeferencing. Apart from them, in a
+folder of its own (``make_moorings``): a field of moorings, small boats and
+buoys a square each, for the pictures of Suggest Confidence Ratings.
 
     python make_demo.py <folder>
 
@@ -101,10 +103,11 @@ def harbour_scene(rng):
         x0, x1 = cx - length // 2, cx + length // 2
         img[:, y0:y1, x0:x1] = np.array(colour)[:, None, None]
         if kind == "vessel":
-            # A pointed bow, a pale deckhouse, and a wake behind.
+            # A pointed bow (west: its tip at the middle of the beam), a pale
+            # deckhouse, and a wake behind.
             for k in range(beam // 2):
-                img[:, y0 + k, x0 - (beam // 2 - k):x0] = np.array(colour)[:, None]
-                img[:, y1 - 1 - k, x0 - (beam // 2 - k):x0] = np.array(colour)[:, None]
+                img[:, y0 + k, x0 - (k + 1):x0] = np.array(colour)[:, None]
+                img[:, y1 - 1 - k, x0 - (k + 1):x0] = np.array(colour)[:, None]
             img[:, y0 + 4:y1 - 4, x0 + length // 2:x0 + length * 4 // 5] = 0.9
             for k in range(1, 70):
                 if x1 + k < w:
@@ -231,6 +234,90 @@ def make(out) -> dict:
     manifest["objects"]["photo"] = {
         "coaster": {"class": "vessel", "x": 520 - 380, "y": 330 - 180}}
     return manifest
+
+
+# The moorings: a field of small boats and buoys on open water, one in each
+# square of 224 pixels, for the pictures of Suggest Confidence Ratings. A
+# model learns from the snippets round labels people rated, so each object
+# has a square to itself. Some are drawn clearly and some faintly: what a
+# labeller would rate sure and unsure. In the order the guide labels them:
+# kind, how clearly drawn (1 clear, 0.12 barely there), the rating Alex
+# gives it (0: none), how many.
+MOORINGS_CELL = 224
+MOORINGS_COLUMNS = 10
+MOORINGS_ROWS = 7
+MOORINGS = [
+    ("vessel", 1.0, 5, 20),
+    ("vessel", 0.12, 2, 15),
+    ("vessel", 0.5, 3, 3),
+    ("vessel", 1.0, 0, 5),
+    ("vessel", 0.65, 0, 3),
+    ("vessel", 0.35, 0, 3),
+    ("vessel", 0.12, 0, 5),
+    ("buoy", 0.8, 4, 6),
+    ("buoy", 0.8, 0, 4),
+]
+
+
+def moorings_objects() -> list[tuple[str, int, int, int, float]]:
+    """(class, rating, x, y, strength) of each object of the moorings, in
+    the order the guide labels them: its label ids run 1, 2, 3..."""
+    objects = []
+    for (kind, strength, rating, count) in MOORINGS:
+        for _ in range(count):
+            cell = len(objects)
+            x = MOORINGS_CELL // 2 + MOORINGS_CELL * (cell % MOORINGS_COLUMNS)
+            y = MOORINGS_CELL // 2 + MOORINGS_CELL * (cell // MOORINGS_COLUMNS)
+            objects.append((kind, rating, x, y, strength))
+    return objects
+
+
+def make_moorings(out) -> Path:
+    """Write <out>/moorings.tif: half a metre a pixel, east of the harbour.
+    Returns its path."""
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    rng = np.random.default_rng(11)
+    h = MOORINGS_CELL * MOORINGS_ROWS
+    w = MOORINGS_CELL * MOORINGS_COLUMNS
+    water = smooth_noise(h, w, 160, rng) * 0.18 + smooth_noise(h, w, 23, rng) * 0.05
+    img = np.zeros((3, h, w), dtype=np.float32)
+    img[0] = 0.08 + water * 0.5
+    img[1] = 0.20 + water * 0.7
+    img[2] = 0.31 + water
+    for (kind, _rating, cx, cy, strength) in moorings_objects():
+        if kind == "buoy":
+            yy, xx = np.ogrid[-9:10, -9:10]
+            disc = (xx * xx + yy * yy) <= 64
+            colour = np.array([0.98, 0.80, 0.12])
+            patch = img[:, cy - 9:cy + 10, cx - 9:cx + 10]
+            for band in range(3):
+                patch[band][disc] += strength * (colour[band] - patch[band][disc])
+            continue
+        # A small boat: a white hull with a pointed bow, a darker cabin.
+        length = int(rng.integers(52, 72))
+        beam = 18
+        hull = np.zeros((h, w), dtype=bool)
+        x0, x1 = cx - length // 2, cx + length // 2
+        y0, y1 = cy - beam // 2, cy + beam // 2
+        hull[y0:y1, x0:x1 - beam // 2] = True
+        for k in range(beam // 2):
+            hull[y0 + k:y1 - k, x1 - beam // 2 + k] = True
+        cabin = np.zeros((h, w), dtype=bool)
+        cabin[cy - 5:cy + 5, cx - length // 5:cx + length // 8] = True
+        for mask, colour in ((hull, (0.95, 0.95, 0.92)),
+                             (cabin, (0.45, 0.40, 0.36))):
+            for band in range(3):
+                img[band][mask] += strength * (colour[band] - img[band][mask])
+    data = np.clip(img * 255, 0, 255).astype(np.uint8)
+    path = out / "moorings.tif"
+    with rasterio.open(path, "w", driver="GTiff", width=w, height=h, count=3,
+                       dtype="uint8", crs=UTM,
+                       transform=from_origin(588000, 4507400, 0.5, 0.5),
+                       tiled=True, blockxsize=256, blockysize=256,
+                       compress="deflate") as dst:
+        dst.write(data)
+    return path
 
 
 def crop_left(path, columns: int):

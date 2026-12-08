@@ -221,9 +221,33 @@ def prepare(work: Path):
         leave
         save:full.geolabel
     """)
-    # What goes to other people: a ground truth file, the waypoints.
+    # The finished project worked on in the Snippet Editor: the ferry given
+    # two masks, a heading and a size on pass_1; ratings and review marks
+    # here and there.
+    stage("edited", "full.geolabel", ALEX + """
+        editor:open; editor:select:6
+        editor:tool:orient; editor:orient:198,112,72,112
+        editor:mask_name:deck; editor:mask_add; editor:tool:polygon
+        editor:polygon:142,102,178,102,178,122,142,122; editor:mask_key:Enter
+        editor:mask_name:hull; editor:mask_add
+        editor:tool:wand; editor:wand:100,112
+        editor:tool:measure; editor:measure:68,112,202,112
+        editor:measure:130,98,130,126
+        editor:rate:5; editor:review:accepted
+        editor:select:1; editor:rate:4
+        editor:select:12; editor:rate:4
+        editor:select:7; editor:tool:orient; editor:orient:210,112,60,112
+        editor:rate:4; editor:review:accepted
+        editor:select:10; editor:rate:3; editor:review:accepted
+        editor:select:11; editor:review:recheck
+        editor:tool:paint; editor:close
+        save:edited.geolabel
+    """)
+    # What goes to other people: a ground truth file, the waypoints, an
+    # HDF5 dataset (for a later export to add to).
     stage("exports", "full.geolabel", ALEX + """
         exportgt:truth.json; gpx:waypoints.gpx
+        h5:open; h5:path:dataset.h5; h5:export; wait
     """)
     # A copy another window is about to save over.
     shutil.copyfile(work / "full.geolabel", work / "shared.geolabel")
@@ -241,6 +265,29 @@ def prepare(work: Path):
     shutil.copytree(work / "survey", cropped / "survey")
     shutil.copyfile(work / "full.geolabel", cropped / "full.geolabel")
     make_demo.crop_left(cropped / "survey" / "harbour" / "pass_1.tif", 150)
+    # The moorings, a project of their own: every object labelled, and most
+    # of them rated in the Snippet Editor, as Alex would - what Suggest
+    # Confidence Ratings learns from.
+    make_demo.make_moorings(work / "moorings")
+    objects = make_demo.moorings_objects()
+    place, rate = [], []
+    for number, (kind, rating, x, y, _strength) in enumerate(objects, 1):
+        place.append(f"class:{1 if kind == 'vessel' else 2}; "
+                     f"click:{x},{y}@moorings")
+        if rating:
+            rate.append(f"editor:select:{number}; editor:rate:{rating}")
+    stage("ratings", None, "\n".join([
+        "adddir:moorings; wait; expand",
+        "classes:vessel,buoy",
+        "user:Alex",
+        "show:1; mode:label",
+        *place,
+        "mode:pan; leave",
+        "editor:open",
+        *rate,
+        "editor:close",
+        "save:ratings.geolabel",
+    ]))
 
 
 def pixel_of(lat: float, lon: float) -> str:
@@ -420,6 +467,12 @@ class Page:
         """Pictures side by side under one caption."""
         self.guide.row([self._picture(name, crop) for name in names], caption)
 
+    def pieces(self, parts: list[tuple[str, tuple]], caption: str):
+        """Parts of pictures side by side under one caption, each (name,
+        crop): two corners of one window, say."""
+        self.guide.row([self._picture(name, crop) for name, crop in parts],
+                       caption)
+
     def stack(self, parts: list[tuple[str, tuple]], caption: str):
         """Strips of pictures one under another, each (name, crop), under
         one caption: the menu bar and the status bar of one window, say."""
@@ -449,6 +502,26 @@ LINKED = dict(start="linked.geolabel")
 LABELLED = dict(start="labelled.geolabel")
 STARTED = dict(start="started.geolabel")
 SEEN = ALEX + "; " + PASSES_12
+# The finished project after work in the Snippet Editor, and the moorings,
+# rated in it.
+EDITED = dict(start="edited.geolabel")
+RATINGS = dict(start="ratings.geolabel")
+# The Snippet Editor open, in a window big enough to show the whole of it.
+ED = ALEX + "; editor:open"
+EDITOR = (1600, 1000)
+
+# What the Python app has that this draft does not have yet, each with what
+# it is for. "What this draft is" lists them, and "Every menu" points there
+# for their items: take one out when its chapter is written.
+NOT_YET = {
+    "Model Review": """the window that goes through a model's confident
+        mistakes, a chip at a time, and turns the verdicts into labels""",
+}
+
+
+def not_yet(name: str) -> str:
+    """A menu table's text for an item this guide does not describe yet."""
+    return f"Not described in this guide yet ({ref('draft')})."
 
 
 # -----------------------------------------------------------------------------
@@ -457,26 +530,24 @@ part("Getting started")
 
 @chapter("draft", "What this draft is")
 def _draft(g):
-    g.body("""This is the guide to the C++ draft of GeoLabeller. The draft is
+    g.body(f"""This is the guide to the C++ draft of GeoLabeller. The draft is
         a second program beside the released GeoLabeller, which is written in
         Python. It does the labelling side of the work: imagery on a map,
         labels placed on it, the labels of one object linked across images,
-        ways of working through a group of images one at a time, and the
-        files that go to and from other people.""")
+        and ways of working through a group of images one at a time. It has
+        the Snippet Editor, where masks, headings, sizes, ratings and review
+        marks are given one label at a time ({ref("editor")}), Suggest
+        Confidence Ratings ({ref("suggest")}), and the files that go to and
+        from other people, the HDF5 training dataset among them
+        ({ref("exporting")}).""")
     g.body("""It reads and writes the same project files (.geolabel) as the
         Python app, so a project can go back and forth between the two.""")
-    g.h2("What is not in it")
-    g.bullets([
-        "the Snippet Editor;",
-        "Model Review;",
-        "Suggest Confidence Ratings;",
-        "the HDF5 export.",
-    ])
-    g.body("""Those four are in the Python app, which works on the same
-        project files: do that part of the work there. A few things in this
-        draft exist only for them - the list under **Labels > Edit Mask
-        Names...**, the hard negative flag on an image - and the chapters
-        that meet them say so.""")
+    if NOT_YET:
+        g.h2("What is not in it yet")
+        g.bullets([f"{name}: {what}." for name, what in NOT_YET.items()])
+        g.body(f"""{"That is" if len(NOT_YET) == 1 else "Those are"} in the
+            Python app, which works on the same project files: do that part
+            of the work there.""")
     g.h2("Before starting")
     g.bullets([
         """It reads project files of format 5.3 only. An older project is
@@ -681,7 +752,7 @@ def _layers(g):
         ("Set Location...", """A group's row: one line of text for every
             image in the group - the name of the place, say. It is stored
             with each image in the project, and leaving it empty clears it.
-            The Python app's HDF5 export carries it."""),
+            The HDF5 export writes it with each sample."""),
         ("Display Settings...", f"""A group's row: the bands and the
             brightness the group's images are drawn with
             ({ref("display")})."""),
@@ -897,9 +968,9 @@ def _classes(g):
         """A name typed over another in this list is a class taken off and
         another added, as the window says: its labels would go. To change a
         class's name and keep its labels, use Rename Class, below.""",
-        """The name hard_negative is kept for the negative examples of the
-        Python app's HDF5 export, and is refused as a class, here and in
-        Rename Class.""",
+        f"""The name hard_negative is kept for the negative examples of the
+        HDF5 export ({ref("exporting")}), and is refused as a class, here, in
+        Rename Class and in the Snippet Editor.""",
     ])
     g.h2("Rename Class")
     g.body("""To change a class's name on the labels that already have it,
@@ -923,10 +994,9 @@ def _classes(g):
         anchor). A label's own description can be written or changed
         afterwards from its menu ({ref("placing")}).""")
     g.h2("Mask names")
-    g.body("""**Labels > Edit Mask Names...** is a third list of the same
-        kind: the names the Python app's Snippet Editor offers when a mask
-        is added. This draft keeps the list in the project and does nothing
-        else with it.""")
+    g.body(f"""**Labels > Edit Mask Names...** is a third list of the same
+        kind: the names the Snippet Editor offers when a mask is added
+        ({ref("masks")}). A name given to a mask there joins the list.""")
     g.h2("The user name")
     g.body("""Each label records who placed it. The program asks for a user
         name the first time it starts, and **File > Switch User...** changes
@@ -991,6 +1061,8 @@ def _placing(g):
     g.table([
         ("Link with..., Link by Box...", f"""Tie this label to others of the
             same object ({ref("linking")})."""),
+        ("Export Object Snippets...", f"""Export > HDF5 Dataset... for this
+            label's object: its labels as examples ({ref("exporting")})."""),
         ("Move", """The next left click is the label's new place; a right
             click or Escape leaves it where it was. A click that is on no
             image is not taken, and the move goes on waiting."""),
@@ -1013,7 +1085,7 @@ def _placing(g):
         image moves the label to that image, which is seldom what a small
         correction meant, so the program asks first. What the label would
         lose is named in the question: masks painted on it and a heading
-        measured on it in the Python app belong to the old image's pixels.
+        drawn on it in the Snippet Editor belong to the old image's pixels.
         """)
     g.figure("move_question", """A label of pass_1 moved to a place only
         pass_2 covers.""")
@@ -1136,6 +1208,11 @@ def _undo(g):
         """labels: placing, moving and removing one; describing it; changing
         its class or its Group ID; linking and unlinking; Clear All Labels;
         the removals made in Clean Close Labels;""",
+        """the Snippet Editor's edits: each mask stroke, shape and button,
+        heading, size, rating, review mark and note, and the class changes,
+        moves, removals and unlinking done there;""",
+        """the ratings accepted in Suggest Confidence Ratings, one step for
+        each press of an Accept button;""",
         """the lists: Edit Classes, Rename Class, Edit Descriptions, Edit
         Mask Names;""",
         """images: Set Location, the hard negative flag, Remove Missing
@@ -1183,18 +1260,20 @@ def _panels(g):
         ("Right-click a label", """**Zoom to Label** does the same;
             **Zoom to Layer** shows its image and brings the view to the
             whole of it."""),
-        ("Right-click an object", """**Select all** shows every image the
+        ("Right-click an object", f"""**Select all** shows every image the
             object is labelled on; **Unselect all** hides them. An object
             of several labels also has **Zoom to Label**, which goes to its
-            first."""),
+            first. **Export Object Snippets...** is the HDF5 export for the
+            object ({ref("exporting")})."""),
         ("Resting the pointer", """On a label: its image's path, and its
             longitude and latitude."""),
     ], first=48)
     g.h2("Hard negative sources")
-    g.body("""An image known to hold none of the classes can be flagged as a
-        hard negative source. The flag is for the Python app, whose HDF5
-        export cuts its negative examples from such images; this draft sets
-        the flag, shows it and saves it.""")
+    g.body(f"""An image known to hold none of the classes can be flagged as a
+        hard negative source. The flag is for the HDF5 export, which can cut
+        its negative examples from such images only - things that look like
+        the objects but are not, which teach a model not to raise false
+        alarms on them ({ref("exporting")}).""")
     g.figure("hard_negative_menu", """A right click on pass_4, open water
         with nothing to label. The tick says the image is flagged.""")
     g.body("""Right-click the map over the image > **Hard negative source
@@ -1604,6 +1683,544 @@ def _waypoints(g):
 
 
 # -----------------------------------------------------------------------------
+part("The Snippet Editor")
+# -----------------------------------------------------------------------------
+
+# The editor's window in the pictures' window, in its pixels: the list on the
+# left, the Single view's tools and snippet, the column on the right.
+ED_LIST = (120, 100, 840, 862)
+ED_TOOLS_AND_SNIPPET = (390, 130, 1208, 632)
+ED_VIEW_ROW_AND_SNIPPET = (390, 185, 1208, 632)
+ED_MIDDLE_AND_COLUMN = (390, 130, 1478, 862)
+ED_COLUMN = (1205, 130, 1478, 862)
+ED_COLUMN_TOP = (1205, 130, 1478, 545)
+ED_LINKED_ROW = (390, 630, 1208, 860)
+ED_GRID = (120, 130, 1210, 865)
+ED_TOP_AND_GRID = (120, 100, 1210, 865)
+
+shot("ed_window", ED + "; editor:select:6", size=EDITOR,
+     crop=around("Snippet Editor", margin=0), **EDITED)
+shot("ed_objects", ED + "; editor:panes:400,260; editor:one_per_object:on; "
+     "editor:select:6", size=EDITOR, crop=ED_LIST, **EDITED)
+
+
+@chapter("editor", "The Snippet Editor")
+def _editor(g):
+    g.body("""A label on the map is a point with a class. The Snippet Editor
+        is where the rest is recorded, one label at a time: the object's
+        outline as masks, which way it points, its length and width, how
+        sure the labeller is of it, whether it has been reviewed, and notes.
+        **Labels > Snippet Editor...** opens it. It is a window of its own,
+        which can be put beside the main window or on another screen, and
+        it stays open while the map is used.""")
+    g.body("""Each label is seen as a snippet: a square of its own image with
+        the label in the middle, 224 pixels of the image a side to begin
+        with, drawn with the group's Display Settings. What is done in the
+        editor goes into the project at once, as an edit on the map does:
+        Ctrl+Z takes it back, and the project file still has to be saved.
+        Labels placed, moved or removed on the map meanwhile show in the
+        editor at once.""")
+    g.figure("ed_window", """The Snippet Editor on the ferry's label on
+        pass_1, which has two masks, a heading and a size, and is linked to
+        the ferry's labels on passes 2 and 3.""")
+    g.table([
+        ("The list", """On the left: the labels, a snippet and a caption to
+            each row. It is there in the Single view."""),
+        ("The Single view", f"""In the middle: the snippet in hand, large, with
+            the tools above it and, for a linked label, the object's other
+            labels in a row below it. **View: Grid** puts a page of snippets
+            in its place ({ref("grid")})."""),
+        ("The column", """On the right: the class of the snippet in hand,
+            then a section for each thing recorded - Notes, Orientation,
+            Masks, Size, Confidence and Review."""),
+        ("The bar at the bottom", f"""Whether the project file holds what
+            has been done, and **Save Project** ({ref("editorkeys")})."""),
+    ], first=40)
+    g.body("""The borders between the three drag. At the window's first size
+        the snippet of a linked label is taller than the room left for it
+        above the row of its object, and scrolls; drag the window's lower
+        right corner to make it larger.""")
+    g.h2("Choosing what the list shows")
+    g.table([
+        ("Class", """All classes, or one; and, under a line, each linked
+            object of two or more labels, to see only its labels."""),
+        ("Show", """All, or a worklist: for each section that is switched
+            on, the labels that still need it and those that have it (Needs
+            masks, Masked; Needs review, Reviewed); and Classes differ, the
+            objects whose labels do not agree on a class. Each has its count,
+            of what the Class box lets through."""),
+        ("One per object", """One row for each object, not for each label:
+            the ferry, labelled on three images, is one row with (3 views)
+            in its caption. The row shows the object's label on the image
+            the map is showing, else the one last clicked in the row of the
+            object's labels, else the one with the lowest number. A rating
+            or a review mark given to such a row goes to every label of the
+            object."""),
+    ], first=34)
+    g.body("""A caption names the class, the image and its group, then what
+        is recorded: [oriented], [2 masks], [134.0×28.0 m], [5/5], and a mark
+        for the review ([?] is look again). The list is narrow to begin
+        with; drag its border for the whole caption.""")
+    g.figure("ed_objects", """One per object, with the list made wider: the
+        ferry's row stands for its three labels; the next rows are the
+        coaster and the trawler, two each.""", width=110.0)
+    g.body("""A snippet finished while a worklist is shown - masked under
+        Needs masks, say - stays in the list until another is chosen, so
+        that it does not vanish from under the pointer. A worklist with
+        nothing in it says so: All of these snippets have a mask. Nothing
+        left to do.""")
+    g.h2("Going from snippet to snippet")
+    g.table([
+        ("Click a row", "Makes it the snippet in hand."),
+        ("Space, Ctrl+Space", "The next row, the row before (Single view)."),
+        ("Right-click a row", f"""**Show on Map**; for a linked label also
+            **Cycle Object on Map**, Object Cycle on its images
+            ({ref("objectcycle")})."""),
+        ("Show on Map (J)", """The button, or J: the snippet's image is shown
+            on the map, the map is centred on the label and the main window
+            comes to the front. The editor stays open behind it."""),
+    ], first=40)
+    g.h2("Sections on and off")
+    g.body("""Each section of the column has a tick box in its header.
+        Unticked, the section folds away, its tool is greyed and its
+        worklists leave the Show box: switch off what the work in hand does
+        not need. Which are on is remembered, as are the view, the tool, One
+        per object and the widths of the list and the column.""")
+
+
+shot("ed_polygon", ED + "; editor:select:6; editor:mask_name:deck; "
+     "editor:mask_add; editor:tool:polygon; "
+     "editor:polygon:142,102,178,102,178,122; editor:hover:150,121",
+     size=EDITOR, crop=ED_TOOLS_AND_SNIPPET, **FULL)
+shot("ed_masks", ED + "; editor:select:6; editor:section:notes:off; "
+     "editor:section:orientation:off; editor:mask_pick:1; "
+     "editor:mask_tidy:specks", size=EDITOR, crop=ED_MIDDLE_AND_COLUMN,
+     **EDITED)
+
+
+@chapter("masks", "Masks")
+def _masks(g):
+    g.body("""A mask is an outline of the object, or of a part of it -
+        hull, deck, shadow - painted on the snippet's pixels and kept with
+        the label under its name. A label can have several, each drawn in a
+        colour of its own. A mask belongs to the pixels of the label's own
+        image: making the snippet larger or smaller changes only the window
+        it is painted in. The Masks section must be on.""")
+    g.steps([
+        """Type a name in **Mask name to add**, or pick one from the list
+        beside it: the names the project's masks have, and those of
+        **Labels > Edit Mask Names...**. A new name joins that list.""",
+        """Press **Add Mask**. The mask joins **Masks on this snippet** and is
+        picked: the tools paint into the picked mask. Click another row of
+        the list to paint that one.""",
+        "Choose a tool, and paint.",
+    ])
+    g.table([
+        ("Paint masks (P)", """Left-drag paints, right-drag erases. **Brush**
+            is the width of the brush in pixels of the image, 1 to 64, 12 to
+            begin with: **[** makes it smaller, **]** larger."""),
+        ("Polygon (G)", """Click round the object, a corner at a time, and
+            double-click or press Enter to fill the shape into the mask.
+            Begin with a right-click, and the shape is cut out of the mask
+            instead. A right-click or Backspace takes back the last corner;
+            Escape gives the shape up."""),
+        ("Wand (D)", """Click the object: the pixels joined to the one
+            clicked that look like it are added to the mask; a right-click
+            takes them out of it. **Tolerance** (0 to 255, 16 to begin with)
+            is how far a pixel may differ and still be taken, on the snippet
+            as it is shown. Keep the button down and drag right for more or
+            left for less, then let go."""),
+    ], first=34)
+    g.figure("ed_polygon", """Polygon: a mask called deck added on the
+        ferry, three corners of the deckhouse clicked; the shape follows the
+        pointer to the fourth.""")
+    g.h2("Tidying a mask")
+    g.table([
+        ("Delete", "Deletes the picked mask."),
+        ("Fill Enclosed", """Fills what the picked mask encloses: draw an
+            outline with a thin brush, then fill it with one click. An
+            outline with a gap encloses nothing, and a message says so."""),
+        ("Allow Overlap", """Off, as it is to begin with: a stroke stops at
+            the other masks' pixels, and Fill Enclosed takes them as edges -
+            draw a shadow up to the hull, and the hull closes it. On: masks
+            may be painted over each other."""),
+        ("Grow, Shrink", """Makes the picked mask a pixel wider, or narrower,
+            all round. Grow stops at other masks unless Allow Overlap is
+            on."""),
+        ("Remove Specks", """Takes out the pieces of the picked mask smaller
+            than the brush: what a wand click or a stroke left behind. The
+            largest piece always stays, and a line under the buttons says
+            what went."""),
+    ], first=34)
+    g.body("""Hold **H** to see the snippet without the masks. Under the
+        buttons, **Object vs background (raw values)** gives the number of
+        the picked mask's pixels and of the rest of the snippet, and for
+        each band of the file the mean and spread of both: the file's own
+        values, whatever the view's brightness.""")
+    g.figure("ed_masks", """The ferry's two masks: deck, drawn with
+        Polygon, and hull, taken with one click of the Wand on the hull.
+        Remove Specks has found nothing to remove in hull.""")
+    g.body(f"""Each stroke, shape and button is a step Ctrl+Z undoes. The
+        masks are saved in the project, with who painted them, and the HDF5
+        export writes them with the label's examples ({ref("exporting")}).
+        The colours go red, green, blue, orange, purple, cyan, magenta and
+        gold, in the order the masks were added.""")
+
+
+shot("ed_context", ED + "; editor:select:6; editor:context:on", size=EDITOR,
+     crop=ED_VIEW_ROW_AND_SNIPPET, **EDITED)
+
+
+@chapter("editorview", "Looking closely, and moving a label")
+def _editorview(g):
+    g.body("""The row above the snippet changes how it is shown, and nothing
+        in the project.""")
+    g.table([
+        ("Zoom", """The wheel zooms to the pointer, and the zoom is kept from
+            snippet to snippet. **Fit** goes back to the zoom the snippet
+            starts at: two to four times, up to 448 pixels of the screen
+            across - twice, for a snippet of 224. Shift+drag, or a drag with
+            the middle button, moves a zoomed snippet."""),
+        ("Snippet", """The snippet's size in pixels of the image, 16 to
+            2048; the arrows step by 32. Masks stay where they are on the
+            image, parts outside the window included."""),
+        ("Context (C)", """More of the image round the snippet, two, three
+            or four times as wide (at most 2048 pixels): the snippet's own
+            square outlined in yellow, the rest dimmed. It is for looking;
+            the tools still work in the square. A snippet over 1024 pixels
+            has no room for it."""),
+        ("Bright, Contrast", """Lighten the view, or stretch it about
+            mid-grey, from -100 to 100; **Reset** puts both back. The Wand
+            takes pixels as they are shown, so they change what it takes;
+            the masks and the statistics do not change."""),
+        ("Label point", """A small ring with four ticks where the label is.
+            Untick it to see what is under it."""),
+    ], first=34)
+    g.figure("ed_context", """Context on, three times: the ferry's snippet
+        outlined in the middle of a window three times as wide. With
+        Context on the zoom starts at one.""")
+    g.h2("Move label (V)")
+    g.body("""When the label is not quite on the object, choose **Move
+        label** (V) and click where it belongs. It moves there, on the same
+        image, as Move on the map would move it. Masks, a heading and a size
+        stay with the pixels they were drawn on. The move is a step Ctrl+Z
+        undoes.""")
+
+
+# The lines a size was measured with are not kept, only the size: the
+# ferry's are drawn again, giving the same length and width.
+shot("ed_lines", ED + "; editor:select:6; editor:section:notes:off; "
+     "editor:section:masks:off; editor:tool:measure; "
+     "editor:measure:68,112,202,112; editor:measure:130,98,130,126",
+     size=EDITOR, crop=ED_MIDDLE_AND_COLUMN, **EDITED)
+shot("ed_rating", ED + "; editor:select:6; editor:section:notes:off; "
+     "editor:section:orientation:off; editor:section:masks:off; "
+     "editor:section:size:off", size=EDITOR, crop=ED_COLUMN, **EDITED)
+
+
+@chapter("record", "Heading, size, rating, review and notes")
+def _record(g):
+    g.h2("Orientation")
+    g.body("""Which way the object points. With **Orient** (O), drag across
+        the snippet from the object's tail to its nose; a right-click, or
+        **Clear**, takes it off. The section gives the angle twice: in
+        radians on the image's pixels, and in degrees from true north -
+        270.6° true is a little north of west. An image without
+        georeferencing has only the first.""")
+    g.body("""**Apply heading to linked labels**, on to begin with, gives
+        the object's other labels the same heading on the ground, turned as
+        each image needs: pass_3 is turned 24°, and its label gets the angle
+        its pixels need. Such a heading is marked as carried over: the
+        section says Propagated from a linked label's heading.""")
+    g.h2("Size")
+    g.body("""With **Measure** (M), draw the object's length, then its
+        width: two lines, measured in metres on the ground. Two choices in
+        the section show what is measured and which the next line sets - L
+        and W choose. A right-click, or **Clear**, takes both off. **Apply
+        size to linked labels**, off to begin with, gives the object's other
+        labels the same size. Only the two sizes are saved in the project,
+        not the lines. An image without
+        georeferencing has no metres, and the section says so.""")
+    g.figure("ed_lines", """Notes and Masks switched off: the ferry's
+        heading, an orange arrow from its tail to its nose, and its length
+        and width in cyan, 134.0 m by 28.0 m. Width is the line the next
+        drag would set.""")
+    g.h2("Confidence")
+    g.body(f"""How sure the labeller is that the label is right: **1**, the
+        least sure, to **5**, by the buttons or the keys; **0**, or
+        **Clear**, takes it off. **Advance after rating** goes to the next
+        snippet after a rating given with a key. A label without a rating is
+        written to the HDF5 file as 0. **Suggest ratings...** opens Suggest
+        Confidence Ratings, which learns from the ratings given and suggests
+        them for the rest ({ref("suggest")}).""")
+    g.h2("Review")
+    g.body("""A second look at the label: **Accept** (A), **Reject** (X) or
+        **Look again** (F); **Clear** takes the mark off. **Advance after
+        marking**, on to begin with, goes to the next snippet after each
+        mark. Look again is a note to oneself: Show still counts
+        such a label under Needs review. A rejected label stays in the
+        project, but the HDF5 export and Labels (KML) leave it out.""")
+    g.body("""**Remove label** (Delete) takes the label out of the project.
+        A label with masks, or linked to others, goes only after a question
+        that says so; Ctrl+Z brings it back.""")
+    g.figure("ed_rating", """Only Confidence and Review switched on: the
+        ferry is rated 5 and accepted.""")
+    g.h2("Notes")
+    g.body("""**Description** is the label's own text, as Description... on
+        the map writes it, on as many lines as it needs; it is stored when
+        the box is left, or with Ctrl+Enter. **Group ID** is the object's
+        name, shared by all its labels; Enter stores it. In either box,
+        Escape puts back what was stored.""")
+    g.figure("ed_window", "The class of the snippet in hand, and its Notes.",
+             crop=ED_COLUMN_TOP)
+
+
+shot("ed_differ", ED + "; editor:view:grid; editor:pick:12; "
+     "editor:grid_class:barge; editor:apply_class; editor:view:single; "
+     "editor:select:6", size=EDITOR, crop=ED_LINKED_ROW, **EDITED)
+
+
+@chapter("editorclass", "A label's class, and the rest of its object")
+def _editorclass(g):
+    g.h2("The Label class box")
+    g.body("""The top of the column is the class of the snippet in hand.
+        Pick another from its list, or type a name and press Enter: a name
+        the project does not have becomes a class. **Ctrl+1** to **Ctrl+9**
+        give the class at that place in the list. With **Also change linked
+        labels** ticked, as it is to begin with, every label of the object
+        gets the class; unticked, only the snippet in hand. A snippet given
+        a class the list is not showing leaves the list, and the next one
+        comes.""")
+    g.h2("The row of the object's labels")
+    g.body(f"""Under a linked label's snippet is a row with every label of
+        its object: image, class and what is recorded. Its title says how
+        many images the object is labelled on, with its Group ID. Click one
+        to make it the snippet in hand - the list changes its Class or Show
+        box if it has to, to reach it. A right-click gives **Show on Map**
+        and **Cycle Object on Map**, as in the list.""")
+    g.table([
+        ("Unlink this view", """Takes the snippet in hand out of its object:
+            it becomes a label of its own and keeps its class, as Unlink on
+            the map does."""),
+        ("All as <class> (n)", """While the object's labels do not agree on a
+            class, a button for each class among them, with how many have
+            it: press one to give every label of the object that class."""),
+    ], first=34)
+    g.figure("ed_differ", """The ferry's label on pass_3 given the class
+        barge on its own, in the Grid: the row says the classes differ and
+        offers to make them one.""")
+    g.body("""**Show > Classes differ** lists the objects whose labels do not
+        agree, to put right one after another.""")
+
+
+shot("ed_grid_orient", ED + "; editor:class:3; editor:view:grid; "
+     "editor:grid_orient:8:160,112,85,112; editor:pick:4; editor:pick:12:ctrl",
+     size=EDITOR, crop=ED_TOP_AND_GRID, **EDITED)
+shot("ed_grid_review", ED + "; editor:view:grid; editor:mode:review; "
+     "editor:reject:9; editor:recheck:13", size=EDITOR, crop=ED_GRID, **EDITED)
+
+
+@chapter("grid", "The Grid view")
+def _grid(g):
+    g.body("""**View: Grid** puts a page of snippets in the middle of the
+        window, 60 to a page in the list's order, each at the size of the
+        image's pixels. It is for what goes quicker a page at a time:
+        headings, reviews and classes. Masks, sizes, ratings and notes are
+        given in the Single view: double-click a snippet to open it
+        there.""")
+    g.h2("Picking, and Change class")
+    g.body("""A click picks a snippet; Ctrl+click adds one or takes it away,
+        Shift+click picks a run, Ctrl+A picks the page and Escape none.
+        Above the page, **Class for the picked** and **Change class** (or
+        Enter) give the picked snippets a class: only those labels, not the
+        rest of their objects - with One per object on, every label of each
+        picked object. **< Previous** and **Next >** turn the pages.""")
+    g.h2("Orient")
+    g.body("""With **Orient** chosen above the page, drag across a snippet
+        from the object's tail to its nose to give it a heading; a
+        right-click clears it. A heading given by hand is framed in orange,
+        one carried over from a linked label in violet, and the caption
+        gives it as the Orientation section does (auto for one carried
+        over).""")
+    g.figure("ed_grid_orient", """The vessels in the Grid, Orient chosen. The
+        trawler on pass_1 (top right) has just been given its heading with a
+        drag, which carried it to the trawler on pass_2 (in violet, middle
+        right). The two at the bottom are picked.""")
+    g.h2("Review")
+    g.body("""With **Review** chosen (the Review section must be on), a click
+        rejects a snippet - it is dimmed and crossed out - and a second click
+        takes that back; a right-click flags it to look at again. A click
+        waits a moment in case it is the first of a double-click. **Accept
+        the rest of the page** (A) accepts every snippet of the page that has
+        no mark and turns to the next page: a page is reviewed by clicking
+        only what is wrong.""")
+    g.figure("ed_grid_review", """Review: the lighter on pass_1 rejected with
+        a click, the hopper on pass_3 flagged to look again. The ticks were
+        given in the Single view.""")
+
+
+@chapter("editorkeys", "Saving, undo and the editor's keys")
+def _editorkeys(g):
+    g.h2("Saving")
+    g.body("""The bar at the bottom of the editor says whether the project
+        file holds what has been done: in green, All changes saved to
+        edited.geolabel at 14:12:15; in amber, Your changes stored in the
+        project, not yet saved to edited.geolabel. Press Ctrl+S or Save
+        Project to write it to disk. **Save Project** (Ctrl+S) does what
+        File > Save Project does. Closing the editor loses nothing: what was
+        done is in the project.""")
+    g.h2("Undo")
+    g.body(f"""Ctrl+Z and Ctrl+Y (or Ctrl+Shift+Z) work in the editor as in
+        the main window, on one history: a step taken in either is undone
+        from either ({ref("undo")}).""")
+    g.h2("The keys")
+    g.body("""The keys work while the editor is the window in front, and not
+        while text is being typed in one of its boxes. A digit typed into a
+        number box stays there.""")
+    g.table([
+        ("Space, Ctrl+Space", "The next snippet, the one before (Single view)."),
+        ("O, P, G, D, M, V", """Orient, Paint masks, Polygon, Wand, Measure,
+            Move label."""),
+        ("C", "Context on or off."),
+        ("J", "Show on Map."),
+        ("1 to 5, 0", "Rate the snippet; clear the rating."),
+        ("A, X, F", "Accept, Reject, Look again."),
+        ("Delete", "Remove label."),
+        ("Ctrl+1 to Ctrl+9", "The class at that place in the list."),
+        ("L, W", "Measure: the next line is the length, the width."),
+        ("[ and ]", "A smaller brush, a larger one."),
+        ("H, held", "The snippet without the masks."),
+        ("Enter, Backspace, Escape", """Polygon: fill the shape, take back a
+            corner, give it up."""),
+        ("Ctrl+Enter, Enter, Escape", """Notes: store the description, store
+            the Group ID, put back what was stored."""),
+        ("Wheel, Shift+drag", "Zoom to the pointer; move the zoomed snippet."),
+        ("Grid: Ctrl+A, Escape", "Pick the page; pick nothing."),
+        ("Grid: A", "Review: accept the rest of the page."),
+        ("Ctrl+Z, Ctrl+Y", "Undo, redo."),
+        ("Ctrl+S", "Save Project."),
+    ], first=46)
+
+
+shot("snippet_panel", SEEN + "; snippets:open", **FULL)
+
+
+@chapter("snippetpanel", "The Snippet Panel")
+def _snippetpanel(g):
+    g.body("""**View > Snippet Panel** (Ctrl+B) is a panel of the main
+        window, Snippets, at the right of the map the first time it opens:
+        every label as a small picture, cut as the exports cut it, from the
+        label's own image, and drawn with its group's Display Settings. It
+        is for looking along the labels beside the map; nothing is changed
+        in it.""")
+    g.figure("snippet_panel", """The Snippets panel beside passes 1 and 2:
+        the ferry's label on pass_1 first, with its Group ID.""")
+    g.table([
+        ("The first box", """All; All: and a class, for that class only; or
+            Linked only. With Linked only a second box picks one object by
+            its Group ID - (unnamed) and the start of its identifier for one
+            without - or All groups."""),
+        ("Size", """The size of the pictures, 32 to 512 pixels of the image
+            in steps of 32, 128 to begin with. They are drawn at most 256
+            wide."""),
+        ("A picture", """Its caption: [Group ID], class and image. Resting
+            the pointer gives the file and the group."""),
+        ("Double-click, or right-click > Zoom to", """Shows the label's image
+            and brings the map to the label."""),
+    ], first=40)
+    g.body(f"""Like the other panels it can be dragged to another edge or
+        onto another panel ({ref("window")}). Ctrl+B again, or its close
+        box, hides it.""")
+
+
+shot("suggest_window", ALEX + "; suggest:open; suggest:train; "
+     "suggest:pick:9,10,11; suggest:key:3", size=(1400, 900),
+     crop=around("Suggested Confidence Ratings", margin=0), **RATINGS)
+shot("suggest_written", ALEX + "; suggest:open; suggest:train; "
+     "suggest:accept:sure", size=(1400, 900), crop=(110, 22, 1290, 120),
+     **RATINGS)
+shot("suggest_close", ALEX + "; suggest:open; suggest:train; suggest:pick:9; "
+     "suggest:key:3; suggest:close", size=(1400, 900),
+     crop=(526, 384, 873, 516), **RATINGS)
+
+
+@chapter("suggest", "Suggest Confidence Ratings")
+def _suggest(g):
+    g.body(f"""Rating every label by hand is slow. **Labels > Suggest
+        Confidence Ratings...** - or **Suggest ratings...** in the Snippet
+        Editor's Confidence section ({ref("record")}) - opens a window that
+        learns from the ratings people have given, class by class, and
+        suggests a rating for every label of the class that has none.
+        Nothing goes into the project until it is accepted.""")
+    g.body("""It needs nothing more installed: the model it learns with,
+        ResNet18, comes with the program and runs on the computer's
+        processor. The line at the top names it until the first
+        training.""")
+    g.h2("What it learns from")
+    g.bullets([
+        """A class is learned once it has 30 rated labels, and two ratings
+        given to 5 labels each at least. A rating given to fewer than 5 is
+        left out: it is neither learned nor suggested.""",
+        """Labels rejected in a review are neither learned from nor given a
+        suggestion.""",
+        """Ratings accepted from suggestions are not learned from: only the
+        ratings people gave, and the corrections made in this window.""",
+    ])
+    g.body("""The demonstration has a project of its own for this: boats and
+        buoys at moorings, every one labelled. Alex has rated 38 of the 54
+        boats (20 as 5, 15 as 2 - the faint ones - and 3 as 3) and 6 of the
+        10 buoys. The boats can be learned; the buoys cannot yet.""")
+    g.h2("Training")
+    g.steps([
+        """Press **Train**. A bar shows how far it has got, and **Stop**
+        stops it. The snippets are read, each class that can be learned is
+        learned, and some of its rated labels are held out to test what was
+        learned.""",
+        """The grid fills with the labels given a suggestion, each with the
+        rating, a question mark and how sure the model is (5? 0.99), framed
+        in the rating's colour.""",
+        """The table under the grid gives, for each class, how many rated
+        labels it has, the ratings learned, how many were held out, how often
+        the model gave those the rating the person had (Exact) or one within
+        it (Within 1), and how many suggestions it made. Note says why a
+        class or a rating was left out.""",
+    ])
+    g.figure("suggest_window", """Trained on the moorings: 16 boats given a
+        suggestion. Three faint ones picked and rated 3 by hand show 3
+        yours.""")
+    g.h2("Correcting and accepting")
+    g.table([
+        ("Class, Show, Order", """What the grid shows: a class, or all; Every
+            rating, Rated 5 to Rated 1, or Corrected by you; within each
+            rating, the least sure first or the surest first. 200 to a page;
+            < and > turn the pages."""),
+        ("Picking", """A click picks a snippet, Ctrl+click adds one or takes
+            it away, Shift+click picks a run, a drag across the grid a band,
+            Ctrl+A the page."""),
+        ("1 to 5, 0", """Rate the picked snippets yourself: a correction,
+            shown as 3 yours. 0 takes the correction back."""),
+        ("Accept picked (A)", """Writes the picked snippets' ratings -
+            suggested or corrected - to the project."""),
+        ("Accept page", "The same, for every snippet of the page."),
+        ("Accept all shown at or above", """Every suggestion the boxes let
+            through, on every page, that the model is at least this sure of
+            (0.80 to begin with), and every correction among them."""),
+    ], first=40)
+    g.body("""Accepted ratings leave the grid, the line at the top says how
+        many were written, and Ctrl+Z in the main window takes them back, a
+        press of an Accept button at a time. A label rated meanwhile in the
+        editor keeps its own rating. **Train again** learns again, from the
+        corrections too.""")
+    g.figure("suggest_written", "After Accept all shown at or above.")
+    g.body("""Corrections not accepted are not in the project. Closing the
+        window with some - or opening another project, starting a new one,
+        or leaving the program - asks first: Save writes them, Discard drops
+        them, Cancel goes back. Escape closes the window too. An edit to the
+        project meanwhile drops the suggestions it has made out of date.""")
+    g.figure("suggest_close", "Closing with one correction not accepted.")
+
+
+# -----------------------------------------------------------------------------
 part("Projects and files")
 # -----------------------------------------------------------------------------
 
@@ -1884,6 +2501,14 @@ shot("export_subimages", SEEN + "; dialog:subimages",
      crop=around("Sub-image Size"), **FULL)
 shot("export_optimize", SEEN + "; dialog:optimize",
      crop=around("Create Optimized GeoTIFFs"), **FULL)
+# The HDF5 window is taller than the usual window: a taller one shows it
+# whole. dataset.h5 is the file the "exports" stage wrote.
+shot("h5_dialog", SEEN + "; h5:open; h5:path:harbour.h5", size=(1280, 1250),
+     crop=around("Export HDF5 Dataset"), **FULL)
+shot("h5_object", ALEX + "; h5:object:6; h5:path:dataset.h5", size=(1280, 1250),
+     crop=around("Export HDF5 Dataset"), **FULL)
+shot("h5_done", SEEN + "; h5:open; h5:path:whole.h5; h5:export; wait",
+     crop=around("HDF5 Export"), **FULL)
 
 
 @chapter("exporting", "Exporting")
@@ -1898,19 +2523,23 @@ def _exporting(g):
         ("Labels (KML)...", """Writes the labels to a KML file, for Google
             Earth or a GIS: a folder for each class, in the class's colour,
             and a placemark for each label. Labels without a place on the
-            ground are left out, and so are labels marked as rejected in
-            the Python app's review; the status bar counts both."""),
+            ground are left out, and so are labels rejected in a review
+            (Snippet Editor); the status bar counts both."""),
         ("Sub-images...", """Writes a small GeoTIFF round every label, cut
             from the label's own image (below)."""),
         ("Waypoints (GPX)...", """Writes every waypoint to a GPX file, for
             another person's project or another tool."""),
         ("Optimized GeoTIFFs...", """Writes a copy of every image that is
             quicker to draw (below)."""),
+        ("HDF5 Dataset...", """Writes snippets of the imagery to an HDF5
+            file, to train a model on: the labelled objects as examples, and
+            imagery with nothing in it as hard negatives (below)."""),
     ], first=58)
     g.stack([("export_kml", (0, 756, 900, 780))], """The status bar after
         Labels (KML)...""")
     g.body("""Each export asks where to write, starting in the folder the
-        last export went to, and the status bar says what was written. With
+        last export went to (the HDF5 export has a box for it in its window),
+        and the status bar says what was written. With
         nothing to export - no labels, no waypoints - a message says so
         instead.""")
     g.h2("Sub-images")
@@ -1956,6 +2585,80 @@ def _exporting(g):
         stops it: the copy being written then is removed, so no half-made
         file is left behind. A report at the end says what was written,
         what was left out and what failed.""")
+    g.h2("HDF5 Dataset")
+    g.body("""**Export > HDF5 Dataset...** writes a training dataset for a
+        model that finds the objects. It cuts snippets of one size from the
+        images: a snippet round a label is an example of the label's class
+        (gt=true), and the snippets of a window slid across images with no
+        label under it are hard negatives (gt=false). An example carries
+        the label's class, object, heading, rating and masks, and the
+        image's location; labels rejected in a review are left out. The file
+        is laid out as the Python app writes it, so the same training tools
+        read it, and an export onto a file that is there adds to it.""")
+    g.figure("h5_dialog", """Export HDF5 Dataset from the Export menu,
+        passes 1 and 2 shown, a new file named. The two lines at the bottom
+        are what the export would write.""", width=120.0)
+    g.table([
+        ("Examples (gt=true) from", """The images whose labels become
+            examples: those with labels that are shown (Layers toggled on),
+            all those with labels, or none. The numbers count images."""),
+        ("Hard negatives (gt=false) from", f"""The images the window is slid
+            across: none; the images that give examples; the shown ones;
+            only the flagged hard negative sources ({ref("panels")}); or
+            all. Labelled ground is never written as a hard negative, and a
+            window that overlaps an example is left out."""),
+        ("Snippet height, width", "In pixels of the image, 64 to begin with."),
+        ("Overlap", """How far each place of the sliding window overlaps the
+            last, 0 to 95 per cent."""),
+        ("Channels, Pixel format", """RGB or grayscale; uint8, stretched to
+            0-255 as for the eye, or float32 or float16, the file's own values
+            (scaled to 0-1 for whole-number imagery) in one channel."""),
+        ("Add 8 offset copies of each example", """Each example also shifted
+            by **Example offset** pixels up, down, to each side and on the
+            diagonals, so the object is at nine known places. The offset must
+            be under half the snippet."""),
+        ("Split (this batch)", """Train, Validate or Test: what this
+            export's samples are for. A later export to the same file can
+            add another split."""),
+        ("Chunk, Image compression", "How the samples are stored in the file."),
+        ("Split hard negatives across train / validate / test", """Deals the
+            hard negatives out in the shares given, which must add up to
+            100."""),
+        ("Output .h5", """The file: typed, or chosen with **Browse...**. A
+            name without .h5 or .hdf5 is given .h5."""),
+    ], first=58)
+    g.body("""A moment after each change the lines at the bottom say what
+        the export would write: the snippets, the examples and the hard
+        negatives, the size of the file, and the examples of each class. A
+        setting that cannot work - shares that do not add up to 100, an
+        offset too large - is said in red and Export stays grey. The
+        settings are remembered for the next export.""")
+    g.body("""Export writes the file. A window shows how far it has got, and
+        its Cancel stops the export; what was written by then stays in the
+        file. The message at the end counts the samples and says how many
+        windows were kept out of the hard negatives for overlapping an
+        example, and how many rejected labels were left out.""")
+    g.figure("h5_done", "The end of an export of the whole project.")
+    g.h2("One object's snippets")
+    g.body(f"""**Export Object Snippets...** - on a label's right-click menu
+        ({ref("placing")}), and on an object's row in the Labeled Images
+        panel - opens the same window for that object. A line at the top
+        names it, the number of images it is labelled on and its classes;
+        to begin with, the examples come from every image it appears in
+        (or only the shown ones, the next choice), and no hard negatives
+        are written.""")
+    g.h2("Adding to a dataset")
+    g.body("""When the file named is a dataset already, the export adds to
+        it, and a blue line under the box says so: the snippets take the
+        file's own size, channels, offset and storage, so those boxes are
+        grey. Overlap and the split can still be chosen. A file that cannot
+        be added to is said in red.""")
+    g.figure("h5_object", """Export Object Snippets... on the ferry's label,
+        onto the file of the export above.""", width=120.0)
+    g.tip("""**Browse...** opens the Windows save dialog, which asks whether
+        to replace a file that is there already. Yes only chooses the file:
+        the snippets are added to it, as the blue line says, and nothing in
+        it is replaced. (The Python app's dialog does not ask.)""", "Note")
 
 
 # -----------------------------------------------------------------------------
@@ -2038,9 +2741,12 @@ def _menus(g):
     g.table([
         ("Edit Classes..., Rename Class..., Edit Descriptions..., Edit Mask "
          "Names...", ref("classes").capitalize() + "."),
+        ("Snippet Editor...", ref("editor").capitalize() + "."),
+        ("Model Review...", not_yet("Model Review")),
         ("Warn Before Moving a Label to Another Image, Clear All Labels",
          ref("placing").capitalize() + "."),
         ("Clean Close Labels...", ref("tidy").capitalize() + "."),
+        ("Suggest Confidence Ratings...", ref("suggest").capitalize() + "."),
     ], first=88)
     g.h2("Mode")
     g.table([
@@ -2059,6 +2765,7 @@ def _menus(g):
          ref("goto").capitalize() + "."),
         ("Add Waypoint...", ref("waypoints").capitalize() + "."),
         ("Display Settings...", ref("display").capitalize() + "."),
+        ("Snippet Panel", ref("snippetpanel").capitalize() + "."),
         ("Pixel Values in Status Bar; Hover Snippet (hold Ctrl) > Off, a "
          "size, Oriented as on the map", ref("map").capitalize() + "."),
         ("Label Markers > Every Label; One per Object, the Rest as Dots; "
@@ -2070,7 +2777,8 @@ def _menus(g):
     g.h2("Export")
     g.table([
         ("Ground Truth..., Ground Truth (Labeled Only)..., Labels (KML)..., "
-         "Sub-images..., Waypoints (GPX)..., Optimized GeoTIFFs...",
+         "Sub-images..., Waypoints (GPX)..., Optimized GeoTIFFs..., HDF5 "
+         "Dataset...",
          ref("exporting").capitalize() + "."),
     ], first=88)
     g.h2("Help")
@@ -2087,6 +2795,8 @@ def _menus(g):
          "Images", ref("linking").capitalize() + "."),
         ("A label: Move, Description..., Group ID..., Change Class, Toggle "
          "Image Visibility, Remove Label", ref("placing").capitalize() + "."),
+        ("A label: Export Object Snippets...",
+         ref("exporting").capitalize() + "."),
         ("A waypoint's marker, or its row: Go to Waypoint, Rename "
          "Waypoint..., Remove Waypoint", ref("waypoints").capitalize() + "."),
         ("Layers panel: New Group, Zoom to Layer, Select all children, "
@@ -2095,6 +2805,9 @@ def _menus(g):
          "Turn off layers, Remove", ref("layers").capitalize() + "."),
         ("Labeled Images panel: Select all, Unselect all, Zoom to Label, "
          "Zoom to Layer", ref("panels").capitalize() + "."),
+        ("Labeled Images panel, an object's row: Export Object Snippets...",
+         ref("exporting").capitalize() + "."),
+        ("The Snippets panel: Zoom to", ref("snippetpanel").capitalize() + "."),
         ("Hard Negatives panel: Zoom to Layer, Remove hard negative flag",
          ref("panels").capitalize() + "."),
     ], first=88)
@@ -2110,10 +2823,12 @@ shot("shortcuts", "dialog:shortcuts", size=(1600, 1200),
 
 @chapter("keys", "Keyboard shortcuts")
 def _keys(g):
-    g.body("""**Help > Keyboard Shortcuts...** (F1) is the program's own
+    g.body(f"""**Help > Keyboard Shortcuts...** (F1) is the program's own
         list, pictured here. The single-letter keys and the numbers belong
         to the map: they do nothing while text is being typed in a box, and
-        a window that is asking a question has the keyboard to itself.""")
+        a window that is asking a question has the keyboard to itself. The
+        Snippet Editor's keys work in its own window; they are explained in
+        {ref("editorkeys")}.""")
     g.figure("shortcuts", "The Keyboard Shortcuts window.", width=174.0)
 
 
