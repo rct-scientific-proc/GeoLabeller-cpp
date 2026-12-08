@@ -132,7 +132,9 @@ public:
     // the Learn rows: "learn:on|off", "train", "suggest", "save_snippets",
     // "clear_snippets", "results[:close]", "stop", "accept", "accept_page",
     // "order:<n>", "suggested:<n>", "accept_floor:<value>"; the side parts:
-    // "details:on|off", "context:<n>", "measure" (R), "measure_at:<col>,<row>"
+    // "details:on|off", "dividers:<px>,<share>" (the right column's width and
+    // Details' share of its height, as dragged), "context:<n>", "measure" (R),
+    // "measure_at:<col>,<row>"
     // (a left click on Details' picture, in its pixels), "measure_clear" (a
     // right click), "as_new:on|off", "image" (M), "image:close",
     // "image:zoom:<z>", "refclass:<n>", "refcolumns:<n>", "popup:<key>" (the

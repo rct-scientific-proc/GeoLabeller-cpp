@@ -1932,6 +1932,11 @@ bool Ui::run_command(const std::string& command) {
             about_fresh_ = true;
         } else if (rest == "shortcuts") {
             shortcuts_open_ = true;
+        } else if (rest == "shortcuts:end") {
+            // Open, and scrolled to its end: what a screen too short for
+            // it shows after the wheel.
+            shortcuts_open_ = true;
+            shortcuts_to_end_ = true;
         } else if (rest == "classes") {
             edit_classes();
         } else if (rest == "descriptions") {

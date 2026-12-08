@@ -2689,6 +2689,18 @@ bool ReviewWindow::run_command(const std::string& command) {
     }
     // The side parts.
     if (verb == "details") return set_details(on()), true;
+    if (verb == "dividers") {
+        // A picture's stand-in for dragging the two lines: "<the right
+        // column's width, px>,<Details' share of its height>".
+        const size_t comma = rest.find(',');
+        const auto right = number_in(rest.substr(0, comma));
+        const auto share = comma == std::string::npos ? std::nullopt
+                                                      : number_in(rest.substr(comma + 1));
+        if (!right || !share) return false;
+        right_width_ = static_cast<float>(std::clamp(*right, 100.0, 4000.0));
+        details_share_ = static_cast<float>(std::clamp(*share, 0.05, 0.95));
+        return true;
+    }
     if (verb == "context" && number) {
         detail_.set_context(static_cast<int>(*number), *model_);
         return true;

@@ -9,6 +9,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdio>
+#include <limits>
 #include <unordered_set>
 
 #include <glad/glad.h>
@@ -301,6 +302,47 @@ const std::vector<ShortcutSection>& shortcut_sections() {
         {"Help", {{"F1", "Show this help"}}},
     };
     return sections;
+}
+
+// The F1 window's tips, under the sections.
+const char* const kShortcutTips[] = {
+    "Layers default to hidden when loading - expand groups and check to display",
+    "Turning on a layer automatically checks its parent groups",
+    "Add Directory creates a root group named after the selected folder",
+    "Visibility syncs between Layer Panel and Labeled Images Panel",
+};
+
+// Items of the given heights, in their order, dealt into ``columns`` runs
+// (some perhaps empty) whose tallest is as short as it can be. The first
+// item of each run.
+std::vector<size_t> column_starts(const std::vector<double>& heights, int columns) {
+    const size_t n = heights.size();
+    const size_t k = static_cast<size_t>(std::max(1, columns));
+    std::vector<double> prefix(n + 1, 0.0);
+    for (size_t i = 0; i < n; ++i) prefix[i + 1] = prefix[i] + heights[i];
+    const double none = std::numeric_limits<double>::infinity();
+    // best[c][i]: the tallest run, the first i items in c runs at their best.
+    std::vector<std::vector<double>> best(k + 1, std::vector<double>(n + 1, none));
+    std::vector<std::vector<size_t>> cut(k + 1, std::vector<size_t>(n + 1, 0));
+    best[0][0] = 0.0;
+    for (size_t c = 1; c <= k; ++c) {
+        for (size_t i = 0; i <= n; ++i) {
+            for (size_t j = 0; j <= i; ++j) {
+                const double tallest = std::max(best[c - 1][j], prefix[i] - prefix[j]);
+                if (tallest < best[c][i]) {
+                    best[c][i] = tallest;
+                    cut[c][i] = j;
+                }
+            }
+        }
+    }
+    std::vector<size_t> starts(k, 0);
+    size_t end = n;
+    for (size_t c = k; c >= 1; --c) {
+        starts[c - 1] = cut[c][end];
+        end = cut[c][end];
+    }
+    return starts;
 }
 
 }  // namespace
@@ -951,12 +993,17 @@ void Ui::draw_about() {
 }
 
 void Ui::draw_shortcuts() {
-    if (!shortcuts_open_) return;
+    if (!shortcuts_open_) {
+        shortcuts_to_end_ = false;
+        return;
+    }
     const ImGuiViewport* viewport = ImGui::GetMainViewport();
     ImGui::SetNextWindowPos(viewport->GetCenter(), ImGuiCond_Appearing,
                             ImVec2(0.5f, 0.5f));
+    // Up to four columns of 26 em each, as the screen allows: with the
+    // Snippet Editor's and Model Review's sections, three scroll.
     ImGui::SetNextWindowSize(ImVec2(std::min(viewport->WorkSize.x * 0.92f,
-                                             ImGui::GetFontSize() * 82.0f),
+                                             ImGui::GetFontSize() * 108.0f),
                                     viewport->WorkSize.y * 0.86f),
                              ImGuiCond_Appearing);
     if (!ImGui::Begin("Keyboard Shortcuts", &shortcuts_open_,
@@ -969,30 +1016,59 @@ void Ui::draw_shortcuts() {
         escape_pressed()) {
         shortcuts_open_ = false;
     }
-    // Dealt into as many columns as the window is wide enough for,
-    // balanced by height: wide and short, not narrow and tall.
+    // Dealt into as many columns as the window is wide enough for, the tips
+    // last, balanced by height: wide and short, not narrow and tall. A
+    // section's height is that of its rows as they will wrap, not their
+    // count: the Model Review rows take two and three lines each.
     const std::vector<ShortcutSection>& sections = shortcut_sections();
     const float column_width = ImGui::GetFontSize() * 26.0f;
     const int columns = std::clamp(
-        static_cast<int>(ImGui::GetContentRegionAvail().x / column_width), 1, 3);
-    size_t total = 0;
-    for (const ShortcutSection& section : sections) total += section.rows.size() + 2;
-    const double share = static_cast<double>(total) / columns;
+        static_cast<int>(ImGui::GetContentRegionAvail().x / column_width), 1, 4);
+    const ImGuiStyle& style = ImGui::GetStyle();
+    const float column_px = ImGui::GetContentRegionAvail().x / static_cast<float>(columns) -
+                            style.CellPadding.x * 2.0f;
+    const float tip_wrap = std::max(ImGui::GetFontSize() * 4.0f,
+                                    column_px - ImGui::GetTreeNodeToLabelSpacing());
+    std::vector<double> heights;
+    for (const ShortcutSection& section : sections) {
+        float keys = 0.0f;
+        for (const auto& [key, what] : section.rows) {
+            keys = std::max(keys, ImGui::CalcTextSize(key).x);
+        }
+        const float wrap = std::max(ImGui::GetFontSize() * 4.0f,
+                                    column_px - keys - style.CellPadding.x * 4.0f);
+        double height = ImGui::GetFrameHeightWithSpacing() * 2.0;   // title, spacing
+        for (const auto& [key, what] : section.rows) {
+            height += ImGui::CalcTextSize(what, nullptr, false, wrap).y +
+                      style.CellPadding.y * 2.0f;
+        }
+        heights.push_back(height);
+    }
+    double tips = ImGui::GetFrameHeightWithSpacing();
+    for (const char* tip : kShortcutTips) {
+        tips += ImGui::CalcTextSize(tip, nullptr, false, tip_wrap).y + style.ItemSpacing.y;
+    }
+    heights.push_back(tips);
+    const std::vector<size_t> starts = column_starts(heights, columns);
     if (ImGui::BeginTable("##shortcut_columns", columns,
                           ImGuiTableFlags_SizingStretchSame)) {
         ImGui::TableNextRow();
         ImGui::TableNextColumn();
-        double used = 0.0;
-        int column = 0;
-        for (size_t s = 0; s < sections.size(); ++s) {
-            const ShortcutSection& section = sections[s];
-            const double weight = static_cast<double>(section.rows.size() + 2);
-            if (used > 0.0 && used + weight / 2.0 > share && column + 1 < columns) {
+        size_t column = 0;
+        for (size_t s = 0; s <= sections.size(); ++s) {
+            while (column + 1 < starts.size() && s >= starts[column + 1]) {
                 ImGui::TableNextColumn();
                 ++column;
-                used = 0.0;
             }
-            used += weight;
+            if (s == sections.size()) {
+                ImGui::SeparatorText("Tips");
+                for (const char* tip : kShortcutTips) {
+                    ImGui::Bullet();
+                    ImGui::TextWrapped("%s", tip);
+                }
+                break;
+            }
+            const ShortcutSection& section = sections[s];
             ImGui::SeparatorText(section.title);
             if (ImGui::BeginTable(section.title, 2,
                                   ImGuiTableFlags_SizingFixedFit)) {
@@ -1015,15 +1091,9 @@ void Ui::draw_shortcuts() {
         }
         ImGui::EndTable();
     }
-    ImGui::SeparatorText("Tips");
-    ImGui::BulletText("Layers default to hidden when loading - expand groups "
-                      "and check to display");
-    ImGui::BulletText("Turning on a layer automatically checks its parent "
-                      "groups");
-    ImGui::BulletText("Add Directory creates a root group named after the "
-                      "selected folder");
-    ImGui::BulletText("Visibility syncs between Layer Panel and Labeled Images "
-                      "Panel");
+    // Every frame while it is open: the first frames are still laying the
+    // list out, and its end moves.
+    if (shortcuts_to_end_) ImGui::SetScrollY(ImGui::GetScrollMaxY());
     ImGui::End();
 }
 

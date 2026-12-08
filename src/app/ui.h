@@ -798,6 +798,7 @@ private:
     bool about_fresh_ = false;
     bool about_copied_ = false;
     bool shortcuts_open_ = false;
+    bool shortcuts_to_end_ = false;     // a picture's "dialog:shortcuts:end"
     // Labels > Snippet Editor...: a window of its own.
     std::unique_ptr<SnippetEditor> snippet_editor_;
     // View > Snippet Panel: a window of the dock space.
