@@ -220,17 +220,15 @@ std::string numpy_name(const std::string& gdal_name) {
     return found != names.end() ? found->second : gdal_name;
 }
 
-// A sampled value as a person reads it: 0.000 rather than 6.6e-07, 5590
-// rather than 5589.9995, 0.3529 rather than 0.35294118.
-std::string readable(double value) {
+}  // namespace
+
+std::string readable_value(double value) {
     if (std::fabs(value) < 5e-4) return value == 0 ? "0" : fixed(value, 3);
     if (std::fabs(value) >= 1000) return fixed(value, 0);
     char text[64];
     std::snprintf(text, sizeof text, "%.4g", value);
     return text;
 }
-
-}  // namespace
 
 bool SampledValues::unit_range() const {
     return low && high && *low >= 0.0 && *high <= 1.0;
@@ -249,7 +247,7 @@ std::string SampledValues::describe() const {
     }
     if (!low || !high) return name + ": " + dtype + ", no values to sample.";
     std::string text = name + ": " + dtype + ", sampled values " +
-                       readable(*low) + " to " + readable(*high);
+                       readable_value(*low) + " to " + readable_value(*high);
     if (unit_range()) {
         text += " - within 0 to 1, so Values 0 to 1 draws them as stored "
                 "(times 255)";

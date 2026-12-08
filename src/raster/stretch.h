@@ -78,6 +78,10 @@ inline std::uint8_t display_byte(float value) {
     return static_cast<std::uint8_t>(value);
 }
 
+// A sampled value as a person reads it: 0.000 rather than 6.6e-07, 5590
+// rather than 5589.9995, 0.3529 rather than 0.35294118.
+std::string readable_value(double value);
+
 // What a file's values look like, for the Display Settings window to say
 // and to suggest a fixed range from.
 struct SampledValues {
