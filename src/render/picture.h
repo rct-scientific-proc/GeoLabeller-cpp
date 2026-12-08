@@ -7,6 +7,8 @@
 
 #include <cstdint>
 
+#include "raster/snippet_read.h"
+
 namespace geolabeller::render {
 
 class Picture {
@@ -22,6 +24,8 @@ public:
     // to draw (no pixels) leaves it empty.
     void set_rgb(int width, int height, const std::uint8_t* rgb);
     void clear();
+    // Give up the texture without deleting it: its name, now the caller's.
+    unsigned release();
 
     explicit operator bool() const { return texture_ != 0; }
     // The texture's name, as the window's drawing takes it.
@@ -34,5 +38,10 @@ private:
     int width_ = 0;
     int height_ = 0;
 };
+
+// A texture of ``picture`` for view::TextureCache, made as Picture makes
+// one; 0 for an empty picture. And its deletion.
+unsigned upload_rgb_texture(const raster::RgbImage& picture);
+void release_texture(unsigned texture);
 
 }  // namespace geolabeller::render

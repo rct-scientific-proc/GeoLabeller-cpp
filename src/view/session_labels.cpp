@@ -7,6 +7,7 @@
 #include "core/identity.h"
 #include "core/numbers.h"
 #include "core/orientation_math.h"
+#include "core/python_text.h"
 #include "core/sha256.h"
 #include "view/session.h"
 
@@ -42,18 +43,9 @@ std::string joined(const std::vector<std::string>& parts, const char* with) {
     return out;
 }
 
+// Python's str.strip(): white space of every script, not only ASCII's.
 std::string trimmed(std::string_view text) {
-    const auto is_space = [](unsigned char c) {
-        return c == ' ' || c == '\t' || c == '\n' || c == '\r' || c == '\f' ||
-               c == '\v';
-    };
-    while (!text.empty() && is_space(static_cast<unsigned char>(text.front()))) {
-        text.remove_prefix(1);
-    }
-    while (!text.empty() && is_space(static_cast<unsigned char>(text.back()))) {
-        text.remove_suffix(1);
-    }
-    return std::string(text);
+    return python_strip(text);
 }
 
 }  // namespace
@@ -572,44 +564,11 @@ void Session::set_group_id(LabelId id, std::string_view text) {
 
 void Session::set_label_class(LabelId id, std::string_view class_name,
                               bool whole_object) {
-    const std::string wanted = trimmed(class_name);
-    if (wanted.empty() || !project_.find_label(id)) return;
-    const std::vector<LabelId> ids =
-        whole_object ? object_ids_of({id}) : std::vector<LabelId>{id};
-    const bool new_class =
-        std::find(project_.classes.begin(), project_.classes.end(), wanted) ==
-        project_.classes.end();
-    if (new_class && wanted == kReservedClass) {
-        say(std::string("'") + kReservedClass +
-                "' is reserved for the HDF5 export's negatives and cannot "
-                "be a class.",
-            6000);
-        return;
-    }
-    std::vector<LabelId> changed;
-    for (const LabelId other : ids) {
-        const auto found = project_.find_label(other);
-        if (found && found.label->class_name != wanted) changed.push_back(other);
-    }
-    if (changed.empty()) return;
-    EditScope scope;
-    scope.labels = ids;
-    if (new_class) scope.lists = {ProjectList::Classes};
-    record("Change class", scope, [&] {
-        if (new_class) project_.add_class(wanted);
-        for (const LabelId other : changed) {
-            const auto found = project_.find_label(other);
-            found.label->class_name = wanted;
-            stamp(*found.label, "class");
-        }
-    });
-    if (new_class) refresh_class_box();
-    say((new_class ? "New class '" + wanted + "'. " : std::string()) +
-            "Class changed to " + wanted +
-            (changed.size() > 1 ? " on " + std::to_string(changed.size()) +
-                                      " labels of the object"
-                                : std::string()),
-        4000);
+    // MainWindow._on_label_class_changed.
+    if (!project_.find_label(id)) return;
+    set_labels_class(
+        whole_object ? object_ids_of({id}) : std::vector<LabelId>{id},
+        class_name, "of the object");
 }
 
 void Session::toggle_image_of(LabelId id) {
@@ -630,7 +589,7 @@ void Session::toggle_hard_negative(LayerId id) {
     const std::string name = layer->name;
     EditScope scope;
     scope.images = {path};
-    record("Flag hard negative source", scope,
+    record("Flag hard negative", scope,
            [&] { project_.set_hard_negative_source(path, flagged); });
     say(flagged ? name + " flagged as a hard negative source"
                 : name + " is no longer a hard negative source",

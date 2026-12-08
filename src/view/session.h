@@ -457,6 +457,46 @@ public:
     // The label alone, or - ``whole_object`` - every label of its object.
     void set_label_class(LabelId id, std::string_view class_name,
                          bool whole_object = true);
+
+    // -- the Snippet Editor's edits (session_snippets.cpp) -----------------------
+    // Each is one undo step named as the Python app names it, with the
+    // label's attribution stamped for the field when the value changed.
+    //
+    // These labels - and only these - take the class: the Grid's picked
+    // snippets ("picked"), or the linked row's All as ("of the object").
+    // A name that is not a class yet becomes one, in the same step.
+    void set_labels_class(const std::vector<LabelId>& ids,
+                          std::string_view class_name, std::string_view which);
+    // A length and width the Size section measured; unset clears. One label
+    // at a time; reports in one turn (a size shared to the linked labels)
+    // are one step.
+    void set_label_size(LabelId id, std::optional<double> length_m,
+                        std::optional<double> width_m);
+    // The label's full new mask list. A mask unchanged since last time
+    // keeps its author; a new or repainted one is the current user's.
+    void set_label_masks(LabelId id, const Json& masks);
+    // A drawn, carried or cleared heading. Reports in one turn (a heading
+    // carried to the linked labels) are one step.
+    void set_label_orientation(LabelId id, std::optional<double> px_rad,
+                               std::optional<double> deg, bool derived);
+    // "" clears; anything that is not a review status is ignored.
+    void set_label_review(LabelId id, std::string_view status);
+    void set_labels_review(const std::vector<LabelId>& ids,
+                           std::string_view status);
+    // 1-5, or 0 to clear; anything else is ignored. A rating by hand takes
+    // away the mark of a suggested one.
+    void set_label_confidence(LabelId id, int value);
+    void set_labels_confidence(const std::vector<LabelId>& ids, int value);
+    // Suggest Confidence Ratings' Accept: each rating onto a label not
+    // rated yet; those in ``corrected`` count as by hand, the rest carry
+    // the mark of a suggestion. How many were accepted.
+    int accept_suggested_confidence(
+        const std::vector<std::pair<LabelId, int>>& ratings,
+        const std::vector<LabelId>& corrected);
+    // The mask name presets after a name typed in the Masks section.
+    void add_mask_name(const std::vector<std::string>& names);
+    // A class typed in Model Review for what its chips show.
+    void add_class(std::string_view name);
     void toggle_image_of(LabelId id);
     // Show a label: its image on, the view on it.
     void reveal_label(LabelId id);

@@ -256,7 +256,7 @@ void Ui::draw_hover_snippet() {
     const ImVec2 corner(std::round(static_cast<float>(place[0]) * unit),
                         std::round(static_cast<float>(place[1]) * unit));
 
-    ImDrawList* draw = ImGui::GetForegroundDrawList();
+    ImDrawList* draw = ImGui::GetForegroundDrawList(ImGui::GetMainViewport());
     draw->AddRectFilled(corner, ImVec2(corner.x + size.x, corner.y + size.y),
                         kHoverGround);
     const ImVec2 at(corner.x + margin + std::floor((inner - picture.x) / 2.0f),

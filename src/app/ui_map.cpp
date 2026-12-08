@@ -226,7 +226,10 @@ void Ui::draw_rulers() {
         });
 
     // Distance outermost, degrees beside the map, a plain corner.
-    ImDrawList* draw = ImGui::GetBackgroundDrawList();
+    // The main window's own list: with viewports, the one with no
+    // argument is the current window's viewport's, which between windows
+    // may be a hidden one of its own.
+    ImDrawList* draw = ImGui::GetBackgroundDrawList(ImGui::GetMainViewport());
     const float outer = ruler_pixels(view::kDistanceRulerStyle.thickness);
     draw->AddRectFilled(area_pos_, map_pos_,
                         ImGui::GetColorU32(ImGuiCol_WindowBg, 1.0f) |
@@ -357,7 +360,7 @@ void Ui::probe_values() {
 
 void Ui::map_overlays() {
     draw_rulers();
-    ImDrawList* draw = ImGui::GetBackgroundDrawList();
+    ImDrawList* draw = ImGui::GetBackgroundDrawList(ImGui::GetMainViewport());
     const ImVec2 low = map_pos_;
     const ImVec2 high(map_pos_.x + map_size_.x, map_pos_.y + map_size_.y);
     draw->PushClipRect(low, high, true);

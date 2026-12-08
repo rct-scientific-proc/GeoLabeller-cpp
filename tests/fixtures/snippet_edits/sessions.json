@@ -1,0 +1,8315 @@
+{
+ "sessions": [
+  {
+   "about": "size: set, the same again, coalesced in a turn, cleared",
+   "setup": {
+    "classes": [
+     "car",
+     "boat"
+    ],
+    "labels": [
+     {
+      "image": 0,
+      "class": "car",
+      "x": 100,
+      "y": 200
+     },
+     {
+      "image": 1,
+      "class": "car",
+      "x": 300,
+      "y": 200
+     },
+     {
+      "image": 0,
+      "class": "boat",
+      "x": 500,
+      "y": 400
+     }
+    ],
+    "links": [
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "ops": [
+    [
+     "user",
+     "alice"
+    ],
+    [
+     "size",
+     1,
+     12.25,
+     4.04
+    ],
+    [
+     "size",
+     1,
+     12.25,
+     4.04
+    ],
+    [
+     "end_turn"
+    ],
+    [
+     "size",
+     1,
+     12.25,
+     4.04
+    ],
+    [
+     "end_turn"
+    ],
+    [
+     "size",
+     1,
+     30.0,
+     8.0
+    ],
+    [
+     "size",
+     2,
+     30.0,
+     8.0
+    ],
+    [
+     "end_turn"
+    ],
+    [
+     "size",
+     2,
+     30.0,
+     null
+    ],
+    [
+     "end_turn"
+    ],
+    [
+     "size",
+     2,
+     null,
+     7.96
+    ],
+    [
+     "end_turn"
+    ],
+    [
+     "user",
+     ""
+    ],
+    [
+     "size",
+     1,
+     null,
+     null
+    ],
+    [
+     "end_turn"
+    ],
+    [
+     "undo"
+    ],
+    [
+     "undo"
+    ],
+    [
+     "undo"
+    ],
+    [
+     "redo"
+    ],
+    [
+     "size",
+     999,
+     1.0,
+     1.0
+    ]
+   ],
+   "states": [
+    {
+     "status": "",
+     "undo": "",
+     "redo": "",
+     "depth": 0,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #1: 12.2×4.0 m",
+     "undo": "Set size",
+     "redo": "",
+     "depth": 1,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": 12.25,
+       "width_m": 4.04,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #1: 12.2×4.0 m",
+     "undo": "Set size",
+     "redo": "",
+     "depth": 1,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": 12.25,
+       "width_m": 4.04,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #1: 12.2×4.0 m",
+     "undo": "Set size",
+     "redo": "",
+     "depth": 1,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": 12.25,
+       "width_m": 4.04,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #1: 12.2×4.0 m",
+     "undo": "Set size",
+     "redo": "",
+     "depth": 1,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": 12.25,
+       "width_m": 4.04,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #1: 12.2×4.0 m",
+     "undo": "Set size",
+     "redo": "",
+     "depth": 1,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": 12.25,
+       "width_m": 4.04,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #1: 30.0×8.0 m",
+     "undo": "Set size",
+     "redo": "",
+     "depth": 2,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": 30.0,
+       "width_m": 8.0,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #2: 30.0×8.0 m",
+     "undo": "Set size",
+     "redo": "",
+     "depth": 2,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": 30.0,
+       "width_m": 8.0,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": 30.0,
+       "width_m": 8.0,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #2: 30.0×8.0 m",
+     "undo": "Set size",
+     "redo": "",
+     "depth": 2,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": 30.0,
+       "width_m": 8.0,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": 30.0,
+       "width_m": 8.0,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #2: 30.0×? m",
+     "undo": "Set size",
+     "redo": "",
+     "depth": 3,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": 30.0,
+       "width_m": 8.0,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": 30.0,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #2: 30.0×? m",
+     "undo": "Set size",
+     "redo": "",
+     "depth": 3,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": 30.0,
+       "width_m": 8.0,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": 30.0,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #2: ?×8.0 m",
+     "undo": "Set size",
+     "redo": "",
+     "depth": 4,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": 30.0,
+       "width_m": 8.0,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": 7.96,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #2: ?×8.0 m",
+     "undo": "Set size",
+     "redo": "",
+     "depth": 4,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": 30.0,
+       "width_m": 8.0,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": 7.96,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #2: ?×8.0 m",
+     "undo": "Set size",
+     "redo": "",
+     "depth": 4,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": 30.0,
+       "width_m": 8.0,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": 7.96,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #1: size cleared",
+     "undo": "Set size",
+     "redo": "",
+     "depth": 5,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": 7.96,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #1: size cleared",
+     "undo": "Set size",
+     "redo": "",
+     "depth": 5,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": 7.96,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Undid: Set size",
+     "undo": "Set size",
+     "redo": "Set size",
+     "depth": 4,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": 30.0,
+       "width_m": 8.0,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": 7.96,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Undid: Set size",
+     "undo": "Set size",
+     "redo": "Set size",
+     "depth": 3,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": 30.0,
+       "width_m": 8.0,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": 30.0,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Undid: Set size",
+     "undo": "Set size",
+     "redo": "Set size",
+     "depth": 2,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": 30.0,
+       "width_m": 8.0,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": 30.0,
+       "width_m": 8.0,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Redid: Set size",
+     "undo": "Set size",
+     "redo": "Set size",
+     "depth": 3,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": 30.0,
+       "width_m": 8.0,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": 30.0,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Redid: Set size",
+     "undo": "Set size",
+     "redo": "Set size",
+     "depth": 3,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": 30.0,
+       "width_m": 8.0,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": 30.0,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "size": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "about": "masks: authors kept for unchanged masks",
+   "setup": {
+    "classes": [
+     "car",
+     "boat"
+    ],
+    "labels": [
+     {
+      "image": 0,
+      "class": "car",
+      "x": 100,
+      "y": 200
+     },
+     {
+      "image": 1,
+      "class": "car",
+      "x": 300,
+      "y": 200
+     },
+     {
+      "image": 0,
+      "class": "boat",
+      "x": 500,
+      "y": 400
+     }
+    ],
+    "links": [
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "ops": [
+    [
+     "user",
+     "alice"
+    ],
+    [
+     "masks",
+     1,
+     [
+      {
+       "name": "hull",
+       "rle": "5000,10,4990",
+       "width": 100,
+       "height": 100
+      }
+     ]
+    ],
+    [
+     "user",
+     "bob"
+    ],
+    [
+     "masks",
+     1,
+     [
+      {
+       "name": "hull",
+       "rle": "5000,10,4990",
+       "width": 100,
+       "height": 100
+      },
+      {
+       "name": "deck",
+       "rle": "100,5,9895",
+       "width": 100,
+       "height": 100
+      }
+     ]
+    ],
+    [
+     "masks",
+     1,
+     [
+      {
+       "name": "hull",
+       "rle": "5000,10,4990",
+       "width": 100,
+       "height": 100
+      },
+      {
+       "name": "deck",
+       "rle": "100,5,9895",
+       "width": 100,
+       "height": 100
+      }
+     ]
+    ],
+    [
+     "masks",
+     1,
+     [
+      {
+       "name": "hull",
+       "rle": "4000,20,5980",
+       "width": 100,
+       "height": 100
+      },
+      {
+       "name": "deck",
+       "rle": "100,5,9895",
+       "width": 100,
+       "height": 100
+      }
+     ]
+    ],
+    [
+     "masks",
+     1,
+     [
+      {
+       "name": "hull",
+       "rle": "4000,20,5980",
+       "width": 100,
+       "height": 100,
+       "by": "mallory",
+       "at": "2020-01-01T00:00:00Z"
+      },
+      {
+       "name": "deck",
+       "rle": "100,5,9895",
+       "width": 100,
+       "height": 100
+      }
+     ]
+    ],
+    [
+     "masks",
+     1,
+     [
+      {
+       "rle": "1,2,9997",
+       "width": 100,
+       "height": 100
+      }
+     ]
+    ],
+    [
+     "masks",
+     1,
+     [
+      {
+       "rle": "1,2,9997",
+       "width": 100,
+       "height": 100
+      }
+     ]
+    ],
+    [
+     "user",
+     ""
+    ],
+    [
+     "masks",
+     1,
+     [
+      {
+       "name": "deck",
+       "rle": "100,5,9895",
+       "width": 100,
+       "height": 100
+      },
+      {
+       "name": "deck",
+       "rle": "0,1,9999",
+       "width": 100,
+       "height": 100
+      }
+     ]
+    ],
+    [
+     "masks",
+     1,
+     []
+    ],
+    [
+     "undo"
+    ],
+    [
+     "undo"
+    ],
+    [
+     "redo"
+    ]
+   ],
+   "states": [
+    {
+     "status": "",
+     "undo": "",
+     "redo": "",
+     "depth": 0,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #1: 1 mask stored",
+     "undo": "Paint mask",
+     "redo": "",
+     "depth": 1,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [
+        {
+         "name": "hull",
+         "rle": "5000,10,4990",
+         "width": 100,
+         "height": 100,
+         "by": "alice",
+         "at": "AT"
+        }
+       ],
+       "attribution": {
+        "masks": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #1: 1 mask stored",
+     "undo": "Paint mask",
+     "redo": "",
+     "depth": 1,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [
+        {
+         "name": "hull",
+         "rle": "5000,10,4990",
+         "width": 100,
+         "height": 100,
+         "by": "alice",
+         "at": "AT"
+        }
+       ],
+       "attribution": {
+        "masks": {
+         "by": "alice",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #1: 2 masks stored",
+     "undo": "Paint mask",
+     "redo": "",
+     "depth": 2,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [
+        {
+         "name": "hull",
+         "rle": "5000,10,4990",
+         "width": 100,
+         "height": 100,
+         "by": "alice",
+         "at": "AT"
+        },
+        {
+         "name": "deck",
+         "rle": "100,5,9895",
+         "width": 100,
+         "height": 100,
+         "by": "bob",
+         "at": "AT"
+        }
+       ],
+       "attribution": {
+        "masks": {
+         "by": "bob",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #1: 2 masks stored",
+     "undo": "Paint mask",
+     "redo": "",
+     "depth": 2,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [
+        {
+         "name": "hull",
+         "rle": "5000,10,4990",
+         "width": 100,
+         "height": 100,
+         "by": "alice",
+         "at": "AT"
+        },
+        {
+         "name": "deck",
+         "rle": "100,5,9895",
+         "width": 100,
+         "height": 100,
+         "by": "bob",
+         "at": "AT"
+        }
+       ],
+       "attribution": {
+        "masks": {
+         "by": "bob",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #1: 2 masks stored",
+     "undo": "Paint mask",
+     "redo": "",
+     "depth": 3,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [
+        {
+         "name": "hull",
+         "rle": "4000,20,5980",
+         "width": 100,
+         "height": 100,
+         "by": "bob",
+         "at": "AT"
+        },
+        {
+         "name": "deck",
+         "rle": "100,5,9895",
+         "width": 100,
+         "height": 100,
+         "by": "bob",
+         "at": "AT"
+        }
+       ],
+       "attribution": {
+        "masks": {
+         "by": "bob",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #1: 2 masks stored",
+     "undo": "Paint mask",
+     "redo": "",
+     "depth": 3,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [
+        {
+         "name": "hull",
+         "rle": "4000,20,5980",
+         "width": 100,
+         "height": 100,
+         "by": "bob",
+         "at": "AT"
+        },
+        {
+         "name": "deck",
+         "rle": "100,5,9895",
+         "width": 100,
+         "height": 100,
+         "by": "bob",
+         "at": "AT"
+        }
+       ],
+       "attribution": {
+        "masks": {
+         "by": "bob",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #1: 1 mask stored",
+     "undo": "Paint mask",
+     "redo": "",
+     "depth": 4,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [
+        {
+         "rle": "1,2,9997",
+         "width": 100,
+         "height": 100,
+         "by": "bob",
+         "at": "AT"
+        }
+       ],
+       "attribution": {
+        "masks": {
+         "by": "bob",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #1: 1 mask stored",
+     "undo": "Paint mask",
+     "redo": "",
+     "depth": 4,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [
+        {
+         "rle": "1,2,9997",
+         "width": 100,
+         "height": 100,
+         "by": "bob",
+         "at": "AT"
+        }
+       ],
+       "attribution": {
+        "masks": {
+         "by": "bob",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #1: 1 mask stored",
+     "undo": "Paint mask",
+     "redo": "",
+     "depth": 4,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [
+        {
+         "rle": "1,2,9997",
+         "width": 100,
+         "height": 100,
+         "by": "bob",
+         "at": "AT"
+        }
+       ],
+       "attribution": {
+        "masks": {
+         "by": "bob",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #1: 2 masks stored",
+     "undo": "Paint mask",
+     "redo": "",
+     "depth": 5,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [
+        {
+         "name": "deck",
+         "rle": "100,5,9895",
+         "width": 100,
+         "height": 100
+        },
+        {
+         "name": "deck",
+         "rle": "0,1,9999",
+         "width": 100,
+         "height": 100
+        }
+       ],
+       "attribution": {
+        "masks": {
+         "by": "bob",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #1: 0 masks stored",
+     "undo": "Paint mask",
+     "redo": "",
+     "depth": 6,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "masks": {
+         "by": "bob",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Undid: Paint mask",
+     "undo": "Paint mask",
+     "redo": "Paint mask",
+     "depth": 5,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [
+        {
+         "name": "deck",
+         "rle": "100,5,9895",
+         "width": 100,
+         "height": 100
+        },
+        {
+         "name": "deck",
+         "rle": "0,1,9999",
+         "width": 100,
+         "height": 100
+        }
+       ],
+       "attribution": {
+        "masks": {
+         "by": "bob",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Undid: Paint mask",
+     "undo": "Paint mask",
+     "redo": "Paint mask",
+     "depth": 4,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [
+        {
+         "rle": "1,2,9997",
+         "width": 100,
+         "height": 100,
+         "by": "bob",
+         "at": "AT"
+        }
+       ],
+       "attribution": {
+        "masks": {
+         "by": "bob",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Redid: Paint mask",
+     "undo": "Paint mask",
+     "redo": "Paint mask",
+     "depth": 5,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [
+        {
+         "name": "deck",
+         "rle": "100,5,9895",
+         "width": 100,
+         "height": 100
+        },
+        {
+         "name": "deck",
+         "rle": "0,1,9999",
+         "width": 100,
+         "height": 100
+        }
+       ],
+       "attribution": {
+        "masks": {
+         "by": "bob",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "about": "orientation: drawn, carried, cleared",
+   "setup": {
+    "classes": [
+     "car",
+     "boat"
+    ],
+    "labels": [
+     {
+      "image": 0,
+      "class": "car",
+      "x": 100,
+      "y": 200
+     },
+     {
+      "image": 1,
+      "class": "car",
+      "x": 300,
+      "y": 200
+     },
+     {
+      "image": 0,
+      "class": "boat",
+      "x": 500,
+      "y": 400
+     }
+    ],
+    "links": [
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "ops": [
+    [
+     "user",
+     "carol"
+    ],
+    [
+     "orientation",
+     2,
+     0.5,
+     30.0,
+     false
+    ],
+    [
+     "orientation",
+     3,
+     -0.25,
+     30.0,
+     true
+    ],
+    [
+     "end_turn"
+    ],
+    [
+     "orientation",
+     2,
+     0.5,
+     30.0,
+     false
+    ],
+    [
+     "end_turn"
+    ],
+    [
+     "orientation",
+     2,
+     -0.0001,
+     null,
+     false
+    ],
+    [
+     "end_turn"
+    ],
+    [
+     "orientation",
+     3,
+     null,
+     null,
+     true
+    ],
+    [
+     "end_turn"
+    ],
+    [
+     "orientation",
+     1,
+     3.14159,
+     359.95,
+     false
+    ],
+    [
+     "undo"
+    ],
+    [
+     "undo"
+    ],
+    [
+     "redo"
+    ]
+   ],
+   "states": [
+    {
+     "status": "",
+     "undo": "",
+     "redo": "",
+     "depth": 0,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #2 oriented: +0.500 rad, 30.0° true",
+     "undo": "Set orientation",
+     "redo": "",
+     "depth": 1,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": 0.5,
+       "orientation_deg": 30.0,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "orientation": {
+         "by": "carol",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #3 oriented: -0.250 rad, 30.0° true (from linked label)",
+     "undo": "Set orientation",
+     "redo": "",
+     "depth": 1,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": 0.5,
+       "orientation_deg": 30.0,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "orientation": {
+         "by": "carol",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": -0.25,
+       "orientation_deg": 30.0,
+       "orientation_derived": true,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "orientation": {
+         "by": "carol",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "Label #3 oriented: -0.250 rad, 30.0° true (from linked label)",
+     "undo": "Set orientation",
+     "redo": "",
+     "depth": 1,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": 0.5,
+       "orientation_deg": 30.0,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "orientation": {
+         "by": "carol",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": -0.25,
+       "orientation_deg": 30.0,
+       "orientation_derived": true,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "orientation": {
+         "by": "carol",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "Label #2 oriented: +0.500 rad, 30.0° true",
+     "undo": "Set orientation",
+     "redo": "",
+     "depth": 1,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": 0.5,
+       "orientation_deg": 30.0,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "orientation": {
+         "by": "carol",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": -0.25,
+       "orientation_deg": 30.0,
+       "orientation_derived": true,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "orientation": {
+         "by": "carol",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "Label #2 oriented: +0.500 rad, 30.0° true",
+     "undo": "Set orientation",
+     "redo": "",
+     "depth": 1,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": 0.5,
+       "orientation_deg": 30.0,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "orientation": {
+         "by": "carol",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": -0.25,
+       "orientation_deg": 30.0,
+       "orientation_derived": true,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "orientation": {
+         "by": "carol",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "Label #2 oriented: -0.000 rad",
+     "undo": "Set orientation",
+     "redo": "",
+     "depth": 2,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": -0.0001,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "orientation": {
+         "by": "carol",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": -0.25,
+       "orientation_deg": 30.0,
+       "orientation_derived": true,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "orientation": {
+         "by": "carol",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "Label #2 oriented: -0.000 rad",
+     "undo": "Set orientation",
+     "redo": "",
+     "depth": 2,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": -0.0001,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "orientation": {
+         "by": "carol",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": -0.25,
+       "orientation_deg": 30.0,
+       "orientation_derived": true,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "orientation": {
+         "by": "carol",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "Orientation cleared for label #3",
+     "undo": "Set orientation",
+     "redo": "",
+     "depth": 3,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": -0.0001,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "orientation": {
+         "by": "carol",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "orientation": {
+         "by": "carol",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "Orientation cleared for label #3",
+     "undo": "Set orientation",
+     "redo": "",
+     "depth": 3,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": -0.0001,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "orientation": {
+         "by": "carol",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "orientation": {
+         "by": "carol",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "Label #1 oriented: +3.142 rad, 359.9° true",
+     "undo": "Set orientation",
+     "redo": "",
+     "depth": 4,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": 3.14159,
+       "orientation_deg": 359.95,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "orientation": {
+         "by": "carol",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": -0.0001,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "orientation": {
+         "by": "carol",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "orientation": {
+         "by": "carol",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "Undid: Set orientation",
+     "undo": "Set orientation",
+     "redo": "Set orientation",
+     "depth": 3,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": -0.0001,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "orientation": {
+         "by": "carol",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "orientation": {
+         "by": "carol",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "Undid: Set orientation",
+     "undo": "Set orientation",
+     "redo": "Set orientation",
+     "depth": 2,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": -0.0001,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "orientation": {
+         "by": "carol",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": -0.25,
+       "orientation_deg": 30.0,
+       "orientation_derived": true,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "orientation": {
+         "by": "carol",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "Redid: Set orientation",
+     "undo": "Set orientation",
+     "redo": "Set orientation",
+     "depth": 3,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": -0.0001,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "orientation": {
+         "by": "carol",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "orientation": {
+         "by": "carol",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "about": "reviews: one, many, cleared, refused",
+   "setup": {
+    "classes": [
+     "car",
+     "boat"
+    ],
+    "labels": [
+     {
+      "image": 0,
+      "class": "car",
+      "x": 100,
+      "y": 200
+     },
+     {
+      "image": 1,
+      "class": "car",
+      "x": 300,
+      "y": 200
+     },
+     {
+      "image": 0,
+      "class": "boat",
+      "x": 500,
+      "y": 400
+     }
+    ],
+    "links": [
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "ops": [
+    [
+     "user",
+     "dave"
+    ],
+    [
+     "review",
+     1,
+     "accepted"
+    ],
+    [
+     "review",
+     1,
+     "accepted"
+    ],
+    [
+     "review",
+     1,
+     "bogus"
+    ],
+    [
+     "review",
+     2,
+     "rejected"
+    ],
+    [
+     "review",
+     3,
+     "recheck"
+    ],
+    [
+     "reviews",
+     [
+      1,
+      2,
+      3
+     ],
+     "accepted"
+    ],
+    [
+     "reviews",
+     [
+      1,
+      2,
+      999
+     ],
+     "rejected"
+    ],
+    [
+     "reviews",
+     [
+      999
+     ],
+     "rejected"
+    ],
+    [
+     "reviews",
+     [
+      3
+     ],
+     "recheck"
+    ],
+    [
+     "confidences",
+     [
+      3
+     ],
+     2
+    ],
+    [
+     "reviews",
+     [
+      1
+     ],
+     "maybe"
+    ],
+    [
+     "review",
+     1,
+     ""
+    ],
+    [
+     "reviews",
+     [
+      1,
+      2,
+      3
+     ],
+     ""
+    ],
+    [
+     "undo"
+    ],
+    [
+     "undo"
+    ],
+    [
+     "redo"
+    ]
+   ],
+   "states": [
+    {
+     "status": "",
+     "undo": "",
+     "redo": "",
+     "depth": 0,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #1 accepted",
+     "undo": "Review label",
+     "redo": "",
+     "depth": 1,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "accepted",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #1 accepted",
+     "undo": "Review label",
+     "redo": "",
+     "depth": 1,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "accepted",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #1 accepted",
+     "undo": "Review label",
+     "redo": "",
+     "depth": 1,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "accepted",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #2 rejected - left out of exports",
+     "undo": "Review label",
+     "redo": "",
+     "depth": 2,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "accepted",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "rejected",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #3 flagged to look at again",
+     "undo": "Review label",
+     "redo": "",
+     "depth": 3,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "accepted",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "rejected",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "recheck",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "3 labels accepted",
+     "undo": "Review labels",
+     "redo": "",
+     "depth": 4,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "accepted",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "accepted",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "accepted",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "2 labels rejected - left out of exports",
+     "undo": "Review labels",
+     "redo": "",
+     "depth": 5,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "rejected",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "rejected",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "accepted",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "2 labels rejected - left out of exports",
+     "undo": "Review labels",
+     "redo": "",
+     "depth": 5,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "rejected",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "rejected",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "accepted",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "1 label flagged to look at again",
+     "undo": "Review labels",
+     "redo": "",
+     "depth": 6,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "rejected",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "rejected",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "recheck",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "1 labels rated 2 of 5",
+     "undo": "Rate confidence",
+     "redo": "",
+     "depth": 7,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "rejected",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "rejected",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 2,
+       "review": "recheck",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        },
+        "confidence": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "1 labels rated 2 of 5",
+     "undo": "Rate confidence",
+     "redo": "",
+     "depth": 7,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "rejected",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "rejected",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 2,
+       "review": "recheck",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        },
+        "confidence": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "Label #1 back to not reviewed",
+     "undo": "Review label",
+     "redo": "",
+     "depth": 8,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "rejected",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 2,
+       "review": "recheck",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        },
+        "confidence": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "3 labels back to not reviewed",
+     "undo": "Review labels",
+     "redo": "",
+     "depth": 9,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 2,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        },
+        "confidence": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "Undid: Review labels",
+     "undo": "Review label",
+     "redo": "Review labels",
+     "depth": 8,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "rejected",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 2,
+       "review": "recheck",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        },
+        "confidence": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "Undid: Review label",
+     "undo": "Rate confidence",
+     "redo": "Review label",
+     "depth": 7,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "rejected",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "rejected",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 2,
+       "review": "recheck",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        },
+        "confidence": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "Redid: Review label",
+     "undo": "Review label",
+     "redo": "Review labels",
+     "depth": 8,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "rejected",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 2,
+       "review": "recheck",
+       "masks": [],
+       "attribution": {
+        "review": {
+         "by": "dave",
+         "at": "AT"
+        },
+        "confidence": {
+         "by": "dave",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "about": "ratings: one, many, cleared, refused, suggested mark",
+   "setup": {
+    "classes": [
+     "car",
+     "boat"
+    ],
+    "labels": [
+     {
+      "image": 0,
+      "class": "car",
+      "x": 100,
+      "y": 200,
+      "fields": {
+       "confidence": 3
+      },
+      "attribution": {
+       "confidence_suggested": {
+        "by": "model",
+        "at": "2026-11-24T10:00:00Z"
+       }
+      }
+     },
+     {
+      "image": 1,
+      "class": "car",
+      "x": 300,
+      "y": 200
+     },
+     {
+      "image": 0,
+      "class": "boat",
+      "x": 500,
+      "y": 400
+     }
+    ],
+    "links": [
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "ops": [
+    [
+     "user",
+     "erin"
+    ],
+    [
+     "confidence",
+     1,
+     3
+    ],
+    [
+     "confidence",
+     1,
+     3
+    ],
+    [
+     "confidence",
+     1,
+     7
+    ],
+    [
+     "confidence",
+     2,
+     5
+    ],
+    [
+     "confidence",
+     2,
+     0
+    ],
+    [
+     "confidences",
+     [
+      1,
+      2,
+      3
+     ],
+     4
+    ],
+    [
+     "confidences",
+     [
+      1,
+      2,
+      3
+     ],
+     4
+    ],
+    [
+     "confidences",
+     [
+      1,
+      999
+     ],
+     0
+    ],
+    [
+     "confidences",
+     [
+      1,
+      2
+     ],
+     9
+    ],
+    [
+     "undo"
+    ],
+    [
+     "undo"
+    ],
+    [
+     "redo"
+    ]
+   ],
+   "states": [
+    {
+     "status": "",
+     "undo": "",
+     "redo": "",
+     "depth": 0,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 3,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence_suggested": {
+         "by": "model",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #1 rated 3 of 5",
+     "undo": "Rate confidence",
+     "redo": "",
+     "depth": 1,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 3,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #1 rated 3 of 5",
+     "undo": "Rate confidence",
+     "redo": "",
+     "depth": 1,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 3,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #1 rated 3 of 5",
+     "undo": "Rate confidence",
+     "redo": "",
+     "depth": 1,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 3,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Label #2 rated 5 of 5",
+     "undo": "Rate confidence",
+     "redo": "",
+     "depth": 2,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 3,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 5,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "erin",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Confidence cleared for label #2",
+     "undo": "Rate confidence",
+     "redo": "",
+     "depth": 3,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 3,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "erin",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "3 labels rated 4 of 5",
+     "undo": "Rate confidence",
+     "redo": "",
+     "depth": 4,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 4,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "erin",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 4,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "erin",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 4,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "erin",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "3 labels rated 4 of 5",
+     "undo": "Rate confidence",
+     "redo": "",
+     "depth": 4,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 4,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "erin",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 4,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "erin",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 4,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "erin",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "Confidence cleared for 1 labels",
+     "undo": "Rate confidence",
+     "redo": "",
+     "depth": 5,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "erin",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 4,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "erin",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 4,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "erin",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "Confidence cleared for 1 labels",
+     "undo": "Rate confidence",
+     "redo": "",
+     "depth": 5,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "erin",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 4,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "erin",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 4,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "erin",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "Undid: Rate confidence",
+     "undo": "Rate confidence",
+     "redo": "Rate confidence",
+     "depth": 4,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 4,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "erin",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 4,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "erin",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 4,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "erin",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "Undid: Rate confidence",
+     "undo": "Rate confidence",
+     "redo": "Rate confidence",
+     "depth": 3,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 3,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "erin",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Redid: Rate confidence",
+     "undo": "Rate confidence",
+     "redo": "Rate confidence",
+     "depth": 4,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 4,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "erin",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 4,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "erin",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 4,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "erin",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "about": "accepted suggestions: only the unrated, corrected or not",
+   "setup": {
+    "classes": [
+     "car",
+     "boat"
+    ],
+    "labels": [
+     {
+      "image": 0,
+      "class": "car",
+      "x": 100,
+      "y": 200,
+      "fields": {
+       "confidence": 2
+      }
+     },
+     {
+      "image": 1,
+      "class": "car",
+      "x": 300,
+      "y": 200
+     },
+     {
+      "image": 0,
+      "class": "boat",
+      "x": 500,
+      "y": 400
+     },
+     {
+      "image": 1,
+      "class": "boat",
+      "x": 700,
+      "y": 600
+     }
+    ],
+    "links": []
+   },
+   "ops": [
+    [
+     "user",
+     "fay"
+    ],
+    [
+     "accept",
+     [
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       4
+      ],
+      [
+       3,
+       1
+      ],
+      [
+       4,
+       9
+      ],
+      [
+       999,
+       3
+      ]
+     ],
+     [
+      3
+     ]
+    ],
+    [
+     "accept",
+     [
+      [
+       1,
+       5
+      ],
+      [
+       2,
+       4
+      ]
+     ],
+     []
+    ],
+    [
+     "user",
+     ""
+    ],
+    [
+     "accept",
+     [
+      [
+       4,
+       2
+      ]
+     ],
+     [
+      4
+     ]
+    ],
+    [
+     "undo"
+    ],
+    [
+     "redo"
+    ]
+   ],
+   "states": [
+    {
+     "status": "",
+     "undo": "",
+     "redo": "",
+     "depth": 0,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 2,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 4,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "2 confidence ratings accepted",
+     "undo": "Accept suggested confidence",
+     "redo": "",
+     "depth": 1,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 2,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 4,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "fay",
+         "at": "AT"
+        },
+        "confidence_suggested": {
+         "by": "model",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 1,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "fay",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 4,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "No rating accepted: those labels are rated already",
+     "undo": "Accept suggested confidence",
+     "redo": "",
+     "depth": 1,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 2,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 4,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "fay",
+         "at": "AT"
+        },
+        "confidence_suggested": {
+         "by": "model",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 1,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "fay",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 4,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "No rating accepted: those labels are rated already",
+     "undo": "Accept suggested confidence",
+     "redo": "",
+     "depth": 1,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 2,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 4,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "fay",
+         "at": "AT"
+        },
+        "confidence_suggested": {
+         "by": "model",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 1,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "fay",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 4,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "1 confidence rating accepted",
+     "undo": "Accept suggested confidence",
+     "redo": "",
+     "depth": 2,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 2,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 4,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "fay",
+         "at": "AT"
+        },
+        "confidence_suggested": {
+         "by": "model",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 1,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "fay",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 4,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 2,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Undid: Accept suggested confidence",
+     "undo": "Accept suggested confidence",
+     "redo": "Accept suggested confidence",
+     "depth": 1,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 2,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 4,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "fay",
+         "at": "AT"
+        },
+        "confidence_suggested": {
+         "by": "model",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 1,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "fay",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 4,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Redid: Accept suggested confidence",
+     "undo": "Accept suggested confidence",
+     "redo": "",
+     "depth": 2,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 2,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 4,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "fay",
+         "at": "AT"
+        },
+        "confidence_suggested": {
+         "by": "model",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 1,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "confidence": {
+         "by": "fay",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 4,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 2,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "about": "classes: picked, the object, a new class, the reserved name",
+   "setup": {
+    "classes": [
+     "car",
+     "boat"
+    ],
+    "labels": [
+     {
+      "image": 0,
+      "class": "car",
+      "x": 100,
+      "y": 200
+     },
+     {
+      "image": 1,
+      "class": "car",
+      "x": 300,
+      "y": 200
+     },
+     {
+      "image": 0,
+      "class": "boat",
+      "x": 500,
+      "y": 400
+     },
+     {
+      "image": 1,
+      "class": "car",
+      "x": 700,
+      "y": 600
+     }
+    ],
+    "links": [
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      4
+     ]
+    ]
+   },
+   "ops": [
+    [
+     "user",
+     "gus"
+    ],
+    [
+     "class",
+     1,
+     "boat",
+     true
+    ],
+    [
+     "class",
+     1,
+     "car",
+     false
+    ],
+    [
+     "class",
+     1,
+     "  truck  ",
+     false
+    ],
+    [
+     "class",
+     1,
+     "hard_negative",
+     true
+    ],
+    [
+     "classes",
+     [
+      2,
+      4
+     ],
+     "boat"
+    ],
+    [
+     "classes",
+     [
+      2,
+      4
+     ],
+     "boat"
+    ],
+    [
+     "classes",
+     [
+      2,
+      999
+     ],
+     "van"
+    ],
+    [
+     "classes",
+     [
+      3
+     ],
+     ""
+    ],
+    [
+     "object_class",
+     [
+      1,
+      2,
+      4
+     ],
+     "car"
+    ],
+    [
+     "object_class",
+     [
+      1,
+      2
+     ],
+     "hard_negative"
+    ],
+    [
+     "undo"
+    ],
+    [
+     "undo"
+    ],
+    [
+     "redo"
+    ]
+   ],
+   "states": [
+    {
+     "status": "",
+     "undo": "",
+     "redo": "",
+     "depth": 0,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 4,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Class changed to boat on 3 labels of the object",
+     "undo": "Change class",
+     "redo": "",
+     "depth": 1,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 4,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "Class changed to car",
+     "undo": "Change class",
+     "redo": "",
+     "depth": 2,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 4,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "New class 'truck'. Class changed to truck",
+     "undo": "Change class",
+     "redo": "",
+     "depth": 3,
+     "classes": [
+      "car",
+      "boat",
+      "truck"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "truck",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 4,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "'hard_negative' is reserved for the HDF5 export's negatives and cannot be a class.",
+     "undo": "Change class",
+     "redo": "",
+     "depth": 3,
+     "classes": [
+      "car",
+      "boat",
+      "truck"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "truck",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 4,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "'hard_negative' is reserved for the HDF5 export's negatives and cannot be a class.",
+     "undo": "Change class",
+     "redo": "",
+     "depth": 3,
+     "classes": [
+      "car",
+      "boat",
+      "truck"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "truck",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 4,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "'hard_negative' is reserved for the HDF5 export's negatives and cannot be a class.",
+     "undo": "Change class",
+     "redo": "",
+     "depth": 3,
+     "classes": [
+      "car",
+      "boat",
+      "truck"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "truck",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 4,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "New class 'van'. Class changed to van",
+     "undo": "Change class",
+     "redo": "",
+     "depth": 4,
+     "classes": [
+      "car",
+      "boat",
+      "truck",
+      "van"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "truck",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "van",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 4,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "New class 'van'. Class changed to van",
+     "undo": "Change class",
+     "redo": "",
+     "depth": 4,
+     "classes": [
+      "car",
+      "boat",
+      "truck",
+      "van"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "truck",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "van",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 4,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "Class changed to car on 3 labels of the object",
+     "undo": "Change class",
+     "redo": "",
+     "depth": 5,
+     "classes": [
+      "car",
+      "boat",
+      "truck",
+      "van"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 4,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "'hard_negative' is reserved for the HDF5 export's negatives and cannot be a class.",
+     "undo": "Change class",
+     "redo": "",
+     "depth": 5,
+     "classes": [
+      "car",
+      "boat",
+      "truck",
+      "van"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 4,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "Undid: Change class",
+     "undo": "Change class",
+     "redo": "Change class",
+     "depth": 4,
+     "classes": [
+      "car",
+      "boat",
+      "truck",
+      "van"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "truck",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "van",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 4,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "Undid: Change class",
+     "undo": "Change class",
+     "redo": "Change class",
+     "depth": 3,
+     "classes": [
+      "car",
+      "boat",
+      "truck"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "truck",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 4,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    },
+    {
+     "status": "Redid: Change class",
+     "undo": "Change class",
+     "redo": "Change class",
+     "depth": 4,
+     "classes": [
+      "car",
+      "boat",
+      "truck",
+      "van"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "truck",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 2,
+       "class_name": "van",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 4,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {
+        "class": {
+         "by": "gus",
+         "at": "AT"
+        }
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "about": "mask names and classes typed in",
+   "setup": {
+    "classes": [
+     "car",
+     "boat"
+    ],
+    "labels": [
+     {
+      "image": 0,
+      "class": "car",
+      "x": 100,
+      "y": 200
+     },
+     {
+      "image": 1,
+      "class": "car",
+      "x": 300,
+      "y": 200
+     },
+     {
+      "image": 0,
+      "class": "boat",
+      "x": 500,
+      "y": 400
+     }
+    ],
+    "links": [
+     [
+      1,
+      2
+     ]
+    ]
+   },
+   "ops": [
+    [
+     "user",
+     "hal"
+    ],
+    [
+     "mask_names",
+     [
+      "hull"
+     ]
+    ],
+    [
+     "mask_names",
+     [
+      "hull"
+     ]
+    ],
+    [
+     "mask_names",
+     [
+      "hull",
+      "deck"
+     ]
+    ],
+    [
+     "add_class",
+     "  rock   pile "
+    ],
+    [
+     "add_class",
+     "rock pile"
+    ],
+    [
+     "add_class",
+     "car"
+    ],
+    [
+     "add_class",
+     "   "
+    ],
+    [
+     "undo"
+    ],
+    [
+     "undo"
+    ],
+    [
+     "redo"
+    ]
+   ],
+   "states": [
+    {
+     "status": "",
+     "undo": "",
+     "redo": "",
+     "depth": 0,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "",
+     "undo": "Add mask name",
+     "redo": "",
+     "depth": 1,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [
+      "hull"
+     ],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "",
+     "undo": "Add mask name",
+     "redo": "",
+     "depth": 1,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [
+      "hull"
+     ],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "",
+     "undo": "Add mask name",
+     "redo": "",
+     "depth": 2,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [
+      "hull",
+      "deck"
+     ],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "",
+     "undo": "Add class",
+     "redo": "",
+     "depth": 3,
+     "classes": [
+      "car",
+      "boat",
+      "rock pile"
+     ],
+     "mask_names": [
+      "hull",
+      "deck"
+     ],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "",
+     "undo": "Add class",
+     "redo": "",
+     "depth": 3,
+     "classes": [
+      "car",
+      "boat",
+      "rock pile"
+     ],
+     "mask_names": [
+      "hull",
+      "deck"
+     ],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "",
+     "undo": "Add class",
+     "redo": "",
+     "depth": 3,
+     "classes": [
+      "car",
+      "boat",
+      "rock pile"
+     ],
+     "mask_names": [
+      "hull",
+      "deck"
+     ],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "",
+     "undo": "Add class",
+     "redo": "",
+     "depth": 3,
+     "classes": [
+      "car",
+      "boat",
+      "rock pile"
+     ],
+     "mask_names": [
+      "hull",
+      "deck"
+     ],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Undid: Add class",
+     "undo": "Add mask name",
+     "redo": "Add class",
+     "depth": 2,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [
+      "hull",
+      "deck"
+     ],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Undid: Add mask name",
+     "undo": "Add mask name",
+     "redo": "Add mask name",
+     "depth": 1,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [
+      "hull"
+     ],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    },
+    {
+     "status": "Redid: Add mask name",
+     "undo": "Add mask name",
+     "redo": "Add class",
+     "depth": 2,
+     "classes": [
+      "car",
+      "boat"
+     ],
+     "mask_names": [
+      "hull",
+      "deck"
+     ],
+     "labels": [
+      {
+       "id": 1,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 2,
+       "class_name": "car",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      },
+      {
+       "id": 3,
+       "class_name": "boat",
+       "length_m": null,
+       "width_m": null,
+       "orientation_px_rad": null,
+       "orientation_deg": null,
+       "orientation_derived": false,
+       "confidence": 0,
+       "review": "",
+       "masks": [],
+       "attribution": {}
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

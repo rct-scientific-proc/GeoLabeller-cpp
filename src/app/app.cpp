@@ -86,6 +86,17 @@ int run(const Options& options) {
     // Docking, and no keyboard navigation: the plain keys are the map's
     // (Space steps a cycle; it must never also press a focused button).
     io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+    // The Snippet Editor and Model Review are windows of their own, free to
+    // go to a second screen, as in the Python app: ImGui's viewports. With
+    // them, ImGui's positions are the desktop's, not the main window's, and
+    // a menu near the window's edge goes past it, as the system's menus
+    // do. A picture is of the main window alone, with everything in it,
+    // unless asked otherwise.
+    if (!for_picture || options.viewports) {
+        io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;
+    }
+    // Such a window has the system's title bar and frame.
+    io.ConfigViewportsNoDecoration = false;
     io.ConfigWindowsMoveFromTitleBarOnly = true;
 
     // What is remembered per user - the settings, the panel layout - is
@@ -243,6 +254,14 @@ int run(const Options& options) {
                 // What was asked of the graphics card counts as the
                 // frame's.
                 if (options.timing) glFinish();
+            }
+            // The windows of their own, each with its own context; the
+            // main window's is made current again for the picture and the
+            // swap.
+            if ((io.ConfigFlags & ImGuiConfigFlags_ViewportsEnable) != 0) {
+                ImGui::UpdatePlatformWindows();
+                ImGui::RenderPlatformWindowsDefault();
+                glfwMakeContextCurrent(window);
             }
 
             if (options.timing) {

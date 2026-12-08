@@ -14,7 +14,7 @@ function(geolabeller_notices share_dir extras_dir out_dir)
     set(NOT_SHIPPED catch2)
 
     file(GLOB copyrights "${share_dir}/*/copyright")
-    list(SORT copyrights)
+    list(SORT copyrights CASE INSENSITIVE)
     file(MAKE_DIRECTORY "${out_dir}")
     set(index
 "GeoLabeller - third-party notices

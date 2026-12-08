@@ -385,9 +385,12 @@ void Ui::files_dropped(std::vector<std::string> paths) {
 }
 
 render::Viewport Ui::map_viewport(int window_height) const {
+    // ImGui's places are the desktop's; the map is drawn in the main
+    // window's own pixels.
+    const ImVec2 origin = ImGui::GetMainViewport()->Pos;
     render::Viewport viewport;
-    viewport.x = static_cast<int>(map_pos_.x);
-    viewport.y = static_cast<int>(map_pos_.y);
+    viewport.x = static_cast<int>(map_pos_.x - origin.x);
+    viewport.y = static_cast<int>(map_pos_.y - origin.y);
     viewport.width = std::max(1, static_cast<int>(map_size_.x));
     viewport.height = std::max(1, static_cast<int>(map_size_.y));
     viewport.window_height = window_height;
@@ -442,6 +445,8 @@ std::string Ui::drawn_windows() const {
     std::string lines;
     const ImGuiContext& context = *ImGui::GetCurrentContext();
     const ImVec2 scale = ImGui::GetIO().DisplayFramebufferScale;
+    // In the main window's pixels, as the picture is.
+    const ImVec2 origin = ImGui::GetMainViewport()->Pos;
     for (const ImGuiWindow* window : context.Windows) {     // back to front
         if (!window->Active || window->Hidden) continue;
         // Not the scrolled regions inside a window; a docked panel and a
@@ -454,10 +459,12 @@ std::string Ui::drawn_windows() const {
         char line[512];
         std::snprintf(
             line, sizeof line, "window %d %d %d %d %s\n",
-            static_cast<int>(std::floor(window->Pos.x * scale.x)),
-            static_cast<int>(std::floor(window->Pos.y * scale.y)),
-            static_cast<int>(std::ceil((window->Pos.x + window->Size.x) * scale.x)),
-            static_cast<int>(std::ceil((window->Pos.y + window->Size.y) * scale.y)),
+            static_cast<int>(std::floor((window->Pos.x - origin.x) * scale.x)),
+            static_cast<int>(std::floor((window->Pos.y - origin.y) * scale.y)),
+            static_cast<int>(
+                std::ceil((window->Pos.x - origin.x + window->Size.x) * scale.x)),
+            static_cast<int>(
+                std::ceil((window->Pos.y - origin.y + window->Size.y) * scale.y)),
             window->Name);
         lines += line;
     }
