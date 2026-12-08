@@ -184,8 +184,10 @@ public:
     // The project's labels changed: refreshed now when ``visible``, else
     // when shown().
     void refresh_labels(bool visible);
-    // The window shown (showEvent): a refresh owed while hidden.
-    void shown();
+    // The window shown (showEvent): a refresh owed while hidden. True when
+    // there was one to catch up on; false when there was none, and the
+    // window asks again for the pictures it lacks (_request_unread).
+    bool shown();
     // A word for the status line, shown once.
     void note(std::string text);
     // An import went through: each chip takes its note (chip key -> the
@@ -244,6 +246,16 @@ public:
     const ReviewCell* cell(ChipKey key) const;
     // Bumped by every rebuild of the page: its pictures are wanted again.
     std::uint64_t rebuilds() const { return rebuilds_; }
+    // Bumped by every refresh of the cells' words (Python's _refresh_cells):
+    // Details' words, the image window and the reference strip follow it.
+    std::uint64_t refreshes() const { return refreshes_; }
+    // Bumped wherever the verdicts or the chips changed (where Python sets
+    // _reference_dirty): the reference strip gathers its examples again at
+    // its next refresh.
+    std::uint64_t verdict_changes() const { return verdict_changes_; }
+    // When each chip's verdict was given, a tick (later is newer): the
+    // reference strip puts the newest first.
+    const std::map<ChipKey, std::uint64_t>& verdict_seq() const { return verdict_seq_; }
     // Chips whose centre moved: their pictures to read again.
     std::vector<ChipKey> take_reloads();
     ReviewScroll take_scroll();
@@ -485,6 +497,8 @@ private:
     bool panel_draggable_ = true;
 
     std::uint64_t rebuilds_ = 0;
+    std::uint64_t refreshes_ = 0;
+    std::uint64_t verdict_changes_ = 0;
     std::vector<ChipKey> reloads_;
     ReviewScroll scroll_;
 };
