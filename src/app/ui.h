@@ -10,7 +10,9 @@
 // ui_dialogs.cpp (everything modal), ui_repair.cpp (images that are not
 // where, or what, the project recorded), ui_tidy.cpp (Import Options,
 // Clean Close Labels), ui_help.cpp (the documents, the release notes,
-// the debug console), ui_exchange.cpp (what goes to and from other files).
+// the debug console), ui_exchange.cpp (what goes to and from other files),
+// ui_export.cpp (the exports that write pixels: Sub-images, Optimized
+// GeoTIFFs), ui_hover.cpp (View > Hover Snippet).
 
 #include <array>
 #include <atomic>
@@ -18,6 +20,7 @@
 #include <functional>
 #include <map>
 #include <memory>
+#include <mutex>
 #include <optional>
 #include <set>
 #include <string>
@@ -34,9 +37,14 @@
 #include "core/notices.h"
 #include "core/release_notes.h"
 #include "core/settings.h"
+#include "raster/hover_snippet.h"
+#include "raster/optimize_export.h"
+#include "raster/snippet_read.h"
+#include "raster/subimage_export.h"
 #include "raster/tile_loader.h"
 #include "raster/value_probe.h"
 #include "render/map_renderer.h"
+#include "render/picture.h"
 #include "view/session.h"
 
 struct GLFWwindow;
@@ -79,10 +87,15 @@ public:
     // the mouse, so that what follows the pointer - a tooltip, a menu -
     // is where the script pointed and not where the real mouse was.
     ImVec2 script_mouse() const { return script_pointer_; }
+    // Whether a script is holding Ctrl down, for the same picture.
+    bool script_ctrl() const { return script_ctrl_; }
 
     // For a test picture: one step of a script ("show:all", "mode:cycle",
     // "dialog:about"...). False for a step it does not know.
     bool run_command(const std::string& command);
+    // The window is going: work on another thread that would take long
+    // (an export) is told to stop where it is.
+    void closing();
 
 private:
     using Then = std::function<void()>;
@@ -237,13 +250,41 @@ private:
     void clean_close_labels();
     void close_cleaner();
     void draw_cleaner();
-    void draw_cleaner_picture(int side, const Label& label, const Label& other,
+    void draw_cleaner_picture(int side, const ImageEntry& image,
+                              const Label& label, const Label& other,
                               ImVec2 corner, ImVec2 far_corner);
+    bool cleaner_reading() const;
     void cleaner_find();
     void cleaner_prune();
     void cleaner_step(int by);
     void cleaner_keep();
     void cleaner_remove(int side);
+
+    // ui_export.cpp: the exports that write pixels
+    void export_subimages();
+    void draw_subimage_size();
+    void choose_subimage_folder(double size_m);
+    void run_subimage_export(double size_m, const std::string& folder);
+    void export_optimized();
+    void draw_optimize();
+    void run_optimize(std::vector<raster::OptimizeTask> tasks,
+                      raster::OptimizeOptions options);
+    void draw_export_progress();
+    // nullopt: not a step of these.
+    std::optional<bool> run_export_command(const std::string& verb,
+                                           const std::string& rest,
+                                           const std::vector<double>& numbers);
+
+    // ui_hover.cpp: View > Hover Snippet
+    void menu_hover_snippet();
+    void load_hover_settings();
+    void set_hover_size(int size_px);
+    void set_hover_north_up(bool on);
+    void hover_track(bool over, bool held, double x, double y);
+    bool on_marker(LabelId id, double x, double y);
+    void hover_fire(double x, double y);
+    void hover_end();
+    void draw_hover_snippet();
 
     GLFWwindow* window_;
     Settings& settings_;
@@ -264,6 +305,7 @@ private:
     bool map_held_[2] = {false, false};
     bool map_was_over_ = false;
     ImVec2 script_pointer_{-1e9f, -1e9f};
+    bool script_ctrl_ = false;
     // How wide the menu bar's right end came out, to place it next frame.
     float corner_width_ = 0.0f;
     // Frames left of bringing the Labeled Images tab to the front, after
@@ -471,8 +513,83 @@ private:
         std::string output;
     };
     std::optional<CombineForm> combine_;
+    // Export > Sub-images: the size asked for before the folder.
+    struct SubimageSize {
+        double size_m = raster::subimage_text::kSizeDefault;
+        bool fresh = true;
+    };
+    std::optional<SubimageSize> subimage_size_;
+    // Export > Optimized GeoTIFFs: the form.
+    struct OptimizeForm {
+        std::vector<raster::OptimizeLayer> layers;
+        std::vector<raster::PreviewNode> preview;
+        std::string heading;
+        std::string output;
+        std::string overviews;
+        int resampling = 0;
+        int compression = 0;
+        int blocksize = raster::kDefaultBlockSize;
+        bool overwrite = false;
+    };
+    std::optional<OptimizeForm> optimize_;
+    // An export running on a worker, shared with it: where it has got to,
+    // and the word to stop.
+    struct ExportRun {
+        std::string title;
+        std::mutex lock;
+        std::string text;               // under ``lock``
+        std::atomic<int> at{0};
+        std::atomic<int> total{0};
+        std::atomic<bool> cancel{false};
+        // A script's: wait before the first file, the window up.
+        std::atomic<bool> hold{false};
+        // What to say when it has ended; set once it has, on the window's
+        // thread.
+        Then finished;
+    };
+    std::shared_ptr<ExportRun> export_run_;
+    bool export_hold_ = false;
+
+    // View > Hover Snippet: a label's snippet beside the cursor while
+    // Ctrl is held and the pointer rests on its marker.
+    struct Hover {
+        int size_px = raster::kDefaultHoverPx;  // 0: off
+        bool north_up = true;
+        ImVec2 rest_at{-1e9f, -1e9f};   // where the pointer last was
+        double rest_since = 0.0;        // ...and since when
+        bool timing = false;            // a rest is being waited out
+        bool fired = false;             // this rest has been looked at
+        LabelId shown = 0;              // the label rested on
+        std::uint64_t ticket = 0;       // of the read asked for last
+        bool reading = false;
+        render::Picture picture;        // of ``shown``, once read
+        std::string caption;
+    };
+    Hover hover_;
+
     // Clean Close Labels: a window beside the map, not a dialog.
     struct Cleaner {
+        // One of the two pictures: what it is of, and the picture.
+        struct Shot {
+            std::string path;
+            LabelId id = 0;
+            double x = 0.0, y = 0.0;                // the label
+            double other_x = 0.0, other_y = 0.0;    // the pair's other
+            int size = 0;
+            int pixels_version = 0;
+            bool operator==(const Shot&) const = default;
+        };
+        struct Side {
+            std::optional<Shot> of;
+            enum class State { Reading, Ready, Failed } state = State::Reading;
+            render::Picture picture;
+            // The label and the other, as fractions of the picture.
+            float at[2] = {0.5f, 0.5f};
+            float other[2] = {-1.0f, -1.0f};
+            std::uint64_t ticket = 0;
+        };
+        Side sides[2];
+        std::uint64_t tickets = 0;
         CloseLabelOptions options;
         std::vector<ClosePair> pairs;
         int index = 0;

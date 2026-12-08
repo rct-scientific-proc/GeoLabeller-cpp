@@ -18,8 +18,12 @@ forth between the two programs.
   labelled on other images, Go to Coordinates and waypoints, Locate and
   Remove Missing Images, Re-seat Labels to Imagery, Rename Class, Clean
   Close Labels, Import Ground Truth, Combine Projects, Import Waypoints,
-  Import Options with its window for possible duplicate labels, and the
-  Ground Truth, KML and GPX exports.
+  Import Options with its window for possible duplicate labels, the hover
+  snippet (hold Ctrl on a label), and the Ground Truth, KML, GPX,
+  Sub-images and Optimized GeoTIFFs exports.
+- The Sub-images and Optimized GeoTIFFs exports run beside the window, not
+  in it: the progress window's Cancel answers at once, and an export that
+  is cancelled leaves no half-written file behind.
 - Combine Projects asks for its three files on one form, where the Python
   app asks for them one after another.
 - Not in this draft: the Snippet Editor, Model Review, Suggest Confidence

@@ -249,6 +249,12 @@ void Ui::dialogs() {
         draw_unsaved();
     } else if (prompt_) {
         draw_prompt();
+    } else if (export_run_) {
+        draw_export_progress();
+    } else if (subimage_size_) {
+        draw_subimage_size();
+    } else if (optimize_) {
+        draw_optimize();
     } else if (move_question_) {
         draw_move_question();
     } else if (report_) {

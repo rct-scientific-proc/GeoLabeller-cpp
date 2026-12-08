@@ -265,7 +265,8 @@ void Ui::map_input() {
     }
     if (over && io.MouseWheel != 0.0f) session_.wheel(x, y, io.MouseWheel);
 
-    if (over && !held) {
+    hover_track(over, held, x, y);
+    if (over && !held && hover_.shown == 0) {
         // What a label says of itself, on resting over it.
         if (const LabelId id = session_.label_under_pointer()) {
             for (const Marker& marker : session_.markers()) {

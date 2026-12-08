@@ -76,6 +76,7 @@ Ui::Ui(GLFWwindow* window, Settings& settings, raster::TileLoader& loader,
             return probe && probe->any_data();
         });
     pixel_values_ = settings_.flag(kPixelValuesKey, true);
+    load_hover_settings();
     autosave_serial_ = session_.edit_serial();
 }
 
@@ -203,6 +204,7 @@ void Ui::frame() {
     map_menus();
     map_overlays();
     dialogs();
+    draw_hover_snippet();
 
     // The edits of one frame are one gesture: one undo step.
     session_.end_turn();
@@ -280,13 +282,16 @@ bool Ui::animating() const {
     return session_.notice_age() < 3.0 || session_.scan_progress().has_value() ||
            renderer_.waiting() || !loader_.idle() || !deferred_.empty() ||
            map_held_[0] || map_held_[1] || probe_in_flight_ ||
-           corner_moved_ || reseat_running_ || (locate_ && locate_->search);
+           corner_moved_ || reseat_running_ || (locate_ && locate_->search) ||
+           export_run_ || hover_.timing || hover_.reading || cleaner_reading();
 }
 
 bool Ui::loading() const {
     return session_.scan_progress().has_value() || renderer_.waiting() ||
            !loader_.idle() || !deferred_.empty() || probe_in_flight_ ||
-           reseat_running_ || (locate_ && locate_->search);
+           reseat_running_ || (locate_ && locate_->search) ||
+           (export_run_ && !export_run_->hold) || hover_.timing ||
+           hover_.reading || cleaner_reading();
 }
 
 void Ui::files_dropped(std::vector<std::string> paths) {
@@ -588,6 +593,7 @@ void Ui::menu_view() {
             "one is picked from a panel");
         ImGui::EndMenu();
     }
+    menu_hover_snippet();
     if (ImGui::BeginMenu("Cycling")) {
         bool stops = session_.stops_enabled();
         if (ImGui::MenuItem("Stop at Objects Labelled on Other Images", nullptr,
@@ -631,9 +637,18 @@ void Ui::menu_export() {
     ImGui::SetItemTooltip(
         "Write every label with ground to a KML file for Google Earth or a "
         "GIS");
+    if (ImGui::MenuItem("Sub-images...")) export_subimages();
+    ImGui::SetItemTooltip(
+        "Write a small GeoTIFF around every label, cut from the label's own "
+        "image with its pixels untouched, in a folder per class");
     if (ImGui::MenuItem("Waypoints (GPX)...")) export_waypoints();
     ImGui::SetItemTooltip(
         "Write every waypoint to a GPX file for another user or tool");
+    ImGui::Separator();
+    if (ImGui::MenuItem("Optimized GeoTIFFs...")) export_optimized();
+    ImGui::SetItemTooltip(
+        "Write a tiled copy with pyramid overviews of every loaded image, "
+        "in folders that mirror the layer groups: such copies draw faster");
     ImGui::EndMenu();
 }
 
@@ -1150,6 +1165,23 @@ bool Ui::run_command(const std::string& command) {
     };
 
     if (verb == "wait") return true;
+    if (const auto done = run_export_command(verb, rest, numbers)) return *done;
+    if (verb == "ctrl") {
+        // Ctrl held ("ctrl:down") or let go, as the keyboard would: with
+        // the pointer moved onto a label, the hover snippet's own path.
+        script_ctrl_ = rest == "down";
+        return rest == "down" || rest == "up";
+    }
+    if (verb == "hoversize") {
+        // View > Hover Snippet: a size (0 is Off), or north:on / north:off.
+        if (rest == "north:on" || rest == "north:off") {
+            set_hover_north_up(rest == "north:on");
+            return true;
+        }
+        if (numbers.empty()) return false;
+        set_hover_size(static_cast<int>(numbers[0]));
+        return true;
+    }
     if (verb == "panel") {
         ImGui::SetWindowFocus(rest.c_str());
         return true;
@@ -1199,6 +1231,8 @@ bool Ui::run_command(const std::string& command) {
         import_options_.reset();
         gt_preview_.reset();
         combine_.reset();
+        subimage_size_.reset();
+        optimize_.reset();
         return true;
     }
     if (verb == "show") {

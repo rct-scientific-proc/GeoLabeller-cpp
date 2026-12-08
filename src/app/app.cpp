@@ -180,6 +180,7 @@ int run(const Options& options) {
                 // resting anywhere over the window.
                 const ImVec2 pointer = ui->script_mouse();
                 io.AddMousePosEvent(pointer.x, pointer.y);
+                io.AddKeyEvent(ImGuiMod_Ctrl, ui->script_ctrl());
             }
             ImGui::NewFrame();
             ui->frame();
@@ -234,6 +235,7 @@ int run(const Options& options) {
         // The renderer while its context lives; the workers before the
         // session and the interface their jobs report to.
         glfwSetWindowUserPointer(window, nullptr);
+        ui->closing();
         renderer.reset();
         loader.reset();
         ui.reset();

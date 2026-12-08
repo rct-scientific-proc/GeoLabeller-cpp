@@ -1,0 +1,38 @@
+#pragma once
+
+// A picture drawn as it is - a label's snippet beside the cursor, the two
+// of a pair of close labels - held as one OpenGL texture. It belongs to
+// the thread that owns the window's context, and must be gone before the
+// context is.
+
+#include <cstdint>
+
+namespace geolabeller::render {
+
+class Picture {
+public:
+    Picture() = default;
+    ~Picture();
+    Picture(const Picture&) = delete;
+    Picture& operator=(const Picture&) = delete;
+    Picture(Picture&& other) noexcept;
+    Picture& operator=(Picture&& other) noexcept;
+
+    // Rows top to bottom, three bytes a pixel: red, green, blue. Nothing
+    // to draw (no pixels) leaves it empty.
+    void set_rgb(int width, int height, const std::uint8_t* rgb);
+    void clear();
+
+    explicit operator bool() const { return texture_ != 0; }
+    // The texture's name, as the window's drawing takes it.
+    unsigned texture() const { return texture_; }
+    int width() const { return width_; }
+    int height() const { return height_; }
+
+private:
+    unsigned texture_ = 0;
+    int width_ = 0;
+    int height_ = 0;
+};
+
+}  // namespace geolabeller::render

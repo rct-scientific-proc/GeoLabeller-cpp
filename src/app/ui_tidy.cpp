@@ -9,6 +9,7 @@
 #include <cmath>
 
 #include "app/ui_parts.h"
+#include "core/display_settings.h"
 #include "core/hypot.h"
 #include "core/python_text.h"
 #include "core/tool_settings.h"
@@ -23,6 +24,10 @@ constexpr const char* kCleanerHint =
 
 const ImU32 kPictureGround = IM_COL32(30, 30, 30, 255);
 const ImU32 kPictureText = IM_COL32(160, 160, 160, 255);
+const ImU32 kPictureCross = IM_COL32(255, 220, 0, 255);
+const ImU32 kPictureOther = IM_COL32(80, 200, 255, 255);
+constexpr const char* kPictureFailed =
+    "No picture: the image could not be read";
 
 // A distance as the box shows it, kept within what the search takes.
 void distance_box(const char* id, double* value, const char* tooltip) {
@@ -335,8 +340,11 @@ void Ui::draw_cleaner() {
             const ImVec2 far_corner(corner.x + width, corner.y + picture_height);
             draw->AddRectFilled(corner, far_corner, kPictureGround);
             if (have) {
-                draw_cleaner_picture(side, *sides[side].label,
-                                     *sides[1 - side].label, corner, far_corner);
+                draw_cleaner_picture(side, *sides[side].image,
+                                     *sides[side].label, *sides[1 - side].label,
+                                     corner, far_corner);
+            } else {
+                cleaner.sides[side] = Cleaner::Side{};
             }
 
             ImGui::BeginChild("##caption", ImVec2(width, caption_height));
@@ -420,18 +428,127 @@ void Ui::draw_cleaner() {
 }
 
 // One label's snippet, a cross where the label is and a ring where the
-// other label of the pair lies when it is inside the picture.
-void Ui::draw_cleaner_picture(int side, const Label& label, const Label& other,
+// other label of the pair lies when it is inside the picture. The snippet
+// is read off the window's thread, again whenever what it is of changes:
+// the pair, the chip size, a label moved, the group's display settings.
+void Ui::draw_cleaner_picture(int side, const ImageEntry& image,
+                              const Label& label, const Label& other,
                               ImVec2 corner, ImVec2 far_corner) {
-    (void)side;
-    (void)label;
-    (void)other;
+    using State = Cleaner::Side::State;
+    Cleaner& cleaner = *cleaner_;
+    Cleaner::Side& shot = cleaner.sides[side];
+    const view::Layer* layer = session_.scene().by_path(image.path);
+    const Cleaner::Shot wanted{image.path,
+                               label.id,
+                               label.pixel_x,
+                               label.pixel_y,
+                               other.pixel_x,
+                               other.pixel_y,
+                               cleaner.options.chip_px,
+                               layer != nullptr ? layer->pixels_version : 0};
+    if (!shot.of || !(*shot.of == wanted)) {
+        shot.of = wanted;
+        shot.state = State::Reading;
+        shot.picture.clear();
+        const std::uint64_t ticket = shot.ticket = ++cleaner.tickets;
+        const std::uint64_t epoch = session_.project_epoch();
+        loader_.post(
+            [this, side, ticket, epoch, wanted,
+             settings = resolve(session_.project().display_settings,
+                                image.group)] {
+                auto picture = std::make_shared<raster::RgbImage>();
+                // Where the snippet lies in the image, by the file itself.
+                raster::Window frame;
+                bool drawn = false;
+                if (raster::Source* source = raster::thread_source(wanted.path)) {
+                    frame = raster::snippet_frame(wanted.x, wanted.y, wanted.size,
+                                                  source->width(),
+                                                  source->height());
+                    drawn = raster::read_label_snippet(*source, wanted.x,
+                                                       wanted.y, wanted.size,
+                                                       settings, *picture) ==
+                            raster::ReadResult::Drawn;
+                }
+                session_.deliver([this, side, ticket, epoch, wanted, frame,
+                                  drawn, picture] {
+                    if (!cleaner_ || epoch != session_.project_epoch()) return;
+                    Cleaner::Side& read = cleaner_->sides[side];
+                    if (read.ticket != ticket) return;      // of another pair
+                    session_.touch();
+                    if (!drawn || frame.width <= 0 || frame.height <= 0) {
+                        read.state = State::Failed;
+                        return;
+                    }
+                    read.picture.set_rgb(picture->width, picture->height,
+                                         picture->rgb.data());
+                    const double width = frame.width;
+                    const double height = frame.height;
+                    read.at[0] = static_cast<float>((wanted.x - frame.x) / width);
+                    read.at[1] = static_cast<float>((wanted.y - frame.y) / height);
+                    read.other[0] =
+                        static_cast<float>((wanted.other_x - frame.x) / width);
+                    read.other[1] =
+                        static_cast<float>((wanted.other_y - frame.y) / height);
+                    read.state = State::Ready;
+                });
+            },
+            true);
+    }
+
     ImDrawList* draw = ImGui::GetWindowDrawList();
-    const char* text = "Reading...";
-    const ImVec2 size = ImGui::CalcTextSize(text);
-    draw->AddText(ImVec2((corner.x + far_corner.x - size.x) * 0.5f,
-                         (corner.y + far_corner.y - size.y) * 0.5f),
-                  kPictureText, text);
+    if (shot.state != State::Ready || !shot.picture) {
+        const char* text =
+            shot.state == State::Failed ? kPictureFailed : "Reading...";
+        const ImVec2 size = ImGui::CalcTextSize(text);
+        draw->AddText(ImVec2((corner.x + far_corner.x - size.x) * 0.5f,
+                             (corner.y + far_corner.y - size.y) * 0.5f),
+                      kPictureText, text);
+        return;
+    }
+    // As large as the room allows, its shape kept, in the middle.
+    const float room_x = far_corner.x - corner.x;
+    const float room_y = far_corner.y - corner.y;
+    const float scale =
+        std::min(room_x / static_cast<float>(shot.picture.width()),
+                 room_y / static_cast<float>(shot.picture.height()));
+    const float shown_x = static_cast<float>(shot.picture.width()) * scale;
+    const float shown_y = static_cast<float>(shot.picture.height()) * scale;
+    const ImVec2 at(std::floor(corner.x + (room_x - shown_x) * 0.5f),
+                    std::floor(corner.y + (room_y - shown_y) * 0.5f));
+    draw->PushClipRect(corner, far_corner, true);
+    draw->AddImage(ImTextureRef(static_cast<ImTextureID>(shot.picture.texture())),
+                   at, ImVec2(at.x + shown_x, at.y + shown_y));
+    // The Python app's marks, in its pixels.
+    const float unit = std::max(1.0f, ImGui::GetStyle().FontScaleDpi);
+    const float pen = 2.0f * unit;
+    const float near_end = 5.0f * unit;
+    const float far_end = 14.0f * unit;
+    const ImVec2 here(std::floor(at.x + shot.at[0] * shown_x),
+                      std::floor(at.y + shot.at[1] * shown_y));
+    draw->AddLine(ImVec2(here.x - far_end, here.y),
+                  ImVec2(here.x - near_end, here.y), kPictureCross, pen);
+    draw->AddLine(ImVec2(here.x + near_end, here.y),
+                  ImVec2(here.x + far_end, here.y), kPictureCross, pen);
+    draw->AddLine(ImVec2(here.x, here.y - far_end),
+                  ImVec2(here.x, here.y - near_end), kPictureCross, pen);
+    draw->AddLine(ImVec2(here.x, here.y + near_end),
+                  ImVec2(here.x, here.y + far_end), kPictureCross, pen);
+    if (shot.other[0] >= 0.0f && shot.other[0] <= 1.0f &&
+        shot.other[1] >= 0.0f && shot.other[1] <= 1.0f) {
+        draw->AddCircle(ImVec2(std::floor(at.x + shot.other[0] * shown_x),
+                               std::floor(at.y + shot.other[1] * shown_y)),
+                        6.0f * unit, kPictureOther, 0, pen);
+    }
+    draw->PopClipRect();
+}
+
+// A picture of the pair on screen is still being read.
+bool Ui::cleaner_reading() const {
+    if (!cleaner_) return false;
+    for (const Cleaner::Side& side : cleaner_->sides) {
+        if (side.of && side.state == Cleaner::Side::State::Reading) return true;
+    }
+    return false;
 }
 
 }  // namespace geolabeller::app
