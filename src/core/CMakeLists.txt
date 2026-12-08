@@ -9,6 +9,12 @@ add_library(core STATIC ${CORE_SOURCES})
 target_include_directories(core PUBLIC "${CMAKE_SOURCE_DIR}/src")
 target_include_directories(core PRIVATE "${PICOSHA2_INCLUDE_DIR}")
 target_compile_definitions(core PRIVATE GEOLABELLER_VERSION="${PROJECT_VERSION}")
+# On version.cpp alone: switching between the draft and the release
+# rebuilds one file, not the library.
+if(GEOLABELLER_RELEASE)
+    set_source_files_properties("${CMAKE_CURRENT_SOURCE_DIR}/version.cpp"
+                                PROPERTIES COMPILE_DEFINITIONS GEOLABELLER_RELEASE)
+endif()
 target_link_libraries(core
     PUBLIC nlohmann_json::nlohmann_json
-    PRIVATE PROJ::proj pugixml::pugixml shell32)
+    PRIVATE PROJ::proj pugixml::pugixml shell32 advapi32)

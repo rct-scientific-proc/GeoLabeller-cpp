@@ -322,6 +322,8 @@ private:
     void draw_debug_console();
     void show_notices();
     void draw_notices();
+    void show_licence();
+    void draw_licence();
     std::vector<std::string> about_lines() const;
 
     // ui_tidy.cpp: Import Options, Clean Close Labels
@@ -722,6 +724,14 @@ private:
         bool raise = true;
     };
     std::optional<Notices> notices_;
+    // About > License...: the program's own licence, LICENSE.txt in docs/
+    // beside it (the Python app's About has the same button).
+    struct Licence {
+        std::string file;
+        std::vector<std::string> lines;     // none: the file is not there
+        bool raise = true;
+    };
+    std::optional<Licence> licence_;
     // Preload Group: the pictures still being read ahead.
     struct Preloading {
         std::vector<view::LayerId> waiting;

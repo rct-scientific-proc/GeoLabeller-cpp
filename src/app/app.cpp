@@ -20,6 +20,7 @@
 #include "app/ui.h"
 #include "core/paths.h"
 #include "core/settings.h"
+#include "core/settings_import.h"
 #include "core/version.h"
 #include "raster/source.h"
 #include "raster/tile_loader.h"
@@ -64,8 +65,7 @@ int run(const Options& options) {
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
     glfwWindowHint(GLFW_OPENGL_PROFILE, GLFW_OPENGL_CORE_PROFILE);
-    const std::string title =
-        std::string("GeoLabeller (C++ draft ") + geolabeller::version() + ")";
+    const std::string title = geolabeller::app_title();
     GLFWwindow* window = glfwCreateWindow(options.width, options.height,
                                           title.c_str(), nullptr, nullptr);
     if (window == nullptr) {
@@ -117,7 +117,16 @@ int run(const Options& options) {
         }
         layout_file = to_utf8(settings_dir() / "layout.ini");
         io.IniFilename = layout_file.c_str();
-        settings = std::make_unique<Settings>(settings_dir() / "settings.json");
+        const std::filesystem::path file = settings_dir() / "settings.json";
+        const bool first_start = !std::filesystem::exists(file, failed);
+        settings = std::make_unique<Settings>(file);
+        // The first start: what the Python app knows of this person comes
+        // along (decision 7) - their name, the projects opened lately, the
+        // folders, the switches. Only read; once only, so a setting changed
+        // here later is never taken back from the Python app.
+        if (first_start) {
+            settings->merge(imported_settings(read_registry_settings(kPythonSettingsKey)));
+        }
     }
 
     float scale_x = 1.0f;

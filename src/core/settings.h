@@ -36,6 +36,9 @@ public:
     void set_strings(std::string_view key,
                      const std::vector<std::string>& values);
     void remove(std::string_view key);
+    // Every key of ``values`` (an object) set to its value, and the file
+    // written once: settings brought from elsewhere (core/settings_import).
+    void merge(const Json& values);
 
     const std::filesystem::path& file() const { return file_; }
 

@@ -9,6 +9,12 @@ set(CMAKE_CONFIGURATION_TYPES "RelWithDebInfo;Release" CACHE STRING "" FORCE)
 # packaging/build_msi.ps1 will not package a draft whose number differs.
 project(GeoLabeller VERSION 2.11.7 LANGUAGES C CXX)
 
+# The released app, in the Python app's place, or the draft beside it: the
+# name it gives itself (core/version.h). packaging/build_msi.ps1 sets it on
+# every build, with -TakeOver or without, so a cache never keeps the other.
+option(GEOLABELLER_RELEASE
+       "Build the released GeoLabeller (no 'C++ draft' in its name)" OFF)
+
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
@@ -81,7 +87,10 @@ if(EXISTS "${GEOLABELLER_PYTHON_DIR}/VERSION")
                 "packaging/build_msi.ps1 will not package it until then.")
     endif()
 endif()
-set(GEOLABELLER_DOCUMENTS "${CMAKE_SOURCE_DIR}/docs/RELEASE_NOTES.md")
+# The program's own licence travels with the documents: About > License...
+# reads it from docs/ beside the executable.
+set(GEOLABELLER_DOCUMENTS "${CMAKE_SOURCE_DIR}/docs/RELEASE_NOTES.md"
+                          "${CMAKE_SOURCE_DIR}/LICENSE.txt")
 foreach(name GeoLabeller-HowTo.pdf GeoLabeller-ICD.pdf)
     set(document "${CMAKE_SOURCE_DIR}/docs/${name}")
     if(NOT EXISTS "${document}")

@@ -296,6 +296,75 @@ void Ui::draw_notices() {
     if (!open) notices_.reset();
 }
 
+// -- License ----------------------------------------------------------------------
+
+void Ui::show_licence() {
+    if (!licence_) {
+        Licence licence;
+        const std::filesystem::path file = executable_dir() / "docs" / "LICENSE.txt";
+        licence.file = to_utf8(file);
+        std::ifstream in(file, std::ios::binary);
+        if (in) {
+            std::ostringstream text;
+            text << in.rdbuf();
+            licence.lines = notice_lines(text.str());
+        }
+        licence_ = std::move(licence);
+    }
+    licence_->raise = true;
+}
+
+void Ui::draw_licence() {
+    if (!licence_) return;
+    Licence& licence = *licence_;
+    const float em = ImGui::GetFontSize();
+    const ImGuiStyle& style = ImGui::GetStyle();
+    ImGui::SetNextWindowSize(ImVec2(em * 44.0f, em * 40.0f), ImGuiCond_FirstUseEver);
+    ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), ImGuiCond_FirstUseEver,
+                            ImVec2(0.5f, 0.5f));
+    if (licence.raise) {
+        ImGui::SetNextWindowFocus();
+        licence.raise = false;
+    }
+    bool open = true;
+    if (ImGui::Begin("License", &open,
+                     ImGuiWindowFlags_NoDocking | ImGuiWindowFlags_NoCollapse)) {
+        const float footer = ImGui::GetFrameHeightWithSpacing();
+        ImGui::BeginChild("##text", ImVec2(0.0f, -footer), ImGuiChildFlags_Borders,
+                          ImGuiWindowFlags_HorizontalScrollbar);
+        if (licence.lines.empty()) {
+            ImGui::TextWrapped(
+                "The licence was not found at:\n\n%s\n\nIt ships with the installed "
+                "application.",
+                licence.file.c_str());
+        } else {
+            // As it is written: the text is laid out by its own line breaks.
+            for (const std::string& line : licence.lines) ImGui::TextUnformatted(line.c_str());
+        }
+        ImGui::EndChild();
+        if (!licence.lines.empty()) {
+            if (ImGui::Button("Copy")) {
+                ImGui::SetClipboardText(notice_text(Notice{"", licence.lines}).c_str());
+                session_.say("Copied to the clipboard.", 4000);
+            }
+            ImGui::SetItemTooltip("Copy the licence's text");
+            ImGui::SameLine();
+        }
+        const float close_width =
+            ImGui::CalcTextSize("Close").x + style.FramePadding.x * 2.0f;
+        const float at =
+            ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x - close_width;
+        if (at > ImGui::GetCursorPosX()) ImGui::SetCursorPosX(at);
+        if (ImGui::Button("Close")) open = false;
+        if (ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows) &&
+            escape_pressed()) {
+            open = false;
+        }
+    }
+    ImGui::End();
+    if (!open) licence_.reset();
+}
+
 // -- Debug Console ----------------------------------------------------------------
 
 void Ui::show_debug_console() {

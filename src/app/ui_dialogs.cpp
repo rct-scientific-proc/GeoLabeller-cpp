@@ -28,6 +28,10 @@ namespace geolabeller::app {
 
 namespace {
 
+// As LICENSE.txt says it.
+constexpr const char* kCopyright =
+    "Copyright (C) 2026 RCT Scientific Processing. All rights reserved.";
+
 std::string trimmed(const std::string& text) {
     size_t first = 0;
     size_t last = text.size();
@@ -767,11 +771,13 @@ void Ui::draw_about() {
         about_fresh_ = false;
         about_copied_ = false;
     }
-    const std::string title =
-        std::string("GeoLabeller, C++ draft ") + geolabeller::version();
+    const std::string title = geolabeller::app_title();
     const std::vector<std::string> lines = about_lines();
     ImGui::TextUnformatted(title.c_str());
-    ImGui::TextDisabled("A first draft. The released app is the Python one.");
+    if (!geolabeller::is_release_build()) {
+        ImGui::TextDisabled("A first draft. The released app is the Python one.");
+    }
+    ImGui::TextUnformatted(kCopyright);
     ImGui::Separator();
     // Not wrapped text: a window that sizes itself to its content has no
     // width to wrap to on its first frame, and is placed by that frame.
@@ -787,6 +793,12 @@ void Ui::draw_about() {
         "Copy these lines, to paste into a problem report");
     ImGui::SameLine();
     bool done = false;
+    if (ImGui::Button("License...")) {
+        done = true;
+        show_licence();
+    }
+    ImGui::SetItemTooltip("Read the licence GeoLabeller is used under");
+    ImGui::SameLine();
     if (ImGui::Button("Third-Party Notices...")) {
         // Its own window, which this one would sit in front of.
         done = true;
