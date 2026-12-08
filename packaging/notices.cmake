@@ -2,14 +2,14 @@
 # what vcpkg installed: each port leaves its licence text in
 # share/<port>/copyright and what it is in share/<port>/vcpkg.spdx.json.
 #
-#     geolabeller_notices(<share folder> <output folder>)
+#     geolabeller_notices(<share folder> <extras folder> <output folder>)
 #
 # writes <output folder>/<port>.txt for every port that ships in the
 # application, and <output folder>/THIRD-PARTY-NOTICES.txt listing them.
 # A new dependency is picked up by itself; one that is only a build or
 # test tool is named in NOT_SHIPPED below.
 
-function(geolabeller_notices share_dir out_dir)
+function(geolabeller_notices share_dir extras_dir out_dir)
     # Built with, not shipped: the test framework.
     set(NOT_SHIPPED catch2)
 
@@ -56,6 +56,18 @@ licence, whose text is in the file named beside it, in this folder.
         if(homepage)
             string(APPEND index "      ${homepage}\n")
         endif()
+    endforeach()
+    # What ships that vcpkg did not build (packaging/notices): each file's
+    # first line says what it is, its second where it comes from.
+    file(GLOB extras "${extras_dir}/*.txt")
+    list(SORT extras)
+    foreach(extra IN LISTS extras)
+        get_filename_component(name "${extra}" NAME)
+        file(STRINGS "${extra}" head LIMIT_COUNT 2)
+        list(GET head 0 what)
+        list(GET head 1 where)
+        configure_file("${extra}" "${out_dir}/${name}" COPYONLY)
+        string(APPEND index "  ${what}\n      ${name}\n      ${where}\n")
     endforeach()
     string(APPEND index
 "

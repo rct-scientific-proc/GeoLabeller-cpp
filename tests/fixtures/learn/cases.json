@@ -1,0 +1,23 @@
+{
+ "count": 32,
+ "px": 64,
+ "features": 512,
+ "imagenet_mean": [
+  0.485,
+  0.456,
+  0.406
+ ],
+ "imagenet_std": [
+  0.229,
+  0.224,
+  0.225
+ ],
+ "model_sha256": "167f21837bc0f115aa572e5afef27481fa7303bcfb7ba969d128532e18426cf9",
+ "torch": "2.15.0+cpu",
+ "half_precision_cost": {
+  "max_abs": 0.029375076293945312,
+  "mean_abs": 0.001714701997116208,
+  "largest_feature": 14.192732810974121,
+  "min_cosine": 0.999983012676239
+ }
+}

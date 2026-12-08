@@ -22,6 +22,7 @@
     "spdlog",
     "picosha2",
     "stb",
+    "onnxruntime",
     "catch2"
   ]
 }

@@ -65,8 +65,8 @@ edit is about.
 
 Everything lands in `out/build/bin/RelWithDebInfo/`:
 
-- `GeoLabeller.exe` (GDAL, PROJ, the TIFF codecs, ImGui and GLFW are
-  linked in; there are no DLLs of ours)
+- `GeoLabeller.exe` (GDAL, PROJ, the TIFF codecs, ONNX Runtime, ImGui and
+  GLFW are linked in; there are no DLLs of ours)
 - `geolabeller_tests.exe`
 - `share/proj/proj.db` and `share/gdal/`: data PROJ and GDAL load at run
   time, beside the executable. (This PROJ also carries its database inside
@@ -75,7 +75,9 @@ Everything lands in `out/build/bin/RelWithDebInfo/`:
 - `docs/`: the release notes and the How-To of the draft, and the ICD of
   the Python app (the project file it describes is the same for both)
 - `licenses/`: the notices of the libraries linked in (About > Third-Party
-  Notices shows them)
+  Notices shows them), and of the network's weights
+- `models/resnet18_features.onnx`: the network Model Review learns on
+  (see Layout)
 
 `cmake --build --preset release` builds the optimised one.
 
@@ -104,6 +106,10 @@ out\build\bin\RelWithDebInfo\GeoLabeller.exe --about --screenshot about.png
   without a person at the screen.
 - `--about` starts with Help > About open, so a screenshot can show the
   versions of GDAL, PROJ, ImGui, GLFW and the machine's OpenGL.
+- `--learn-check` loads the network Model Review learns on, runs it on a
+  batch of made-up chips and prints, as JSON, the ONNX Runtime version, how
+  long the load took and the time a chip. It is how an installed copy is
+  shown to be able to learn.
 - `--timing`, with `--screenshot` and `--do "step;step"`, writes to stderr
   how long the open took, how long each step took to settle, and what the
   parts of its frames cost in milliseconds. It is how a large project is
@@ -162,11 +168,15 @@ GeoLabeller-cpp/
   src/
     core/                       no OpenGL, no ImGui, no GDAL
     raster/                     the only code that includes GDAL or PROJ
+    learn/                      the only code that includes ONNX Runtime
     view/                       the camera, the layers, the session: no drawing
     render/                     the OpenGL drawing of imagery
     app/                        the window (Dear ImGui)
   tests/                        Catch2; tests/oracle makes fixtures from the Python app
                                 (run with ..\python\.venv\Scripts\python.exe)
+  models/                       resnet18_features.onnx, the network Model Review learns
+                                on, and make_resnet18_features.py, which made it from
+                                the Python app's own network (weights at half precision)
   docs/                         the draft's release notes, sign-off list and How-To
     build_howto.py              makes the How-To from pictures of the running program
   packaging/                    the installer
