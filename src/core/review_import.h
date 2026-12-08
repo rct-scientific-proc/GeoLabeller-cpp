@@ -103,4 +103,7 @@ Label& label_for(Project& project, ImageEntry& image, const Chip& chip,
 VerdictImport apply_verdicts(Project& project, const std::vector<Chip>& chips,
                             const std::string& source, const Json& stamp);
 
+// The undo step of Model Review's Import.
+inline constexpr const char* kReviewImportStepName = "Model review import";
+
 }  // namespace geolabeller
