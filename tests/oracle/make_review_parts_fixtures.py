@@ -864,6 +864,23 @@ def pure_cases(rng):
         shown = target.contains(QPointF(off_x + (col + 0.5) * scale,
                                         off_y + (row + 0.5) * scale))
         marks.append([pw, ph, ww, wh, col, row, shown])
+    # A widget of no width or no height: the picture is drawn in a
+    # rectangle of no size, which holds no mark (there is no point on it
+    # to press: the scale is 0).
+    view.setMinimumSize(0, 0)
+    for _ in range(60):
+        pw, ph = rng.randint(1, 400), rng.randint(1, 400)
+        view._pixmap = QPixmap(pw, ph)
+        size = [rng.randint(0, 700), rng.randint(0, 700)]
+        size[rng.randint(0, 1)] = 0
+        view.resize(*size)
+        ww, wh = view.width(), view.height()
+        off_x, off_y, scale = view._geometry()
+        col, row = rng.uniform(0, pw), rng.uniform(0, ph)
+        target = QRectF(off_x, off_y, pw * scale, ph * scale)
+        shown = target.contains(QPointF(off_x + (col + 0.5) * scale,
+                                        off_y + (row + 0.5) * scale))
+        marks.append([pw, ph, ww, wh, col, row, shown])
     view._pixmap = None
     view.resize(0, 0)
     cases["picture_point"] = picture_points
