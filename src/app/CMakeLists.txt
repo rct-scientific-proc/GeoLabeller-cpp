@@ -17,7 +17,7 @@ configure_file("${CMAKE_CURRENT_SOURCE_DIR}/GeoLabeller.rc.in"
 add_executable(geolabeller WIN32 main.cpp
                "${CMAKE_CURRENT_BINARY_DIR}/GeoLabeller.rc")
 set_target_properties(geolabeller PROPERTIES OUTPUT_NAME "GeoLabeller")
-target_link_libraries(geolabeller PRIVATE applib)
+target_link_libraries(geolabeller PRIVATE applib learn)
 # A windowed program (no console window), entered through main() all the same.
 target_link_options(geolabeller PRIVATE /ENTRY:mainCRTStartup)
 geolabeller_runtime_data(geolabeller)
@@ -29,6 +29,8 @@ geolabeller_licenses(geolabeller)
 # `cmake --install out/build --config Release --prefix <folder>` lays it
 # out; packaging/build_msi.ps1 makes the installer from that folder.
 install(TARGETS geolabeller RUNTIME DESTINATION ".")
+# The network Model Review learns on.
+install(FILES ${GEOLABELLER_MODELS} DESTINATION "models")
 # The Visual C++ runtime the executable is linked against (msvcp140*.dll,
 # vcruntime140*.dll), beside it: the machine need not have Microsoft's
 # redistributable of this compiler's year, and an install for one user

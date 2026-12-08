@@ -12,7 +12,12 @@
 //                                               load a project and save it:
 //                                               how the reading and writing
 //                                               are checked against Python
+//   GeoLabeller.exe --learn-check               load the network Model Review
+//                                               learns on, run it on a few
+//                                               chips, print what it took
 #include <algorithm>
+#include <chrono>
+#include <cstdint>
 #include <cstdio>
 #include <cstdlib>
 #include <filesystem>
@@ -28,6 +33,7 @@
 #include "core/paths.h"
 #include "core/project_io.h"
 #include "core/version.h"
+#include "learn/backbone.h"
 #include "raster/gdal_env.h"
 #include "raster/image_header.h"
 
@@ -113,6 +119,47 @@ int resave(const std::string& from, const std::string& to) {
     return 0;
 }
 
+// Loads models/resnet18_features.onnx beside the executable and runs it on
+// a batch of made-up chips: that an installed copy can learn, and how fast.
+int learn_check() {
+    namespace learn = geolabeller::learn;
+    using Clock = std::chrono::steady_clock;
+    const auto ms = [](Clock::duration d) {
+        return std::chrono::duration<double, std::milli>(d).count();
+    };
+    nlohmann::ordered_json j;
+    j["model"] = geolabeller::to_utf8(learn::default_model_path());
+    j["onnxruntime"] = learn::runtime_version();
+    std::string error;
+    const auto loading = Clock::now();
+    const auto backbone =
+        learn::Backbone::load(learn::default_model_path(), &error);
+    if (!backbone) {
+        j["error"] = error;
+        std::printf("%s\n", j.dump(2).c_str());
+        return 1;
+    }
+    const auto running = Clock::now();
+    constexpr size_t kChips = 64;
+    std::vector<std::uint8_t> chips(kChips * learn::kChipBytes);
+    for (size_t i = 0; i < chips.size(); ++i) {
+        chips[i] = static_cast<std::uint8_t>((i * 2654435761u) >> 24);
+    }
+    try {
+        const auto features = backbone->features(chips);
+        j["features"] = features ? features->size() / kChips : 0;
+    } catch (const std::exception& e) {
+        j["error"] = e.what();
+        std::printf("%s\n", j.dump(2).c_str());
+        return 1;
+    }
+    const auto done = Clock::now();
+    j["load_ms"] = ms(running - loading);
+    j["ms_per_chip"] = ms(done - running) / kChips;
+    std::printf("%s\n", j.dump(2).c_str());
+    return 0;
+}
+
 }  // namespace
 
 int main() {
@@ -162,6 +209,9 @@ int main() {
                 options.height =
                     std::max(240, std::atoi(size.c_str() + by + 1));
             }
+        } else if (arg == "--learn-check") {
+            use_parent_console();
+            return learn_check();
         } else if (arg == "--resave" && i + 2 < args.size()) {
             geolabeller::raster::init_beside_executable();
             use_parent_console();

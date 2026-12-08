@@ -37,7 +37,12 @@ find_package(pugixml CONFIG REQUIRED)
 find_package(nfd CONFIG REQUIRED)
 find_package(Catch2 3 CONFIG REQUIRED)
 find_package(Stb REQUIRED)
+find_package(onnxruntime CONFIG REQUIRED)
 find_path(PICOSHA2_INCLUDE_DIR "picosha2.h" REQUIRED)
+
+# The network Model Review learns on (models/make_resnet18_features.py
+# made it), read from <exe folder>/models by learn::default_model_path().
+set(GEOLABELLER_MODELS "${CMAKE_SOURCE_DIR}/models/resnet18_features.onnx")
 
 # PROJ needs proj.db and GDAL its data files at run time. They are copied
 # to <exe folder>/share, where raster::init_beside_executable() looks.
@@ -48,6 +53,10 @@ function(geolabeller_runtime_data target)
                 "${GEOLABELLER_SHARE}/proj" "$<TARGET_FILE_DIR:${target}>/share/proj"
         COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
                 "${GEOLABELLER_SHARE}/gdal" "$<TARGET_FILE_DIR:${target}>/share/gdal"
+        COMMAND ${CMAKE_COMMAND} -E make_directory
+                "$<TARGET_FILE_DIR:${target}>/models"
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                ${GEOLABELLER_MODELS} "$<TARGET_FILE_DIR:${target}>/models"
         VERBATIM)
 endfunction()
 
@@ -107,7 +116,8 @@ endfunction()
 # executable when it is built.
 include("${CMAKE_SOURCE_DIR}/packaging/notices.cmake")
 set(GEOLABELLER_NOTICES "${CMAKE_BINARY_DIR}/licenses")
-geolabeller_notices("${GEOLABELLER_SHARE}" "${GEOLABELLER_NOTICES}")
+geolabeller_notices("${GEOLABELLER_SHARE}" "${CMAKE_SOURCE_DIR}/packaging/notices"
+                    "${GEOLABELLER_NOTICES}")
 function(geolabeller_licenses target)
     add_custom_command(TARGET ${target} POST_BUILD
         COMMAND ${CMAKE_COMMAND} -E copy_directory_if_different
@@ -117,6 +127,7 @@ endfunction()
 
 add_subdirectory(src/core)
 add_subdirectory(src/raster)
+add_subdirectory(src/learn)
 add_subdirectory(src/view)
 add_subdirectory(src/render)
 add_subdirectory(src/app)
