@@ -193,6 +193,20 @@ void Ui::layer_row(const view::Tree::Row& row) {
         menu_node_ = node;
         row_menu_fresh_ = true;
     }
+    if (node == script_row_) {
+        // A script's right click on this row: the pointer goes to the row
+        // on one frame, and the menu opens on the next, where it is.
+        const ImVec2 low = ImGui::GetItemRectMin();
+        const ImVec2 here(low.x + ImGui::GetFontSize() * 2.0f,
+                          low.y + side * 0.5f);
+        if (script_pointer_.x != here.x || script_pointer_.y != here.y) {
+            script_pointer_ = here;
+        } else {
+            menu_node_ = node;
+            row_menu_fresh_ = true;
+            script_row_ = nullptr;
+        }
+    }
 
     // Dragged to another group, or to a place among its rows.
     if (!node->nongeo_root && ImGui::BeginDragDropSource()) {
@@ -305,7 +319,7 @@ void Ui::layer_row_menu() {
     view::Tree& tree = session_.tree();
     TreeNode* node = tree.holds(menu_node_) ? menu_node_ : nullptr;
 
-    if (ImGui::MenuItem("New Group")) {
+    if (menu_item("New Group")) {
         prompt("New Group", "Group name:", "", false,
                [this](const std::string& name) {
                    if (name.empty()) return;
@@ -322,38 +336,38 @@ void Ui::layer_row_menu() {
     if (selected.size() > 1 && !selected_layers.empty()) {
         // Several rows picked: what is done to all of them.
         ImGui::Separator();
-        if (ImGui::MenuItem("Turn on layers")) {
+        if (menu_item("Turn on layers")) {
             session_.set_layers_visible(selected_layers, true);
         }
-        if (ImGui::MenuItem("Turn off layers")) {
+        if (menu_item("Turn off layers")) {
             session_.set_layers_visible(selected_layers, false);
         }
         ImGui::Separator();
-        if (ImGui::MenuItem("Remove")) remove_nodes(selected);
+        if (menu_item("Remove")) remove_nodes(selected);
         ImGui::EndPopup();
         return;
     }
 
     if (node != nullptr && !node->is_group) {
         ImGui::Separator();
-        if (ImGui::MenuItem("Zoom to Layer")) {
+        if (menu_item("Zoom to Layer")) {
             session_.zoom_to_layer_asked(node->layer);
         }
     }
     if (node != nullptr && node->is_group) {
         ImGui::Separator();
-        if (ImGui::MenuItem("Select all children")) {
+        if (menu_item("Select all children")) {
             session_.set_node_checked(node, true);
         }
-        if (ImGui::MenuItem("Unselect all children")) {
+        if (menu_item("Unselect all children")) {
             session_.set_node_checked(node, false);
         }
         ImGui::Separator();
-        if (ImGui::MenuItem("Expand All")) tree.expand_all(node, true);
-        if (ImGui::MenuItem("Collapse All")) tree.expand_all(node, false);
+        if (menu_item("Expand All")) tree.expand_all(node, true);
+        if (menu_item("Collapse All")) tree.expand_all(node, false);
         if (!node->nongeo_root) {
             ImGui::Separator();
-            if (ImGui::MenuItem("Set Location...")) {
+            if (menu_item("Set Location...")) {
                 // What the group's images say now, when they agree.
                 std::string current;
                 bool first = true;
@@ -384,23 +398,23 @@ void Ui::layer_row_menu() {
                 "\"New York Area\"); stored in the project and carried into "
                 "the HDF5 export.");
             const std::string path = tree.project_group(node);
-            if (!path.empty() && ImGui::MenuItem("Display Settings...")) {
+            if (!path.empty() && menu_item("Display Settings...")) {
                 display_settings(path);
             }
         }
         ImGui::Separator();
-        if (ImGui::MenuItem("Preload Group")) preload_group(node);
+        if (menu_item("Preload Group")) preload_group(node);
         ImGui::SetItemTooltip(
             "Read a picture of every image in this group now and keep it in "
             "memory, so each is drawn at once when it is shown");
-        if (ImGui::MenuItem("Free Group")) free_group(node);
+        if (menu_item("Free Group")) free_group(node);
         ImGui::SetItemTooltip(
             "Let go of the memory this group's images hold; they are read "
             "again when next shown");
     }
     if (node != nullptr && !node->nongeo_root) {
         ImGui::Separator();
-        if (ImGui::MenuItem("Remove")) remove_nodes({node});
+        if (menu_item("Remove")) remove_nodes({node});
     }
     ImGui::EndPopup();
 }

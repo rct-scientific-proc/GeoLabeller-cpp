@@ -261,6 +261,13 @@ int run(const Options& options) {
                 if (settled) {
                     report_cost(glfwGetTime() - step_started);
                     timing::report(stderr, cost.frames);
+                    // A menu or an item the last step named, which nothing
+                    // drawn since answered to.
+                    const std::string left = ui->take_unanswered();
+                    if (!left.empty()) {
+                        std::fprintf(stderr, "Unknown step: %s\n", left.c_str());
+                        exit_code = 4;
+                    }
                 }
                 if (settled && next_command < options.commands.size()) {
                     const std::string& command = options.commands[next_command++];
@@ -278,6 +285,10 @@ int run(const Options& options) {
                                               height)) {
                         exit_code = 3;
                     }
+                    // Where each window lies in the picture, for whoever
+                    // asked for it.
+                    std::fputs(ui->drawn_windows().c_str(), stdout);
+                    std::fflush(stdout);
                     picture_taken = true;
                 }
             }

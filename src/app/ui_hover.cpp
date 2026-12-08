@@ -60,7 +60,7 @@ std::vector<std::string> lines_of(const std::string& text) {
 }  // namespace
 
 void Ui::menu_hover_snippet() {
-    if (!ImGui::BeginMenu("Hover Snippet (hold Ctrl)")) return;
+    if (!begin_menu("Hover Snippet (hold Ctrl)")) return;
     for (const int size : raster::kHoverSizes) {
         const std::string text =
             size == 0 ? std::string("Off") : std::to_string(size) + " px";

@@ -13,3 +13,8 @@ CMakeUserPresets.json
 # The repository ignores every *.tif (imagery never belongs in it). The
 # small images the display tests read do belong here.
 !/tests/fixtures/**/*.tif
+
+# The pictures the How-To guide is built from: docs/build_howto.py takes
+# them again from the running program at every build.
+/docs/howto/shots/
+__pycache__/

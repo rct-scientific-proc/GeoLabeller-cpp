@@ -2,10 +2,12 @@
 
 #include <algorithm>
 #include <chrono>
+#include <cmath>
 #include <cstdio>
 #include <ctime>
 #include <filesystem>
 #include <fstream>
+#include <string_view>
 #include <system_error>
 
 #define GLFW_INCLUDE_NONE
@@ -403,6 +405,65 @@ void Ui::close_requested() { exit_app(); }
 
 // -- menus ------------------------------------------------------------------------------
 
+bool Ui::begin_menu(const char* label) {
+    // The next menu a script wants left open, opened as it is drawn.
+    if (!script_menus_.empty() && script_menus_.front() == label) {
+        script_menus_.erase(script_menus_.begin());
+        ImGui::OpenPopup(label);
+    }
+    return ImGui::BeginMenu(label);
+}
+
+bool Ui::menu_item(const char* label, const char* shortcut, bool selected,
+                   bool enabled) {
+    const bool clicked = ImGui::MenuItem(label, shortcut, selected, enabled);
+    if (script_pick_.empty() || !enabled) return clicked;
+    // A script picks an item by its words, without the name some carry
+    // after them ("Unselect layer  (pass_1)").
+    const std::string_view text(label);
+    if (text.substr(0, text.find("  (")) != script_pick_) return clicked;
+    script_pick_.clear();
+    ImGui::CloseCurrentPopup();
+    return true;
+}
+
+std::string Ui::take_unanswered() {
+    std::string left;
+    if (!script_menus_.empty()) left = "menu:" + script_menus_.front();
+    if (!script_pick_.empty()) left = "pick:" + script_pick_;
+    if (script_row_ != nullptr) left = "rowmenu:" + script_row_->name;
+    script_menus_.clear();
+    script_pick_.clear();
+    script_row_ = nullptr;
+    return left;
+}
+
+std::string Ui::drawn_windows() const {
+    std::string lines;
+    const ImGuiContext& context = *ImGui::GetCurrentContext();
+    const ImVec2 scale = ImGui::GetIO().DisplayFramebufferScale;
+    for (const ImGuiWindow* window : context.Windows) {     // back to front
+        if (!window->Active || window->Hidden) continue;
+        // Not the scrolled regions inside a window; a docked panel and a
+        // menu inside a menu are children to ImGui and windows to the eye.
+        if ((window->Flags & ImGuiWindowFlags_ChildWindow) != 0 &&
+            (window->Flags & ImGuiWindowFlags_ChildMenu) == 0 &&
+            !window->DockIsActive) {
+            continue;
+        }
+        char line[512];
+        std::snprintf(
+            line, sizeof line, "window %d %d %d %d %s\n",
+            static_cast<int>(std::floor(window->Pos.x * scale.x)),
+            static_cast<int>(std::floor(window->Pos.y * scale.y)),
+            static_cast<int>(std::ceil((window->Pos.x + window->Size.x) * scale.x)),
+            static_cast<int>(std::ceil((window->Pos.y + window->Size.y) * scale.y)),
+            window->Name);
+        lines += line;
+    }
+    return lines;
+}
+
 void Ui::menu_bar() {
     if (!ImGui::BeginMainMenuBar()) return;
     menu_file();
@@ -417,10 +478,10 @@ void Ui::menu_bar() {
 }
 
 void Ui::menu_file() {
-    if (!ImGui::BeginMenu("File")) return;
+    if (!begin_menu("File")) return;
     if (ImGui::MenuItem("New Project", "Ctrl+N")) new_project();
     if (ImGui::MenuItem("Open Project...", "Ctrl+Shift+P")) open_project();
-    if (ImGui::BeginMenu("Open Recent")) {
+    if (begin_menu("Open Recent")) {
         const std::vector<std::string> recent = recent_projects(settings_);
         if (recent.empty()) {
             ImGui::MenuItem("(none)", nullptr, false, false);
@@ -492,7 +553,7 @@ void Ui::menu_file() {
 }
 
 void Ui::menu_edit() {
-    if (!ImGui::BeginMenu("Edit")) return;
+    if (!begin_menu("Edit")) return;
     // The items name the step they would take.
     const EditHistory& history = session_.history();
     const std::string undo = history.undo_name();
@@ -509,7 +570,7 @@ void Ui::menu_edit() {
 }
 
 void Ui::menu_labels() {
-    if (!ImGui::BeginMenu("Labels")) return;
+    if (!begin_menu("Labels")) return;
     if (ImGui::MenuItem("Edit Classes...")) edit_classes();
     if (ImGui::MenuItem("Rename Class...")) rename_class();
     ImGui::SetItemTooltip(
@@ -553,7 +614,7 @@ void Ui::menu_labels() {
 void Ui::set_mode(Mode mode) { session_.set_mode(mode); }
 
 void Ui::menu_mode() {
-    if (!ImGui::BeginMenu("Mode")) return;
+    if (!begin_menu("Mode")) return;
     const Mode mode = session_.mode();
     if (ImGui::MenuItem("Pan", "P", mode == Mode::Pan)) set_mode(Mode::Pan);
     if (ImGui::MenuItem("Label", "L", mode == Mode::Label)) {
@@ -612,7 +673,7 @@ std::string Ui::selected_display_group() const {
 }
 
 void Ui::menu_view() {
-    if (!ImGui::BeginMenu("View")) return;
+    if (!begin_menu("View")) return;
     if (ImGui::MenuItem("Go to Coordinates...", "Ctrl+G")) {
         go_to_coordinates(false);
     }
@@ -635,7 +696,7 @@ void Ui::menu_view() {
         "Show every band's value under the cursor on the status bar - and, "
         "through a colour table, the value's colour");
 
-    if (ImGui::BeginMenu("Label Markers")) {
+    if (begin_menu("Label Markers")) {
         const view::MarkerMode mode = session_.marker_mode();
         if (ImGui::MenuItem("Every Label", nullptr,
                             mode == view::MarkerMode::Every)) {
@@ -660,7 +721,7 @@ void Ui::menu_view() {
         ImGui::EndMenu();
     }
     menu_hover_snippet();
-    if (ImGui::BeginMenu("Cycling")) {
+    if (begin_menu("Cycling")) {
         bool stops = session_.stops_enabled();
         if (ImGui::MenuItem("Stop at Objects Labelled on Other Images", nullptr,
                             &stops)) {
@@ -692,7 +753,7 @@ void Ui::menu_view() {
 }
 
 void Ui::menu_export() {
-    if (!ImGui::BeginMenu("Export")) return;
+    if (!begin_menu("Export")) return;
     if (ImGui::MenuItem("Ground Truth...")) export_ground_truth(false);
     ImGui::SetItemTooltip(
         "Write the project's images and labels to a JSON file another "
@@ -722,7 +783,7 @@ void Ui::menu_export() {
 }
 
 void Ui::menu_help() {
-    if (!ImGui::BeginMenu("Help")) return;
+    if (!begin_menu("Help")) return;
     if (ImGui::MenuItem("Keyboard Shortcuts...", "F1")) shortcuts_open_ = true;
     if (ImGui::MenuItem("How-To")) show_howto();
     ImGui::SetItemTooltip("Open the user's guide in your PDF reader");
@@ -1222,20 +1283,48 @@ bool Ui::run_command(const std::string& command) {
     const std::string verb = command.substr(0, colon);
     const std::string rest =
         colon == std::string::npos ? std::string() : command.substr(colon + 1);
-    std::vector<double> numbers;
-    {
+    view::Scene& scene = session_.scene();
+    // The pointer's steps may end "@image": their numbers are then stored
+    // pixels of that image, wherever it is drawn now, and not pixels of
+    // the map - so a script clicks on what an image shows, whatever the
+    // size of the window.
+    const bool pointer = verb == "click" || verb == "rclick" ||
+                         verb == "move" || verb == "drag" || verb == "hold";
+    const size_t on = pointer ? rest.rfind('@') : std::string::npos;
+    const auto numbers_in = [](const std::string& list) {
+        std::vector<double> found;
         size_t at = 0;
-        while (at < rest.size()) {
-            size_t end = rest.find(',', at);
-            if (end == std::string::npos) end = rest.size();
+        while (at < list.size()) {
+            size_t end = list.find(',', at);
+            if (end == std::string::npos) end = list.size();
             char* stop = nullptr;
-            const std::string part = rest.substr(at, end - at);
+            const std::string part = list.substr(at, end - at);
             const double value = std::strtod(part.c_str(), &stop);
-            if (stop != part.c_str()) numbers.push_back(value);
+            if (stop != part.c_str()) found.push_back(value);
             at = end + 1;
         }
+        return found;
+    };
+    std::vector<double> numbers = numbers_in(rest.substr(0, on));
+    if (on != std::string::npos) {
+        const view::Layer* image = nullptr;
+        for (const LayerId id : scene.order()) {
+            const view::Layer* layer = scene.get(id);
+            if (layer != nullptr && layer->name == rest.substr(on + 1)) {
+                image = layer;
+                break;
+            }
+        }
+        if (image == nullptr) return false;
+        for (size_t i = 0; i + 1 < numbers.size() && i < 4; i += 2) {
+            const auto world = image->to_world(numbers[i], numbers[i + 1]);
+            if (!world) return false;
+            const view::Point at =
+                session_.camera().to_screen(world->x, world->y);
+            numbers[i] = at.x;
+            numbers[i + 1] = at.y;
+        }
     }
-    view::Scene& scene = session_.scene();
     const auto point_at = [&](double x, double y) {
         script_pointer_ = ImVec2(map_pos_.x + static_cast<float>(x),
                                  map_pos_.y + static_cast<float>(y));
@@ -1350,6 +1439,15 @@ bool Ui::run_command(const std::string& command) {
         if (then) then();
         return true;
     }
+    if (verb == "ok") {
+        // The box that asks for a text (a description, a group's name),
+        // accepted with what is in it.
+        if (!prompt_) return false;
+        const Prompt asked = std::move(*prompt_);
+        prompt_.reset();
+        if (asked.ok) asked.ok(asked.text);
+        return true;
+    }
     if (verb == "close") {
         // Whatever is up in a window of its own, put away.
         message_.reset();
@@ -1391,7 +1489,94 @@ bool Ui::run_command(const std::string& command) {
             scene.order()[static_cast<size_t>(numbers[0]) - 1]);
         return true;
     }
+    if (verb == "menu") {
+        // A menu left open for the picture: "menu:File", and a menu inside
+        // one, "menu:View/Cycling" - or "menu:Change Class", of the
+        // right-click menu that is up.
+        script_menus_.clear();
+        size_t at = 0;
+        while (at <= rest.size()) {
+            size_t end = rest.find('/', at);
+            if (end == std::string::npos) end = rest.size();
+            if (end > at) script_menus_.push_back(rest.substr(at, end - at));
+            at = end + 1;
+        }
+        return !script_menus_.empty();
+    }
+    if (verb == "pick") {
+        // An item of the right-click menu that is up, by its words.
+        script_pick_ = rest;
+        return !rest.empty();
+    }
+    if (verb == "rowmenu") {
+        // A right click on a row of the Layers panel, by its name. Of
+        // several names (a,b) the rows are picked together first, and the
+        // click is on the last.
+        view::Tree& tree = session_.tree();
+        std::vector<view::TreeNode*> nodes{&tree.root()};
+        for (size_t i = 0; i < nodes.size(); ++i) {
+            for (const auto& child : nodes[i]->children) {
+                nodes.push_back(child.get());
+            }
+        }
+        view::TreeNode* last = nullptr;
+        size_t at = 0;
+        while (at <= rest.size()) {
+            size_t end = rest.find(',', at);
+            if (end == std::string::npos) end = rest.size();
+            const std::string name = rest.substr(at, end - at);
+            const auto found =
+                std::find_if(nodes.begin() + 1, nodes.end(),
+                             [&](const view::TreeNode* node) {
+                                 return node->name == name;
+                             });
+            if (found == nodes.end()) return false;
+            tree.reveal(*found);
+            if (last == nullptr) {
+                tree.select_only(*found);
+            } else if (!(*found)->selected) {
+                tree.toggle_selected(*found);
+            }
+            last = *found;
+            at = end + 1;
+        }
+        script_row_ = last;
+        return true;
+    }
+    if (verb == "type") {
+        // Into the box of the dialog that is up, as if typed ("name|place"
+        // for Add Waypoint, "first|second|output" for Combine Projects).
+        // A box being typed in shows its own copy of the text, so it is
+        // left.
+        if (prompt_) {
+            prompt_->text = rest;
+        } else if (rename_class_) {
+            rename_class_->name = rest;
+        } else if (combine_) {
+            const size_t one = rest.find('|');
+            const size_t two =
+                one == std::string::npos ? one : rest.find('|', one + 1);
+            if (two == std::string::npos) return false;
+            combine_->first = rest.substr(0, one);
+            combine_->second = rest.substr(one + 1, two - one - 1);
+            combine_->output = rest.substr(two + 1);
+        } else if (goto_) {
+            const size_t bar = goto_->waypoint ? rest.find('|')
+                                               : std::string::npos;
+            if (bar != std::string::npos) goto_->name = rest.substr(0, bar);
+            goto_->text = rest.substr(bar == std::string::npos ? 0 : bar + 1);
+        } else {
+            return false;
+        }
+        ImGui::ClearActiveID();
+        return true;
+    }
     if (verb == "mode") {
+        if (rest == "object") {
+            // Mode > Object Cycle: of the label under the pointer.
+            session_.object_cycle_key();
+            return true;
+        }
         static const std::pair<const char*, Mode> kModes[] = {
             {"pan", Mode::Pan},           {"label", Mode::Label},
             {"cycle", Mode::Cycle},       {"view", Mode::ViewCycle},
@@ -1422,7 +1607,18 @@ bool Ui::run_command(const std::string& command) {
         session_.mouse_move(numbers[0], numbers[1], {});
         return true;
     }
-    if (verb == "drag") {
+    if (verb == "leave") {
+        // The pointer off the window: nothing hovered, no place read out.
+        script_pointer_ = ImVec2(-1e9f, -1e9f);
+        session_.mouse_leave();
+        return true;
+    }
+    if (verb == "escape") {
+        // The Escape key, on the map: the gesture that is waiting ends.
+        session_.escape();
+        return true;
+    }
+    if (verb == "drag" || verb == "hold") {
         if (numbers.size() < 4) return false;
         view::Modifiers mods;
         mods.shift = numbers.size() > 4 && numbers[4] != 0.0;
@@ -1430,8 +1626,12 @@ bool Ui::run_command(const std::string& command) {
         session_.mouse_press(view::MouseButtons::kLeft, numbers[0], numbers[1],
                              mods);
         session_.mouse_move(numbers[2], numbers[3], mods);
-        session_.mouse_release(view::MouseButtons::kLeft, numbers[2],
-                               numbers[3], mods);
+        // "hold" stops with the button down: a picture of the gesture
+        // under way (the box of Link by Box).
+        if (verb == "drag") {
+            session_.mouse_release(view::MouseButtons::kLeft, numbers[2],
+                                   numbers[3], mods);
+        }
         point_at(numbers[2], numbers[3]);
         return true;
     }
@@ -1451,6 +1651,24 @@ bool Ui::run_command(const std::string& command) {
         return !numbers.empty() &&
                session_.choose_class_number(static_cast<int>(numbers[0]));
     }
+    if (verb == "descriptions") {
+        // The description presets (a,b,c), and "description:<n>": Shift+n.
+        std::vector<std::string> presets;
+        size_t at = 0;
+        while (at <= rest.size()) {
+            size_t end = rest.find(',', at);
+            if (end == std::string::npos) end = rest.size();
+            if (end > at) presets.push_back(rest.substr(at, end - at));
+            at = end + 1;
+        }
+        session_.set_descriptions(presets);
+        return true;
+    }
+    if (verb == "description") {
+        if (numbers.empty()) return false;
+        session_.choose_description(static_cast<int>(numbers[0]));
+        return true;
+    }
     if (verb == "goto") {
         if (numbers.size() < 2) return false;
         session_.go_to(numbers[0], numbers[1],
@@ -1458,8 +1676,14 @@ bool Ui::run_command(const std::string& command) {
         return true;
     }
     if (verb == "waypoint") {
+        // "lat,lon", and after them the name, if it is to have one.
         if (numbers.size() < 2) return false;
-        session_.add_waypoint(numbers[0], numbers[1]);
+        size_t comma = rest.find(',');
+        if (comma != std::string::npos) comma = rest.find(',', comma + 1);
+        session_.add_waypoint(numbers[0], numbers[1],
+                              comma == std::string::npos
+                                  ? std::string()
+                                  : rest.substr(comma + 1));
         return true;
     }
     if (verb == "stops") {

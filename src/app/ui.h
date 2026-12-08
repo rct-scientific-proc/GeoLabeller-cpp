@@ -101,11 +101,26 @@ public:
     // The window is going: work on another thread that would take long
     // (an export) is told to stop where it is.
     void closing();
+    // What a step asked of a menu and no menu answered to since - no such
+    // menu was drawn, no such item was in it - and forgets it. Empty when
+    // every step was taken up.
+    std::string take_unanswered();
+    // The windows drawn in the last frame - panels, dialogs, menus, tips -
+    // back to front, a line each: "window <left> <top> <right> <bottom>
+    // <name>", in the pixels of a picture of that frame. What a script
+    // that takes pictures cuts out of them by, in place of measurements
+    // that a changed dialog would leave wrong.
+    std::string drawn_windows() const;
 
 private:
     using Then = std::function<void()>;
 
     // -- ui.cpp ------------------------------------------------------------------
+    // A menu, and an item of a right-click menu: ImGui's own, which a
+    // script may also open ("menu:View/Cycling") and pick ("pick:Unlink").
+    bool begin_menu(const char* label);
+    bool menu_item(const char* label, const char* shortcut = nullptr,
+                   bool selected = false, bool enabled = true);
     void menu_bar();
     void menu_file();
     void menu_edit();
@@ -370,6 +385,12 @@ private:
     // A script's "accept": the dialog that is up takes it as its OK, once.
     bool script_accept_ = false;
     bool script_accept() { return std::exchange(script_accept_, false); }
+    // What a script asked of the menus, taken up as they are drawn: the
+    // menus to leave open (outermost first), the item of a right-click
+    // menu to pick, the Layers row to right-click.
+    std::vector<std::string> script_menus_;
+    std::string script_pick_;
+    view::TreeNode* script_row_ = nullptr;
     // How wide the menu bar's right end came out, to place it next frame.
     float corner_width_ = 0.0f;
     // Frames left of bringing the Labeled Images tab to the front, after
