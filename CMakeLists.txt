@@ -49,29 +49,32 @@ function(geolabeller_runtime_data target)
 endfunction()
 
 # The documents the Help menu opens, in <exe folder>/docs: the C++ app's
-# own release notes, and - while the C++ app has none of its own - the
-# How-To and the ICD kept with the Python app, when this tree sits beside
-# them. The project file the ICD describes is the same for both.
+# own release notes and How-To (docs/build_howto.py makes the guide from
+# pictures of the running program), and the ICD kept with the Python app,
+# when this tree sits beside it: the project file the ICD describes is the
+# same for both. Copied by a target of their own, on every build: a guide
+# rebuilt since the program was last linked still reaches the folder the
+# installer is made from.
 function(geolabeller_documents target)
-    add_custom_command(TARGET ${target} POST_BUILD
+    set(copies
         COMMAND ${CMAKE_COMMAND} -E make_directory
                 "$<TARGET_FILE_DIR:${target}>/docs"
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
                 "${CMAKE_SOURCE_DIR}/docs/RELEASE_NOTES.md"
-                "$<TARGET_FILE_DIR:${target}>/docs/RELEASE_NOTES.md"
-        VERBATIM)
+                "$<TARGET_FILE_DIR:${target}>/docs/RELEASE_NOTES.md")
     foreach(name GeoLabeller-HowTo.pdf GeoLabeller-ICD.pdf)
         set(document "${CMAKE_SOURCE_DIR}/docs/${name}")
         if(NOT EXISTS "${document}")
             set(document "${CMAKE_SOURCE_DIR}/../docs/${name}")
         endif()
         if(EXISTS "${document}")
-            add_custom_command(TARGET ${target} POST_BUILD
+            list(APPEND copies
                 COMMAND ${CMAKE_COMMAND} -E copy_if_different
-                        "${document}" "$<TARGET_FILE_DIR:${target}>/docs/${name}"
-                VERBATIM)
+                        "${document}" "$<TARGET_FILE_DIR:${target}>/docs/${name}")
         endif()
     endforeach()
+    add_custom_target(${target}_documents ALL ${copies} VERBATIM)
+    add_dependencies(${target}_documents ${target})
 endfunction()
 
 # The notices of the libraries linked in, in <exe folder>/licenses: gathered

@@ -749,7 +749,11 @@ std::vector<std::string> Ui::about_lines() const {
         "OpenGL " + gl_text(GL_VERSION),
         gl_text(GL_RENDERER),
         "Operating system: " + operating_system(),
-        "Install folder: " + to_utf8(executable_dir()),
+        // A test picture goes into the guide: not the folder, and the
+        // account, of the machine that built it.
+        "Install folder: " + (for_picture_
+                                  ? std::string("not shown (a test picture)")
+                                  : to_utf8(executable_dir())),
         "Settings file: " + (settings_.file().empty()
                                  ? std::string("none (a test picture)")
                                  : to_utf8(settings_.file())),

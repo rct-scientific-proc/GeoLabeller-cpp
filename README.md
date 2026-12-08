@@ -62,8 +62,8 @@ Everything lands in `out/build/bin/RelWithDebInfo/`:
   time, beside the executable. (This PROJ also carries its database inside
   the library, so a copy without the folder still finds it; the folder is
   the place the app points both libraries at.)
-- `docs/`: the release notes, and the How-To and ICD of the Python app
-  while the draft has none of its own
+- `docs/`: the release notes and the How-To of the draft, and the ICD of
+  the Python app (the project file it describes is the same for both)
 - `licenses/`: the notices of the libraries linked in (About > Third-Party
   Notices shows them)
 
@@ -98,6 +98,15 @@ out\build\bin\RelWithDebInfo\GeoLabeller.exe --about --screenshot about.png
   how long the open took, how long each step took to settle, and what the
   parts of its frames cost in milliseconds. It is how a large project is
   measured ([docs/SIGNOFF.md](docs/SIGNOFF.md) has the figures).
+
+The How-To (`docs/GeoLabeller-HowTo.pdf`) is made by
+`..\.venv\Scripts\python.exe docs\build_howto.py` from pictures the built
+program takes of itself with `--screenshot`: about a minute, on invented
+imagery. Rebuild it after a change the guide shows or describes, read the
+chapters the change touches (nothing checks the words), and build again so
+the new guide is copied beside the program. A picture run that goes wrong
+- a file to start from that is not there, a step the program does not
+know - exits with an error and leaves no picture.
 
 The window's panel layout is remembered in
 `%LOCALAPPDATA%\GeoLabellerCpp\layout.ini`. Set `GEOLABELLER_SETTINGS_DIR`
@@ -143,7 +152,8 @@ cpp/
     render/                     the OpenGL drawing of imagery
     app/                        the window (Dear ImGui)
   tests/                        Catch2; tests/oracle makes fixtures from the Python app
-  docs/                         the draft's release notes
+  docs/                         the draft's release notes, sign-off list and How-To
+    build_howto.py              makes the How-To from pictures of the running program
   packaging/                    the installer
 ```
 

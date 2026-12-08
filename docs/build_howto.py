@@ -18,9 +18,10 @@ so the pictures show the build they were taken from:
  3. the guide is laid out by howto/pdf.py (fpdf2).
 
 The program is run from inside the scratch folder and given paths relative to
-it, so no picture shows a folder of the machine the guide was built on. One
-thing in the pictures is that machine's: the graphics driver and card that
-Help > About names.
+it, so no picture shows a folder of the machine the guide was built on (Help
+> About, which names the folder the program is in, leaves it out of a
+picture). What the pictures do show of that machine is in Help > About: its
+graphics driver and card, and its version of Windows.
 
 A run stops at the first thing that goes wrong: the program not built, a run
 that fails, a step the program does not know, a project to start from that is
@@ -522,7 +523,9 @@ def _window(g):
             """The right end of the menu bar and of the status bar, from the
             picture above.""")
     g.body("""The title bar names the project file, with a * after the name
-        while there are changes that have not been saved.""")
+        while there are changes that have not been saved. While imagery in
+        view is still being read from its file, a small turning mark shows
+        in the top-left corner of the map.""")
     g.body("""A panel can be dragged by its tab to another edge of the
         window, or onto another panel to share its place, and the borders
         between panels drag. The arrangement is kept for the next start;
@@ -583,17 +586,19 @@ def _adding(g):
         and it ends with how many were added (Loaded 7 of 7 image
         files).""")
     g.body("""Images added this way are not drawn until they are ticked: a
-        folder may hold thousands of them.""")
+        folder may hold thousands of them. Added to an empty map, the view
+        goes to the first of them; added to a map that has images already,
+        the view stays where it is.""")
     g.figure("layers_added", """The demonstration's folder added, its groups
         unfolded and its first five images ticked: a land-cover chart and,
         south of it, four passes over a harbour.""")
     g.h2("Single files")
     g.body("""**File > Add GeoTIFF...** (Ctrl+O) adds the files that are
-        picked, into the group selected in the Layers panel or, with none
-        selected, outside every group. They are drawn at once and the view
-        goes to the last of them. A file the project has already is left
-        out, and the status bar says how many were (Skipped 2 already loaded
-        image(s)); one that cannot be read is named in a message.""")
+        picked, outside every group: drag them into a group afterwards if
+        they belong in one. They are drawn at once and the view goes to the
+        last of them. A file the project has already is left out, and the
+        status bar says how many were (Skipped 2 already loaded image(s));
+        one that cannot be read is named in a message.""")
     g.h2("Dropping files on the window")
     g.body("""A folder dropped on the window is added as Add Directory adds
         it, and .tif files as Add GeoTIFF adds them. A .geolabel file
@@ -608,6 +613,14 @@ def _adding(g):
         pixels: the status bar gives the pointer's place as Pixel: (x, y),
         the ruler measures in px, a label placed on one has no position on
         the ground, and no waypoint can be added there.""")
+    g.h2("An image that cannot be read")
+    g.body(f"""A file that is listed and then cannot be read when it is to
+        be drawn - damaged, or no longer a GeoTIFF - is said once on the
+        status bar, with the reason: Could not load pass_3.tif: (why). Use
+        Locate Missing Images, or Free Group to retry. The program does not
+        go on trying; **Free Group** on its group ({ref("layers")}) makes it
+        try again. A file that is not there at all is another matter:
+        {ref("missing")}.""")
 
 
 shot("layers_group_menu", SEEN + "; rowmenu:harbour", crop=around("Layers", MENUS, margin=0), **FULL)
@@ -633,8 +646,9 @@ def _layers(g):
         ("Click", f"""Selects the row; Ctrl+click adds a row to the selection
             or takes it out, Shift+click selects the run of rows from the
             last one clicked. The selected group is the one the cycle modes
-            work through ({ref("cycle")}) and the one Add GeoTIFF adds
-            into; selecting an image selects its group for both."""),
+            work through ({ref("cycle")}) and the one View > Display
+            Settings opens on; selecting an image selects its group for
+            both."""),
         ("Double-click", """An image: the view goes to it. A group: it folds
             or unfolds."""),
         ("Drag", """A row dragged onto a group goes into that group, at its
@@ -670,9 +684,13 @@ def _layers(g):
         ("Preload Group", """A group's row: reads a picture of every image
             in the group now and keeps it in memory, so that each is drawn
             at once when it is shown. Worth doing before stepping through a
-            group. The status bar counts (Preloading 12 of 40)."""),
+            group. The status bar counts (Preloading 12 of 40) with a
+            **Cancel** button beside the count: what has been read by then
+            is kept. At the end it says how many were read, and names the
+            files that could not be."""),
         ("Free Group", """A group's row: lets go of the memory the group's
-            images hold. They are read again when next shown."""),
+            images hold, and says how many it freed. They are read again
+            when next shown."""),
         ("Turn on layers, Turn off layers", """Several rows selected: ticks,
             or unticks, the selected images."""),
         ("Remove", """Takes the image, the group's images or the selected
@@ -690,6 +708,10 @@ shot("map_menu", SEEN + "; rclick:150,300@pass_1", crop=around(MENUS, margin=70)
      **FULL)
 shot("pixel_values", ALEX + "; show:1; zoomlayer:1; move:300,200@landcover",
      **FULL)
+shot("hover_snippet", SEEN + "; ctrl:down; move:670,500@pass_1; wait",
+     crop=(640, 380, 1280, 680), **FULL)
+shot("hover_menu", SEEN + "; menu:View/Hover Snippet (hold Ctrl)",
+     crop=around(MENUS, margin=50), **FULL)
 
 
 @chapter("map", "Moving round the map")
@@ -736,6 +758,29 @@ def _map(g):
     g.body("""The values are the file's own, read from the file as the
         pointer rests; nothing done in Display Settings changes them. The
         switch is on to begin with.""")
+    g.h2("A label's snippet beside the pointer")
+    g.body("""Hold **Ctrl** and rest the pointer on a label: a small picture
+        of the image round that label opens beside the pointer, drawn as
+        the group's Display Settings draw it, with the label's class, its
+        image and its description under it. It goes when the pointer leaves
+        the label, when Ctrl is let go, or when a button is pressed. The
+        picture is read from the label's own image whether that image is
+        ticked or not, so it is a quick look at a label whose image is not
+        on the map.""")
+    g.figure("hover_snippet", """Ctrl held, the pointer resting on the
+        ferry's label on pass_1.""")
+    g.figure("hover_menu", "View > Hover Snippet (hold Ctrl).")
+    g.table([
+        ("Off", "No snippet opens."),
+        ("96 px, 128 px, 192 px, 256 px", """How many pixels across the
+            snippet is; 128 to begin with."""),
+        ("Oriented as on the map", f"""Ticked, as it is to begin with, the
+            snippet is turned north up, the way the map shows the image, and
+            its caption says so. Unticked, it is shown as the pixels lie in
+            the file. In Waterfall ({ref("waterfall")}), where the map
+            itself shows the image as stored, the snippet does too."""),
+    ], first=58)
+    g.body("The size and the switch are kept for the next start.")
 
 
 shot("display", ALEX + "; rowmenu:radar; pick:Select all children; "
@@ -752,43 +797,67 @@ shot("display_chart", ALEX + "; show:1; zoomlayer:1; rowmenu:chart; "
 @chapter("display", "Display Settings")
 def _display(g):
     g.body("""Display Settings choose which bands a group's images are drawn
-        with, and how bright. They are for looking only - as the window
-        says, nothing measured, stored or exported goes through them - and
-        they belong to a group: every image under the group is drawn the
-        same way.""")
+        with, which values are drawn black and which white, and the
+        brightness, contrast and gamma of each channel. They are for looking
+        only - as the window says, exports keep the raw pixels - and they
+        belong to a group: every image under the group is drawn the same
+        way, unless a group inside it has settings of its own.""")
     g.body("""Open them from a group's row in the Layers panel (right-click >
         **Display Settings...**), or with **View > Display Settings...**
-        (Ctrl+D) for the group that is selected. With no group selected the
-        status bar asks for one. The window stays open beside the map, and
-        each change is drawn at once.""")
-    g.figure("display", """The radar group, one band of 16-bit values, drawn
-        between the 2nd and the 98th percentile of each image.""")
+        (Ctrl+D) for the group that is selected. With no group selected a
+        message asks for one. The window reads one of the group's images -
+        the first that is found - for what it shows about the imagery: its
+        bands, the values it holds and a histogram of each band. Every
+        change is drawn on the map as it is made.""")
+    g.figure("display", """The radar group: one band of 16-bit values, drawn
+        between the 2nd and the 98th percentile of each image. Under each
+        channel's name, the histogram of its band and the line the three
+        sliders make.""")
     g.table([
-        ("Colour (three bands)", """Three bands as red, green and blue: the
-            file's own first three, or - with that box unticked - the bands
-            whose numbers are typed."""),
-        ("One band", """A single band, in grey. For a file with a colour
-            table, the tick below the band's number draws the band through
-            the table, which is how such a file is drawn to begin with."""),
-        ("Stretch: Percentiles", """The range of values that is spread from
-            black to white, taken from each image: from the Low percentile
-            of its values to the High one (2 and 98 to begin with)."""),
-        ("Stretch: Value range", """The same range typed as two values, the
-            same for every image of the group. The line under the boxes
-            says what is in force."""),
-        ("Brightness, Contrast, Gamma", """A slider of each for red, green
-            and blue; **Hide** leaves a channel out."""),
-        ("Reset", """Drops the group's own settings: it is drawn as the
-            group above it, or as a group with no settings is."""),
-        ("Close", "Closes the window. The settings stay."),
+        ("Show", """**A band for red, green and blue**: three bands, whose
+            numbers are in the Bands row (the file's first three to begin
+            with). **One band as grayscale**: a single band, in grey."""),
+        ("Colour table", """For a file with a colour table, shown as One
+            band: ticked, the band is drawn in the table's colours, which
+            is how such a file is drawn to begin with, and the stretch below
+            does not apply. The **Legend** row lists the values the image
+            holds, each with its colour and its share of the pixels."""),
+        ("Percentiles", """The values spread from black to white are taken
+            from each image: from the low percentile of each band's values
+            to the high one, 2 and 98 to begin with. What lies outside is
+            clipped."""),
+        ("Values", """The same range typed as two values, the same for
+            every band and every image of the group. **Sampled range**
+            fills in the lowest and the highest value the window read. For
+            imagery stored as a fraction, 0 to 1 draws it as it is."""),
+        ("The line below", """What the image holds: its type and the values
+            that were sampled. For 8-bit imagery it says that the image is
+            drawn as stored: the stretch applies to 16-bit and
+            floating-point imagery."""),
+        ("Brightness, Contrast, Gamma", """A slider and a number box of each
+            for every channel. The white line over the histogram shows what
+            they do to the band's values."""),
+        ("Hide this channel", """With three bands: draws that channel as
+            black. Its sliders are kept for when it comes back."""),
+        ("Auto, Reset", """A channel's own: **Auto** sets its sliders to
+            spread the band's 2nd to 98th percentile over the whole range
+            from black to white; **Reset** puts them back to brightness 0,
+            contrast 0, gamma 1."""),
+        ("Auto All, Reset All", """Auto for every channel that is not
+            hidden; and everything in the window back to how the program
+            draws imagery when nothing has been set."""),
+        ("OK", "Keeps what is showing as the group's settings."),
+        ("Cancel", """Puts back what the group had when the window opened.
+            Escape and the window's own X do the same."""),
     ], first=52)
-    g.figure("display_range", """The same scene with a fixed range, 0 to
-        20000.""")
-    g.figure("display_chart", """The land-cover chart's group set to One
-        band: the tick draws it through the file's colour table.""")
+    g.figure("display_range", """The same scene with one range of values, 0
+        to 20000, in place of the percentiles.""")
+    g.figure("display_chart", """The land-cover chart's group: one band,
+        drawn through the file's own colour table, with its legend.""")
     g.body("""A group that has no settings of its own takes those of the
         group it is in. The settings are saved in the project. Changing them
-        is not a step that Ctrl+Z undoes; **Reset** is the way back.""")
+        is not a step that Ctrl+Z undoes: open the window again and use
+        **Reset All**, then OK.""")
 
 
 # -----------------------------------------------------------------------------
@@ -808,10 +877,9 @@ shot("switch_user", SEEN + "; dialog:user", crop=around("User Name"), **FULL)
 def _classes(g):
     g.h2("Classes")
     g.body("""Every label has a class. **Labels > Edit Classes...** is the
-        list of them: type in a row to name or rename a class, move a row
-        with its arrows, take one out with Remove, and add one with **Add
-        class**. Empty rows and a name given twice are dropped when OK is
-        pressed.""")
+        list of them: add one with **Add class** and type its name, move a
+        row with its arrows, take one out with Remove. Empty rows and a
+        name given twice are dropped when OK is pressed.""")
     g.row(["edit_classes", "edit_descriptions"], """Edit Classes and Edit
         Descriptions are the same kind of list.""")
     g.bullets([
@@ -822,13 +890,20 @@ def _classes(g):
         drawn in it.""",
         """Taking a class off the list deletes the labels that have it. The
         program says how many and asks first.""",
+        """A name typed over another in this list is a class taken off and
+        another added, as the window says: its labels would go. To change a
+        class's name and keep its labels, use Rename Class, below.""",
+        """The name hard_negative is kept for the negative examples of the
+        Python app's HDF5 export, and is refused as a class, here and in
+        Rename Class.""",
     ])
     g.h2("Rename Class")
     g.body("""To change a class's name on the labels that already have it,
         use **Labels > Rename Class...**: pick the class, type the new name,
-        press Rename. The window says how many labels have the class. If
-        the new name is a class already, the two are merged into it, after a
-        question that says how many labels each has.""")
+        press Rename. The window says how many labels have the class. The
+        class keeps its place in the list, and so its colour and its number
+        key. If the new name is a class already, the two are merged into it,
+        after a question that says how many labels each has.""")
     g.figure("rename_class", "Rename Class, about to turn vessel into ship.")
     g.h2("Descriptions")
     g.body("""A label may carry a line of description. **Labels > Edit
@@ -899,6 +974,10 @@ def _placing(g):
         class's name beside it. A label that has a place on the ground stays
         on the map when its image is unticked; a label on a plain picture is
         drawn only while the picture is.""")
+    g.body("""With more than 1,500 labels in view at once the names are left
+        off and the discs are drawn more plainly, so that a map of many
+        thousands of labels still moves freely. Zoom in and they are drawn
+        in full again.""")
     g.h2("A label's menu")
     g.body("""Right-click a label, in Label mode or in a cycle, for its menu.
         In a cycle, Ctrl+click on the label opens it too. The first line is
@@ -1101,7 +1180,9 @@ def _panels(g):
             **Zoom to Layer** shows its image and brings the view to the
             whole of it."""),
         ("Right-click an object", """**Select all** shows every image the
-            object is labelled on; **Unselect all** hides them."""),
+            object is labelled on; **Unselect all** hides them. An object
+            of several labels also has **Zoom to Label**, which goes to its
+            first."""),
         ("Resting the pointer", """On a label: its image's path, and its
             longitude and latitude."""),
     ], first=48)
@@ -1132,7 +1213,9 @@ def _tidy(g):
         pairs and shows them one at a time, to remove one, both or
         neither.""")
     g.figure("clean", """One pair found on pass_2: two vessel labels 7.8
-        pixels apart.""", width=132.0)
+        pixels apart. Each picture is of one label of the pair, marked with
+        a yellow cross; the blue ring is where the other one lies.""",
+             width=132.0)
     g.steps([
         """Set what counts as close: **Centres within** so many pixels of
         the image; pairs of **Any classes**, **The same class only** or
@@ -1140,7 +1223,8 @@ def _tidy(g):
         pairs**, two labels that are one object already.""",
         "Press **Find**. The line below says how many pairs there are.",
         """For each pair, decide with the buttons or their keys. The two
-        labels are described under the two pictures, left and right.""",
+        labels are described under the two pictures, left and right: class,
+        pixel, number, description, and who placed it.""",
     ])
     g.table([
         ("Remove left (1), Remove right (2)", "Deletes that label of the pair."),
@@ -1334,6 +1418,9 @@ def _waterfall(g):
         """Entered from another cycle on one of the group's images, it opens
         on that image. Left for another mode, the view goes to the same
         image on the map, which stays ticked.""",
+        """A double-click on one of the group's images in the Layers panel,
+        or Zoom to Layer on it, goes to that image without leaving
+        Waterfall.""",
         """A group that holds groups is refused, with a line on the status
         bar.""",
     ])
@@ -1457,8 +1544,9 @@ def _goto(g):
     g.map_and_status("goto_marker", """On arrival a light blue cross marks
         the place, and the status bar repeats it.""", top=200)
     g.body("""The cross stays until Escape or **View > Clear Coordinate
-        Marker**. Latitudes beyond 85.0511 degrees are refused: the map has
-        no place for them.""")
+        Marker**, which says on the status bar that it cleared it.
+        Latitudes beyond 85.0511 degrees are refused: the map has no place
+        for them.""")
 
 
 shot("add_waypoint", SEEN + "; dialog:waypoint; "
@@ -1535,10 +1623,13 @@ def _projects(g):
         ("New Project (Ctrl+N)", "Starts an empty project."),
         ("Open Project... (Ctrl+Shift+P)", """Opens a project file. Its
             images are listed with none ticked, the groups folded, and the
-            view on the whole of them."""),
+            view on the first of them. A file that cannot be opened is said
+            in a message, and the project that was open stays as it
+            was."""),
         ("Open Recent", """The last ten projects opened or saved, the newest
-            first; resting the pointer on one gives its path. **Clear
-            List** empties the list."""),
+            first; resting the pointer on one gives its path. One whose
+            file is no longer where it was is said so and taken off the
+            list. **Clear List** empties the list."""),
         ("Save Project (Ctrl+S)", """Saves to the project's file. A project
             that has no file yet is asked for one."""),
         ("Save Project As... (Ctrl+Shift+S)", """Saves under another name,
@@ -1590,6 +1681,11 @@ def _recovery(g):
     ], first=30)
     g.body("""**File > Open Recovery...** opens a copy that was set aside,
         from the folder they are kept in.""")
+    g.body("""The copies are kept with the program's settings. If that
+        folder cannot be made or written, or a copy cannot be written
+        later, the status bar says so once - Auto-save is failing - crash
+        recovery is NOT active (and why). Save your project manually - and
+        the program carries on without it.""")
     g.tip("""The offer is not pictured: the runs that take this guide's
         pictures keep no recovery copy.""", "Note")
 
@@ -1653,6 +1749,12 @@ def _missing(g):
     ])
     g.body("""With no image missing, both menu items say that every image
         path in the project resolves on this machine.""")
+    g.h2("A file that has come back")
+    g.body("""Whether a file is there is looked into when the project opens.
+        A file that turns up afterwards - a drive connected since, a share
+        mounted - needs no Locate: asking for one of its labels (a
+        double-click in the Labeled Images panel, Zoom to Label, an Object
+        Cycle) looks again, finds it, and shows it.""")
 
 
 shot("reseat_offer", ALEX, crop=around("Re-seat Labels to Imagery"), start="full.geolabel",
@@ -1770,6 +1872,10 @@ def _importing(g):
 
 shot("export_menu", SEEN + "; menu:Export", crop=around(MENUS, margin=50), **FULL)
 shot("export_kml", SEEN + "; kml:labels.kml", **FULL)
+shot("export_subimages", SEEN + "; dialog:subimages",
+     crop=around("Sub-image Size"), **FULL)
+shot("export_optimize", SEEN + "; dialog:optimize",
+     crop=around("Create Optimized GeoTIFFs"), **FULL)
 
 
 @chapter("exporting", "Exporting")
@@ -1786,8 +1892,12 @@ def _exporting(g):
             and a placemark for each label. Labels without a place on the
             ground are left out, and so are labels marked as rejected in
             the Python app's review; the status bar counts both."""),
+        ("Sub-images...", """Writes a small GeoTIFF round every label, cut
+            from the label's own image (below)."""),
         ("Waypoints (GPX)...", """Writes every waypoint to a GPX file, for
             another person's project or another tool."""),
+        ("Optimized GeoTIFFs...", """Writes a copy of every image that is
+            quicker to draw (below)."""),
     ], first=58)
     g.stack([("export_kml", (0, 756, 900, 780))], """The status bar after
         Labels (KML)...""")
@@ -1795,6 +1905,47 @@ def _exporting(g):
         last export went to, and the status bar says what was written. With
         nothing to export - no labels, no waypoints - a message says so
         instead.""")
+    g.h2("Sub-images")
+    g.body("""**Export > Sub-images...** cuts a square out of its image
+        round every label and writes each as a GeoTIFF of its own, in a
+        folder for each class. The pixels are the file's own - every band,
+        the pixel type, the coordinate system and the no-data value are
+        kept - so nothing done in Display Settings is in them.""")
+    g.figure("export_subimages", """The size of the square, in metres on the
+        ground: from 0.1 to 10000, 10 to begin with.""")
+    g.body("""After the size the program asks for the folder to write into.
+        A window counts the labels as they are written, and its Cancel
+        stops the export where it is. A message at the end says how many
+        were written and names what went wrong.""")
+    g.h2("Optimized GeoTIFFs")
+    g.body("""A large GeoTIFF without tiles and overviews is slow to draw.
+        **Export > Optimized GeoTIFFs...** writes a copy of every image of
+        the project whose file is there, tiled and with overviews, into a
+        folder laid out as the Layers panel's groups are. The copies keep
+        the coordinate system, the bands, the colour table and the rest of
+        what the files carry. The originals are not touched, and the
+        project still points at them: to work on the copies, add them as a
+        directory.""")
+    g.figure("export_optimize", """Create Optimized GeoTIFFs, before a
+        folder is chosen: the list at the bottom is what will be
+        written.""")
+    g.table([
+        ("Output directory", """The folder to write into: typed, or picked
+            with Browse.... Create stays grey until there is one."""),
+        ("Pyramid levels", """How many times smaller each overview is than
+            the image: 2, 4, 8, 16, 32 to begin with."""),
+        ("Overview resampling", """How an overview's pixels are made:
+            Average suits imagery, Nearest a classified image or one with a
+            colour table."""),
+        ("Compression, Tile block size", """How the copy is stored. DEFLATE
+            and 512 are the ones to begin with."""),
+        ("Overwrite existing output files", """Unticked, an image whose
+            copy is already in the folder is left out."""),
+    ], first=58)
+    g.body("""A window shows how far the export has got, and its Cancel
+        stops it: the copy being written then is removed, so no half-made
+        file is left behind. A report at the end says what was written,
+        what was left out and what failed.""")
 
 
 # -----------------------------------------------------------------------------
@@ -1832,8 +1983,11 @@ def _help(g):
         running is marked.""", width=150.0)
     g.h2("About and Third-Party Notices")
     g.figure("about", "Help > About.")
-    g.body("""About names the version and the libraries the build uses, with
-        the graphics driver it runs on. **Copy** puts those lines on the
+    g.body("""About names the version and the libraries the build uses, the
+        graphics driver and the version of Windows it runs on, the folder
+        the program is installed in and the file its settings are kept in.
+        (The picture was taken by a run that keeps no settings, and shows
+        neither of those two.) **Copy** puts those lines on the
         clipboard, to paste into a report of a problem. **Third-Party
         Notices...** lists the libraries the program is built from; pick one
         to read its notice, and **Copy** copies the text shown.""")
@@ -1895,7 +2049,8 @@ def _menus(g):
          ref("goto").capitalize() + "."),
         ("Add Waypoint...", ref("waypoints").capitalize() + "."),
         ("Display Settings...", ref("display").capitalize() + "."),
-        ("Pixel Values in Status Bar", ref("map").capitalize() + "."),
+        ("Pixel Values in Status Bar; Hover Snippet (hold Ctrl) > Off, a "
+         "size, Oriented as on the map", ref("map").capitalize() + "."),
         ("Label Markers > Every Label; One per Object, the Rest as Dots; "
          "One per Object", ref("linking").capitalize() + "."),
         ("Cycling > Stop at Objects Labelled on Other Images; Link a New "
@@ -1905,7 +2060,8 @@ def _menus(g):
     g.h2("Export")
     g.table([
         ("Ground Truth..., Ground Truth (Labeled Only)..., Labels (KML)..., "
-         "Waypoints (GPX)...", ref("exporting").capitalize() + "."),
+         "Sub-images..., Waypoints (GPX)..., Optimized GeoTIFFs...",
+         ref("exporting").capitalize() + "."),
     ], first=88)
     g.h2("Help")
     g.table([
@@ -1938,7 +2094,7 @@ def _menus(g):
         open them.""", "Note")
 
 
-shot("shortcuts", "dialog:shortcuts", size=(1280, 1360),
+shot("shortcuts", "dialog:shortcuts", size=(1600, 1200),
      crop=around("Keyboard Shortcuts", margin=12))
 
 

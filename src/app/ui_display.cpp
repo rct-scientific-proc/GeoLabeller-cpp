@@ -55,6 +55,21 @@ double slider_to_gamma(int value) {
     return std::round(std::pow(kGamma[1], value / 100.0) * 100.0) / 100.0;
 }
 
+// The window being drawn, kept whole inside the main one wherever it
+// fits: this one is wider than the map of a small window, and opened with
+// its buttons past the edge.
+void keep_inside_main_window() {
+    const ImGuiViewport* viewport = ImGui::GetMainViewport();
+    const ImVec2 size = ImGui::GetWindowSize();
+    const ImVec2 at = ImGui::GetWindowPos();
+    const ImVec2 low = viewport->WorkPos;
+    const ImVec2 high(low.x + viewport->WorkSize.x - size.x,
+                      low.y + viewport->WorkSize.y - size.y);
+    const ImVec2 kept(std::max(low.x, std::min(at.x, high.x)),
+                      std::max(low.y, std::min(at.y, high.y)));
+    if (kept.x != at.x || kept.y != at.y) ImGui::SetWindowPos(kept);
+}
+
 // A step to suit the number shown, for a box of values of any size.
 double step_for(double value) {
     const double size = std::fabs(value);
@@ -498,6 +513,7 @@ void Ui::draw_display() {
         if (!open) display_finish(false);
         return;
     }
+    keep_inside_main_window();
     const float panel = ImGui::GetFontSize() * 18.0f;
     const float width = panel * 3.0f + style.ItemSpacing.x * 2.0f;
     const bool cancelled =
