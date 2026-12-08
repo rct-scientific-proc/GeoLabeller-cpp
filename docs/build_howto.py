@@ -1790,7 +1790,9 @@ def _reseat(g):
         alone and named in the report.""",
         "The whole re-seat is one step for Ctrl+Z.",
         """An image without labels has nothing to move: its record is
-        brought up to date with its file without a question.""",
+        brought up to date with its file without a question, and that is
+        not a step for Ctrl+Z. The summary says "Ctrl+Z takes it back" only
+        when labels were moved.""",
     ])
 
 
@@ -1861,10 +1863,12 @@ def _importing(g):
         a third. The project that is open is not changed, and neither are
         the two files.""")
     g.body("""The second project's images, labels, classes, descriptions and
-        waypoints are added to the first's. Labels of the second that land
-        on labels of the first are settled as Import Options says, in the
-        window above when it says Ask, before anything is saved. A report
-        says what the combined project holds.""")
+        waypoints are added to the first's. A waypoint both projects hold,
+        at the same place with the same name, is kept once. Labels of the
+        second that land on labels of the first are settled as Import
+        Options says, in the window above when it says Ask, before anything
+        is saved. A report says what the combined project holds, and how
+        many repeated waypoints were left out.""")
     g.row(["combine", "combine_done"], """The three files on one form
         (Browse... picks each), and the report: here the second project
         held every label of the first, and those were dropped as
@@ -1920,7 +1924,9 @@ def _exporting(g):
     g.body("""After the size the program asks for the folder to write into.
         A window counts the labels as they are written, and its Cancel
         stops the export where it is. A message at the end says how many
-        were written and names what went wrong.""")
+        were written and names what went wrong; after Cancel it is titled
+        Export Cancelled and says how many of how many were written before
+        the export stopped.""")
     g.h2("Optimized GeoTIFFs")
     g.body("""A large GeoTIFF without tiles and overviews is slow to draw.
         **Export > Optimized GeoTIFFs...** writes a copy of every image of

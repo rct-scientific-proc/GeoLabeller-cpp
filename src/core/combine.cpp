@@ -42,6 +42,9 @@ CombinedProjects combine_and_settle(const Project& first,
     out.second_ids.assign(second_ids.begin(), second_ids.end());
     out.duplicates = settle_duplicates(out.project, out.second_ids, options,
                                        ask, first_name, second_name);
+    out.waypoints_left_out = first.waypoints.size() +
+                             second.waypoints.size() -
+                             out.project.waypoints.size();
     return out;
 }
 
@@ -53,22 +56,36 @@ std::string combined_file_name(std::string_view chosen) {
     return name;
 }
 
-std::string combined_summary(const Project& combined,
+std::string combined_summary(const CombinedProjects& combined,
                              const std::string& duplicates_clause,
                              const std::string& output_name) {
-    const auto line = [](const char* what, size_t count) {
-        return std::string(kBullet) + " " + what + ": " +
-               std::to_string(count) + "\n";
+    const Project& project = combined.project;
+    const auto line = [](const char* what, const std::string& value) {
+        return std::string(kBullet) + " " + what + ": " + value + "\n";
+    };
+    const auto count = [&line](const char* what, size_t number) {
+        return line(what, std::to_string(number));
     };
     std::string text = "Successfully combined projects:\n\n";
-    text += line("Classes", combined.classes.size());
-    text += line("Images", combined.image_count());
-    text += line("Labels", combined.label_count());
-    text += line("Waypoints", combined.waypoints.size());
-    text += line("Description presets", combined.descriptions.size());
-    if (!duplicates_clause.empty()) {
-        text += std::string(kBullet) + " Duplicates" + duplicates_clause + "\n";
+    text += count("Classes", project.classes.size());
+    text += count("Images", project.image_count());
+    text += count("Labels", project.label_count());
+    // The second project's waypoints the first holds already are left
+    // out; the box says how many (Python 2.11.7).
+    std::string waypoints = std::to_string(project.waypoints.size());
+    if (const size_t shared = combined.waypoints_left_out; shared > 0) {
+        waypoints += " (" + std::to_string(shared) + " repeat" +
+                     (shared == 1 ? "" : "s") +
+                     " left out: the same place and name)";
     }
+    text += line("Waypoints", waypoints);
+    text += count("Description presets", project.descriptions.size());
+    // The clause is written for the end of a sentence ("; 3 duplicates
+    // dropped ..."); a line of its own reads "Duplicates: 3 duplicates
+    // dropped ..." (Python 2.11.7).
+    std::string_view duplicates = duplicates_clause;
+    if (duplicates.starts_with("; ")) duplicates.remove_prefix(2);
+    if (!duplicates.empty()) text += line("Duplicates", std::string(duplicates));
     text += "\nSaved to: " + output_name;
     return text;
 }
@@ -94,9 +111,8 @@ CombineOutcome combine_project_files(const std::filesystem::path& first_file,
                            base_name(to_utf8(second_file)), options, ask);
     save_project(outcome.combined.project, output_file);
     const std::string output_name = base_name(to_utf8(output_file));
-    outcome.summary =
-        combined_summary(outcome.combined.project,
-                         outcome.combined.duplicates.clause, output_name);
+    outcome.summary = combined_summary(
+        outcome.combined, outcome.combined.duplicates.clause, output_name);
     outcome.status = combined_status(output_name);
     return outcome;
 }

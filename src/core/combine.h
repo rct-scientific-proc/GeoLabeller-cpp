@@ -31,6 +31,9 @@ struct CombinedProjects {
     // ascending: what was looked at for duplicates.
     std::vector<LabelId> second_ids;
     SettledDuplicates duplicates;
+    // The second project's waypoints left out because the first holds
+    // them already (combine_projects).
+    size_t waypoints_left_out = 0;
 };
 
 // combine_projects, then the second project's labels that sit on the
@@ -61,8 +64,11 @@ inline constexpr const char* kCombineErrorTitle = "Error";
 std::string combined_file_name(std::string_view chosen);
 
 // What the "Projects Combined" box says of the project saved as
-// ``output_name``; ``duplicates_clause`` is SettledDuplicates::clause.
-std::string combined_summary(const Project& combined,
+// ``output_name``; ``duplicates_clause`` is SettledDuplicates::clause, a
+// clause for the end of a sentence ("; 3 duplicates dropped ..."), which
+// the box gives a line of its own ("Duplicates: 3 duplicates dropped
+// ...").
+std::string combined_summary(const CombinedProjects& combined,
                              const std::string& duplicates_clause,
                              const std::string& output_name);
 // The status bar's line.

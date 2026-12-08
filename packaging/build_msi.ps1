@@ -29,12 +29,22 @@
 
 .PARAMETER SkipBuild
     Package what out\build already holds.
+
+.PARAMETER PythonDir
+    The Python app's repository, whose VERSION the draft's version must
+    equal: the two installers carry one number. ..\python by default.
+
+.PARAMETER AllowVersionMismatch
+    Package a draft whose version is not the Python app's (one that has
+    not caught up with a newer Python release yet), saying so.
 #>
 param(
     [string]$Manufacturer = "RCT Scientific Processing",
     [string]$AboutUrl = "",
     [string]$LicenseRtf = "",
-    [switch]$SkipBuild
+    [switch]$SkipBuild,
+    [string]$PythonDir = "",
+    [switch]$AllowVersionMismatch
 )
 
 $ErrorActionPreference = "Stop"
@@ -55,6 +65,27 @@ if ($cmakeLists -notmatch 'project\(\s*GeoLabeller\s+VERSION\s+(\d+\.\d+\.\d+)')
 }
 $Version = $Matches[1]
 Write-Host "GeoLabeller (C++ draft) $Version" -ForegroundColor Cyan
+
+# The draft is numbered as the Python release it matches, so the two
+# installers carry one number. The Python app's VERSION file says which.
+if (-not $PythonDir) { $PythonDir = Join-Path (Split-Path -Parent $Root) "python" }
+$pythonVersionFile = Join-Path $PythonDir "VERSION"
+if (Test-Path $pythonVersionFile) {
+    $pythonVersion = (Get-Content $pythonVersionFile -Raw).Trim() -replace '^v', ''
+    if ($pythonVersion -ne $Version) {
+        $said = "The draft is $Version but the Python app is $pythonVersion " +
+                "($pythonVersionFile). Bring the draft up to that release and " +
+                "set project(GeoLabeller VERSION ...) in CMakeLists.txt to match."
+        if (-not $AllowVersionMismatch) {
+            throw "$said Or pass -AllowVersionMismatch to package it as it is."
+        }
+        Write-Host "WARNING: $said Packaged anyway (-AllowVersionMismatch)." -ForegroundColor Yellow
+    } else {
+        Write-Host "  The same version as the Python app ($pythonVersionFile)" -ForegroundColor Green
+    }
+} else {
+    Write-Host "WARNING: $pythonVersionFile not found: the version is not checked against the Python app's." -ForegroundColor Yellow
+}
 
 # WiX is pinned to 5: version 6 and later ask for the Open Source
 # Maintenance Fee EULA to be accepted, which is a licensing decision and

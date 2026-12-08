@@ -8,10 +8,23 @@
 
 #include "core/debug_log.h"
 #include "core/release_notes.h"
+#include "core/version.h"
 #include "fixture_values.h"
 
 using namespace geolabeller;
 using namespace geolabeller::testing;
+
+TEST_CASE("The draft's own notes start at the version being built",
+          "[release_notes]") {
+    // Help > Release Notes opens on the running version: the newest entry
+    // of docs/RELEASE_NOTES.md must be it (the Python app's release build
+    // asks the same of its notes).
+    const std::string text = file_bytes(std::string(GEOLABELLER_FIXTURES) +
+                                        "/../../docs/RELEASE_NOTES.md");
+    const std::vector<Release> releases = parse_release_notes(text);
+    REQUIRE_FALSE(releases.empty());
+    CHECK(releases.front().version == version());
+}
 
 TEST_CASE("Release notes are read as the Python app reads them",
           "[release_notes]") {

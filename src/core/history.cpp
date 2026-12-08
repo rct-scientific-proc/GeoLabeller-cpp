@@ -217,9 +217,10 @@ void apply(Project& project, const Step& step, bool undo) {
 
     // Back in list order, so a whole image's labels return to their
     // places: each image's list is rebuilt once, the returning labels
-    // merged in at their places, lowest first. Two recorded at one place
-    // (a step that took out neighbours one after the other) return in the
-    // order they were recorded, which is the order they had.
+    // merged in at their places, lowest first. Every place on one side is a
+    // place in the list as it stood at one moment - EditHistory::merge
+    // keeps it so for steps joined together (Python 2.11.7) - so two at one
+    // place do not arise; were they to, they return in the order recorded.
     std::vector<std::pair<const std::string*, std::vector<const LabelState*>>>
         returning;
     std::unordered_map<std::string_view, size_t> image_number;
@@ -520,9 +521,84 @@ bool EditHistory::push(Step step) {
     return true;
 }
 
+namespace {
+
+// The places, lowest first, of a step's labels on one image: in its list
+// before the step (``gone``: the step took them out of the list or
+// changed them there) and after it (``arrived``).
+struct ListSides {
+    std::vector<size_t> gone;
+    std::vector<size_t> arrived;
+};
+using SidesByImage = std::unordered_map<std::string_view, ListSides>;
+
+// The sides of ``labels`` on every image, or on those ``only`` names.
+SidesByImage sides_of(const std::vector<LabelChange>& labels,
+                      const std::unordered_set<std::string_view>* only) {
+    SidesByImage sides;
+    const auto wanted = [only](const std::string& path) {
+        return only == nullptr || only->count(path) != 0;
+    };
+    for (const LabelChange& change : labels) {
+        if (change.before && wanted(change.before->image_path)) {
+            sides[change.before->image_path].gone.push_back(
+                change.before->index);
+        }
+        if (change.after && wanted(change.after->image_path)) {
+            sides[change.after->image_path].arrived.push_back(
+                change.after->index);
+        }
+    }
+    for (auto& [path, side] : sides) {
+        std::sort(side.gone.begin(), side.gone.end());
+        std::sort(side.arrived.begin(), side.arrived.end());
+    }
+    return sides;
+}
+
+// Where a label an edit did not touch stands once the edit is made, from
+// where it stood before: the edit took out of the label's image the
+// labels at ``gone`` (places in the list before) and put in the labels at
+// ``arrived`` (places in the list after), both lowest first. The labels it
+// did not touch keep their order.
+size_t place_through(size_t place, const std::vector<size_t>& gone,
+                     const std::vector<size_t>& arrived) {
+    size_t rank =
+        place - static_cast<size_t>(
+                    std::lower_bound(gone.begin(), gone.end(), place) -
+                    gone.begin());              // among the untouched
+    for (const size_t taken : arrived) {
+        if (taken > rank) break;
+        ++rank;
+    }
+    return rank;
+}
+
+// ``state`` at another place in the same list.
+std::shared_ptr<const LabelState> moved_to(const LabelState& state,
+                                           size_t place) {
+    return std::make_shared<const LabelState>(
+        LabelState{state.image_path, place, state.label});
+}
+
+}  // namespace
+
 // ``later`` happened straight after ``into``: one step for both. What was
 // before the first of them stays the "before", what the last of them left
 // is the "after".
+//
+// A label's place is a place in its image's list as that list stood when
+// it was recorded, and the joined step's two sides each stand for one
+// moment: before ``into``, and after ``later``. A label ``later`` touched
+// first was recorded in the list as ``into`` left it, so its place is
+// taken back through ``into``; and a label only ``into`` touched was
+// recorded as ``into`` left the list, so its place is taken on through
+// ``later``. Left as recorded, undoing two removals of labels apart on one
+// image put them back out of order (A B C D, A then C removed: A C B D),
+// and redoing a removal after an edit put the edited label a place too far
+// (Python 2.11.7). Only an image whose list ``into`` or ``later`` took
+// labels out of or put labels into needs it: edits in place leave every
+// other label where it was.
 void EditHistory::merge(Step& into, const Step& later) {
     if (top_places_serial_ != into.serial) {
         top_places_.clear();
@@ -530,11 +606,63 @@ void EditHistory::merge(Step& into, const Step& later) {
             top_places_.emplace(into.labels[n].id, n);
         }
     }
+
+    // Later's first touches, back through into: what into put in goes,
+    // what it took out comes back. Worked out before anything is joined.
+    std::unordered_set<std::string_view> first_touched;
     for (const LabelChange& change : later.labels) {
+        if (change.before && top_places_.count(change.id) == 0) {
+            first_touched.insert(change.before->image_path);
+        }
+    }
+    std::vector<std::shared_ptr<const LabelState>> earlier(later.labels.size());
+    if (!first_touched.empty()) {
+        const SidesByImage into_sides = sides_of(into.labels, &first_touched);
+        for (size_t n = 0; n < later.labels.size(); ++n) {
+            const LabelChange& change = later.labels[n];
+            if (!change.before || top_places_.count(change.id) != 0) continue;
+            const auto found = into_sides.find(change.before->image_path);
+            if (found == into_sides.end()) continue;
+            const ListSides& side = found->second;
+            if (side.gone == side.arrived) continue;
+            const size_t place = place_through(change.before->index,
+                                               side.arrived, side.gone);
+            if (place != change.before->index) {
+                earlier[n] = moved_to(*change.before, place);
+            }
+        }
+    }
+
+    // Into's results that later left alone, on through later.
+    SidesByImage later_sides = sides_of(later.labels, nullptr);
+    std::erase_if(later_sides, [](const auto& entry) {
+        return entry.second.gone == entry.second.arrived;
+    });
+    if (!later_sides.empty()) {
+        std::unordered_set<LabelId> later_ids;
+        later_ids.reserve(later.labels.size());
+        for (const LabelChange& change : later.labels) {
+            later_ids.insert(change.id);
+        }
+        for (LabelChange& change : into.labels) {
+            if (!change.after || later_ids.count(change.id) != 0) continue;
+            const auto found = later_sides.find(change.after->image_path);
+            if (found == later_sides.end()) continue;
+            const size_t place = place_through(
+                change.after->index, found->second.gone, found->second.arrived);
+            if (place != change.after->index) {
+                change.after = moved_to(*change.after, place);
+            }
+        }
+    }
+
+    for (size_t n = 0; n < later.labels.size(); ++n) {
+        const LabelChange& change = later.labels[n];
         const auto [at, fresh] =
             top_places_.try_emplace(change.id, into.labels.size());
         if (fresh) {
             into.labels.push_back(change);
+            if (earlier[n]) into.labels.back().before = earlier[n];
         } else {
             into.labels[at->second].after = change.after;
         }

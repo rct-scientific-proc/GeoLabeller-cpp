@@ -154,7 +154,7 @@ void Ui::run_subimage_export(double size_m, const std::string& folder) {
                     debug("sub-images: " + std::to_string(result.exported) +
                           " written, " + std::to_string(result.errors.size()) +
                           " errors" + (result.cancelled ? ", cancelled" : ""));
-                    message(raster::subimage_text::kDoneTitle, said);
+                    message(raster::subimage_summary_title(result), said);
                     if (!raster::subimage_summary_is_warning(result)) {
                         session_.say(said.substr(0, said.find('\n')), 5000);
                     }

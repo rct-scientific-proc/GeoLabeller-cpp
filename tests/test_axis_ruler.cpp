@@ -117,9 +117,15 @@ void build(const Json& scene, Built& built) {
 }
 
 template <typename Visit>
+// The views of a canvas with no frame and no scroll bars, as the C++ map
+// is. Round the Python app's own canvas, with its frame, the ticks stand
+// a frame's width along from where the view counts them, and the labels
+// are kept inside a ruler a little longer than the map (2.11.7, which
+// put the ticks over their places on the map): the C++ map has neither.
 void each_view(const Visit& visit) {
     for (const Json& scene : cases()["scenes"]) {
         for (const Json& view : scene["views"]) {
+            if (!view["bare"].get<bool>()) continue;
             INFO("scene: " << scene["name"].get<std::string>()
                            << ", view: " << view["name"].get<std::string>());
             visit(scene, view);
@@ -275,9 +281,9 @@ TEST_CASE("The longitude ruler has Python's ticks at Python's pixels",
         ticks += static_cast<int>(expected["ticks"].size());
     });
     // The fixture holds rulers with ticks and rulers left blank.
-    CHECK(views > 400);
-    CHECK(blank > 100);
-    CHECK(ticks > 2000);
+    CHECK(views > 250);
+    CHECK(blank > 60);
+    CHECK(ticks > 1300);
 }
 
 TEST_CASE("The latitude ruler has Python's ticks at Python's pixels",
@@ -296,9 +302,9 @@ TEST_CASE("The latitude ruler has Python's ticks at Python's pixels",
         blank += expected["ticks"].empty() ? 1 : 0;
         ticks += static_cast<int>(expected["ticks"].size());
     });
-    CHECK(views > 400);
-    CHECK(blank > 100);
-    CHECK(ticks > 2000);
+    CHECK(views > 250);
+    CHECK(blank > 60);
+    CHECK(ticks > 1400);
 }
 
 TEST_CASE("The distance rulers have Python's ticks for Python's scale",
@@ -308,9 +314,11 @@ TEST_CASE("The distance rulers have Python's ticks for Python's scale",
         const RulerScale scale{view["per_pixel"].get<double>(),
                                unit_of(view)};
         ++(scale.unit == RulerUnit::Pixels ? pixels : metres);
-        // As long as Python's ruler: with the app's frame and scroll bars
-        // round the canvas that is a little longer than the view.
+        // As long as Python's ruler, which with no frame round the canvas
+        // is as long as the view.
         const Json& across = view["across"];
+        CHECK(across["length"] == view["viewport"][0]);
+        CHECK(view["down"]["length"] == view["viewport"][1]);
         const Ruler top =
             distance_ruler(scale, RulerEdge::Top,
                            across["length"].get<double>(), widths_of(across));
@@ -329,9 +337,9 @@ TEST_CASE("The distance rulers have Python's ticks for Python's scale",
         CHECK(top.ticks.front().text == "0");
         ticks += static_cast<int>(top.ticks.size() + left.ticks.size());
     });
-    CHECK(metres > 300);
-    CHECK(pixels > 30);
-    CHECK(ticks > 5000);
+    CHECK(metres > 240);
+    CHECK(pixels > 15);
+    CHECK(ticks > 4000);
 }
 
 TEST_CASE("An image's ground metres a stored pixel are the ones Python "

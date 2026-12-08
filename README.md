@@ -146,7 +146,11 @@ nothing and runs nothing. What it makes:
   from what vcpkg installed ([packaging/notices.cmake](packaging/notices.cmake)).
   A new dependency is picked up by itself.
 
-The version is the one in `project(GeoLabeller VERSION ...)`.
+The version is the one in `project(GeoLabeller VERSION ...)`, and it is the
+Python app's: the draft is numbered as the Python release it matches
+(`..\python\VERSION`), so the two installers carry one number. CMake warns
+when they differ, and `build_msi.ps1` stops (`-AllowVersionMismatch`
+packages a draft that has not caught up yet, saying so).
 
 ## Layout
 

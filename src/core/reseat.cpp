@@ -615,7 +615,11 @@ std::string reseat_summary(const std::vector<ReseatPlan>& plans) {
         parts.push_back(counted(records, "record") +
                         " of unlabelled images updated");
     }
-    if (changed != 0) parts.push_back("Ctrl+Z takes it back");
+    // Only a re-seat that moved labels is a step to undo; the records of
+    // unlabelled images are brought up to date without one, so promising
+    // Ctrl+Z for them would undo the user's last edit instead (Python
+    // 2.11.7).
+    if (labelled != 0) parts.push_back("Ctrl+Z takes it back");
     // Three different things, each said: an image that matches the
     // record, one that could not be re-seated, a regrid declined.
     if (same != 0) {

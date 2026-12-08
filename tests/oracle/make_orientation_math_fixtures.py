@@ -114,7 +114,18 @@ IMAGES = [
           SITE_GRID),
     image("transform alone", 100, 100, Affine(1.0, 0.0, 0.0, 0.0, -1.0, 100.0)),
     image("plain picture", 800, 600),
+    # test_orientation_math.py (2.11.7): images running up to the 180th
+    # meridian in a CRS whose x wraps there and that is not written past
+    # it, so nothing but the walk itself can tell which side a place is on.
+    # Last, so the cases above keep their random numbers.
+    image("degrees to 180", 500, 100, Affine(0.00001, 0.0, 179.995, 0.0,
+                                             -0.00001, 10.0),
+          CRS.from_epsg(4326)),
+    image("web mercator at 180", 600, 100,
+          Affine(1.0, 0.0, 20036900.0, 0.0, -1.0, 1120000.0),
+          CRS.from_epsg(3857)),
 ]
+AT_180 = ("degrees to 180", "web mercator at 180")
 by_name = {entry.name: entry for entry in IMAGES}
 
 images = [{"name": entry.name, "width": entry.original_width,
@@ -170,6 +181,8 @@ def drawn_lines(entry):
 
 lines = []
 for entry in IMAGES:
+    if entry.name in AT_180:
+        continue        # for headings only; the lines' random numbers kept
     affine, crs = entry.get_affine(), entry.get_crs()
     for line in drawn_lines(entry):
         line = tuple(float(v) for v in line)
@@ -211,6 +224,11 @@ for entry in IMAGES:
         # Within the ten metres of the 180th meridian, either side.
         places += [(places[0][0], 179.99999), (places[0][0], -179.99999),
                    (places[0][0], 180.0), (places[0][0], -180.0)]
+    if entry.name in AT_180:
+        # The Python test's places: a few metres either side of the
+        # meridian, the east side stored as -179.x (2.11.7).
+        places += [(9.999, lon) for lon in
+                   (179.99, 179.99995, 180.0, -179.99995, -179.99)]
     for lat, lon in places:
         headings = HEADINGS + [rng.uniform(0, 360) for _ in range(5)]
         for heading in headings:
