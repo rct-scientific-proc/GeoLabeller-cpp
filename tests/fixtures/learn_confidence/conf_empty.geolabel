@@ -1,0 +1,44 @@
+{
+  "version": "5.3",
+  "classes": [
+    "vessel"
+  ],
+  "images": [
+    {
+      "path": "D:/survey/a.tif",
+      "name": "a",
+      "group": "survey",
+      "labels": [],
+      "original_width": 512,
+      "original_height": 512,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "D:/survey/b.tif",
+      "name": "b",
+      "group": "survey",
+      "labels": [],
+      "original_width": 512,
+      "original_height": 512,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "D:/survey/c.tif",
+      "name": "c",
+      "group": "survey",
+      "labels": [],
+      "original_width": 512,
+      "original_height": 512,
+      "reader": {
+        "tif": "default"
+      }
+    }
+  ],
+  "waypoints": [],
+  "_next_id": 1,
+  "_next_waypoint_id": 1
+}

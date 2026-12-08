@@ -1,0 +1,57 @@
+{
+  "version": "5.3",
+  "classes": [
+    "vessel",
+    "rock",
+    "shadow"
+  ],
+  "images": [
+    {
+      "path": "D:/survey/a.tif",
+      "name": "a",
+      "group": "survey",
+      "labels": [
+        {
+          "id": 1,
+          "unique_id": "00000000-0000-4000-8000-000000000007",
+          "class_name": "rock",
+          "pixel_x": 0.1953125,
+          "pixel_y": 0.1953125,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000008"
+        }
+      ],
+      "original_width": 512,
+      "original_height": 512,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "D:/survey/b.tif",
+      "name": "b",
+      "group": "survey",
+      "labels": [],
+      "original_width": 512,
+      "original_height": 512,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "D:/survey/c.tif",
+      "name": "c",
+      "group": "survey",
+      "labels": [],
+      "original_width": 512,
+      "original_height": 512,
+      "reader": {
+        "tif": "default"
+      }
+    }
+  ],
+  "waypoints": [],
+  "_next_id": 2,
+  "_next_waypoint_id": 1
+}

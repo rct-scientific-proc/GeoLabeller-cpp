@@ -1,0 +1,1385 @@
+{
+ "cases": [
+  {
+   "name": "three",
+   "classes": [
+    "bar",
+    "disc",
+    "ignore"
+   ],
+   "weight_salt": 5,
+   "rows": 40,
+   "suggestions": [
+    {
+     "class_name": "ignore",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       0.0
+      ],
+      [
+       "disc",
+       5.573555004260111e-37
+      ],
+      [
+       "ignore",
+       1.0
+      ]
+     ],
+     "describe": "Ignore 1.00 (disc 0.00, bar 0.00)"
+    },
+    {
+     "class_name": "bar",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       1.0
+      ],
+      [
+       "disc",
+       0.0
+      ],
+      [
+       "ignore",
+       0.0
+      ]
+     ],
+     "describe": "bar 1.00 (disc 0.00, Ignore 0.00)"
+    },
+    {
+     "class_name": "disc",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       6.78763545369776e-10
+      ],
+      [
+       "disc",
+       1.0
+      ],
+      [
+       "ignore",
+       0.0
+      ]
+     ],
+     "describe": "disc 1.00 (bar 0.00, Ignore 0.00)"
+    },
+    null,
+    {
+     "class_name": "ignore",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       0.0
+      ],
+      [
+       "disc",
+       8.857618803384883e-38
+      ],
+      [
+       "ignore",
+       1.0
+      ]
+     ],
+     "describe": "Ignore 1.00 (disc 0.00, bar 0.00)"
+    },
+    {
+     "class_name": "bar",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       1.0
+      ],
+      [
+       "disc",
+       0.0
+      ],
+      [
+       "ignore",
+       0.0
+      ]
+     ],
+     "describe": "bar 1.00 (disc 0.00, Ignore 0.00)"
+    },
+    {
+     "class_name": "bar",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       1.0
+      ],
+      [
+       "disc",
+       1.3116201701503349e-30
+      ],
+      [
+       "ignore",
+       0.0
+      ]
+     ],
+     "describe": "bar 1.00 (disc 0.00, Ignore 0.00)"
+    },
+    {
+     "class_name": "disc",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       0.0
+      ],
+      [
+       "disc",
+       1.0
+      ],
+      [
+       "ignore",
+       0.0
+      ]
+     ],
+     "describe": "disc 1.00 (bar 0.00, Ignore 0.00)"
+    },
+    {
+     "class_name": "ignore",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       0.0
+      ],
+      [
+       "disc",
+       4.536810857547202e-11
+      ],
+      [
+       "ignore",
+       1.0
+      ]
+     ],
+     "describe": "Ignore 1.00 (disc 0.00, bar 0.00)"
+    },
+    {
+     "class_name": "ignore",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       6.315273637369501e-09
+      ],
+      [
+       "disc",
+       4.826627558934315e-34
+      ],
+      [
+       "ignore",
+       1.0
+      ]
+     ],
+     "describe": "Ignore 1.00 (bar 0.00, disc 0.00)"
+    },
+    null,
+    {
+     "class_name": "disc",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       9.63256167538229e-13
+      ],
+      [
+       "disc",
+       1.0
+      ],
+      [
+       "ignore",
+       0.0
+      ]
+     ],
+     "describe": "disc 1.00 (bar 0.00, Ignore 0.00)"
+    },
+    {
+     "class_name": "disc",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       0.0
+      ],
+      [
+       "disc",
+       1.0
+      ],
+      [
+       "ignore",
+       1.140213908263272e-34
+      ]
+     ],
+     "describe": "disc 1.00 (Ignore 0.00, bar 0.00)"
+    },
+    {
+     "class_name": "ignore",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       5.686364911624362e-38
+      ],
+      [
+       "disc",
+       1.4946879890434415e-28
+      ],
+      [
+       "ignore",
+       1.0
+      ]
+     ],
+     "describe": "Ignore 1.00 (disc 0.00, bar 0.00)"
+    },
+    {
+     "class_name": "bar",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       1.0
+      ],
+      [
+       "disc",
+       0.0
+      ],
+      [
+       "ignore",
+       0.0
+      ]
+     ],
+     "describe": "bar 1.00 (disc 0.00, Ignore 0.00)"
+    },
+    {
+     "class_name": "bar",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       1.0
+      ],
+      [
+       "disc",
+       1.5900811489515303e-19
+      ],
+      [
+       "ignore",
+       0.0
+      ]
+     ],
+     "describe": "bar 1.00 (disc 0.00, Ignore 0.00)"
+    },
+    {
+     "class_name": "disc",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       0.0
+      ],
+      [
+       "disc",
+       1.0
+      ],
+      [
+       "ignore",
+       0.0
+      ]
+     ],
+     "describe": "disc 1.00 (bar 0.00, Ignore 0.00)"
+    },
+    null,
+    {
+     "class_name": "bar",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       1.0
+      ],
+      [
+       "disc",
+       1.1151588118821513e-31
+      ],
+      [
+       "ignore",
+       4.596496857218341e-24
+      ]
+     ],
+     "describe": "bar 1.00 (Ignore 0.00, disc 0.00)"
+    },
+    {
+     "class_name": "bar",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       1.0
+      ],
+      [
+       "disc",
+       7.611664923698801e-38
+      ],
+      [
+       "ignore",
+       0.0
+      ]
+     ],
+     "describe": "bar 1.00 (disc 0.00, Ignore 0.00)"
+    },
+    {
+     "class_name": "disc",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       1.0593336917858942e-30
+      ],
+      [
+       "disc",
+       1.0
+      ],
+      [
+       "ignore",
+       0.0
+      ]
+     ],
+     "describe": "disc 1.00 (bar 0.00, Ignore 0.00)"
+    },
+    {
+     "class_name": "disc",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       0.0
+      ],
+      [
+       "disc",
+       1.0
+      ],
+      [
+       "ignore",
+       9.268346468075349e-29
+      ]
+     ],
+     "describe": "disc 1.00 (Ignore 0.00, bar 0.00)"
+    },
+    {
+     "class_name": "ignore",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       1.9410382634532652e-08
+      ],
+      [
+       "disc",
+       1.601937789193955e-23
+      ],
+      [
+       "ignore",
+       1.0
+      ]
+     ],
+     "describe": "Ignore 1.00 (bar 0.00, disc 0.00)"
+    },
+    {
+     "class_name": "bar",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       1.0
+      ],
+      [
+       "disc",
+       0.0
+      ],
+      [
+       "ignore",
+       0.0
+      ]
+     ],
+     "describe": "bar 1.00 (disc 0.00, Ignore 0.00)"
+    },
+    null,
+    {
+     "class_name": "disc",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       0.0
+      ],
+      [
+       "disc",
+       1.0
+      ],
+      [
+       "ignore",
+       0.0
+      ]
+     ],
+     "describe": "disc 1.00 (bar 0.00, Ignore 0.00)"
+    },
+    {
+     "class_name": "ignore",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       6.6841936748293774e-43
+      ],
+      [
+       "disc",
+       8.499512404553874e-19
+      ],
+      [
+       "ignore",
+       1.0
+      ]
+     ],
+     "describe": "Ignore 1.00 (disc 0.00, bar 0.00)"
+    },
+    {
+     "class_name": "bar",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       1.0
+      ],
+      [
+       "disc",
+       0.0
+      ],
+      [
+       "ignore",
+       4.0637655465419695e-44
+      ]
+     ],
+     "describe": "bar 1.00 (Ignore 0.00, disc 0.00)"
+    },
+    {
+     "class_name": "bar",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       1.0
+      ],
+      [
+       "disc",
+       1.1990090169375938e-23
+      ],
+      [
+       "ignore",
+       0.0
+      ]
+     ],
+     "describe": "bar 1.00 (disc 0.00, Ignore 0.00)"
+    },
+    {
+     "class_name": "disc",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       5.184804318001823e-44
+      ],
+      [
+       "disc",
+       1.0
+      ],
+      [
+       "ignore",
+       0.0
+      ]
+     ],
+     "describe": "disc 1.00 (bar 0.00, Ignore 0.00)"
+    },
+    {
+     "class_name": "ignore",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       0.0
+      ],
+      [
+       "disc",
+       6.158953989171545e-12
+      ],
+      [
+       "ignore",
+       1.0
+      ]
+     ],
+     "describe": "Ignore 1.00 (disc 0.00, bar 0.00)"
+    },
+    null,
+    {
+     "class_name": "bar",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       1.0
+      ],
+      [
+       "disc",
+       4.203895392974451e-45
+      ],
+      [
+       "ignore",
+       0.0
+      ]
+     ],
+     "describe": "bar 1.00 (disc 0.00, Ignore 0.00)"
+    },
+    {
+     "class_name": "disc",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       8.18387512705604e-14
+      ],
+      [
+       "disc",
+       1.0
+      ],
+      [
+       "ignore",
+       0.0
+      ]
+     ],
+     "describe": "disc 1.00 (bar 0.00, Ignore 0.00)"
+    },
+    {
+     "class_name": "disc",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       0.0
+      ],
+      [
+       "disc",
+       1.0
+      ],
+      [
+       "ignore",
+       2.4314610685553563e-38
+      ]
+     ],
+     "describe": "disc 1.00 (Ignore 0.00, bar 0.00)"
+    },
+    {
+     "class_name": "ignore",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       6.43700462572248e-41
+      ],
+      [
+       "disc",
+       2.5910342674919763e-37
+      ],
+      [
+       "ignore",
+       1.0
+      ]
+     ],
+     "describe": "Ignore 1.00 (disc 0.00, bar 0.00)"
+    },
+    {
+     "class_name": "bar",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       1.0
+      ],
+      [
+       "disc",
+       0.0
+      ],
+      [
+       "ignore",
+       0.0
+      ]
+     ],
+     "describe": "bar 1.00 (disc 0.00, Ignore 0.00)"
+    },
+    {
+     "class_name": "bar",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "bar",
+       1.0
+      ],
+      [
+       "disc",
+       3.3597163123917694e-23
+      ],
+      [
+       "ignore",
+       0.0
+      ]
+     ],
+     "describe": "bar 1.00 (disc 0.00, Ignore 0.00)"
+    },
+    null,
+    {
+     "class_name": "ignore",
+     "confidence": 0.9970044493675232,
+     "probabilities": [
+      [
+       "bar",
+       2.6764800668604006e-43
+      ],
+      [
+       "disc",
+       0.0029955804347991943
+      ],
+      [
+       "ignore",
+       0.9970044493675232
+      ]
+     ],
+     "describe": "Ignore 1.00 (disc 0.00, bar 0.00)"
+    }
+   ]
+  },
+  {
+   "name": "two",
+   "classes": [
+    "2",
+    "5"
+   ],
+   "weight_salt": 6,
+   "rows": 9,
+   "suggestions": [
+    {
+     "class_name": "2",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "2",
+       1.0
+      ],
+      [
+       "5",
+       5.159967166545008e-15
+      ]
+     ],
+     "describe": "2 1.00 (5 0.00)"
+    },
+    {
+     "class_name": "5",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "2",
+       0.0
+      ],
+      [
+       "5",
+       1.0
+      ]
+     ],
+     "describe": "5 1.00 (2 0.00)"
+    },
+    {
+     "class_name": "2",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "2",
+       1.0
+      ],
+      [
+       "5",
+       2.4146482094704184e-30
+      ]
+     ],
+     "describe": "2 1.00 (5 0.00)"
+    },
+    null,
+    {
+     "class_name": "2",
+     "confidence": 0.9998373985290527,
+     "probabilities": [
+      [
+       "2",
+       0.9998373985290527
+      ],
+      [
+       "5",
+       0.00016257433162536472
+      ]
+     ],
+     "describe": "2 1.00 (5 0.00)"
+    },
+    {
+     "class_name": "5",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "2",
+       1.401298464324817e-45
+      ],
+      [
+       "5",
+       1.0
+      ]
+     ],
+     "describe": "5 1.00 (2 0.00)"
+    },
+    {
+     "class_name": "5",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "2",
+       5.238069364105896e-14
+      ],
+      [
+       "5",
+       1.0
+      ]
+     ],
+     "describe": "5 1.00 (2 0.00)"
+    },
+    {
+     "class_name": "2",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "2",
+       1.0
+      ],
+      [
+       "5",
+       0.0
+      ]
+     ],
+     "describe": "2 1.00 (5 0.00)"
+    },
+    {
+     "class_name": "2",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "2",
+       1.0
+      ],
+      [
+       "5",
+       2.965820173774189e-40
+      ]
+     ],
+     "describe": "2 1.00 (5 0.00)"
+    }
+   ]
+  },
+  {
+   "name": "five",
+   "classes": [
+    "a",
+    "b",
+    "c",
+    "d",
+    "e"
+   ],
+   "weight_salt": 7,
+   "rows": 25,
+   "suggestions": [
+    {
+     "class_name": "e",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "a",
+       3.6505529155128613e-10
+      ],
+      [
+       "b",
+       0.0
+      ],
+      [
+       "c",
+       0.0
+      ],
+      [
+       "d",
+       1.9926133226072507e-12
+      ],
+      [
+       "e",
+       1.0
+      ]
+     ],
+     "describe": "e 1.00 (a 0.00, d 0.00, b 0.00, c 0.00)"
+    },
+    {
+     "class_name": "e",
+     "confidence": 0.9996546506881714,
+     "probabilities": [
+      [
+       "a",
+       0.0003453219833318144
+      ],
+      [
+       "b",
+       1.0402752668352215e-27
+      ],
+      [
+       "c",
+       0.0
+      ],
+      [
+       "d",
+       0.0
+      ],
+      [
+       "e",
+       0.9996546506881714
+      ]
+     ],
+     "describe": "e 1.00 (a 0.00, b 0.00, c 0.00, d 0.00)"
+    },
+    {
+     "class_name": "b",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "a",
+       2.531096206180417e-25
+      ],
+      [
+       "b",
+       1.0
+      ],
+      [
+       "c",
+       2.532897191141227e-14
+      ],
+      [
+       "d",
+       0.0
+      ],
+      [
+       "e",
+       0.0
+      ]
+     ],
+     "describe": "b 1.00 (c 0.00, a 0.00, d 0.00, e 0.00)"
+    },
+    null,
+    {
+     "class_name": "d",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "a",
+       4.578328989236077e-33
+      ],
+      [
+       "b",
+       0.0
+      ],
+      [
+       "c",
+       4.1639253569790207e-19
+      ],
+      [
+       "d",
+       1.0
+      ],
+      [
+       "e",
+       5.444032811358079e-13
+      ]
+     ],
+     "describe": "d 1.00 (e 0.00, c 0.00, a 0.00, b 0.00)"
+    },
+    {
+     "class_name": "e",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "a",
+       1.7389339708784898e-15
+      ],
+      [
+       "b",
+       0.0
+      ],
+      [
+       "c",
+       0.0
+      ],
+      [
+       "d",
+       0.0
+      ],
+      [
+       "e",
+       1.0
+      ]
+     ],
+     "describe": "e 1.00 (a 0.00, b 0.00, c 0.00, d 0.00)"
+    },
+    {
+     "class_name": "b",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "a",
+       1.3882936709342579e-15
+      ],
+      [
+       "b",
+       1.0
+      ],
+      [
+       "c",
+       0.0
+      ],
+      [
+       "d",
+       0.0
+      ],
+      [
+       "e",
+       0.0
+      ]
+     ],
+     "describe": "b 1.00 (a 0.00, c 0.00, d 0.00, e 0.00)"
+    },
+    {
+     "class_name": "c",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "a",
+       0.0
+      ],
+      [
+       "b",
+       7.468077737704353e-18
+      ],
+      [
+       "c",
+       1.0
+      ],
+      [
+       "d",
+       0.0
+      ],
+      [
+       "e",
+       0.0
+      ]
+     ],
+     "describe": "c 1.00 (b 0.00, a 0.00, d 0.00, e 0.00)"
+    },
+    {
+     "class_name": "d",
+     "confidence": 0.999997615814209,
+     "probabilities": [
+      [
+       "a",
+       0.0
+      ],
+      [
+       "b",
+       0.0
+      ],
+      [
+       "c",
+       2.3621757918590447e-06
+      ],
+      [
+       "d",
+       0.999997615814209
+      ],
+      [
+       "e",
+       0.0
+      ]
+     ],
+     "describe": "d 1.00 (c 0.00, a 0.00, b 0.00, e 0.00)"
+    },
+    {
+     "class_name": "e",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "a",
+       4.331226742819612e-15
+      ],
+      [
+       "b",
+       0.0
+      ],
+      [
+       "c",
+       0.0
+      ],
+      [
+       "d",
+       1.0999398614153222e-10
+      ],
+      [
+       "e",
+       1.0
+      ]
+     ],
+     "describe": "e 1.00 (d 0.00, a 0.00, b 0.00, c 0.00)"
+    },
+    null,
+    {
+     "class_name": "b",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "a",
+       2.2648786886423204e-28
+      ],
+      [
+       "b",
+       1.0
+      ],
+      [
+       "c",
+       8.760930455127381e-25
+      ],
+      [
+       "d",
+       0.0
+      ],
+      [
+       "e",
+       0.0
+      ]
+     ],
+     "describe": "b 1.00 (c 0.00, a 0.00, d 0.00, e 0.00)"
+    },
+    {
+     "class_name": "c",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "a",
+       0.0
+      ],
+      [
+       "b",
+       0.0
+      ],
+      [
+       "c",
+       1.0
+      ],
+      [
+       "d",
+       5.244449757382328e-28
+      ],
+      [
+       "e",
+       0.0
+      ]
+     ],
+     "describe": "c 1.00 (d 0.00, a 0.00, b 0.00, e 0.00)"
+    },
+    {
+     "class_name": "d",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "a",
+       4.0207686694661676e-35
+      ],
+      [
+       "b",
+       0.0
+      ],
+      [
+       "c",
+       8.47248206272718e-34
+      ],
+      [
+       "d",
+       1.0
+      ],
+      [
+       "e",
+       1.5261207015895503e-16
+      ]
+     ],
+     "describe": "d 1.00 (e 0.00, c 0.00, a 0.00, b 0.00)"
+    },
+    {
+     "class_name": "e",
+     "confidence": 0.8918368220329285,
+     "probabilities": [
+      [
+       "a",
+       0.10816319286823273
+      ],
+      [
+       "b",
+       0.0
+      ],
+      [
+       "c",
+       0.0
+      ],
+      [
+       "d",
+       0.0
+      ],
+      [
+       "e",
+       0.8918368220329285
+      ]
+     ],
+     "describe": "e 0.89 (a 0.11, b 0.00, c 0.00, d 0.00)"
+    },
+    {
+     "class_name": "b",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "a",
+       9.141469803353175e-09
+      ],
+      [
+       "b",
+       1.0
+      ],
+      [
+       "c",
+       5.464745916115385e-39
+      ],
+      [
+       "d",
+       0.0
+      ],
+      [
+       "e",
+       4.939016219353165e-26
+      ]
+     ],
+     "describe": "b 1.00 (a 0.00, e 0.00, c 0.00, d 0.00)"
+    },
+    {
+     "class_name": "c",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "a",
+       0.0
+      ],
+      [
+       "b",
+       2.1506003929084864e-30
+      ],
+      [
+       "c",
+       1.0
+      ],
+      [
+       "d",
+       0.0
+      ],
+      [
+       "e",
+       0.0
+      ]
+     ],
+     "describe": "c 1.00 (b 0.00, a 0.00, d 0.00, e 0.00)"
+    },
+    null,
+    {
+     "class_name": "e",
+     "confidence": 0.9999978542327881,
+     "probabilities": [
+      [
+       "a",
+       2.145918188034557e-06
+      ],
+      [
+       "b",
+       0.0
+      ],
+      [
+       "c",
+       0.0
+      ],
+      [
+       "d",
+       3.286044898841696e-42
+      ],
+      [
+       "e",
+       0.9999978542327881
+      ]
+     ],
+     "describe": "e 1.00 (a 0.00, d 0.00, b 0.00, c 0.00)"
+    },
+    {
+     "class_name": "a",
+     "confidence": 0.9999814033508301,
+     "probabilities": [
+      [
+       "a",
+       0.9999814033508301
+      ],
+      [
+       "b",
+       1.7611271687201224e-05
+      ],
+      [
+       "c",
+       0.0
+      ],
+      [
+       "d",
+       0.0
+      ],
+      [
+       "e",
+       9.061594710146892e-07
+      ]
+     ],
+     "describe": "a 1.00 (b 0.00, e 0.00, c 0.00, d 0.00)"
+    },
+    {
+     "class_name": "c",
+     "confidence": 0.9999862909317017,
+     "probabilities": [
+      [
+       "a",
+       0.0
+      ],
+      [
+       "b",
+       1.3725159988098312e-05
+      ],
+      [
+       "c",
+       0.9999862909317017
+      ],
+      [
+       "d",
+       0.0
+      ],
+      [
+       "e",
+       0.0
+      ]
+     ],
+     "describe": "c 1.00 (b 0.00, a 0.00, d 0.00, e 0.00)"
+    },
+    {
+     "class_name": "c",
+     "confidence": 1.0,
+     "probabilities": [
+      [
+       "a",
+       0.0
+      ],
+      [
+       "b",
+       0.0
+      ],
+      [
+       "c",
+       1.0
+      ],
+      [
+       "d",
+       2.5099457211846518e-23
+      ],
+      [
+       "e",
+       0.0
+      ]
+     ],
+     "describe": "c 1.00 (d 0.00, a 0.00, b 0.00, e 0.00)"
+    },
+    {
+     "class_name": "e",
+     "confidence": 0.9999978542327881,
+     "probabilities": [
+      [
+       "a",
+       9.924166732844242e-08
+      ],
+      [
+       "b",
+       0.0
+      ],
+      [
+       "c",
+       1.8218146361618863e-36
+      ],
+      [
+       "d",
+       2.0845895960519556e-06
+      ],
+      [
+       "e",
+       0.9999978542327881
+      ]
+     ],
+     "describe": "e 1.00 (d 0.00, a 0.00, c 0.00, b 0.00)"
+    },
+    {
+     "class_name": "a",
+     "confidence": 0.6137828826904297,
+     "probabilities": [
+      [
+       "a",
+       0.6137828826904297
+      ],
+      [
+       "b",
+       5.741349508286217e-32
+      ],
+      [
+       "c",
+       0.0
+      ],
+      [
+       "d",
+       0.0
+      ],
+      [
+       "e",
+       0.3862171173095703
+      ]
+     ],
+     "describe": "a 0.61 (e 0.39, b 0.00, c 0.00, d 0.00)"
+    },
+    null
+   ]
+  }
+ ]
+}

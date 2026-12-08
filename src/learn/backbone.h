@@ -47,13 +47,26 @@ std::string runtime_version();
 // numbers are the same to the bit. ``out`` holds 3 * kChipPx * kChipPx.
 void normalise_chip(const std::uint8_t* chip, float* out);
 
-class Backbone {
+// What turns chips into features, for the learner: ResNet18 in the app,
+// a stand-in in the tests.
+class FeatureNet {
+public:
+    virtual ~FeatureNet() = default;
+    // The features of the chips, kChipBytes each one after another:
+    // kFeatureCount numbers a chip, in the chips' order. ``stop`` is asked
+    // before each batch; nothing comes back when it says stop.
+    virtual std::optional<std::vector<float>> features(
+        std::span<const std::uint8_t> chips,
+        const std::function<bool()>& stop) const = 0;
+};
+
+class Backbone : public FeatureNet {
 public:
     // Null, and why in ``error``, when the file cannot be loaded or is not
     // a network that takes chips and gives kFeatureCount numbers.
     static std::unique_ptr<Backbone> load(const std::filesystem::path& model,
                                           std::string* error = nullptr);
-    ~Backbone();
+    ~Backbone() override;
     Backbone(const Backbone&) = delete;
     Backbone& operator=(const Backbone&) = delete;
 
@@ -63,7 +76,7 @@ public:
     // std::runtime_error when the network fails.
     std::optional<std::vector<float>> features(
         std::span<const std::uint8_t> chips,
-        const std::function<bool()>& stop = {}) const;
+        const std::function<bool()>& stop = {}) const override;
 
 private:
     struct Impl;
