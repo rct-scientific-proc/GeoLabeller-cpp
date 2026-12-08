@@ -282,6 +282,9 @@ int Project::rename_class(std::string_view old_name,
             }
         }
     }
+    for (Verdict& verdict : model_review) {
+        if (verdict.became == old_name) verdict.became = std::string(new_name);
+    }
     return count;
 }
 

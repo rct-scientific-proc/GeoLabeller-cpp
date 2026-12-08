@@ -1,0 +1,104 @@
+{
+  "version": "5.3",
+  "classes": [
+    "vessel",
+    "buoy",
+    "rock"
+  ],
+  "images": [
+    {
+      "path": "D:/survey/a/geo.tif",
+      "name": "geo.tif",
+      "group": "north",
+      "labels": [],
+      "original_width": 1000,
+      "original_height": 800,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32633,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": 14.999999999999982
+        },
+        "top_right": {
+          "lat": 42.00201530957638,
+          "lon": 15.006037552993751
+        },
+        "bottom_right": {
+          "lat": 41.99841264263526,
+          "lon": 15.006037212446431
+        },
+        "bottom_left": {
+          "lat": 41.99841280138595,
+          "lon": 14.999999999999982
+        }
+      },
+      "geodesic_width_m": 500.2,
+      "geodesic_height_m": 400.16
+    },
+    {
+      "path": "D:/survey/b/plain.tif",
+      "name": "plain.tif",
+      "group": "south",
+      "labels": [],
+      "original_width": 600,
+      "original_height": 400,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "D:/survey/c/geo.tif",
+      "name": "geo.tif",
+      "group": "east",
+      "labels": [],
+      "original_width": 1000,
+      "original_height": 800,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        600000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32633,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 41.995665604511956,
+          "lon": 16.207381032149506
+        },
+        "top_right": {
+          "lat": 41.9956019568618,
+          "lon": 16.2134166321459
+        },
+        "bottom_right": {
+          "lat": 41.99200009536854,
+          "lon": 16.21334821001394
+        },
+        "bottom_left": {
+          "lat": 41.99206373502604,
+          "lon": 16.207312950150918
+        }
+      },
+      "geodesic_width_m": 500.138,
+      "geodesic_height_m": 400.111
+    }
+  ],
+  "waypoints": [],
+  "_next_id": 1,
+  "_next_waypoint_id": 1
+}

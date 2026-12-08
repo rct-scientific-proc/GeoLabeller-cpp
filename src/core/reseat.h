@@ -94,6 +94,9 @@ struct ReseatPlan {
     std::vector<LabelId> dropped;       // labels off the image
     int masks_moved = 0;
     int masks_lost = 0;
+    // Entries of the project's old Model Review memory moved with the
+    // image, counted as the plan is applied (Session::apply_reseat_plans).
+    std::int64_t memory_moved = 0;
     std::string reason;         // why not, for Unknown
 
     // True for a shift or a regrid: applying it changes the project.
@@ -132,7 +135,13 @@ bool is_cropped_version(const ImageEntry& image, const FileHeader& header);
 // file's size and georeferencing. Nothing happens for a plan that does
 // not change anything, or whose image is no longer in the project. A mask
 // whose runs cannot be read is kept as stored.
-void apply_reseat(Project& project, const ReseatPlan& plan);
+//
+// The project's old Model Review memory (Project::model_review) remembers
+// chips by their pixel centre on an image named by its file name: the
+// entries for this image's file name move with it - by the offset, or
+// through the recorded and the new georeferencing. Returns how many moved,
+// for the plan's memory_moved (the Python app counts them onto the plan).
+std::int64_t apply_reseat(Project& project, const ReseatPlan& plan);
 
 // The question after a project opens: ``count`` images are not what the
 // project recorded, ``labelled`` of them with labels. It says what Yes

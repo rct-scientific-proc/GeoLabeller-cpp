@@ -1,0 +1,1100 @@
+{
+ "parse": [
+  {
+   "text": "[]",
+   "value": {
+    "candidates": [],
+    "malformed": 0
+   }
+  },
+  {
+   "text": "[{\"image\": \"scene_01.tif\", \"image_width\": 8192, \"image_height\": 6144, \"x\": 1812.4, \"y\": 640.9, \"class\": \"vessel\", \"score\": 0.97}]",
+   "value": {
+    "candidates": [
+     {
+      "index": 0,
+      "image": "scene_01.tif",
+      "x": 1812.4,
+      "y": 640.9,
+      "image_width": 8192.0,
+      "image_height": 6144.0,
+      "predicted": "vessel",
+      "score": 0.97,
+      "review": null,
+      "description": "",
+      "name": "scene_01.tif"
+     }
+    ],
+    "malformed": 0
+   }
+  },
+  {
+   "text": "{\"chips\": [{\"image\": \"scene_01.tif\", \"image_width\": 8192, \"image_height\": 6144, \"x\": 1812.4, \"y\": 640.9, \"class\": \"vessel\", \"score\": 0.97}]}",
+   "value": {
+    "candidates": [
+     {
+      "index": 0,
+      "image": "scene_01.tif",
+      "x": 1812.4,
+      "y": 640.9,
+      "image_width": 8192.0,
+      "image_height": 6144.0,
+      "predicted": "vessel",
+      "score": 0.97,
+      "review": null,
+      "description": "",
+      "name": "scene_01.tif"
+     }
+    ],
+    "malformed": 0
+   }
+  },
+  {
+   "text": "{\"items\": \"x\", \"records\": [{\"image\": \"scene_01.tif\", \"image_width\": 8192, \"image_height\": 6144, \"x\": 1812.4, \"y\": 640.9, \"class\": \"vessel\", \"score\": 0.97}]}",
+   "value": {
+    "candidates": [
+     {
+      "index": 0,
+      "image": "scene_01.tif",
+      "x": 1812.4,
+      "y": 640.9,
+      "image_width": 8192.0,
+      "image_height": 6144.0,
+      "predicted": "vessel",
+      "score": 0.97,
+      "review": null,
+      "description": "",
+      "name": "scene_01.tif"
+     }
+    ],
+    "malformed": 0
+   }
+  },
+  {
+   "text": "{\"chips\": {}}",
+   "error": [
+    "ValueError",
+    "not a list of chips, and no list inside"
+   ]
+  },
+  {
+   "text": "{\"mistakes\": [{\"image\": \"scene_01.tif\", \"image_width\": 8192, \"image_height\": 6144, \"x\": 1812.4, \"y\": 640.9, \"class\": \"vessel\", \"score\": 0.97}], \"chips\": null}",
+   "value": {
+    "candidates": [
+     {
+      "index": 0,
+      "image": "scene_01.tif",
+      "x": 1812.4,
+      "y": 640.9,
+      "image_width": 8192.0,
+      "image_height": 6144.0,
+      "predicted": "vessel",
+      "score": 0.97,
+      "review": null,
+      "description": "",
+      "name": "scene_01.tif"
+     }
+    ],
+    "malformed": 0
+   }
+  },
+  {
+   "text": "{\"predictions\": [{\"image\": \"scene_01.tif\", \"image_width\": 8192, \"image_height\": 6144, \"x\": 1812.4, \"y\": 640.9, \"class\": \"vessel\", \"score\": 0.97}, 5]}",
+   "value": {
+    "candidates": [
+     {
+      "index": 0,
+      "image": "scene_01.tif",
+      "x": 1812.4,
+      "y": 640.9,
+      "image_width": 8192.0,
+      "image_height": 6144.0,
+      "predicted": "vessel",
+      "score": 0.97,
+      "review": null,
+      "description": "",
+      "name": "scene_01.tif"
+     }
+    ],
+    "malformed": 1
+   }
+  },
+  {
+   "text": "{\"other\": [{\"image\": \"scene_01.tif\", \"image_width\": 8192, \"image_height\": 6144, \"x\": 1812.4, \"y\": 640.9, \"class\": \"vessel\", \"score\": 0.97}]}",
+   "error": [
+    "ValueError",
+    "not a list of chips, and no list inside"
+   ]
+  },
+  {
+   "text": "\"text\"",
+   "error": [
+    "ValueError",
+    "not a list of chips"
+   ]
+  },
+  {
+   "text": "5",
+   "error": [
+    "ValueError",
+    "not a list of chips"
+   ]
+  },
+  {
+   "text": "null",
+   "error": [
+    "ValueError",
+    "not a list of chips"
+   ]
+  },
+  {
+   "text": "true",
+   "error": [
+    "ValueError",
+    "not a list of chips"
+   ]
+  },
+  {
+   "text": "{\"chips\": [{\"image\": \"scene_01.tif\", \"image_width\": 8192, \"image_height\": 6144, \"x\": 1812.4, \"y\": 640.9, \"class\": \"vessel\", \"score\": 0.97}], \"items\": [{\"image\": \"scene_01.tif\", \"image_width\": 8192, \"image_height\": 6144, \"x\": 1812.4, \"y\": 640.9, \"class\": \"vessel\", \"score\": 0.97}, {\"image\": \"scene_01.tif\", \"image_width\": 8192, \"image_height\": 6144, \"x\": 1812.4, \"y\": 640.9, \"class\": \"vessel\", \"score\": 0.97}]}",
+   "value": {
+    "candidates": [
+     {
+      "index": 0,
+      "image": "scene_01.tif",
+      "x": 1812.4,
+      "y": 640.9,
+      "image_width": 8192.0,
+      "image_height": 6144.0,
+      "predicted": "vessel",
+      "score": 0.97,
+      "review": null,
+      "description": "",
+      "name": "scene_01.tif"
+     }
+    ],
+    "malformed": 0
+   }
+  },
+  {
+   "text": "[{\"file\": \"a.tif\", \"pixel_x\": 1, \"pixel_y\": 2, \"predicted\": \"vessel\"}, {\"filename\": \"b.tif\", \"col\": \"3\", \"row\": \" 4 \", \"class_name\": \"vessel\", \"confidence\": \"0.5\"}, {\"path\": \"c/d.tif\", \"column\": 5.5, \"y\": 6, \"label\": \"buoy\", \"probability\": 0.25}, {\"image_path\": \"e\\\\f.tif\", \"x\": 7, \"y\": 8, \"prediction\": \"rock\", \"prob\": 1, \"p\": 0.1}, {\"image\": 5, \"file\": \"g.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\"}, {\"image\": \"  h.tif  \", \"x\": 1, \"y\": 1, \"class\": \"  vessel  \", \"p\": \"nan\"}, {\"image\": \"i.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"score\": null, \"confidence\": 0.9}, {\"image\": \"j.tif\", \"x\": Infinity, \"y\": 1, \"class\": \"vessel\"}, {\"image\": \"k.tif\", \"x\": NaN, \"y\": 1, \"class\": \"vessel\"}, {\"image\": \"l.tif\", \"x\": \"1e400\", \"y\": 1, \"class\": \"vessel\"}, {\"image\": \"  \", \"x\": 1, \"y\": 1, \"class\": \"vessel\"}, {\"image\": \"m.tif\", \"x\": 1, \"y\": 1, \"class\": \"  \"}, {\"image\": \"n.tif\", \"x\": 1, \"y\": 1, \"class\": 5}, {\"image\": \"o.tif\", \"x\": 1, \"y\": 1}, {\"image\": \"p.tif\", \"x\": true, \"y\": false, \"class\": \"vessel\"}, {\"image\": \"q.tif\", \"x\": [], \"y\": 1, \"class\": \"vessel\"}, {\"image\": \"r.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"description\": null, \"note\": \"  \", \"comment\": \" look here \", \"reason\": \"no\"}, {\"image\": \"s.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"description\": 5, \"reason\": \"why\"}, {\"image\": \"t.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"review\": {\"became\": \" buoy \", \"label_id\": \"4\", \"by\": \"Zo\u00eb\", \"label_x\": 2.5, \"label_y\": \"3\"}}, {\"image\": \"u.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"review\": {\"became\": \"\"}}, {\"image\": \"C:\\\\data\\\\v.TIF\", \"x\": -3, \"y\": 1e+300, \"class\": \"vessel\"}, {\"image\": \"w/x/\", \"x\": 1, \"y\": 1, \"class\": \"vessel\"}, {\"image\": \"a:b.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\"}, {\"image\": \"C:\", \"x\": 1, \"y\": 1, \"class\": \"vessel\"}, \"not a record\", null, [1], {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"image_width\": 0, \"h\": 0}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"width\": 0, \"w\": 9}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"image_width\": 0.4, \"h\": 0.4}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"width\": 0.4, \"w\": 9}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"image_width\": 0.5, \"h\": 0.5}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"width\": 0.5, \"w\": 9}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"image_width\": 1.5, \"h\": 1.5}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"width\": 1.5, \"w\": 9}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"image_width\": 2.5, \"h\": 2.5}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"width\": 2.5, \"w\": 9}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"image_width\": 3.5, \"h\": 3.5}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"width\": 3.5, \"w\": 9}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"image_width\": \"100\", \"h\": \"100\"}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"width\": \"100\", \"w\": 9}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"image_width\": \" 7.5 \", \"h\": \" 7.5 \"}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"width\": \" 7.5 \", \"w\": 9}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"image_width\": -5, \"h\": -5}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"width\": -5, \"w\": 9}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"image_width\": true, \"h\": true}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"width\": true, \"w\": 9}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"image_width\": false, \"h\": false}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"width\": false, \"w\": 9}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"image_width\": 1e+300, \"h\": 1e+300}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"width\": 1e+300, \"w\": 9}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"image_width\": \"inf\", \"h\": \"inf\"}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"width\": \"inf\", \"w\": 9}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"image_width\": null, \"h\": null}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"width\": null, \"w\": 9}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"image_width\": \"x\", \"h\": \"x\"}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"width\": \"x\", \"w\": 9}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"image_width\": 1180591620717411303424, \"h\": 1180591620717411303424}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"width\": 1180591620717411303424, \"w\": 9}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"image_width\": 1e-300, \"h\": 1e-300}, {\"image\": \"z.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"width\": 1e-300, \"w\": 9}]",
+   "value": {
+    "candidates": [
+     {
+      "index": 0,
+      "image": "a.tif",
+      "x": 1.0,
+      "y": 2.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "a.tif"
+     },
+     {
+      "index": 1,
+      "image": "b.tif",
+      "x": 3.0,
+      "y": 4.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.5,
+      "review": null,
+      "description": "",
+      "name": "b.tif"
+     },
+     {
+      "index": 2,
+      "image": "c/d.tif",
+      "x": 5.5,
+      "y": 6.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "buoy",
+      "score": 0.25,
+      "review": null,
+      "description": "",
+      "name": "d.tif"
+     },
+     {
+      "index": 3,
+      "image": "e\\f.tif",
+      "x": 7.0,
+      "y": 8.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "rock",
+      "score": 1.0,
+      "review": null,
+      "description": "",
+      "name": "f.tif"
+     },
+     {
+      "index": 5,
+      "image": "h.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "h.tif"
+     },
+     {
+      "index": 6,
+      "image": "i.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "i.tif"
+     },
+     {
+      "index": 14,
+      "image": "p.tif",
+      "x": 1.0,
+      "y": 0.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "p.tif"
+     },
+     {
+      "index": 16,
+      "image": "r.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "look here",
+      "name": "r.tif"
+     },
+     {
+      "index": 17,
+      "image": "s.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "why",
+      "name": "s.tif"
+     },
+     {
+      "index": 18,
+      "image": "t.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": {
+       "became": "buoy",
+       "label_id": 4,
+       "by": "Zo\u00eb",
+       "at": "",
+       "label_x": 2.5,
+       "label_y": 3.0
+      },
+      "description": "",
+      "name": "t.tif"
+     },
+     {
+      "index": 19,
+      "image": "u.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "u.tif"
+     },
+     {
+      "index": 20,
+      "image": "C:\\data\\v.TIF",
+      "x": -3.0,
+      "y": 1e+300,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "v.TIF"
+     },
+     {
+      "index": 21,
+      "image": "w/x/",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "x"
+     },
+     {
+      "index": 22,
+      "image": "a:b.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "b.tif"
+     },
+     {
+      "index": 23,
+      "image": "C:",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": ""
+     },
+     {
+      "index": 27,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 28,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 29,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": 0.0,
+      "image_height": 0.0,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 30,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": 0.0,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 31,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": 0.0,
+      "image_height": 0.0,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 32,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": 0.0,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 33,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": 2.0,
+      "image_height": 2.0,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 34,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": 2.0,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 35,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": 2.0,
+      "image_height": 2.0,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 36,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": 2.0,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 37,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": 4.0,
+      "image_height": 4.0,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 38,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": 4.0,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 39,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": 100.0,
+      "image_height": 100.0,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 40,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": 100.0,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 41,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": 8.0,
+      "image_height": 8.0,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 42,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": 8.0,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 43,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 44,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 45,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": 1.0,
+      "image_height": 1.0,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 46,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": 1.0,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 47,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 48,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 49,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": 1e+300,
+      "image_height": 1e+300,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 50,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": 1e+300,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 51,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 52,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 53,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 54,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 55,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 56,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 57,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": 1.1805916207174113e+21,
+      "image_height": 1.1805916207174113e+21,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 58,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": 1.1805916207174113e+21,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 59,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": 0.0,
+      "image_height": 0.0,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     },
+     {
+      "index": 60,
+      "image": "z.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "image_width": 0.0,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "z.tif"
+     }
+    ],
+    "malformed": 12
+   }
+  },
+  {
+   "text": "[{\"image\": \"a.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"review\": {\"became\": \"vessel\", \"label_id\": Infinity}}]",
+   "error": [
+    "OverflowError",
+    "cannot convert float infinity to integer"
+   ]
+  },
+  {
+   "text": "[{\"image\": \"a.tif\", \"x\": 1, \"y\": 1, \"class\": \"vessel\", \"review\": {\"became\": \"vessel\", \"label_id\": -Infinity}}]",
+   "error": [
+    "OverflowError",
+    "cannot convert float infinity to integer"
+   ]
+  },
+  {
+   "text": "[{\"image\": \"a.tif\", \"x\": 1, \"x\": 2, \"y\": 3, \"class\": \"vessel\"}]",
+   "value": {
+    "candidates": [
+     {
+      "index": 0,
+      "image": "a.tif",
+      "x": 2.0,
+      "y": 3.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "a.tif"
+     }
+    ],
+    "malformed": 0
+   }
+  },
+  {
+   "text": "[{\"image\": \"a.tif\", \"x\": 123456789012345678901234567890, \"y\": 3, \"class\": \"vessel\", \"w\": 18446744073709551616}]",
+   "value": {
+    "candidates": [
+     {
+      "index": 0,
+      "image": "a.tif",
+      "x": 1.2345678901234568e+29,
+      "y": 3.0,
+      "image_width": 1.8446744073709552e+19,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "a.tif"
+     }
+    ],
+    "malformed": 0
+   }
+  },
+  {
+   "text": "[{\"image\": \"\\u00e9t\\u00e9.tif\", \"x\": 1, \"y\": 2, \"class\": \"vessel\", \"note\": \"line\\nbreak\"}]",
+   "value": {
+    "candidates": [
+     {
+      "index": 0,
+      "image": "\u00e9t\u00e9.tif",
+      "x": 1.0,
+      "y": 2.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "line\nbreak",
+      "name": "\u00e9t\u00e9.tif"
+     }
+    ],
+    "malformed": 0
+   }
+  },
+  {
+   "text": "{\"chips\": [{\"image\": \"a.tif\", \"x\": 1, \"y\": 2, \"class\": \"vessel\"}], \"chips\": 5}",
+   "error": [
+    "ValueError",
+    "not a list of chips, and no list inside"
+   ]
+  },
+  {
+   "text": "[{\"image\": \"a.tif\", \"x\": -0, \"y\": 2.50, \"class\": \"vessel\"}]",
+   "value": {
+    "candidates": [
+     {
+      "index": 0,
+      "image": "a.tif",
+      "x": 0.0,
+      "y": 2.5,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "a.tif"
+     }
+    ],
+    "malformed": 0
+   }
+  }
+ ],
+ "files": [
+  {
+   "hex": "5b7b22696d616765223a20227363656e655f30312e746966222c2022696d6167655f7769647468223a20383139322c2022696d6167655f686569676874223a20363134342c202278223a20313831322e342c202279223a203634302e392c2022636c617373223a202276657373656c222c202273636f7265223a20302e39377d5d",
+   "value": {
+    "candidates": [
+     {
+      "index": 0,
+      "image": "scene_01.tif",
+      "x": 1812.4,
+      "y": 640.9,
+      "image_width": 8192.0,
+      "image_height": 6144.0,
+      "predicted": "vessel",
+      "score": 0.97,
+      "review": null,
+      "description": "",
+      "name": "scene_01.tif"
+     }
+    ],
+    "malformed": 0
+   }
+  },
+  {
+   "hex": "efbbbf5b7b22696d616765223a20227363656e655f30312e746966222c2022696d6167655f7769647468223a20383139322c2022696d6167655f686569676874223a20363134342c202278223a20313831322e342c202279223a203634302e392c2022636c617373223a202276657373656c222c202273636f7265223a20302e39377d5d",
+   "error": [
+    "JSONDecodeError",
+    "Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)"
+   ]
+  },
+  {
+   "hex": "",
+   "error": [
+    "JSONDecodeError",
+    "Expecting value: line 1 column 1 (char 0)"
+   ]
+  },
+  {
+   "hex": "5b312c20322c",
+   "error": [
+    "JSONDecodeError",
+    "Expecting value: line 1 column 7 (char 6)"
+   ]
+  },
+  {
+   "hex": "fffe5b5d",
+   "error": [
+    "UnicodeDecodeError",
+    "'utf-8' codec can't decode byte 0xff in position 0: invalid start byte"
+   ]
+  },
+  {
+   "hex": "5b7b22696d616765223a2022e92e746966227d5d",
+   "error": [
+    "UnicodeDecodeError",
+    "'utf-8' codec can't decode byte 0xe9 in position 12: invalid continuation byte"
+   ]
+  },
+  {
+   "hex": "5b0d0a207b22696d616765223a2022612e746966222c0d0a20202278223a20312c0d0a20202279223a20320d0a202022636c617373223a20337d5d",
+   "error": [
+    "JSONDecodeError",
+    "Expecting ',' delimiter: line 5 column 3 (char 43)"
+   ]
+  },
+  {
+   "hex": "5b0d207b22696d616765223a2022612e746966222c0d20202278223a20310d20205d",
+   "error": [
+    "JSONDecodeError",
+    "Expecting ',' delimiter: line 4 column 3 (char 33)"
+   ]
+  },
+  {
+   "hex": "5b22610d0a62225d",
+   "error": [
+    "JSONDecodeError",
+    "Invalid control character at: line 1 column 4 (char 3)"
+   ]
+  },
+  {
+   "hex": "5b22610962225d",
+   "error": [
+    "JSONDecodeError",
+    "Invalid control character at: line 1 column 4 (char 3)"
+   ]
+  },
+  {
+   "hex": "7b226368697073223a20226e6f6e65227d",
+   "error": [
+    "ValueError",
+    "not a list of chips, and no list inside"
+   ]
+  },
+  {
+   "hex": "5b7b22696d616765223a2022c3a974c3a92e746966222c202278223a20312c202279223a20322c2022636c617373223a202276657373656c227d5d",
+   "value": {
+    "candidates": [
+     {
+      "index": 0,
+      "image": "\u00e9t\u00e9.tif",
+      "x": 1.0,
+      "y": 2.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "\u00e9t\u00e9.tif"
+     }
+    ],
+    "malformed": 0
+   }
+  },
+  {
+   "hex": "5b7b22696d616765223a2022612e746966222c202278223a20312c202279223a20322c2022636c617373223a202276657373656c227d5d2020200d0a",
+   "value": {
+    "candidates": [
+     {
+      "index": 0,
+      "image": "a.tif",
+      "x": 1.0,
+      "y": 2.0,
+      "image_width": null,
+      "image_height": null,
+      "predicted": "vessel",
+      "score": 0.0,
+      "review": null,
+      "description": "",
+      "name": "a.tif"
+     }
+    ],
+    "malformed": 0
+   }
+  },
+  {
+   "hex": "5b4e614e2c20496e66696e6974792c202d496e66696e6974795d",
+   "value": {
+    "candidates": [],
+    "malformed": 3
+   }
+  },
+  {
+   "hex": "7b2261223a20317d207b2262223a20327d",
+   "error": [
+    "JSONDecodeError",
+    "Extra data: line 1 column 10 (char 9)"
+   ]
+  },
+  {
+   "hex": "5b31313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131313131315d",
+   "error": [
+    "ValueError",
+    "Exceeds the limit (4300 digits) for integer string conversion: value has 4301 digits; use sys.set_int_max_str_digits() to increase the limit"
+   ]
+  },
+  {
+   "hex": "5b225c7564383030225d",
+   "value": {
+    "candidates": [],
+    "malformed": 1
+   }
+  }
+ ],
+ "missing_type": "FileNotFoundError"
+}

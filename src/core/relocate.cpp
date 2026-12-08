@@ -343,6 +343,10 @@ ParsedPath parse_path(std::string_view path) {
     return parsed_as(path, windows);
 }
 
+ParsedPath parse_path_as(std::string_view path, bool windows) {
+    return parsed_as(path, windows);
+}
+
 std::string part_key(std::string_view part) {
     if (part == "/" || part == "\\") return "/";
     return python_lower(part);

@@ -17,4 +17,10 @@ std::string fixed(double value, int digits);
 // Python's f"{value:g}" (six significant digits, no trailing zeros).
 std::string general(double value);
 
+// Python's a // b for floats (float_floor_div): not floor(a / b), which
+// rounds 1.0 / 0.1 up to 10 where 1.0 // 0.1 is 9. Where a grid square
+// decides which of two things as near is met first, the squares are
+// Python's.
+double python_floordiv(double a, double b);
+
 }  // namespace geolabeller

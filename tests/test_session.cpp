@@ -1934,6 +1934,69 @@ TEST_CASE("Labels are re-seated on an image cropped since it was labelled",
     REQUIRE(b.session.history().size() == steps);
 }
 
+TEST_CASE("Rename Class and a re-seat carry the old review memory, and undo "
+          "puts it back",
+          "[session][review]") {
+    Bench b;
+    const LayerId a = b.add("a", "g", 10.0, 50.0);
+    b.session.set_classes({"vessel", "buoy"});
+    const LabelId one = b.label(a, 300.0, 400.0);
+    b.session.end_turn();
+    const std::string path = b.layer(a).path;
+    // The memory a project of formats 5.0 to 5.2 brings: one chip on this
+    // image, one on another.
+    Verdict here;
+    here.image = "A.tif";
+    here.pixel_x = 300.0;
+    here.pixel_y = 400.0;
+    here.predicted = "vessel";
+    here.score = 0.5;
+    here.became = "vessel";
+    here.label_id = one;
+    Verdict elsewhere = here;
+    elsewhere.image = "b.tif";
+    elsewhere.label_id.reset();
+    b.session.project().model_review = {here, elsewhere};
+    const auto memory = [&]() -> const std::vector<Verdict>& {
+        return b.session.project().model_review;
+    };
+
+    // Python's main window: the step names the classes and the memory.
+    REQUIRE(b.session.rename_class("vessel", "ship") == 1);
+    REQUIRE(memory()[0].became == "ship");
+    REQUIRE(memory()[1].became == "ship");
+    REQUIRE(b.session.undo());
+    CHECK(memory()[0].became == "vessel");
+    CHECK(memory()[1].became == "vessel");
+    REQUIRE(b.session.redo());
+    CHECK(memory()[0].became == "ship");
+
+    // 100 columns cut from the left and 20 rows from the top.
+    FileHeader& header = b.files[path];
+    header.width = kSide - 100;
+    header.height = kSide - 20;
+    header.affine = {kStep, 0.0, 10.0 + 100 * kStep,
+                     0.0,   -kStep, 50.0 - 20 * kStep};
+    std::vector<ReseatPlan> plans = b.session.plan_reseat_of({path});
+    REQUIRE(plans.size() == 1);
+    REQUIRE(plans[0].kind == ReseatKind::Shift);
+    b.session.apply_reseat_plans(plans);
+    // The count is the plan's, for the report.
+    CHECK(plans[0].memory_moved == 1);
+    CHECK_THAT(reseat_report(plans),
+               ContainsSubstring("; 1 review memory entry moved."));
+    CHECK(memory()[0].pixel_x == 200.0);
+    CHECK(memory()[0].pixel_y == 380.0);
+    CHECK(memory()[1].pixel_x == 300.0);        // another image's
+    // One undo step: the labels and the memory as they were.
+    REQUIRE(b.session.undo());
+    CHECK(memory()[0].pixel_x == 300.0);
+    CHECK(memory()[0].pixel_y == 400.0);
+    CHECK(memory()[0].became == "ship");
+    REQUIRE(b.session.redo());
+    CHECK(memory()[0].pixel_x == 200.0);
+}
+
 TEST_CASE("Close labels are removed as one undo step", "[session]") {
     Bench b;
     const LayerId a = b.add("a", "g", 10.0, 50.0);

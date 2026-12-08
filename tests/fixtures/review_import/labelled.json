@@ -1,0 +1,9016 @@
+{
+ "project": "survey.geolabel",
+ "near": [
+  {
+   "radius": 0.0,
+   "path": "D:/survey/c/geo.tif",
+   "x": 52.5,
+   "y": 55.35604884442801,
+   "exclude": 34,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 57.50000000000001,
+   "y": 65.57271153815338,
+   "exclude": 9,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 77.94479396199353,
+   "y": 52.5,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 236.07788956924313,
+   "y": 67.3418532904536,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 40.0,
+   "y": 65.0,
+   "exclude": null,
+   "found": [
+    [
+     30,
+     "buoy",
+     40.0,
+     65.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 420.19372076134994,
+   "y": 45.0,
+   "exclude": null,
+   "found": [
+    [
+     23,
+     "buoy",
+     420.19372076134994,
+     45.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/a/geo.tif",
+   "x": 104.0,
+   "y": 100.0,
+   "exclude": 2,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 395.16083610411783,
+   "y": 8.951112573083492,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 506.4231090352535,
+   "y": 25.0,
+   "exclude": null,
+   "found": [
+    [
+     41,
+     "vessel",
+     506.4231090352535,
+     25.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 390.57529332334553,
+   "y": 14.854416679424666,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 132.5,
+   "y": 32.5,
+   "exclude": 9999,
+   "found": [
+    [
+     39,
+     "vessel",
+     132.5,
+     32.5,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 30.0,
+   "y": 51.75797582602422,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 414.8206430783739,
+   "y": 70.0,
+   "exclude": 9999,
+   "found": [
+    [
+     45,
+     "buoy",
+     414.8206430783739,
+     70.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 56.06400165605527,
+   "y": 56.06400165605526,
+   "exclude": null,
+   "found": [
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 69.09675614918181,
+   "y": 72.5,
+   "exclude": null,
+   "found": [
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 57.50000000000001,
+   "y": 57.49999999999999,
+   "exclude": 9999,
+   "found": [
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 130.0,
+   "y": 116.25891314977333,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 32.5,
+   "y": 75.0,
+   "exclude": 9999,
+   "found": [
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "d:/survey/a/geo.tif",
+   "x": 250.4555702493511,
+   "y": 22.5,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 57.50000000000001,
+   "y": 57.49999999999999,
+   "exclude": null,
+   "found": [
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 563.4484914210102,
+   "y": 163.4484914210102,
+   "exclude": 9999,
+   "found": [
+    [
+     24,
+     "buoy",
+     563.4484914210102,
+     163.4484914210102,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 109.99999999999999,
+   "y": 91.15394110878678,
+   "exclude": 40,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 324.39870654533706,
+   "y": 324.39870654533706,
+   "exclude": null,
+   "found": [
+    [
+     42,
+     "vessel",
+     324.39870654533706,
+     324.39870654533706,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 50.09262171002591,
+   "y": 88.95073526907328,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/a/geo.tif",
+   "x": 79.6966812276442,
+   "y": 100.0,
+   "exclude": 2,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 324.39870654533706,
+   "y": 356.1591955993692,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 240.95523423337937,
+   "y": 92.5,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/c/geo.tif",
+   "x": 133.76558465143188,
+   "y": 143.3932171850013,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 58.0,
+   "y": 50.0,
+   "exclude": null,
+   "found": [
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 52.5,
+   "y": 52.5,
+   "exclude": 34,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/a/geo.tif",
+   "x": 307.2736171966215,
+   "y": 270.1172752742582,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/c/geo.tif",
+   "x": 100.0,
+   "y": 86.0022223596988,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 130.0,
+   "y": 130.0,
+   "exclude": null,
+   "found": [
+    [
+     11,
+     "buoy",
+     130.0,
+     130.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 132.5,
+   "y": 39.36924291303778,
+   "exclude": 39,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 324.39870654533706,
+   "y": 324.39870654533706,
+   "exclude": 9999,
+   "found": [
+    [
+     42,
+     "vessel",
+     324.39870654533706,
+     324.39870654533706,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 549.1729194818568,
+   "y": 140.5007019849905,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/a/geo.tif",
+   "x": 567.7713510048288,
+   "y": 167.77135100482883,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 125.0,
+   "y": 12.5,
+   "exclude": null,
+   "found": [
+    [
+     17,
+     "buoy",
+     125.0,
+     12.5,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 90.0,
+   "y": 77.5,
+   "exclude": 9999,
+   "found": [
+    [
+     15,
+     "buoy",
+     90.0,
+     77.5,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 7.5,
+   "y": -26.37969210982363,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": -10.834044104984084,
+   "y": 12.5,
+   "exclude": 46,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 62.5,
+   "y": 60.31542308380429,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 130.706457116988,
+   "y": 130.706457116988,
+   "exclude": null,
+   "found": [
+    [
+     25,
+     "buoy",
+     130.706457116988,
+     130.706457116988,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 85.15657396866226,
+   "y": 72.5,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/c/geo.tif",
+   "x": 108.19987686339547,
+   "y": 86.55641014859586,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/c/geo.tif",
+   "x": 150.0,
+   "y": 150.0,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 506.4231090352535,
+   "y": 13.140488858593642,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/a/geo.tif",
+   "x": 300.0,
+   "y": 300.0,
+   "exclude": null,
+   "found": [
+    [
+     3,
+     "rock",
+     300.0,
+     300.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 50.0,
+   "y": 44.341914743575956,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 60.92796367692733,
+   "y": 42.5,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 380.01133754180665,
+   "y": 95.0,
+   "exclude": null,
+   "found": [
+    [
+     36,
+     "buoy",
+     380.01133754180665,
+     95.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 183.28135597104372,
+   "y": 150.0,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 69.09675614918181,
+   "y": 38.86377934046525,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 203.91992640664014,
+   "y": 92.5,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 143.3932171850013,
+   "y": 168.46192337958877,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 205.7419382850656,
+   "y": 167.6862185553217,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 414.8206430783739,
+   "y": 70.0,
+   "exclude": null,
+   "found": [
+    [
+     45,
+     "buoy",
+     414.8206430783739,
+     70.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/a/geo.tif",
+   "x": 300.0,
+   "y": 300.0,
+   "exclude": null,
+   "found": [
+    [
+     3,
+     "rock",
+     300.0,
+     300.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 143.3932171850013,
+   "y": 143.3932171850013,
+   "exclude": 43,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 143.3932171850013,
+   "y": 178.20244513659753,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 149.5,
+   "y": 55.78136957725172,
+   "exclude": 31,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 419.69372076134994,
+   "y": 58.14544870305657,
+   "exclude": 23,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 500.25,
+   "y": 400.75,
+   "exclude": 4,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 52.08251560779,
+   "y": 50.25,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 143.8932171850013,
+   "y": 135.53784721620232,
+   "exclude": 43,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 549.1729194818568,
+   "y": 188.24853481556826,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 47.5,
+   "y": 57.844006816094335,
+   "exclude": 38,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 387.697392367846,
+   "y": 37.0516612073096,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 299.5,
+   "y": 300.25,
+   "exclude": 3,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/z/gone.tif",
+   "x": 148.16055167775778,
+   "y": 132.5098826641147,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 563.4484914210102,
+   "y": 171.12177328185734,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 69.59675614918181,
+   "y": 74.92465225795654,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 379.51133754180665,
+   "y": 95.0,
+   "exclude": null,
+   "found": [
+    [
+     36,
+     "buoy",
+     380.01133754180665,
+     95.0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 420.19372076134994,
+   "y": 45.0,
+   "exclude": 23,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 52.5,
+   "y": 52.5,
+   "exclude": 9999,
+   "found": [
+    [
+     34,
+     "vessel",
+     52.5,
+     52.5,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 109.99999999999999,
+   "y": 82.75,
+   "exclude": 40,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 563.4484914210102,
+   "y": 163.4484914210102,
+   "exclude": 9999,
+   "found": [
+    [
+     24,
+     "buoy",
+     563.4484914210102,
+     163.4484914210102,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 123.96099334846235,
+   "y": 12.75,
+   "exclude": 17,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/z/gone.tif",
+   "x": 350.7515562410756,
+   "y": 57.74999999999999,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 65.0,
+   "y": 51.94945327232808,
+   "exclude": 10,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 549.1729194818568,
+   "y": 149.42291948185675,
+   "exclude": null,
+   "found": [
+    [
+     26,
+     "buoy",
+     549.1729194818568,
+     149.17291948185675,
+     0.25
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 205.2419382850656,
+   "y": 205.7419382850656,
+   "exclude": 18,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 384.8237343980158,
+   "y": 9.201112573083492,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 32.0,
+   "y": 75.0,
+   "exclude": 9999,
+   "found": [
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 408.9511125730835,
+   "y": 8.951112573083492,
+   "exclude": 9999,
+   "found": [
+    [
+     28,
+     "vessel",
+     408.9511125730835,
+     8.951112573083492,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 300.5,
+   "y": 300.0,
+   "exclude": null,
+   "found": [
+    [
+     3,
+     "rock",
+     300.0,
+     300.0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 50.0,
+   "y": 50.0,
+   "exclude": null,
+   "found": [
+    [
+     5,
+     "vessel",
+     50.0,
+     50.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/c/geo.tif",
+   "x": 40.5,
+   "y": 101.35981199457915,
+   "exclude": 30,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 500.75,
+   "y": 421.30254114368597,
+   "exclude": 4,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 142.8932171850013,
+   "y": 170.44200598739457,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 70.49734181773104,
+   "y": 100.25,
+   "exclude": 2,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 299.5,
+   "y": 300.25,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 65.5,
+   "y": 90.0,
+   "exclude": 9999,
+   "found": [
+    [
+     13,
+     "vessel",
+     65.0,
+     90.0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 350.2515562410756,
+   "y": 57.49999999999999,
+   "exclude": 9999,
+   "found": [
+    [
+     16,
+     "vessel",
+     350.7515562410756,
+     57.49999999999999,
+     0.5
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 131.206457116988,
+   "y": 130.706457116988,
+   "exclude": null,
+   "found": [
+    [
+     25,
+     "buoy",
+     130.706457116988,
+     130.706457116988,
+     0.5
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 40.5,
+   "y": 65.0,
+   "exclude": null,
+   "found": [
+    [
+     30,
+     "buoy",
+     40.0,
+     65.0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "d:/survey/a/geo.tif",
+   "x": 119.95412978686255,
+   "y": 32.75,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 55.56400165605527,
+   "y": 56.31400165605526,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 14.5,
+   "y": 15.0,
+   "exclude": null,
+   "found": [
+    [
+     14,
+     "vessel",
+     15.0,
+     15.0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 523.2428783357868,
+   "y": 418.01250938844083,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 100.0,
+   "y": 91.1124834188033,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 422.10940090788176,
+   "y": 70.25,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 549.6729194818568,
+   "y": 134.91505397554653,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 568.2713510048288,
+   "y": 168.02135100482883,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 205.2419382850656,
+   "y": 200.43392186045057,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "d:/survey/a/geo.tif",
+   "x": 405.4738037315004,
+   "y": 70.0,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 380.01133754180665,
+   "y": 95.25,
+   "exclude": null,
+   "found": [
+    [
+     36,
+     "buoy",
+     380.01133754180665,
+     95.0,
+     0.25
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 125.5,
+   "y": 12.5,
+   "exclude": null,
+   "found": [
+    [
+     17,
+     "buoy",
+     125.0,
+     12.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 205.7419382850656,
+   "y": 201.31123889422892,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 116.56886689420455,
+   "y": 32.75,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 222.28175818489163,
+   "y": 22.75,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 29.5,
+   "y": 30.0,
+   "exclude": 9999,
+   "found": [
+    [
+     33,
+     "vessel",
+     30.0,
+     30.0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 15.0,
+   "y": -22.254409872312223,
+   "exclude": 14,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 420.19372076134994,
+   "y": 45.25,
+   "exclude": null,
+   "found": [
+    [
+     23,
+     "buoy",
+     420.19372076134994,
+     45.0,
+     0.25
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 69.09675614918181,
+   "y": 72.75,
+   "exclude": null,
+   "found": [
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     0.25
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 578.4995267008726,
+   "y": 143.1060933296932,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 55.49999999999999,
+   "y": 42.75,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 161.6252519935203,
+   "y": 143.3932171850013,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 58.00000000000001,
+   "y": 57.49999999999999,
+   "exclude": 9,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 30.0,
+   "y": 30.25,
+   "exclude": null,
+   "found": [
+    [
+     33,
+     "vessel",
+     30.0,
+     30.0,
+     0.25
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 534.3417965486487,
+   "y": 156.78117794670845,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 125.0,
+   "y": 17.5,
+   "exclude": null,
+   "found": [
+    [
+     17,
+     "buoy",
+     125.0,
+     12.5,
+     5.0
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 67.5831201141911,
+   "y": 19.274318799394674,
+   "exclude": 33,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 379.2896281749015,
+   "y": 70.0,
+   "exclude": 45,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 46.06400165605527,
+   "y": 35.653694106928924,
+   "exclude": 22,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 90.5653015100255,
+   "y": 57.49999999999999,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 75.0,
+   "y": 80.92927032915733,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 54.99999999999999,
+   "y": 47.5,
+   "exclude": null,
+   "found": [
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     3.9051248379533328
+    ],
+    [
+     44,
+     "buoy",
+     54.99999999999999,
+     42.5,
+     5.0
+    ],
+    [
+     5,
+     "vessel",
+     50.0,
+     50.0,
+     5.590169943749468
+    ],
+    [
+     34,
+     "vessel",
+     52.5,
+     52.5,
+     5.590169943749471
+    ],
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     8.629844951620257
+    ],
+    [
+     38,
+     "buoy",
+     47.5,
+     52.5,
+     9.013878188659968
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/a/geo.tif",
+   "x": 510.25,
+   "y": 405.75,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 40.72621704250922,
+   "y": 17.5,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 550.6428532117466,
+   "y": 154.17291948185675,
+   "exclude": 26,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 13.413844467282019,
+   "y": -7.435610979804572,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 414.8206430783739,
+   "y": 75.0,
+   "exclude": null,
+   "found": [
+    [
+     45,
+     "buoy",
+     414.8206430783739,
+     70.0,
+     5.0
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 93.16226656461531,
+   "y": 87.5,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 551.225674816104,
+   "y": 172.77135100482883,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 281.8790293960174,
+   "y": 27.5,
+   "exclude": 19,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 111.81338496114509,
+   "y": 32.5,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 20.0,
+   "y": 35.0,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/z/gone.tif",
+   "x": 226.07788956924313,
+   "y": 67.3518509689299,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 79.61237061923947,
+   "y": 55.0,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 195.7419382850656,
+   "y": 210.7419382850656,
+   "exclude": 18,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 573.4484914210102,
+   "y": 163.4484914210102,
+   "exclude": 9999,
+   "found": [
+    [
+     8,
+     "vessel",
+     567.7713510048288,
+     167.77135100482883,
+     7.135617582694056
+    ],
+    [
+     24,
+     "buoy",
+     563.4484914210102,
+     163.4484914210102,
+     10.0
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 130.706457116988,
+   "y": 137.70753194881155,
+   "exclude": null,
+   "found": [
+    [
+     25,
+     "buoy",
+     130.706457116988,
+     130.706457116988,
+     7.0010748318235585
+    ],
+    [
+     11,
+     "buoy",
+     130.0,
+     130.0,
+     7.7398404634781555
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 153.3932171850013,
+   "y": 148.3932171850013,
+   "exclude": null,
+   "found": [
+    [
+     35,
+     "buoy",
+     150.0,
+     150.0,
+     3.7544205783533777
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 75.0,
+   "y": 112.17017655478995,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 69.09675614918181,
+   "y": 69.44961115630241,
+   "exclude": 9999,
+   "found": [
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     3.05038884369759
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     6.878820782121519
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 65.0,
+   "y": 90.0,
+   "exclude": 9999,
+   "found": [
+    [
+     13,
+     "vessel",
+     65.0,
+     90.0,
+     0.0
+    ],
+    [
+     10,
+     "vessel",
+     65.0,
+     87.5,
+     2.5
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "d:/survey/a/geo.tif",
+   "x": 17.499999999999996,
+   "y": 5.0,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/c/geo.tif",
+   "x": 110.0,
+   "y": 101.43783547063859,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 133.3932171850013,
+   "y": 124.54211012224887,
+   "exclude": 43,
+   "found": [
+    [
+     11,
+     "buoy",
+     130.0,
+     130.0,
+     6.426700925221774
+    ],
+    [
+     25,
+     "buoy",
+     130.706457116988,
+     130.706457116988,
+     6.724422171058277
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/a/geo.tif",
+   "x": 114.0,
+   "y": 100.0,
+   "exclude": null,
+   "found": [
+    [
+     2,
+     "buoy",
+     104.0,
+     100.0,
+     10.0
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/c/geo.tif",
+   "x": 63.84778191110783,
+   "y": 105.0,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 59.096756149181815,
+   "y": 72.5,
+   "exclude": null,
+   "found": [
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     6.048311227783487
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     10.0
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 42.5,
+   "y": 75.0,
+   "exclude": null,
+   "found": [
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     10.0
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 62.5,
+   "y": 72.5,
+   "exclude": 27,
+   "found": [
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     6.5967561491818145
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 130.706457116988,
+   "y": 141.89684202960035,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/c/geo.tif",
+   "x": 100.0,
+   "y": 138.30094589061704,
+   "exclude": 1,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 143.47388756460617,
+   "y": 140.73886667439078,
+   "exclude": 9999,
+   "found": [
+    [
+     43,
+     "buoy",
+     143.3932171850013,
+     143.3932171850013,
+     2.6555760850188346
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 15.0,
+   "y": 87.5,
+   "exclude": null,
+   "found": [
+    [
+     20,
+     "buoy",
+     5.0,
+     87.5,
+     10.0
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/a/geo.tif",
+   "x": 310.0,
+   "y": 323.51501018199986,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 414.8206430783739,
+   "y": 38.42476759764387,
+   "exclude": 45,
+   "found": [
+    [
+     23,
+     "buoy",
+     420.19372076134994,
+     45.0,
+     8.491386514126479
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 114.44614423362665,
+   "y": 5.721995235617143,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 46.06400165605527,
+   "y": 56.06400165605526,
+   "exclude": null,
+   "found": [
+    [
+     38,
+     "buoy",
+     47.5,
+     52.5,
+     3.8424209878898816
+    ],
+    [
+     5,
+     "vessel",
+     50.0,
+     50.0,
+     7.229398249382629
+    ],
+    [
+     34,
+     "vessel",
+     52.5,
+     52.5,
+     7.356913924168474
+    ],
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     10.0
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 40.0,
+   "y": 70.0,
+   "exclude": 30,
+   "found": [
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     9.013878188659973
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 420.19372076134994,
+   "y": 45.0,
+   "exclude": 9999,
+   "found": [
+    [
+     23,
+     "buoy",
+     420.19372076134994,
+     45.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/a/geo.tif",
+   "x": 120.0,
+   "y": 127.34504689661411,
+   "exclude": 11,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 553.4484914210102,
+   "y": 200.786718222923,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 37.5,
+   "y": 5.0,
+   "exclude": 29,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 557.7713510048288,
+   "y": 167.77135100482883,
+   "exclude": 9999,
+   "found": [
+    [
+     24,
+     "buoy",
+     563.4484914210102,
+     163.4484914210102,
+     7.135617582694056
+    ],
+    [
+     8,
+     "vessel",
+     567.7713510048288,
+     167.77135100482883,
+     10.0
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 52.5,
+   "y": 57.5,
+   "exclude": 34,
+   "found": [
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     3.842420987889891
+    ],
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     5.000000000000007
+    ],
+    [
+     38,
+     "buoy",
+     47.5,
+     52.5,
+     7.0710678118654755
+    ],
+    [
+     5,
+     "vessel",
+     50.0,
+     50.0,
+     7.905694150420948
+    ],
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     9.300537618869138
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 130.0,
+   "y": 135.0,
+   "exclude": 11,
+   "found": [
+    [
+     25,
+     "buoy",
+     130.706457116988,
+     130.706457116988,
+     4.351274772570224
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 137.60839614087962,
+   "y": 37.5,
+   "exclude": null,
+   "found": [
+    [
+     39,
+     "vessel",
+     132.5,
+     32.5,
+     7.148126407119126
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 559.170928883224,
+   "y": 172.77135100482883,
+   "exclude": 8,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 30.0,
+   "y": 35.0,
+   "exclude": null,
+   "found": [
+    [
+     33,
+     "vessel",
+     30.0,
+     30.0,
+     5.0
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "d:/survey/a/geo.tif",
+   "x": 506.4231090352535,
+   "y": 35.56226303701852,
+   "exclude": 41,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 150.0,
+   "y": 150.0,
+   "exclude": null,
+   "found": [
+    [
+     35,
+     "buoy",
+     150.0,
+     150.0,
+     0.0
+    ],
+    [
+     43,
+     "buoy",
+     143.3932171850013,
+     143.3932171850013,
+     9.343401860624649
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 542.1161039336758,
+   "y": 25.0,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 87.22070610471309,
+   "y": 61.04067156587683,
+   "exclude": 40,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 87.18856178935609,
+   "y": 61.06400165605526,
+   "exclude": 22,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 56.855587015179054,
+   "y": 57.5,
+   "exclude": 38,
+   "found": [
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     0.6444129848209528
+    ],
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     1.6397251673957947
+    ],
+    [
+     34,
+     "vessel",
+     52.5,
+     52.5,
+     6.631073687329706
+    ],
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     7.58680967731673
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/z/gone.tif",
+   "x": 72.49999999999999,
+   "y": 57.10801043899363,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 543.9231090352534,
+   "y": 25.0,
+   "exclude": 9999,
+   "found": [
+    [
+     41,
+     "vessel",
+     506.4231090352535,
+     25.0,
+     37.49999999999994
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 70.0,
+   "y": 43.68703365077006,
+   "exclude": 47,
+   "found": [
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     13.559260456474371
+    ],
+    [
+     44,
+     "buoy",
+     54.99999999999999,
+     42.5,
+     15.046894991594137
+    ],
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     18.62922540968782
+    ],
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     18.63870668384166
+    ],
+    [
+     34,
+     "vessel",
+     52.5,
+     52.5,
+     19.593835149675503
+    ],
+    [
+     5,
+     "vessel",
+     50.0,
+     50.0,
+     20.972685667947
+    ],
+    [
+     38,
+     "buoy",
+     47.5,
+     52.5,
+     24.164403072963736
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     24.966124375832894
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     28.827120551589914
+    ],
+    [
+     30,
+     "buoy",
+     40.0,
+     65.0,
+     36.800034437530186
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 15.0,
+   "y": 23.29208466925398,
+   "exclude": 9999,
+   "found": [
+    [
+     14,
+     "vessel",
+     15.0,
+     15.0,
+     8.292084669253981
+    ],
+    [
+     46,
+     "buoy",
+     12.5,
+     12.5,
+     11.077864934559674
+    ],
+    [
+     33,
+     "vessel",
+     30.0,
+     30.0,
+     16.431558906094622
+    ],
+    [
+     12,
+     "buoy",
+     7.5,
+     7.5,
+     17.48256097375
+    ],
+    [
+     29,
+     "vessel",
+     27.499999999999996,
+     0.0,
+     26.434280929121115
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 54.99999999999999,
+   "y": 61.25,
+   "exclude": null,
+   "found": [
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     4.506939094330001
+    ],
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     5.294022888832834
+    ],
+    [
+     34,
+     "vessel",
+     52.5,
+     52.5,
+     9.100137361600646
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     9.762812094883323
+    ],
+    [
+     38,
+     "buoy",
+     47.5,
+     52.5,
+     11.524430571616104
+    ],
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     11.64313102219502
+    ],
+    [
+     5,
+     "vessel",
+     50.0,
+     50.0,
+     12.311072252245127
+    ],
+    [
+     30,
+     "buoy",
+     40.0,
+     65.0,
+     15.46164609606622
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     18.035549171829935
+    ],
+    [
+     44,
+     "buoy",
+     54.99999999999999,
+     42.5,
+     18.75
+    ],
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     26.368778887161227
+    ],
+    [
+     10,
+     "vessel",
+     65.0,
+     87.5,
+     28.09025631780529
+    ],
+    [
+     13,
+     "vessel",
+     65.0,
+     90.0,
+     30.439489154714803
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 10.0,
+   "y": 71.25,
+   "exclude": null,
+   "found": [
+    [
+     20,
+     "buoy",
+     5.0,
+     87.5,
+     17.001838135919304
+    ],
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     22.810359488618325
+    ],
+    [
+     30,
+     "buoy",
+     40.0,
+     65.0,
+     30.644126680328156
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 457.69372076134994,
+   "y": 54.65687252080552,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 62.02105396424096,
+   "y": 0.0,
+   "exclude": 9999,
+   "found": [
+    [
+     29,
+     "vessel",
+     27.499999999999996,
+     0.0,
+     34.52105396424096
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 605.2713510048288,
+   "y": 154.9802217503165,
+   "exclude": 8,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "d:/survey/a/geo.tif",
+   "x": 462.75,
+   "y": 419.5,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 262.5,
+   "y": 318.75,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 95.5,
+   "y": 68.75,
+   "exclude": null,
+   "found": [
+    [
+     15,
+     "buoy",
+     90.0,
+     77.5,
+     10.335013304297194
+    ],
+    [
+     40,
+     "vessel",
+     109.99999999999999,
+     82.5,
+     19.982805108392554
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     26.66821677288844
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     33.02366575654496
+    ],
+    [
+     10,
+     "vessel",
+     65.0,
+     87.5,
+     35.80240913681648
+    ],
+    [
+     13,
+     "vessel",
+     65.0,
+     90.0,
+     37.172738666931714
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 528.4660391748399,
+   "y": 400.75,
+   "exclude": null,
+   "found": [
+    [
+     4,
+     "vessel",
+     500.25,
+     400.75,
+     28.21603917483992
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 12.5,
+   "y": 68.75,
+   "exclude": null,
+   "found": [
+    [
+     20,
+     "buoy",
+     5.0,
+     87.5,
+     20.19436802675439
+    ],
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     20.953818267800262
+    ],
+    [
+     30,
+     "buoy",
+     40.0,
+     65.0,
+     27.754504138968148
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 70.0,
+   "y": 93.75,
+   "exclude": null,
+   "found": [
+    [
+     13,
+     "vessel",
+     65.0,
+     90.0,
+     6.25
+    ],
+    [
+     10,
+     "vessel",
+     65.0,
+     87.5,
+     8.00390529679106
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     21.269187794883962
+    ],
+    [
+     15,
+     "buoy",
+     90.0,
+     77.5,
+     25.76941016011038
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     27.300412084801945
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 87.5,
+   "y": 68.75,
+   "exclude": null,
+   "found": [
+    [
+     15,
+     "buoy",
+     90.0,
+     77.5,
+     9.100137361600648
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     18.781423913875045
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     25.03123049312598
+    ],
+    [
+     40,
+     "vessel",
+     109.99999999999999,
+     82.5,
+     26.36877888716122
+    ],
+    [
+     10,
+     "vessel",
+     65.0,
+     87.5,
+     29.288436284649954
+    ],
+    [
+     13,
+     "vessel",
+     65.0,
+     90.0,
+     30.948546007849867
+    ],
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     32.04001404494074
+    ],
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     33.899211581732466
+    ],
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     34.9544346256666
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 66.5,
+   "y": 100.0,
+   "exclude": null,
+   "found": [
+    [
+     1,
+     "vessel",
+     100.0,
+     100.0,
+     33.5
+    ],
+    [
+     2,
+     "buoy",
+     104.0,
+     100.0,
+     37.5
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": -32.5,
+   "y": 88.99412545048253,
+   "exclude": 20,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/c/geo.tif",
+   "x": 553.4598896950079,
+   "y": 186.52135100482883,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 525.9484914210102,
+   "y": 182.1984914210102,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": -32.5,
+   "y": 106.25,
+   "exclude": 20,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 50.0,
+   "y": 73.14769639927434,
+   "exclude": 9999,
+   "found": [
+    [
+     30,
+     "buoy",
+     40.0,
+     65.0,
+     12.899029289630597
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     13.716649540553856
+    ],
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     17.352244886580625
+    ],
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     17.597756352139363
+    ],
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     18.128009878752056
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     19.107736811222473
+    ],
+    [
+     10,
+     "vessel",
+     65.0,
+     87.5,
+     20.76026537998498
+    ],
+    [
+     34,
+     "vessel",
+     52.5,
+     52.5,
+     20.798494334845646
+    ],
+    [
+     38,
+     "buoy",
+     47.5,
+     52.5,
+     20.798494334845646
+    ],
+    [
+     13,
+     "vessel",
+     65.0,
+     90.0,
+     22.561031373831984
+    ],
+    [
+     5,
+     "vessel",
+     50.0,
+     50.0,
+     23.147696399274338
+    ],
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     24.491138164507138
+    ],
+    [
+     44,
+     "buoy",
+     54.99999999999999,
+     42.5,
+     31.052879006335196
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 93.20645711698799,
+   "y": 133.45071485306363,
+   "exclude": 9999,
+   "found": [
+    [
+     11,
+     "buoy",
+     130.0,
+     130.0,
+     36.955002785566094
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 65.42730367591605,
+   "y": 87.5,
+   "exclude": 9999,
+   "found": [
+    [
+     10,
+     "vessel",
+     65.0,
+     87.5,
+     0.42730367591605045
+    ],
+    [
+     13,
+     "vessel",
+     65.0,
+     90.0,
+     2.5362548041258335
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     15.442308164699869
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     20.213092460359242
+    ],
+    [
+     15,
+     "buoy",
+     90.0,
+     77.5,
+     26.529557188834662
+    ],
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     31.029697767947926
+    ],
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     32.80081426726515
+    ],
+    [
+     30,
+     "buoy",
+     40.0,
+     65.0,
+     33.95287575783904
+    ],
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     35.220126736938276
+    ],
+    [
+     34,
+     "vessel",
+     52.5,
+     52.5,
+     37.31105975886175
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 324.39870654533706,
+   "y": 324.39870654533706,
+   "exclude": 9999,
+   "found": [
+    [
+     42,
+     "vessel",
+     324.39870654533706,
+     324.39870654533706,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 100.0,
+   "y": 37.397850492439666,
+   "exclude": null,
+   "found": [
+    [
+     39,
+     "vessel",
+     132.5,
+     32.5,
+     32.86698859716679
+    ],
+    [
+     17,
+     "buoy",
+     125.0,
+     12.5,
+     35.283182384018
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 212.9555702493511,
+   "y": 41.25,
+   "exclude": 19,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/c/geo.tif",
+   "x": 145.0153436852571,
+   "y": 163.20360800648757,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 95.0,
+   "y": 57.49999999999999,
+   "exclude": null,
+   "found": [
+    [
+     15,
+     "buoy",
+     90.0,
+     77.5,
+     20.61552812808831
+    ],
+    [
+     40,
+     "vessel",
+     109.99999999999999,
+     82.5,
+     29.154759474226502
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     29.932892309213127
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     34.00367627183861
+    ],
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     37.49999999999999
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 388.2515562410756,
+   "y": 31.580147461485346,
+   "exclude": null,
+   "found": [
+    [
+     28,
+     "vessel",
+     408.9511125730835,
+     8.951112573083492,
+     30.668303707940485
+    ],
+    [
+     23,
+     "buoy",
+     420.19372076134994,
+     45.0,
+     34.646707150835425
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 36.580545843388805,
+   "y": 63.19953279394173,
+   "exclude": null,
+   "found": [
+    [
+     30,
+     "buoy",
+     40.0,
+     65.0,
+     3.864498530114465
+    ],
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     12.486067461825375
+    ],
+    [
+     38,
+     "buoy",
+     47.5,
+     52.5,
+     15.28772321462447
+    ],
+    [
+     5,
+     "vessel",
+     50.0,
+     50.0,
+     18.82310855942059
+    ],
+    [
+     34,
+     "vessel",
+     52.5,
+     52.5,
+     19.18095468565316
+    ],
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     20.748996482333162
+    ],
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     21.681979528626417
+    ],
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     25.159902272177284
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     26.27379154151627
+    ],
+    [
+     44,
+     "buoy",
+     54.99999999999999,
+     42.5,
+     27.70824695492247
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     33.820151136586084
+    ],
+    [
+     33,
+     "vessel",
+     30.0,
+     30.0,
+     33.845421571210395
+    ],
+    [
+     10,
+     "vessel",
+     65.0,
+     87.5,
+     37.392219524821456
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 92.5,
+   "y": 61.25,
+   "exclude": 9999,
+   "found": [
+    [
+     15,
+     "buoy",
+     90.0,
+     77.5,
+     16.441183047457383
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     25.966792692607594
+    ],
+    [
+     40,
+     "vessel",
+     109.99999999999999,
+     82.5,
+     27.52839443193154
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     30.644126680328156
+    ],
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     35.2003196008218
+    ],
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     36.28791121020883
+    ],
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     36.80321391051793
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 262.5,
+   "y": 300.0,
+   "exclude": null,
+   "found": [
+    [
+     3,
+     "rock",
+     300.0,
+     300.0,
+     37.5
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 247.25685424378185,
+   "y": 70.64299920392568,
+   "exclude": null,
+   "found": [
+    [
+     32,
+     "vessel",
+     236.07788956924313,
+     100.0,
+     31.41341667083179
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 15.0,
+   "y": 66.07694755343576,
+   "exclude": 34,
+   "found": [
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     19.643596029345954
+    ],
+    [
+     20,
+     "buoy",
+     5.0,
+     87.5,
+     23.642063702820913
+    ],
+    [
+     30,
+     "buoy",
+     40.0,
+     65.0,
+     25.0231855692446
+    ],
+    [
+     38,
+     "buoy",
+     47.5,
+     52.5,
+     35.22191796124602
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 180.8932171850013,
+   "y": 143.3932171850013,
+   "exclude": null,
+   "found": [
+    [
+     35,
+     "buoy",
+     150.0,
+     150.0,
+     31.591778158315527
+    ],
+    [
+     43,
+     "buoy",
+     143.3932171850013,
+     143.3932171850013,
+     37.5
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 20.000000000000007,
+   "y": 76.25,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 320.33987377696496,
+   "y": 57.49999999999999,
+   "exclude": 16,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 92.5,
+   "y": 30.68110772569763,
+   "exclude": null,
+   "found": [
+    [
+     17,
+     "buoy",
+     125.0,
+     12.5,
+     37.23979965216545
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": -11.085461859997263,
+   "y": 85.69325240302555,
+   "exclude": 9999,
+   "found": [
+    [
+     20,
+     "buoy",
+     5.0,
+     87.5,
+     16.18661237345849
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 130.0,
+   "y": 91.87717348889358,
+   "exclude": 9999,
+   "found": [
+    [
+     40,
+     "vessel",
+     109.99999999999999,
+     82.5,
+     22.089168898824806
+    ],
+    [
+     31,
+     "buoy",
+     150.0,
+     72.5,
+     27.847349109361918
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 237.91825029849016,
+   "y": 119.96995975190049,
+   "exclude": 9999,
+   "found": [
+    [
+     32,
+     "vessel",
+     236.07788956924313,
+     100.0,
+     20.054581025448527
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 112.5,
+   "y": 91.25,
+   "exclude": 31,
+   "found": [
+    [
+     40,
+     "vessel",
+     109.99999999999999,
+     82.5,
+     9.100137361600652
+    ],
+    [
+     15,
+     "buoy",
+     90.0,
+     77.5,
+     26.368778887161234
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 361.89870654533706,
+   "y": 299.0909477926366,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 380.01133754180665,
+   "y": 113.75,
+   "exclude": 36,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "d:/survey/a/geo.tif",
+   "x": 337.5,
+   "y": 270.9208539873187,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 462.75,
+   "y": 372.94556913706094,
+   "exclude": 4,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 15.966059348533236,
+   "y": 33.75,
+   "exclude": null,
+   "found": [
+    [
+     33,
+     "vessel",
+     30.0,
+     30.0,
+     14.52632060120151
+    ],
+    [
+     14,
+     "vessel",
+     15.0,
+     15.0,
+     18.774870722987373
+    ],
+    [
+     46,
+     "buoy",
+     12.5,
+     12.5,
+     21.53081669160635
+    ],
+    [
+     12,
+     "buoy",
+     7.5,
+     7.5,
+     27.581455017690544
+    ],
+    [
+     29,
+     "vessel",
+     27.499999999999996,
+     0.0,
+     35.66643081318283
+    ],
+    [
+     38,
+     "buoy",
+     47.5,
+     52.5,
+     36.68721729717625
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 90.0,
+   "y": 65.2498499105674,
+   "exclude": 9999,
+   "found": [
+    [
+     15,
+     "buoy",
+     90.0,
+     77.5,
+     12.250150089432594
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     22.124879204327144
+    ],
+    [
+     40,
+     "vessel",
+     109.99999999999999,
+     82.5,
+     26.41150654748704
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     27.591904164536626
+    ],
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     33.411228256924666
+    ],
+    [
+     10,
+     "vessel",
+     65.0,
+     87.5,
+     33.46743460443715
+    ],
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     35.15724380202668
+    ],
+    [
+     13,
+     "vessel",
+     65.0,
+     90.0,
+     35.179112118548986
+    ],
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     35.4479607635592
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 95.0,
+   "y": 76.25,
+   "exclude": null,
+   "found": [
+    [
+     15,
+     "buoy",
+     90.0,
+     77.5,
+     5.153882032022076
+    ],
+    [
+     40,
+     "vessel",
+     109.99999999999999,
+     82.5,
+     16.249999999999986
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     26.17327916014633
+    ],
+    [
+     10,
+     "vessel",
+     65.0,
+     87.5,
+     32.04001404494074
+    ],
+    [
+     13,
+     "vessel",
+     65.0,
+     90.0,
+     33.00094695611021
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     33.65728004459065
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 112.5,
+   "y": 168.75,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 12.5,
+   "y": -25.29747156696169,
+   "exclude": 46,
+   "found": [
+    [
+     29,
+     "vessel",
+     27.499999999999996,
+     0.0,
+     29.410237463870214
+    ],
+    [
+     12,
+     "buoy",
+     7.5,
+     7.5,
+     33.17640940767491
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 58.0,
+   "y": 50.0,
+   "exclude": null,
+   "found": [
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     0.0
+    ],
+    [
+     34,
+     "vessel",
+     52.5,
+     52.5,
+     6.041522986797286
+    ],
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     6.365548340276562
+    ],
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     7.516648189186447
+    ],
+    [
+     5,
+     "vessel",
+     50.0,
+     50.0,
+     8.0
+    ],
+    [
+     44,
+     "buoy",
+     54.99999999999999,
+     42.5,
+     8.077747210701759
+    ],
+    [
+     38,
+     "buoy",
+     47.5,
+     52.5,
+     10.793516572461451
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     18.069310999592652
+    ],
+    [
+     30,
+     "buoy",
+     40.0,
+     65.0,
+     23.430749027719962
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     25.087606442911298
+    ],
+    [
+     33,
+     "vessel",
+     30.0,
+     30.0,
+     34.40930106817051
+    ],
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     35.71064267133819
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 69.09675614918181,
+   "y": 72.5,
+   "exclude": null,
+   "found": [
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     0.0
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     8.277511201548934
+    ],
+    [
+     10,
+     "vessel",
+     65.0,
+     87.5,
+     15.549386191932433
+    ],
+    [
+     13,
+     "vessel",
+     65.0,
+     90.0,
+     17.973130248953826
+    ],
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     18.960083153393242
+    ],
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     20.976051373894574
+    ],
+    [
+     15,
+     "buoy",
+     90.0,
+     77.5,
+     21.492919845539095
+    ],
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     25.087606442911298
+    ],
+    [
+     34,
+     "vessel",
+     52.5,
+     52.5,
+     25.9894654557458
+    ],
+    [
+     38,
+     "buoy",
+     47.5,
+     52.5,
+     29.435011061102433
+    ],
+    [
+     5,
+     "vessel",
+     50.0,
+     50.0,
+     29.511626444865986
+    ],
+    [
+     30,
+     "buoy",
+     40.0,
+     65.0,
+     30.047815534659915
+    ],
+    [
+     44,
+     "buoy",
+     54.99999999999999,
+     42.5,
+     33.1469234459172
+    ],
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     36.68204684369013
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/c/geo.tif",
+   "x": 47.5,
+   "y": 26.469704780512977,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 117.59234080958302,
+   "y": 51.25,
+   "exclude": null,
+   "found": [
+    [
+     39,
+     "vessel",
+     132.5,
+     32.5,
+     23.954139569970444
+    ],
+    [
+     40,
+     "vessel",
+     109.99999999999999,
+     82.5,
+     32.15907553038271
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 112.31929204032272,
+   "y": 96.25,
+   "exclude": 9999,
+   "found": [
+    [
+     40,
+     "vessel",
+     109.99999999999999,
+     82.5,
+     13.944232340588147
+    ],
+    [
+     15,
+     "buoy",
+     90.0,
+     77.5,
+     29.149842146763216
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 5.0,
+   "y": 87.5,
+   "exclude": 20,
+   "found": [
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     30.20761493398643
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 420.19372076134994,
+   "y": 63.75,
+   "exclude": 9999,
+   "found": [
+    [
+     45,
+     "buoy",
+     414.8206430783739,
+     70.0,
+     8.242115249576111
+    ],
+    [
+     23,
+     "buoy",
+     420.19372076134994,
+     45.0,
+     18.75
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 250.4555702493511,
+   "y": 22.5,
+   "exclude": null,
+   "found": [
+    [
+     19,
+     "buoy",
+     250.4555702493511,
+     22.5,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/a/geo.tif",
+   "x": 100.0,
+   "y": 128.76162073898666,
+   "exclude": 1,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 414.8206430783739,
+   "y": 31.777817333484037,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 125.0,
+   "y": 12.5,
+   "exclude": 9999,
+   "found": [
+    [
+     17,
+     "buoy",
+     125.0,
+     12.5,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 30.0,
+   "y": 30.0,
+   "exclude": null,
+   "found": [
+    [
+     33,
+     "vessel",
+     30.0,
+     30.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 212.75685424378185,
+   "y": 92.5,
+   "exclude": 21,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 65.0,
+   "y": 90.0,
+   "exclude": null,
+   "found": [
+    [
+     13,
+     "vessel",
+     65.0,
+     90.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 65.0,
+   "y": 116.73853199436982,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 41.42519845322727,
+   "y": -0.19400730424059276,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 58.0,
+   "y": 50.0,
+   "exclude": null,
+   "found": [
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/c/geo.tif",
+   "x": 57.99999999999999,
+   "y": 42.5,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 420.19372076134994,
+   "y": 77.12731483451255,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 408.9511125730835,
+   "y": 8.951112573083492,
+   "exclude": null,
+   "found": [
+    [
+     28,
+     "vessel",
+     408.9511125730835,
+     8.951112573083492,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 141.5070684430813,
+   "y": 6.365687628074703,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 247.4555702493511,
+   "y": 21.0,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 53.0,
+   "y": 50.0,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/a/geo.tif",
+   "x": 300.0,
+   "y": 300.0,
+   "exclude": null,
+   "found": [
+    [
+     3,
+     "rock",
+     300.0,
+     300.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 57.99999999999999,
+   "y": 41.0,
+   "exclude": 44,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 236.07788956924313,
+   "y": 98.71255212203266,
+   "exclude": 32,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "d:/survey/a/geo.tif",
+   "x": 129.8725989328901,
+   "y": 150.0,
+   "exclude": 35,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 59.06400165605527,
+   "y": 56.06400165605526,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 27.0,
+   "y": -6.700616604939718,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 57.99999999999999,
+   "y": 42.5,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 53.0,
+   "y": 48.5,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/a/geo.tif",
+   "x": 494.8778141945509,
+   "y": 395.8171945525847,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 40.0,
+   "y": 65.0,
+   "exclude": 9999,
+   "found": [
+    [
+     30,
+     "buoy",
+     40.0,
+     65.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 8.0,
+   "y": 62.43643663073361,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 81.41004938197361,
+   "y": 77.5,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/c/geo.tif",
+   "x": 15.0,
+   "y": 13.5,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 50.0,
+   "y": 46.10982306139606,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 423.19372076134994,
+   "y": 6.783300517245401,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 33.38784771903174,
+   "y": 39.33653020953056,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/a/geo.tif",
+   "x": 100.0,
+   "y": 86.86916962173802,
+   "exclude": 1,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/c/geo.tif",
+   "x": 80.36137067839113,
+   "y": 100.0,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 59.5,
+   "y": 66.0,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 52.027910014127656,
+   "y": 28.5,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 15.5,
+   "y": 28.90679083908598,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/c/geo.tif",
+   "x": 43.241086760481366,
+   "y": 57.49999999999999,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 51.99999999999999,
+   "y": 41.0,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 506.4231090352535,
+   "y": -6.742394179936333,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/a/geo.tif",
+   "x": 503.25,
+   "y": 400.75,
+   "exclude": 4,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 58.0,
+   "y": 50.0,
+   "exclude": null,
+   "found": [
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 109.99999999999999,
+   "y": 108.8568706376559,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/a/geo.tif",
+   "x": 103.0,
+   "y": 111.33647691717871,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 90.0,
+   "y": 76.0,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 125.0,
+   "y": 12.5,
+   "exclude": null,
+   "found": [
+    [
+     17,
+     "buoy",
+     125.0,
+     12.5,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": -3.0,
+   "path": "d:/survey/a/geo.tif",
+   "x": 208.7419382850656,
+   "y": 205.7419382850656,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 53.0,
+   "y": 50.0,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 353.7515562410756,
+   "y": 57.49999999999999,
+   "exclude": 16,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 15.0,
+   "y": 21.771589201407537,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 147.0,
+   "y": 52.75442476573221,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 52.5,
+   "y": 51.0,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 131.65984197857657,
+   "y": 168.53506616834414,
+   "exclude": 25,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 253.4555702493511,
+   "y": 21.0,
+   "exclude": 19,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 512.9629468333565,
+   "y": 23.5,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/c/geo.tif",
+   "x": 383.29280624017906,
+   "y": 45.0,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 44.5,
+   "y": 12.827463358153175,
+   "exclude": 38,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 7.5,
+   "y": 7.5,
+   "exclude": null,
+   "found": [
+    [
+     12,
+     "buoy",
+     7.5,
+     7.5,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 24.499999999999996,
+   "y": 4.046327667203826,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 153.0,
+   "y": 72.5,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": -3.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 552.1729194818568,
+   "y": 149.17291948185675,
+   "exclude": null,
+   "found": []
+  }
+ ],
+ "near_labels": [
+  {
+   "radius": 0.0,
+   "path": "D:/survey/c/geo.tif",
+   "x": 52.5,
+   "y": 55.35604884442801,
+   "exclude": 34,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 57.50000000000001,
+   "y": 65.57271153815338,
+   "exclude": 9,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 77.94479396199353,
+   "y": 52.5,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 236.07788956924313,
+   "y": 67.3418532904536,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 40.0,
+   "y": 65.0,
+   "exclude": null,
+   "found": [
+    [
+     30,
+     "buoy",
+     40.0,
+     65.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 420.19372076134994,
+   "y": 45.0,
+   "exclude": null,
+   "found": [
+    [
+     23,
+     "buoy",
+     420.19372076134994,
+     45.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/a/geo.tif",
+   "x": 104.0,
+   "y": 100.0,
+   "exclude": 2,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 395.16083610411783,
+   "y": 8.951112573083492,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 506.4231090352535,
+   "y": 25.0,
+   "exclude": null,
+   "found": [
+    [
+     41,
+     "vessel",
+     506.4231090352535,
+     25.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 390.57529332334553,
+   "y": 14.854416679424666,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 132.5,
+   "y": 32.5,
+   "exclude": 9999,
+   "found": [
+    [
+     39,
+     "vessel",
+     132.5,
+     32.5,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 30.0,
+   "y": 51.75797582602422,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 414.8206430783739,
+   "y": 70.0,
+   "exclude": 9999,
+   "found": [
+    [
+     45,
+     "buoy",
+     414.8206430783739,
+     70.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 56.06400165605527,
+   "y": 56.06400165605526,
+   "exclude": null,
+   "found": [
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 69.09675614918181,
+   "y": 72.5,
+   "exclude": null,
+   "found": [
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 57.50000000000001,
+   "y": 57.49999999999999,
+   "exclude": 9999,
+   "found": [
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 130.0,
+   "y": 116.25891314977333,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 32.5,
+   "y": 75.0,
+   "exclude": 9999,
+   "found": [
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "d:/survey/a/geo.tif",
+   "x": 250.4555702493511,
+   "y": 22.5,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 57.50000000000001,
+   "y": 57.49999999999999,
+   "exclude": null,
+   "found": [
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 563.4484914210102,
+   "y": 163.4484914210102,
+   "exclude": 9999,
+   "found": [
+    [
+     24,
+     "buoy",
+     563.4484914210102,
+     163.4484914210102,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 109.99999999999999,
+   "y": 91.15394110878678,
+   "exclude": 40,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 324.39870654533706,
+   "y": 324.39870654533706,
+   "exclude": null,
+   "found": [
+    [
+     42,
+     "vessel",
+     324.39870654533706,
+     324.39870654533706,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 50.09262171002591,
+   "y": 88.95073526907328,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/a/geo.tif",
+   "x": 79.6966812276442,
+   "y": 100.0,
+   "exclude": 2,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 324.39870654533706,
+   "y": 356.1591955993692,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 240.95523423337937,
+   "y": 92.5,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/c/geo.tif",
+   "x": 133.76558465143188,
+   "y": 143.3932171850013,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 58.0,
+   "y": 50.0,
+   "exclude": null,
+   "found": [
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 52.5,
+   "y": 52.5,
+   "exclude": 34,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/a/geo.tif",
+   "x": 307.2736171966215,
+   "y": 270.1172752742582,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/c/geo.tif",
+   "x": 100.0,
+   "y": 86.0022223596988,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 130.0,
+   "y": 130.0,
+   "exclude": null,
+   "found": [
+    [
+     11,
+     "buoy",
+     130.0,
+     130.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 132.5,
+   "y": 39.36924291303778,
+   "exclude": 39,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 324.39870654533706,
+   "y": 324.39870654533706,
+   "exclude": 9999,
+   "found": [
+    [
+     42,
+     "vessel",
+     324.39870654533706,
+     324.39870654533706,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 549.1729194818568,
+   "y": 140.5007019849905,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/a/geo.tif",
+   "x": 567.7713510048288,
+   "y": 167.77135100482883,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 125.0,
+   "y": 12.5,
+   "exclude": null,
+   "found": [
+    [
+     17,
+     "buoy",
+     125.0,
+     12.5,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 90.0,
+   "y": 77.5,
+   "exclude": 9999,
+   "found": [
+    [
+     15,
+     "buoy",
+     90.0,
+     77.5,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 7.5,
+   "y": -26.37969210982363,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": -10.834044104984084,
+   "y": 12.5,
+   "exclude": 46,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 62.5,
+   "y": 60.31542308380429,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 130.706457116988,
+   "y": 130.706457116988,
+   "exclude": null,
+   "found": [
+    [
+     25,
+     "buoy",
+     130.706457116988,
+     130.706457116988,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 85.15657396866226,
+   "y": 72.5,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/c/geo.tif",
+   "x": 108.19987686339547,
+   "y": 86.55641014859586,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/c/geo.tif",
+   "x": 150.0,
+   "y": 150.0,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 506.4231090352535,
+   "y": 13.140488858593642,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/a/geo.tif",
+   "x": 300.0,
+   "y": 300.0,
+   "exclude": null,
+   "found": [
+    [
+     3,
+     "rock",
+     300.0,
+     300.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 50.0,
+   "y": 44.341914743575956,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 60.92796367692733,
+   "y": 42.5,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 380.01133754180665,
+   "y": 95.0,
+   "exclude": null,
+   "found": [
+    [
+     36,
+     "buoy",
+     380.01133754180665,
+     95.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 183.28135597104372,
+   "y": 150.0,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 69.09675614918181,
+   "y": 38.86377934046525,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 203.91992640664014,
+   "y": 92.5,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 143.3932171850013,
+   "y": 168.46192337958877,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 205.7419382850656,
+   "y": 167.6862185553217,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 414.8206430783739,
+   "y": 70.0,
+   "exclude": null,
+   "found": [
+    [
+     45,
+     "buoy",
+     414.8206430783739,
+     70.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/a/geo.tif",
+   "x": 300.0,
+   "y": 300.0,
+   "exclude": null,
+   "found": [
+    [
+     3,
+     "rock",
+     300.0,
+     300.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 143.3932171850013,
+   "y": 143.3932171850013,
+   "exclude": 43,
+   "found": []
+  },
+  {
+   "radius": 0.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 143.3932171850013,
+   "y": 178.20244513659753,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 149.5,
+   "y": 55.78136957725172,
+   "exclude": 31,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 419.69372076134994,
+   "y": 58.14544870305657,
+   "exclude": 23,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 500.25,
+   "y": 400.75,
+   "exclude": 4,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 52.08251560779,
+   "y": 50.25,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 143.8932171850013,
+   "y": 135.53784721620232,
+   "exclude": 43,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 549.1729194818568,
+   "y": 188.24853481556826,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 47.5,
+   "y": 57.844006816094335,
+   "exclude": 38,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 387.697392367846,
+   "y": 37.0516612073096,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 299.5,
+   "y": 300.25,
+   "exclude": 3,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/z/gone.tif",
+   "x": 148.16055167775778,
+   "y": 132.5098826641147,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 563.4484914210102,
+   "y": 171.12177328185734,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 69.59675614918181,
+   "y": 74.92465225795654,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 379.51133754180665,
+   "y": 95.0,
+   "exclude": null,
+   "found": [
+    [
+     36,
+     "buoy",
+     380.01133754180665,
+     95.0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 420.19372076134994,
+   "y": 45.0,
+   "exclude": 23,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 52.5,
+   "y": 52.5,
+   "exclude": 9999,
+   "found": [
+    [
+     34,
+     "vessel",
+     52.5,
+     52.5,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 109.99999999999999,
+   "y": 82.75,
+   "exclude": 40,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 563.4484914210102,
+   "y": 163.4484914210102,
+   "exclude": 9999,
+   "found": [
+    [
+     24,
+     "buoy",
+     563.4484914210102,
+     163.4484914210102,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 123.96099334846235,
+   "y": 12.75,
+   "exclude": 17,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/z/gone.tif",
+   "x": 350.7515562410756,
+   "y": 57.74999999999999,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 65.0,
+   "y": 51.94945327232808,
+   "exclude": 10,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 549.1729194818568,
+   "y": 149.42291948185675,
+   "exclude": null,
+   "found": [
+    [
+     26,
+     "buoy",
+     549.1729194818568,
+     149.17291948185675,
+     0.25
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 205.2419382850656,
+   "y": 205.7419382850656,
+   "exclude": 18,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 384.8237343980158,
+   "y": 9.201112573083492,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 32.0,
+   "y": 75.0,
+   "exclude": 9999,
+   "found": [
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 408.9511125730835,
+   "y": 8.951112573083492,
+   "exclude": 9999,
+   "found": [
+    [
+     28,
+     "vessel",
+     408.9511125730835,
+     8.951112573083492,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 300.5,
+   "y": 300.0,
+   "exclude": null,
+   "found": [
+    [
+     3,
+     "rock",
+     300.0,
+     300.0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 50.0,
+   "y": 50.0,
+   "exclude": null,
+   "found": [
+    [
+     5,
+     "vessel",
+     50.0,
+     50.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/c/geo.tif",
+   "x": 40.5,
+   "y": 101.35981199457915,
+   "exclude": 30,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 500.75,
+   "y": 421.30254114368597,
+   "exclude": 4,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 142.8932171850013,
+   "y": 170.44200598739457,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 70.49734181773104,
+   "y": 100.25,
+   "exclude": 2,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 299.5,
+   "y": 300.25,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 65.5,
+   "y": 90.0,
+   "exclude": 9999,
+   "found": [
+    [
+     13,
+     "vessel",
+     65.0,
+     90.0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 350.2515562410756,
+   "y": 57.49999999999999,
+   "exclude": 9999,
+   "found": [
+    [
+     16,
+     "vessel",
+     350.7515562410756,
+     57.49999999999999,
+     0.5
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 131.206457116988,
+   "y": 130.706457116988,
+   "exclude": null,
+   "found": [
+    [
+     25,
+     "buoy",
+     130.706457116988,
+     130.706457116988,
+     0.5
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 40.5,
+   "y": 65.0,
+   "exclude": null,
+   "found": [
+    [
+     30,
+     "buoy",
+     40.0,
+     65.0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "d:/survey/a/geo.tif",
+   "x": 119.95412978686255,
+   "y": 32.75,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 55.56400165605527,
+   "y": 56.31400165605526,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 14.5,
+   "y": 15.0,
+   "exclude": null,
+   "found": [
+    [
+     14,
+     "vessel",
+     15.0,
+     15.0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 523.2428783357868,
+   "y": 418.01250938844083,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 100.0,
+   "y": 91.1124834188033,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 422.10940090788176,
+   "y": 70.25,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 549.6729194818568,
+   "y": 134.91505397554653,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 568.2713510048288,
+   "y": 168.02135100482883,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 205.2419382850656,
+   "y": 200.43392186045057,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "d:/survey/a/geo.tif",
+   "x": 405.4738037315004,
+   "y": 70.0,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 380.01133754180665,
+   "y": 95.25,
+   "exclude": null,
+   "found": [
+    [
+     36,
+     "buoy",
+     380.01133754180665,
+     95.0,
+     0.25
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 125.5,
+   "y": 12.5,
+   "exclude": null,
+   "found": [
+    [
+     17,
+     "buoy",
+     125.0,
+     12.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 205.7419382850656,
+   "y": 201.31123889422892,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 116.56886689420455,
+   "y": 32.75,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 222.28175818489163,
+   "y": 22.75,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 29.5,
+   "y": 30.0,
+   "exclude": 9999,
+   "found": [
+    [
+     33,
+     "vessel",
+     30.0,
+     30.0,
+     0.5
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 15.0,
+   "y": -22.254409872312223,
+   "exclude": 14,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 420.19372076134994,
+   "y": 45.25,
+   "exclude": null,
+   "found": [
+    [
+     23,
+     "buoy",
+     420.19372076134994,
+     45.0,
+     0.25
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 69.09675614918181,
+   "y": 72.75,
+   "exclude": null,
+   "found": [
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     0.25
+    ]
+   ]
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 578.4995267008726,
+   "y": 143.1060933296932,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 55.49999999999999,
+   "y": 42.75,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 161.6252519935203,
+   "y": 143.3932171850013,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 58.00000000000001,
+   "y": 57.49999999999999,
+   "exclude": 9,
+   "found": []
+  },
+  {
+   "radius": 0.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 30.0,
+   "y": 30.25,
+   "exclude": null,
+   "found": [
+    [
+     33,
+     "vessel",
+     30.0,
+     30.0,
+     0.25
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 534.3417965486487,
+   "y": 156.78117794670845,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 125.0,
+   "y": 17.5,
+   "exclude": null,
+   "found": [
+    [
+     17,
+     "buoy",
+     125.0,
+     12.5,
+     5.0
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 67.5831201141911,
+   "y": 19.274318799394674,
+   "exclude": 33,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 379.2896281749015,
+   "y": 70.0,
+   "exclude": 45,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 46.06400165605527,
+   "y": 35.653694106928924,
+   "exclude": 22,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 90.5653015100255,
+   "y": 57.49999999999999,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 75.0,
+   "y": 80.92927032915733,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 54.99999999999999,
+   "y": 47.5,
+   "exclude": null,
+   "found": [
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     3.9051248379533328
+    ],
+    [
+     44,
+     "buoy",
+     54.99999999999999,
+     42.5,
+     5.0
+    ],
+    [
+     5,
+     "vessel",
+     50.0,
+     50.0,
+     5.590169943749468
+    ],
+    [
+     34,
+     "vessel",
+     52.5,
+     52.5,
+     5.590169943749471
+    ],
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     8.629844951620257
+    ],
+    [
+     38,
+     "buoy",
+     47.5,
+     52.5,
+     9.013878188659968
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/a/geo.tif",
+   "x": 510.25,
+   "y": 405.75,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 40.72621704250922,
+   "y": 17.5,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 550.6428532117466,
+   "y": 154.17291948185675,
+   "exclude": 26,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 13.413844467282019,
+   "y": -7.435610979804572,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 414.8206430783739,
+   "y": 75.0,
+   "exclude": null,
+   "found": [
+    [
+     45,
+     "buoy",
+     414.8206430783739,
+     70.0,
+     5.0
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 93.16226656461531,
+   "y": 87.5,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 551.225674816104,
+   "y": 172.77135100482883,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 281.8790293960174,
+   "y": 27.5,
+   "exclude": 19,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 111.81338496114509,
+   "y": 32.5,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 20.0,
+   "y": 35.0,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/z/gone.tif",
+   "x": 226.07788956924313,
+   "y": 67.3518509689299,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 79.61237061923947,
+   "y": 55.0,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 195.7419382850656,
+   "y": 210.7419382850656,
+   "exclude": 18,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 573.4484914210102,
+   "y": 163.4484914210102,
+   "exclude": 9999,
+   "found": [
+    [
+     8,
+     "vessel",
+     567.7713510048288,
+     167.77135100482883,
+     7.135617582694056
+    ],
+    [
+     24,
+     "buoy",
+     563.4484914210102,
+     163.4484914210102,
+     10.0
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 130.706457116988,
+   "y": 137.70753194881155,
+   "exclude": null,
+   "found": [
+    [
+     25,
+     "buoy",
+     130.706457116988,
+     130.706457116988,
+     7.0010748318235585
+    ],
+    [
+     11,
+     "buoy",
+     130.0,
+     130.0,
+     7.7398404634781555
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 153.3932171850013,
+   "y": 148.3932171850013,
+   "exclude": null,
+   "found": [
+    [
+     35,
+     "buoy",
+     150.0,
+     150.0,
+     3.7544205783533777
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 75.0,
+   "y": 112.17017655478995,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 69.09675614918181,
+   "y": 69.44961115630241,
+   "exclude": 9999,
+   "found": [
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     3.05038884369759
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     6.878820782121519
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 65.0,
+   "y": 90.0,
+   "exclude": 9999,
+   "found": [
+    [
+     13,
+     "vessel",
+     65.0,
+     90.0,
+     0.0
+    ],
+    [
+     10,
+     "vessel",
+     65.0,
+     87.5,
+     2.5
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "d:/survey/a/geo.tif",
+   "x": 17.499999999999996,
+   "y": 5.0,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/c/geo.tif",
+   "x": 110.0,
+   "y": 101.43783547063859,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 133.3932171850013,
+   "y": 124.54211012224887,
+   "exclude": 43,
+   "found": [
+    [
+     11,
+     "buoy",
+     130.0,
+     130.0,
+     6.426700925221774
+    ],
+    [
+     25,
+     "buoy",
+     130.706457116988,
+     130.706457116988,
+     6.724422171058277
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/a/geo.tif",
+   "x": 114.0,
+   "y": 100.0,
+   "exclude": null,
+   "found": [
+    [
+     2,
+     "buoy",
+     104.0,
+     100.0,
+     10.0
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/c/geo.tif",
+   "x": 63.84778191110783,
+   "y": 105.0,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 59.096756149181815,
+   "y": 72.5,
+   "exclude": null,
+   "found": [
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     6.048311227783487
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     10.0
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 42.5,
+   "y": 75.0,
+   "exclude": null,
+   "found": [
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     10.0
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 62.5,
+   "y": 72.5,
+   "exclude": 27,
+   "found": [
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     6.5967561491818145
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 130.706457116988,
+   "y": 141.89684202960035,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/c/geo.tif",
+   "x": 100.0,
+   "y": 138.30094589061704,
+   "exclude": 1,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 143.47388756460617,
+   "y": 140.73886667439078,
+   "exclude": 9999,
+   "found": [
+    [
+     43,
+     "buoy",
+     143.3932171850013,
+     143.3932171850013,
+     2.6555760850188346
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 15.0,
+   "y": 87.5,
+   "exclude": null,
+   "found": [
+    [
+     20,
+     "buoy",
+     5.0,
+     87.5,
+     10.0
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/a/geo.tif",
+   "x": 310.0,
+   "y": 323.51501018199986,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 414.8206430783739,
+   "y": 38.42476759764387,
+   "exclude": 45,
+   "found": [
+    [
+     23,
+     "buoy",
+     420.19372076134994,
+     45.0,
+     8.491386514126479
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 114.44614423362665,
+   "y": 5.721995235617143,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 46.06400165605527,
+   "y": 56.06400165605526,
+   "exclude": null,
+   "found": [
+    [
+     38,
+     "buoy",
+     47.5,
+     52.5,
+     3.8424209878898816
+    ],
+    [
+     5,
+     "vessel",
+     50.0,
+     50.0,
+     7.229398249382629
+    ],
+    [
+     34,
+     "vessel",
+     52.5,
+     52.5,
+     7.356913924168474
+    ],
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     10.0
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 40.0,
+   "y": 70.0,
+   "exclude": 30,
+   "found": [
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     9.013878188659973
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 420.19372076134994,
+   "y": 45.0,
+   "exclude": 9999,
+   "found": [
+    [
+     23,
+     "buoy",
+     420.19372076134994,
+     45.0,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/a/geo.tif",
+   "x": 120.0,
+   "y": 127.34504689661411,
+   "exclude": 11,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 553.4484914210102,
+   "y": 200.786718222923,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 37.5,
+   "y": 5.0,
+   "exclude": 29,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 557.7713510048288,
+   "y": 167.77135100482883,
+   "exclude": 9999,
+   "found": [
+    [
+     24,
+     "buoy",
+     563.4484914210102,
+     163.4484914210102,
+     7.135617582694056
+    ],
+    [
+     8,
+     "vessel",
+     567.7713510048288,
+     167.77135100482883,
+     10.0
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 52.5,
+   "y": 57.5,
+   "exclude": 34,
+   "found": [
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     3.842420987889891
+    ],
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     5.000000000000007
+    ],
+    [
+     38,
+     "buoy",
+     47.5,
+     52.5,
+     7.0710678118654755
+    ],
+    [
+     5,
+     "vessel",
+     50.0,
+     50.0,
+     7.905694150420948
+    ],
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     9.300537618869138
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 130.0,
+   "y": 135.0,
+   "exclude": 11,
+   "found": [
+    [
+     25,
+     "buoy",
+     130.706457116988,
+     130.706457116988,
+     4.351274772570224
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 137.60839614087962,
+   "y": 37.5,
+   "exclude": null,
+   "found": [
+    [
+     39,
+     "vessel",
+     132.5,
+     32.5,
+     7.148126407119126
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 559.170928883224,
+   "y": 172.77135100482883,
+   "exclude": 8,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 30.0,
+   "y": 35.0,
+   "exclude": null,
+   "found": [
+    [
+     33,
+     "vessel",
+     30.0,
+     30.0,
+     5.0
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "d:/survey/a/geo.tif",
+   "x": 506.4231090352535,
+   "y": 35.56226303701852,
+   "exclude": 41,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 150.0,
+   "y": 150.0,
+   "exclude": null,
+   "found": [
+    [
+     35,
+     "buoy",
+     150.0,
+     150.0,
+     0.0
+    ],
+    [
+     43,
+     "buoy",
+     143.3932171850013,
+     143.3932171850013,
+     9.343401860624649
+    ]
+   ]
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 542.1161039336758,
+   "y": 25.0,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 87.22070610471309,
+   "y": 61.04067156587683,
+   "exclude": 40,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 87.18856178935609,
+   "y": 61.06400165605526,
+   "exclude": 22,
+   "found": []
+  },
+  {
+   "radius": 10.0,
+   "path": "D:/survey/b/plain.tif",
+   "x": 56.855587015179054,
+   "y": 57.5,
+   "exclude": 38,
+   "found": [
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     0.6444129848209528
+    ],
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     1.6397251673957947
+    ],
+    [
+     34,
+     "vessel",
+     52.5,
+     52.5,
+     6.631073687329706
+    ],
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     7.58680967731673
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/z/gone.tif",
+   "x": 72.49999999999999,
+   "y": 57.10801043899363,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 543.9231090352534,
+   "y": 25.0,
+   "exclude": 9999,
+   "found": [
+    [
+     41,
+     "vessel",
+     506.4231090352535,
+     25.0,
+     37.49999999999994
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 70.0,
+   "y": 43.68703365077006,
+   "exclude": 47,
+   "found": [
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     13.559260456474371
+    ],
+    [
+     44,
+     "buoy",
+     54.99999999999999,
+     42.5,
+     15.046894991594137
+    ],
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     18.62922540968782
+    ],
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     18.63870668384166
+    ],
+    [
+     34,
+     "vessel",
+     52.5,
+     52.5,
+     19.593835149675503
+    ],
+    [
+     5,
+     "vessel",
+     50.0,
+     50.0,
+     20.972685667947
+    ],
+    [
+     38,
+     "buoy",
+     47.5,
+     52.5,
+     24.164403072963736
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     24.966124375832894
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     28.827120551589914
+    ],
+    [
+     30,
+     "buoy",
+     40.0,
+     65.0,
+     36.800034437530186
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 15.0,
+   "y": 23.29208466925398,
+   "exclude": 9999,
+   "found": [
+    [
+     14,
+     "vessel",
+     15.0,
+     15.0,
+     8.292084669253981
+    ],
+    [
+     46,
+     "buoy",
+     12.5,
+     12.5,
+     11.077864934559674
+    ],
+    [
+     33,
+     "vessel",
+     30.0,
+     30.0,
+     16.431558906094622
+    ],
+    [
+     12,
+     "buoy",
+     7.5,
+     7.5,
+     17.48256097375
+    ],
+    [
+     29,
+     "vessel",
+     27.499999999999996,
+     0.0,
+     26.434280929121115
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 54.99999999999999,
+   "y": 61.25,
+   "exclude": null,
+   "found": [
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     4.506939094330001
+    ],
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     5.294022888832834
+    ],
+    [
+     34,
+     "vessel",
+     52.5,
+     52.5,
+     9.100137361600646
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     9.762812094883323
+    ],
+    [
+     38,
+     "buoy",
+     47.5,
+     52.5,
+     11.524430571616104
+    ],
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     11.64313102219502
+    ],
+    [
+     5,
+     "vessel",
+     50.0,
+     50.0,
+     12.311072252245127
+    ],
+    [
+     30,
+     "buoy",
+     40.0,
+     65.0,
+     15.46164609606622
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     18.035549171829935
+    ],
+    [
+     44,
+     "buoy",
+     54.99999999999999,
+     42.5,
+     18.75
+    ],
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     26.368778887161227
+    ],
+    [
+     10,
+     "vessel",
+     65.0,
+     87.5,
+     28.09025631780529
+    ],
+    [
+     13,
+     "vessel",
+     65.0,
+     90.0,
+     30.439489154714803
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 10.0,
+   "y": 71.25,
+   "exclude": null,
+   "found": [
+    [
+     20,
+     "buoy",
+     5.0,
+     87.5,
+     17.001838135919304
+    ],
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     22.810359488618325
+    ],
+    [
+     30,
+     "buoy",
+     40.0,
+     65.0,
+     30.644126680328156
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 457.69372076134994,
+   "y": 54.65687252080552,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 62.02105396424096,
+   "y": 0.0,
+   "exclude": 9999,
+   "found": [
+    [
+     29,
+     "vessel",
+     27.499999999999996,
+     0.0,
+     34.52105396424096
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 605.2713510048288,
+   "y": 154.9802217503165,
+   "exclude": 8,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "d:/survey/a/geo.tif",
+   "x": 462.75,
+   "y": 419.5,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 262.5,
+   "y": 318.75,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 95.5,
+   "y": 68.75,
+   "exclude": null,
+   "found": [
+    [
+     15,
+     "buoy",
+     90.0,
+     77.5,
+     10.335013304297194
+    ],
+    [
+     40,
+     "vessel",
+     109.99999999999999,
+     82.5,
+     19.982805108392554
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     26.66821677288844
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     33.02366575654496
+    ],
+    [
+     10,
+     "vessel",
+     65.0,
+     87.5,
+     35.80240913681648
+    ],
+    [
+     13,
+     "vessel",
+     65.0,
+     90.0,
+     37.172738666931714
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 528.4660391748399,
+   "y": 400.75,
+   "exclude": null,
+   "found": [
+    [
+     4,
+     "vessel",
+     500.25,
+     400.75,
+     28.21603917483992
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 12.5,
+   "y": 68.75,
+   "exclude": null,
+   "found": [
+    [
+     20,
+     "buoy",
+     5.0,
+     87.5,
+     20.19436802675439
+    ],
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     20.953818267800262
+    ],
+    [
+     30,
+     "buoy",
+     40.0,
+     65.0,
+     27.754504138968148
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 70.0,
+   "y": 93.75,
+   "exclude": null,
+   "found": [
+    [
+     13,
+     "vessel",
+     65.0,
+     90.0,
+     6.25
+    ],
+    [
+     10,
+     "vessel",
+     65.0,
+     87.5,
+     8.00390529679106
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     21.269187794883962
+    ],
+    [
+     15,
+     "buoy",
+     90.0,
+     77.5,
+     25.76941016011038
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     27.300412084801945
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 87.5,
+   "y": 68.75,
+   "exclude": null,
+   "found": [
+    [
+     15,
+     "buoy",
+     90.0,
+     77.5,
+     9.100137361600648
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     18.781423913875045
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     25.03123049312598
+    ],
+    [
+     40,
+     "vessel",
+     109.99999999999999,
+     82.5,
+     26.36877888716122
+    ],
+    [
+     10,
+     "vessel",
+     65.0,
+     87.5,
+     29.288436284649954
+    ],
+    [
+     13,
+     "vessel",
+     65.0,
+     90.0,
+     30.948546007849867
+    ],
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     32.04001404494074
+    ],
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     33.899211581732466
+    ],
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     34.9544346256666
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 66.5,
+   "y": 100.0,
+   "exclude": null,
+   "found": [
+    [
+     1,
+     "vessel",
+     100.0,
+     100.0,
+     33.5
+    ],
+    [
+     2,
+     "buoy",
+     104.0,
+     100.0,
+     37.5
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": -32.5,
+   "y": 88.99412545048253,
+   "exclude": 20,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/c/geo.tif",
+   "x": 553.4598896950079,
+   "y": 186.52135100482883,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 525.9484914210102,
+   "y": 182.1984914210102,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": -32.5,
+   "y": 106.25,
+   "exclude": 20,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 50.0,
+   "y": 73.14769639927434,
+   "exclude": 9999,
+   "found": [
+    [
+     30,
+     "buoy",
+     40.0,
+     65.0,
+     12.899029289630597
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     13.716649540553856
+    ],
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     17.352244886580625
+    ],
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     17.597756352139363
+    ],
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     18.128009878752056
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     19.107736811222473
+    ],
+    [
+     10,
+     "vessel",
+     65.0,
+     87.5,
+     20.76026537998498
+    ],
+    [
+     34,
+     "vessel",
+     52.5,
+     52.5,
+     20.798494334845646
+    ],
+    [
+     38,
+     "buoy",
+     47.5,
+     52.5,
+     20.798494334845646
+    ],
+    [
+     13,
+     "vessel",
+     65.0,
+     90.0,
+     22.561031373831984
+    ],
+    [
+     5,
+     "vessel",
+     50.0,
+     50.0,
+     23.147696399274338
+    ],
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     24.491138164507138
+    ],
+    [
+     44,
+     "buoy",
+     54.99999999999999,
+     42.5,
+     31.052879006335196
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 93.20645711698799,
+   "y": 133.45071485306363,
+   "exclude": 9999,
+   "found": [
+    [
+     11,
+     "buoy",
+     130.0,
+     130.0,
+     36.955002785566094
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 65.42730367591605,
+   "y": 87.5,
+   "exclude": 9999,
+   "found": [
+    [
+     10,
+     "vessel",
+     65.0,
+     87.5,
+     0.42730367591605045
+    ],
+    [
+     13,
+     "vessel",
+     65.0,
+     90.0,
+     2.5362548041258335
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     15.442308164699869
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     20.213092460359242
+    ],
+    [
+     15,
+     "buoy",
+     90.0,
+     77.5,
+     26.529557188834662
+    ],
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     31.029697767947926
+    ],
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     32.80081426726515
+    ],
+    [
+     30,
+     "buoy",
+     40.0,
+     65.0,
+     33.95287575783904
+    ],
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     35.220126736938276
+    ],
+    [
+     34,
+     "vessel",
+     52.5,
+     52.5,
+     37.31105975886175
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 324.39870654533706,
+   "y": 324.39870654533706,
+   "exclude": 9999,
+   "found": [
+    [
+     42,
+     "vessel",
+     324.39870654533706,
+     324.39870654533706,
+     0.0
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 100.0,
+   "y": 37.397850492439666,
+   "exclude": null,
+   "found": [
+    [
+     39,
+     "vessel",
+     132.5,
+     32.5,
+     32.86698859716679
+    ],
+    [
+     17,
+     "buoy",
+     125.0,
+     12.5,
+     35.283182384018
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 212.9555702493511,
+   "y": 41.25,
+   "exclude": 19,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/c/geo.tif",
+   "x": 145.0153436852571,
+   "y": 163.20360800648757,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 95.0,
+   "y": 57.49999999999999,
+   "exclude": null,
+   "found": [
+    [
+     15,
+     "buoy",
+     90.0,
+     77.5,
+     20.61552812808831
+    ],
+    [
+     40,
+     "vessel",
+     109.99999999999999,
+     82.5,
+     29.154759474226502
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     29.932892309213127
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     34.00367627183861
+    ],
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     37.49999999999999
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 388.2515562410756,
+   "y": 31.580147461485346,
+   "exclude": null,
+   "found": [
+    [
+     28,
+     "vessel",
+     408.9511125730835,
+     8.951112573083492,
+     30.668303707940485
+    ],
+    [
+     23,
+     "buoy",
+     420.19372076134994,
+     45.0,
+     34.646707150835425
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 36.580545843388805,
+   "y": 63.19953279394173,
+   "exclude": null,
+   "found": [
+    [
+     30,
+     "buoy",
+     40.0,
+     65.0,
+     3.864498530114465
+    ],
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     12.486067461825375
+    ],
+    [
+     38,
+     "buoy",
+     47.5,
+     52.5,
+     15.28772321462447
+    ],
+    [
+     5,
+     "vessel",
+     50.0,
+     50.0,
+     18.82310855942059
+    ],
+    [
+     34,
+     "vessel",
+     52.5,
+     52.5,
+     19.18095468565316
+    ],
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     20.748996482333162
+    ],
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     21.681979528626417
+    ],
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     25.159902272177284
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     26.27379154151627
+    ],
+    [
+     44,
+     "buoy",
+     54.99999999999999,
+     42.5,
+     27.70824695492247
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     33.820151136586084
+    ],
+    [
+     33,
+     "vessel",
+     30.0,
+     30.0,
+     33.845421571210395
+    ],
+    [
+     10,
+     "vessel",
+     65.0,
+     87.5,
+     37.392219524821456
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 92.5,
+   "y": 61.25,
+   "exclude": 9999,
+   "found": [
+    [
+     15,
+     "buoy",
+     90.0,
+     77.5,
+     16.441183047457383
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     25.966792692607594
+    ],
+    [
+     40,
+     "vessel",
+     109.99999999999999,
+     82.5,
+     27.52839443193154
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     30.644126680328156
+    ],
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     35.2003196008218
+    ],
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     36.28791121020883
+    ],
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     36.80321391051793
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 262.5,
+   "y": 300.0,
+   "exclude": null,
+   "found": [
+    [
+     3,
+     "rock",
+     300.0,
+     300.0,
+     37.5
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 247.25685424378185,
+   "y": 70.64299920392568,
+   "exclude": null,
+   "found": [
+    [
+     32,
+     "vessel",
+     236.07788956924313,
+     100.0,
+     31.41341667083179
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 15.0,
+   "y": 66.07694755343576,
+   "exclude": 34,
+   "found": [
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     19.643596029345954
+    ],
+    [
+     20,
+     "buoy",
+     5.0,
+     87.5,
+     23.642063702820913
+    ],
+    [
+     30,
+     "buoy",
+     40.0,
+     65.0,
+     25.0231855692446
+    ],
+    [
+     38,
+     "buoy",
+     47.5,
+     52.5,
+     35.22191796124602
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 180.8932171850013,
+   "y": 143.3932171850013,
+   "exclude": null,
+   "found": [
+    [
+     35,
+     "buoy",
+     150.0,
+     150.0,
+     31.591778158315527
+    ],
+    [
+     43,
+     "buoy",
+     143.3932171850013,
+     143.3932171850013,
+     37.5
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 20.000000000000007,
+   "y": 76.25,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 320.33987377696496,
+   "y": 57.49999999999999,
+   "exclude": 16,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 92.5,
+   "y": 30.68110772569763,
+   "exclude": null,
+   "found": [
+    [
+     17,
+     "buoy",
+     125.0,
+     12.5,
+     37.23979965216545
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": -11.085461859997263,
+   "y": 85.69325240302555,
+   "exclude": 9999,
+   "found": [
+    [
+     20,
+     "buoy",
+     5.0,
+     87.5,
+     16.18661237345849
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 130.0,
+   "y": 91.87717348889358,
+   "exclude": 9999,
+   "found": [
+    [
+     40,
+     "vessel",
+     109.99999999999999,
+     82.5,
+     22.089168898824806
+    ],
+    [
+     31,
+     "buoy",
+     150.0,
+     72.5,
+     27.847349109361918
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 237.91825029849016,
+   "y": 119.96995975190049,
+   "exclude": 9999,
+   "found": [
+    [
+     32,
+     "vessel",
+     236.07788956924313,
+     100.0,
+     20.054581025448527
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 112.5,
+   "y": 91.25,
+   "exclude": 31,
+   "found": [
+    [
+     40,
+     "vessel",
+     109.99999999999999,
+     82.5,
+     9.100137361600652
+    ],
+    [
+     15,
+     "buoy",
+     90.0,
+     77.5,
+     26.368778887161234
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 361.89870654533706,
+   "y": 299.0909477926366,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 380.01133754180665,
+   "y": 113.75,
+   "exclude": 36,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "d:/survey/a/geo.tif",
+   "x": 337.5,
+   "y": 270.9208539873187,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/a/geo.tif",
+   "x": 462.75,
+   "y": 372.94556913706094,
+   "exclude": 4,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 15.966059348533236,
+   "y": 33.75,
+   "exclude": null,
+   "found": [
+    [
+     33,
+     "vessel",
+     30.0,
+     30.0,
+     14.52632060120151
+    ],
+    [
+     14,
+     "vessel",
+     15.0,
+     15.0,
+     18.774870722987373
+    ],
+    [
+     46,
+     "buoy",
+     12.5,
+     12.5,
+     21.53081669160635
+    ],
+    [
+     12,
+     "buoy",
+     7.5,
+     7.5,
+     27.581455017690544
+    ],
+    [
+     29,
+     "vessel",
+     27.499999999999996,
+     0.0,
+     35.66643081318283
+    ],
+    [
+     38,
+     "buoy",
+     47.5,
+     52.5,
+     36.68721729717625
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 90.0,
+   "y": 65.2498499105674,
+   "exclude": 9999,
+   "found": [
+    [
+     15,
+     "buoy",
+     90.0,
+     77.5,
+     12.250150089432594
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     22.124879204327144
+    ],
+    [
+     40,
+     "vessel",
+     109.99999999999999,
+     82.5,
+     26.41150654748704
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     27.591904164536626
+    ],
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     33.411228256924666
+    ],
+    [
+     10,
+     "vessel",
+     65.0,
+     87.5,
+     33.46743460443715
+    ],
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     35.15724380202668
+    ],
+    [
+     13,
+     "vessel",
+     65.0,
+     90.0,
+     35.179112118548986
+    ],
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     35.4479607635592
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 95.0,
+   "y": 76.25,
+   "exclude": null,
+   "found": [
+    [
+     15,
+     "buoy",
+     90.0,
+     77.5,
+     5.153882032022076
+    ],
+    [
+     40,
+     "vessel",
+     109.99999999999999,
+     82.5,
+     16.249999999999986
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     26.17327916014633
+    ],
+    [
+     10,
+     "vessel",
+     65.0,
+     87.5,
+     32.04001404494074
+    ],
+    [
+     13,
+     "vessel",
+     65.0,
+     90.0,
+     33.00094695611021
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     33.65728004459065
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 112.5,
+   "y": 168.75,
+   "exclude": 9999,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 12.5,
+   "y": -25.29747156696169,
+   "exclude": 46,
+   "found": [
+    [
+     29,
+     "vessel",
+     27.499999999999996,
+     0.0,
+     29.410237463870214
+    ],
+    [
+     12,
+     "buoy",
+     7.5,
+     7.5,
+     33.17640940767491
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 58.0,
+   "y": 50.0,
+   "exclude": null,
+   "found": [
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     0.0
+    ],
+    [
+     34,
+     "vessel",
+     52.5,
+     52.5,
+     6.041522986797286
+    ],
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     6.365548340276562
+    ],
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     7.516648189186447
+    ],
+    [
+     5,
+     "vessel",
+     50.0,
+     50.0,
+     8.0
+    ],
+    [
+     44,
+     "buoy",
+     54.99999999999999,
+     42.5,
+     8.077747210701759
+    ],
+    [
+     38,
+     "buoy",
+     47.5,
+     52.5,
+     10.793516572461451
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     18.069310999592652
+    ],
+    [
+     30,
+     "buoy",
+     40.0,
+     65.0,
+     23.430749027719962
+    ],
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     25.087606442911298
+    ],
+    [
+     33,
+     "vessel",
+     30.0,
+     30.0,
+     34.40930106817051
+    ],
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     35.71064267133819
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 69.09675614918181,
+   "y": 72.5,
+   "exclude": null,
+   "found": [
+    [
+     37,
+     "buoy",
+     69.09675614918181,
+     72.5,
+     0.0
+    ],
+    [
+     27,
+     "buoy",
+     62.5,
+     67.5,
+     8.277511201548934
+    ],
+    [
+     10,
+     "vessel",
+     65.0,
+     87.5,
+     15.549386191932433
+    ],
+    [
+     13,
+     "vessel",
+     65.0,
+     90.0,
+     17.973130248953826
+    ],
+    [
+     9,
+     "buoy",
+     57.50000000000001,
+     57.49999999999999,
+     18.960083153393242
+    ],
+    [
+     22,
+     "vessel",
+     56.06400165605527,
+     56.06400165605526,
+     20.976051373894574
+    ],
+    [
+     15,
+     "buoy",
+     90.0,
+     77.5,
+     21.492919845539095
+    ],
+    [
+     6,
+     "rock",
+     58.0,
+     50.0,
+     25.087606442911298
+    ],
+    [
+     34,
+     "vessel",
+     52.5,
+     52.5,
+     25.9894654557458
+    ],
+    [
+     38,
+     "buoy",
+     47.5,
+     52.5,
+     29.435011061102433
+    ],
+    [
+     5,
+     "vessel",
+     50.0,
+     50.0,
+     29.511626444865986
+    ],
+    [
+     30,
+     "buoy",
+     40.0,
+     65.0,
+     30.047815534659915
+    ],
+    [
+     44,
+     "buoy",
+     54.99999999999999,
+     42.5,
+     33.1469234459172
+    ],
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     36.68204684369013
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/c/geo.tif",
+   "x": 47.5,
+   "y": 26.469704780512977,
+   "exclude": null,
+   "found": []
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 117.59234080958302,
+   "y": 51.25,
+   "exclude": null,
+   "found": [
+    [
+     39,
+     "vessel",
+     132.5,
+     32.5,
+     23.954139569970444
+    ],
+    [
+     40,
+     "vessel",
+     109.99999999999999,
+     82.5,
+     32.15907553038271
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 112.31929204032272,
+   "y": 96.25,
+   "exclude": 9999,
+   "found": [
+    [
+     40,
+     "vessel",
+     109.99999999999999,
+     82.5,
+     13.944232340588147
+    ],
+    [
+     15,
+     "buoy",
+     90.0,
+     77.5,
+     29.149842146763216
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 5.0,
+   "y": 87.5,
+   "exclude": 20,
+   "found": [
+    [
+     47,
+     "vessel",
+     32.5,
+     75.0,
+     30.20761493398643
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 420.19372076134994,
+   "y": 63.75,
+   "exclude": 9999,
+   "found": [
+    [
+     45,
+     "buoy",
+     414.8206430783739,
+     70.0,
+     8.242115249576111
+    ],
+    [
+     23,
+     "buoy",
+     420.19372076134994,
+     45.0,
+     18.75
+    ]
+   ]
+  },
+  {
+   "radius": 37.5,
+   "path": "D:/survey/b/plain.tif",
+   "x": 250.4555702493511,
+   "y": 22.5,
+   "exclude": null,
+   "found": [
+    [
+     19,
+     "buoy",
+     250.4555702493511,
+     22.5,
+     0.0
+    ]
+   ]
+  }
+ ],
+ "mark_near": {
+  "project": "near.geolabel",
+  "geo_a": 1,
+  "chips": [
+   {
+    "key": 0,
+    "image_path": "D:/survey/a/geo.tif",
+    "image_name": "geo.tif",
+    "group": "north",
+    "pixel_x": 101.0,
+    "pixel_y": 100.0,
+    "predicted": "vessel",
+    "score": 0.875,
+    "rescaled": false,
+    "verdict": null,
+    "earlier": null,
+    "label_gone": false,
+    "near": [],
+    "as_new": false,
+    "image_width": 1000,
+    "image_height": 800,
+    "source_x": 101.0,
+    "source_y": 100.0,
+    "file_x": 202.0,
+    "file_y": 200.0,
+    "description": "",
+    "anchor_x": 101.0,
+    "anchor_y": 100.0,
+    "held": null
+   },
+   {
+    "key": 1,
+    "image_path": "D:/survey/a/geo.tif",
+    "image_name": "geo.tif",
+    "group": "north",
+    "pixel_x": 103.0,
+    "pixel_y": 100.0,
+    "predicted": "vessel",
+    "score": 0.875,
+    "rescaled": false,
+    "verdict": null,
+    "earlier": {
+     "image": "geo.tif",
+     "pixel_x": 103.0,
+     "pixel_y": 100.0,
+     "predicted": "vessel",
+     "score": 0.875,
+     "became": "buoy",
+     "source": "",
+     "label_id": 2,
+     "by": "Ann",
+     "at": "2026-11-01T09:00:00Z",
+     "group": "north",
+     "label_x": null,
+     "label_y": null
+    },
+    "label_gone": false,
+    "near": [],
+    "as_new": false,
+    "image_width": 1000,
+    "image_height": 800,
+    "source_x": 103.0,
+    "source_y": 100.0,
+    "file_x": 206.0,
+    "file_y": 200.0,
+    "description": "",
+    "anchor_x": 103.0,
+    "anchor_y": 100.0,
+    "held": null
+   },
+   {
+    "key": 2,
+    "image_path": "D:/survey/b/plain.tif",
+    "image_name": "plain.tif",
+    "group": "south",
+    "pixel_x": 54.0,
+    "pixel_y": 50.0,
+    "predicted": "vessel",
+    "score": 0.875,
+    "rescaled": false,
+    "verdict": null,
+    "earlier": {
+     "image": "plain.tif",
+     "pixel_x": 54.0,
+     "pixel_y": 50.0,
+     "predicted": "vessel",
+     "score": 0.875,
+     "became": "vessel",
+     "source": "",
+     "label_id": 5,
+     "by": "Ann",
+     "at": "2026-11-01T09:00:00Z",
+     "group": "south",
+     "label_x": null,
+     "label_y": null
+    },
+    "label_gone": true,
+    "near": [],
+    "as_new": false,
+    "image_width": 1000,
+    "image_height": 800,
+    "source_x": 54.0,
+    "source_y": 50.0,
+    "file_x": 108.0,
+    "file_y": 100.0,
+    "description": "",
+    "anchor_x": 54.0,
+    "anchor_y": 50.0,
+    "held": null
+   },
+   {
+    "key": 3,
+    "image_path": "D:/survey/b/plain.tif",
+    "image_name": "plain.tif",
+    "group": "south",
+    "pixel_x": 300.0,
+    "pixel_y": 300.0,
+    "predicted": "vessel",
+    "score": 0.875,
+    "rescaled": false,
+    "verdict": null,
+    "earlier": null,
+    "label_gone": false,
+    "near": [],
+    "as_new": false,
+    "image_width": 1000,
+    "image_height": 800,
+    "source_x": 300.0,
+    "source_y": 300.0,
+    "file_x": 600.0,
+    "file_y": 600.0,
+    "description": "",
+    "anchor_x": 300.0,
+    "anchor_y": 300.0,
+    "held": null
+   },
+   {
+    "key": 4,
+    "image_path": "D:/survey/c/geo.tif",
+    "image_name": "geo.tif",
+    "group": "east",
+    "pixel_x": 100.0,
+    "pixel_y": 100.0,
+    "predicted": "vessel",
+    "score": 0.875,
+    "rescaled": false,
+    "verdict": null,
+    "earlier": {
+     "image": "geo.tif",
+     "pixel_x": 100.0,
+     "pixel_y": 100.0,
+     "predicted": "vessel",
+     "score": 0.875,
+     "became": "ignore",
+     "source": "",
+     "label_id": null,
+     "by": "Ann",
+     "at": "2026-11-01T09:00:00Z",
+     "group": "east",
+     "label_x": null,
+     "label_y": null
+    },
+    "label_gone": false,
+    "near": [],
+    "as_new": false,
+    "image_width": 1000,
+    "image_height": 800,
+    "source_x": 100.0,
+    "source_y": 100.0,
+    "file_x": 200.0,
+    "file_y": 200.0,
+    "description": "",
+    "anchor_x": 100.0,
+    "anchor_y": 100.0,
+    "held": null
+   }
+  ],
+  "steps": [
+   {
+    "changed": true,
+    "near": [
+     [
+      [
+       1,
+       "vessel",
+       100.0,
+       100.0,
+       1.0
+      ],
+      [
+       2,
+       "buoy",
+       104.0,
+       100.0,
+       3.0
+      ]
+     ],
+     [
+      [
+       1,
+       "vessel",
+       100.0,
+       100.0,
+       3.0
+      ]
+     ],
+     [
+      [
+       34,
+       "vessel",
+       52.5,
+       52.5,
+       2.9154759474226504
+      ],
+      [
+       5,
+       "vessel",
+       50.0,
+       50.0,
+       4.0
+      ],
+      [
+       6,
+       "rock",
+       58.0,
+       50.0,
+       4.0
+      ],
+      [
+       22,
+       "vessel",
+       56.06400165605527,
+       56.06400165605526,
+       6.405639618401884
+      ],
+      [
+       38,
+       "buoy",
+       47.5,
+       52.5,
+       6.96419413859206
+      ],
+      [
+       44,
+       "buoy",
+       54.99999999999999,
+       42.5,
+       7.566372975210777
+      ],
+      [
+       9,
+       "buoy",
+       57.50000000000001,
+       57.49999999999999,
+       8.27647267862342
+      ]
+     ],
+     [],
+     [
+      [
+       7,
+       "vessel",
+       100.0,
+       100.0,
+       0.0
+      ]
+     ]
+    ],
+    "labelled": [
+     true,
+     false,
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "changed": false,
+    "near": [
+     [
+      [
+       2,
+       "buoy",
+       104.0,
+       100.0,
+       3.0
+      ]
+     ],
+     [],
+     [
+      [
+       34,
+       "vessel",
+       52.5,
+       52.5,
+       2.9154759474226504
+      ],
+      [
+       5,
+       "vessel",
+       50.0,
+       50.0,
+       4.0
+      ],
+      [
+       6,
+       "rock",
+       58.0,
+       50.0,
+       4.0
+      ],
+      [
+       22,
+       "vessel",
+       56.06400165605527,
+       56.06400165605526,
+       6.405639618401884
+      ],
+      [
+       38,
+       "buoy",
+       47.5,
+       52.5,
+       6.96419413859206
+      ],
+      [
+       44,
+       "buoy",
+       54.99999999999999,
+       42.5,
+       7.566372975210777
+      ],
+      [
+       9,
+       "buoy",
+       57.50000000000001,
+       57.49999999999999,
+       8.27647267862342
+      ]
+     ],
+     [],
+     [
+      [
+       7,
+       "vessel",
+       100.0,
+       100.0,
+       0.0
+      ]
+     ]
+    ],
+    "labelled": [
+     true,
+     false,
+     true,
+     false,
+     false
+    ]
+   },
+   {
+    "changed": true,
+    "near": [
+     [
+      [
+       2,
+       "buoy",
+       104.0,
+       100.0,
+       3.0
+      ]
+     ],
+     [],
+     [
+      [
+       34,
+       "vessel",
+       52.5,
+       52.5,
+       2.9154759474226504
+      ],
+      [
+       5,
+       "vessel",
+       50.0,
+       50.0,
+       4.0
+      ],
+      [
+       6,
+       "rock",
+       58.0,
+       50.0,
+       4.0
+      ],
+      [
+       22,
+       "vessel",
+       56.06400165605527,
+       56.06400165605526,
+       6.405639618401884
+      ],
+      [
+       38,
+       "buoy",
+       47.5,
+       52.5,
+       6.96419413859206
+      ],
+      [
+       44,
+       "buoy",
+       54.99999999999999,
+       42.5,
+       7.566372975210777
+      ],
+      [
+       9,
+       "buoy",
+       57.50000000000001,
+       57.49999999999999,
+       8.27647267862342
+      ]
+     ],
+     [
+      [
+       48,
+       "rock",
+       299.0,
+       300.0,
+       1.0
+      ]
+     ],
+     [
+      [
+       7,
+       "vessel",
+       100.0,
+       100.0,
+       0.0
+      ]
+     ]
+    ],
+    "labelled": [
+     true,
+     false,
+     true,
+     true,
+     false
+    ]
+   },
+   {
+    "changed": false,
+    "near": [
+     [
+      [
+       2,
+       "buoy",
+       104.0,
+       100.0,
+       3.0
+      ]
+     ],
+     [],
+     [
+      [
+       34,
+       "vessel",
+       52.5,
+       52.5,
+       2.9154759474226504
+      ],
+      [
+       5,
+       "vessel",
+       50.0,
+       50.0,
+       4.0
+      ],
+      [
+       6,
+       "rock",
+       58.0,
+       50.0,
+       4.0
+      ],
+      [
+       22,
+       "vessel",
+       56.06400165605527,
+       56.06400165605526,
+       6.405639618401884
+      ],
+      [
+       38,
+       "buoy",
+       47.5,
+       52.5,
+       6.96419413859206
+      ],
+      [
+       44,
+       "buoy",
+       54.99999999999999,
+       42.5,
+       7.566372975210777
+      ],
+      [
+       9,
+       "buoy",
+       57.50000000000001,
+       57.49999999999999,
+       8.27647267862342
+      ]
+     ],
+     [
+      [
+       48,
+       "rock",
+       299.0,
+       300.0,
+       1.0
+      ]
+     ],
+     [
+      [
+       7,
+       "vessel",
+       100.0,
+       100.0,
+       0.0
+      ]
+     ]
+    ],
+    "labelled": [
+     true,
+     false,
+     true,
+     true,
+     false
+    ]
+   }
+  ]
+ }
+}

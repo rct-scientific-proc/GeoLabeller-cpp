@@ -35,15 +35,17 @@ namespace geolabeller {
 
 inline constexpr size_t kHistoryLimit = 200;
 
-// The project lists a step can carry. (The Python app's list also names
-// "model_review", the memory projects of formats 5.0 to 5.2 kept; format
-// 5.3 has none and neither has Project.)
+// The project lists a step can carry, as the Python app's history names
+// them. ModelReview is the review memory projects of formats 5.0 to 5.2
+// kept (Project::model_review): a Rename Class and a re-seat change it, and
+// an undo must put it back.
 enum class ProjectList {
     Classes,
     Descriptions,
     MaskNames,
     Waypoints,
     NextWaypointId,
+    ModelReview,
 };
 
 // A label as a step keeps it: the image it sits on, its place in that
@@ -80,6 +82,7 @@ struct ListStates {
     std::optional<std::vector<std::string>> mask_names;
     std::optional<std::vector<Waypoint>> waypoints;
     std::optional<std::int64_t> next_waypoint_id;
+    std::optional<std::vector<Verdict>> model_review;
 
     bool operator==(const ListStates&) const = default;
 };

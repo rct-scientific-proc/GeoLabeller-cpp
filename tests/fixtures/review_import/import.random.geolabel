@@ -1,0 +1,1193 @@
+{
+  "version": "5.3",
+  "classes": [
+    "vessel",
+    "buoy",
+    "rock",
+    "kelp"
+  ],
+  "images": [
+    {
+      "path": "D:/survey/a/geo.tif",
+      "name": "geo.tif",
+      "group": "north",
+      "labels": [
+        {
+          "id": 1,
+          "unique_id": "00000000-0000-4000-8000-000000000415",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.125,
+          "lon": 15.000603751043782,
+          "lat": 42.00156513351329,
+          "object_id": "00000000-0000-4000-8000-000000000416",
+          "description": "no shadow here",
+          "geodesic_distance": 50.02
+        },
+        {
+          "id": 2,
+          "unique_id": "00000000-0000-4000-8000-000000000417",
+          "class_name": "buoy",
+          "pixel_x": 0.104,
+          "pixel_y": 0.125,
+          "lon": 15.000627901085533,
+          "lat": 42.001565133383714,
+          "object_id": "00000000-0000-4000-8000-000000000418",
+          "geodesic_distance": 52.021
+        },
+        {
+          "id": 3,
+          "unique_id": "00000000-0000-4000-8000-000000000419",
+          "class_name": "vessel",
+          "pixel_x": 0.3,
+          "pixel_y": 0.375,
+          "lon": 15.001811227588776,
+          "lat": 42.00066445421384,
+          "object_id": "00000000-0000-4000-8000-000000000420",
+          "description": "Shadow - wake",
+          "attribution": {
+            "class": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          },
+          "geodesic_distance": 150.06
+        },
+        {
+          "id": 4,
+          "unique_id": "00000000-0000-4000-8000-000000000421",
+          "class_name": "vessel",
+          "pixel_x": 0.50025,
+          "pixel_y": 0.5009375,
+          "lon": 15.00302020054819,
+          "lat": 42.00021071791997,
+          "object_id": "00000000-0000-4000-8000-000000000422",
+          "geodesic_distance": 250.225
+        },
+        {
+          "id": 58,
+          "unique_id": "00000000-0000-4000-8000-000000000623",
+          "class_name": "vessel",
+          "pixel_x": 0.4979361089770207,
+          "pixel_y": 0.5092198757412174,
+          "lon": 15.003006229298812,
+          "lat": 42.00018087964516,
+          "object_id": "00000000-0000-4000-8000-000000000624",
+          "description": "model: vessel 0.88, round3.json",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          },
+          "geodesic_distance": 249.068
+        },
+        {
+          "id": 64,
+          "unique_id": "00000000-0000-4000-8000-000000000635",
+          "class_name": "vessel",
+          "pixel_x": 0.10670355454202675,
+          "pixel_y": 0.13004418854045233,
+          "lon": 15.000644223640993,
+          "lat": 42.00154696076615,
+          "object_id": "00000000-0000-4000-8000-000000000636",
+          "description": "model: buoy 0.88, round3.json - no wake",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          },
+          "geodesic_distance": 53.373
+        },
+        {
+          "id": 72,
+          "unique_id": "00000000-0000-4000-8000-000000000651",
+          "class_name": "vessel",
+          "pixel_x": 0.08583710507414515,
+          "pixel_y": 0.12849614255872188,
+          "lon": 15.000518242315634,
+          "lat": 42.00155253849684,
+          "object_id": "00000000-0000-4000-8000-000000000652",
+          "description": "model: buoy 0.88, round3.json - Wake",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          },
+          "geodesic_distance": 42.936
+        }
+      ],
+      "original_width": 1000,
+      "original_height": 800,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32633,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": 14.999999999999982
+        },
+        "top_right": {
+          "lat": 42.00201530957638,
+          "lon": 15.006037552993751
+        },
+        "bottom_right": {
+          "lat": 41.99841264263526,
+          "lon": 15.006037212446431
+        },
+        "bottom_left": {
+          "lat": 41.99841280138595,
+          "lon": 14.999999999999982
+        }
+      },
+      "geodesic_width_m": 500.2,
+      "geodesic_height_m": 400.16
+    },
+    {
+      "path": "D:/survey/b/plain.tif",
+      "name": "plain.tif",
+      "group": "south",
+      "labels": [
+        {
+          "id": 5,
+          "unique_id": "00000000-0000-4000-8000-000000000423",
+          "class_name": "vessel",
+          "pixel_x": 0.08333333333333333,
+          "pixel_y": 0.125,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000424"
+        },
+        {
+          "id": 6,
+          "unique_id": "00000000-0000-4000-8000-000000000425",
+          "class_name": "rock",
+          "pixel_x": 0.09666666666666666,
+          "pixel_y": 0.125,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000426",
+          "description": "old"
+        },
+        {
+          "id": 8,
+          "unique_id": "00000000-0000-4000-8000-000000000429",
+          "class_name": "buoy",
+          "pixel_x": 0.946285585008048,
+          "pixel_y": 0.41942837751207207,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000430",
+          "description": "Wake",
+          "attribution": {
+            "class": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 9,
+          "unique_id": "00000000-0000-4000-8000-000000000431",
+          "class_name": "buoy",
+          "pixel_x": 0.09583333333333334,
+          "pixel_y": 0.14375,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000432"
+        },
+        {
+          "id": 10,
+          "unique_id": "00000000-0000-4000-8000-000000000433",
+          "class_name": "vessel",
+          "pixel_x": 0.10833333333333334,
+          "pixel_y": 0.21875,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000434"
+        },
+        {
+          "id": 11,
+          "unique_id": "00000000-0000-4000-8000-000000000435",
+          "class_name": "buoy",
+          "pixel_x": 0.21666666666666667,
+          "pixel_y": 0.325,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000436"
+        },
+        {
+          "id": 12,
+          "unique_id": "00000000-0000-4000-8000-000000000437",
+          "class_name": "buoy",
+          "pixel_x": 0.0125,
+          "pixel_y": 0.01875,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000438"
+        },
+        {
+          "id": 14,
+          "unique_id": "00000000-0000-4000-8000-000000000441",
+          "class_name": "vessel",
+          "pixel_x": 0.025,
+          "pixel_y": 0.0375,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000442"
+        },
+        {
+          "id": 15,
+          "unique_id": "00000000-0000-4000-8000-000000000443",
+          "class_name": "buoy",
+          "pixel_x": 0.15,
+          "pixel_y": 0.19375,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000444"
+        },
+        {
+          "id": 16,
+          "unique_id": "00000000-0000-4000-8000-000000000445",
+          "class_name": "rock",
+          "pixel_x": 0.5845859270684594,
+          "pixel_y": 0.14375,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000446",
+          "description": "no wake - Wake",
+          "attribution": {
+            "class": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 17,
+          "unique_id": "00000000-0000-4000-8000-000000000447",
+          "class_name": "vessel",
+          "pixel_x": 0.20833333333333334,
+          "pixel_y": 0.03125,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000448",
+          "description": "no wake",
+          "attribution": {
+            "class": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 18,
+          "unique_id": "00000000-0000-4000-8000-000000000449",
+          "class_name": "vessel",
+          "pixel_x": 0.34290323047510934,
+          "pixel_y": 0.514354845712664,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000450",
+          "description": "Wake",
+          "attribution": {
+            "class": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 19,
+          "unique_id": "00000000-0000-4000-8000-000000000451",
+          "class_name": "buoy",
+          "pixel_x": 0.41742595041558517,
+          "pixel_y": 0.05625,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000452"
+        },
+        {
+          "id": 20,
+          "unique_id": "00000000-0000-4000-8000-000000000453",
+          "class_name": "vessel",
+          "pixel_x": 0.008333333333333333,
+          "pixel_y": 0.21875,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000454",
+          "description": "wake",
+          "attribution": {
+            "class": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 21,
+          "unique_id": "00000000-0000-4000-8000-000000000455",
+          "class_name": "vessel",
+          "pixel_x": 0.3495947570729697,
+          "pixel_y": 0.23125,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000456"
+        },
+        {
+          "id": 22,
+          "unique_id": "00000000-0000-4000-8000-000000000457",
+          "class_name": "buoy",
+          "pixel_x": 0.09344000276009211,
+          "pixel_y": 0.14016000414013816,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000458",
+          "description": "Wake",
+          "attribution": {
+            "class": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 23,
+          "unique_id": "00000000-0000-4000-8000-000000000459",
+          "class_name": "buoy",
+          "pixel_x": 0.7003228679355832,
+          "pixel_y": 0.1125,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000460"
+        },
+        {
+          "id": 24,
+          "unique_id": "00000000-0000-4000-8000-000000000461",
+          "class_name": "buoy",
+          "pixel_x": 0.9390808190350171,
+          "pixel_y": 0.40862122855252553,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000462"
+        },
+        {
+          "id": 25,
+          "unique_id": "00000000-0000-4000-8000-000000000463",
+          "class_name": "buoy",
+          "pixel_x": 0.21784409519498,
+          "pixel_y": 0.32676614279246996,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000464"
+        },
+        {
+          "id": 26,
+          "unique_id": "00000000-0000-4000-8000-000000000465",
+          "class_name": "rock",
+          "pixel_x": 0.9152881991364279,
+          "pixel_y": 0.3729322987046419,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000466",
+          "attribution": {
+            "class": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 27,
+          "unique_id": "00000000-0000-4000-8000-000000000467",
+          "class_name": "buoy",
+          "pixel_x": 0.10416666666666667,
+          "pixel_y": 0.16875,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000468"
+        },
+        {
+          "id": 28,
+          "unique_id": "00000000-0000-4000-8000-000000000469",
+          "class_name": "vessel",
+          "pixel_x": 0.6815851876218059,
+          "pixel_y": 0.02237778143270873,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000470"
+        },
+        {
+          "id": 29,
+          "unique_id": "00000000-0000-4000-8000-000000000471",
+          "class_name": "vessel",
+          "pixel_x": 0.04583333333333333,
+          "pixel_y": 0.0,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000472"
+        },
+        {
+          "id": 30,
+          "unique_id": "00000000-0000-4000-8000-000000000473",
+          "class_name": "kelp",
+          "pixel_x": 0.06666666666666667,
+          "pixel_y": 0.1625,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000474",
+          "attribution": {
+            "class": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 31,
+          "unique_id": "00000000-0000-4000-8000-000000000475",
+          "class_name": "rock",
+          "pixel_x": 0.25,
+          "pixel_y": 0.18125,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000476",
+          "description": "Wake",
+          "attribution": {
+            "class": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 32,
+          "unique_id": "00000000-0000-4000-8000-000000000477",
+          "class_name": "vessel",
+          "pixel_x": 0.3934631492820719,
+          "pixel_y": 0.25,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000478"
+        },
+        {
+          "id": 34,
+          "unique_id": "00000000-0000-4000-8000-000000000481",
+          "class_name": "vessel",
+          "pixel_x": 0.0875,
+          "pixel_y": 0.13125,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000482",
+          "description": "wake"
+        },
+        {
+          "id": 35,
+          "unique_id": "00000000-0000-4000-8000-000000000483",
+          "class_name": "buoy",
+          "pixel_x": 0.25,
+          "pixel_y": 0.375,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000484"
+        },
+        {
+          "id": 36,
+          "unique_id": "00000000-0000-4000-8000-000000000485",
+          "class_name": "buoy",
+          "pixel_x": 0.6333522292363444,
+          "pixel_y": 0.2375,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000486"
+        },
+        {
+          "id": 37,
+          "unique_id": "00000000-0000-4000-8000-000000000487",
+          "class_name": "kelp",
+          "pixel_x": 0.11516126024863636,
+          "pixel_y": 0.18125,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000488",
+          "attribution": {
+            "class": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 38,
+          "unique_id": "00000000-0000-4000-8000-000000000489",
+          "class_name": "kelp",
+          "pixel_x": 0.07916666666666666,
+          "pixel_y": 0.13125,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000490",
+          "attribution": {
+            "class": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 39,
+          "unique_id": "00000000-0000-4000-8000-000000000491",
+          "class_name": "vessel",
+          "pixel_x": 0.22083333333333333,
+          "pixel_y": 0.08125,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000492"
+        },
+        {
+          "id": 40,
+          "unique_id": "00000000-0000-4000-8000-000000000493",
+          "class_name": "rock",
+          "pixel_x": 0.18333333333333332,
+          "pixel_y": 0.20625,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000494",
+          "description": "wake",
+          "attribution": {
+            "class": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 41,
+          "unique_id": "00000000-0000-4000-8000-000000000495",
+          "class_name": "vessel",
+          "pixel_x": 0.8440385150587558,
+          "pixel_y": 0.0625,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000496"
+        },
+        {
+          "id": 44,
+          "unique_id": "00000000-0000-4000-8000-000000000501",
+          "class_name": "rock",
+          "pixel_x": 0.09166666666666666,
+          "pixel_y": 0.10625,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000502",
+          "attribution": {
+            "class": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 45,
+          "unique_id": "00000000-0000-4000-8000-000000000503",
+          "class_name": "buoy",
+          "pixel_x": 0.6913677384639565,
+          "pixel_y": 0.175,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000504"
+        },
+        {
+          "id": 46,
+          "unique_id": "00000000-0000-4000-8000-000000000505",
+          "class_name": "buoy",
+          "pixel_x": 0.020833333333333332,
+          "pixel_y": 0.03125,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000506"
+        },
+        {
+          "id": 47,
+          "unique_id": "00000000-0000-4000-8000-000000000507",
+          "class_name": "rock",
+          "pixel_x": 0.05416666666666667,
+          "pixel_y": 0.1875,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000508",
+          "description": "no wake",
+          "attribution": {
+            "class": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 48,
+          "unique_id": "00000000-0000-4000-8000-000000000603",
+          "class_name": "kelp",
+          "pixel_x": 0.09010836241018043,
+          "pixel_y": 0.14152733167464168,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000604",
+          "description": "model: vessel 0.88, round3.json - Wake",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 49,
+          "unique_id": "00000000-0000-4000-8000-000000000605",
+          "class_name": "vessel",
+          "pixel_x": 0.08822471018423665,
+          "pixel_y": 0.1952603353778921,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000606",
+          "description": "model: buoy 0.88, round3.json",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 50,
+          "unique_id": "00000000-0000-4000-8000-000000000607",
+          "class_name": "buoy",
+          "pixel_x": 0.08165422825615455,
+          "pixel_y": 0.1499722094543032,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000608",
+          "description": "model: buoy 0.88, round3.json - Wake",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 51,
+          "unique_id": "00000000-0000-4000-8000-000000000609",
+          "class_name": "rock",
+          "pixel_x": 0.2698451980023543,
+          "pixel_y": 0.21819671341860855,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000610",
+          "description": "model: vessel 0.88, round3.json",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 52,
+          "unique_id": "00000000-0000-4000-8000-000000000611",
+          "class_name": "kelp",
+          "pixel_x": 0.08729478258992387,
+          "pixel_y": 0.2362897101365342,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000612",
+          "description": "model: vessel 0.88, round3.json - wake",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 53,
+          "unique_id": "00000000-0000-4000-8000-000000000613",
+          "class_name": "buoy",
+          "pixel_x": 0.8275971798431123,
+          "pixel_y": 0.08703574797225112,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000614",
+          "description": "model: buoy 0.88, round3.json - no wake",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 54,
+          "unique_id": "00000000-0000-4000-8000-000000000615",
+          "class_name": "kelp",
+          "pixel_x": 0.2347348046611946,
+          "pixel_y": 0.3739591213893963,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000616",
+          "description": "model: vessel 0.88, round3.json",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 55,
+          "unique_id": "00000000-0000-4000-8000-000000000617",
+          "class_name": "buoy",
+          "pixel_x": 0.9292198535907801,
+          "pixel_y": 0.42615564632531217,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000618",
+          "description": "model: buoy 0.88, round3.json",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 56,
+          "unique_id": "00000000-0000-4000-8000-000000000619",
+          "class_name": "buoy",
+          "pixel_x": 0.23265260791956044,
+          "pixel_y": 0.35270243123992573,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000620",
+          "description": "model: buoy 0.88, round3.json",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 57,
+          "unique_id": "00000000-0000-4000-8000-000000000621",
+          "class_name": "vessel",
+          "pixel_x": 0.6526193904726152,
+          "pixel_y": 0.20971049504028588,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000622",
+          "description": "model: buoy 0.88, round3.json - Wake",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 59,
+          "unique_id": "00000000-0000-4000-8000-000000000625",
+          "class_name": "kelp",
+          "pixel_x": 0.07665539234270435,
+          "pixel_y": 0.16057736294285851,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000626",
+          "description": "model: buoy 0.88, round3.json",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 60,
+          "unique_id": "00000000-0000-4000-8000-000000000627",
+          "class_name": "kelp",
+          "pixel_x": 0.09509215752880476,
+          "pixel_y": 0.12504737313933437,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000628",
+          "description": "model: vessel 0.88, round3.json - Wake",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 61,
+          "unique_id": "00000000-0000-4000-8000-000000000629",
+          "class_name": "rock",
+          "pixel_x": 0.028472840837126624,
+          "pixel_y": -0.0038900496450711987,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000630",
+          "description": "model: buoy 0.88, round3.json - no wake",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 62,
+          "unique_id": "00000000-0000-4000-8000-000000000631",
+          "class_name": "rock",
+          "pixel_x": 0.01972518534053293,
+          "pixel_y": 0.01764751202230851,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000632",
+          "description": "model: buoy 0.88, round3.json - wake",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 63,
+          "unique_id": "00000000-0000-4000-8000-000000000633",
+          "class_name": "buoy",
+          "pixel_x": 0.33731400283897706,
+          "pixel_y": 0.539981802114478,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000634",
+          "description": "model: vessel 0.88, round3.json",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 65,
+          "unique_id": "00000000-0000-4000-8000-000000000637",
+          "class_name": "buoy",
+          "pixel_x": 0.5640478946308601,
+          "pixel_y": 0.13182904808599713,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000638",
+          "description": "model: buoy 0.88, round3.json",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 66,
+          "unique_id": "00000000-0000-4000-8000-000000000639",
+          "class_name": "rock",
+          "pixel_x": 0.530467477198634,
+          "pixel_y": 0.7929462206611703,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000640",
+          "description": "model: vessel 0.88, round3.json - wake",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 67,
+          "unique_id": "00000000-0000-4000-8000-000000000641",
+          "class_name": "rock",
+          "pixel_x": 0.8665448118617004,
+          "pixel_y": 0.09402319364995637,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000642",
+          "description": "model: vessel 0.88, round3.json - no wake",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 68,
+          "unique_id": "00000000-0000-4000-8000-000000000643",
+          "class_name": "buoy",
+          "pixel_x": 0.08732600025505163,
+          "pixel_y": 0.2402335162406589,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000644",
+          "description": "model: vessel 0.88, round3.json - no wake",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 69,
+          "unique_id": "00000000-0000-4000-8000-000000000645",
+          "class_name": "kelp",
+          "pixel_x": 0.019309751487730203,
+          "pixel_y": 0.04329602376380724,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000646",
+          "description": "model: buoy 0.88, round3.json",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 70,
+          "unique_id": "00000000-0000-4000-8000-000000000647",
+          "class_name": "vessel",
+          "pixel_x": 0.2183351863291459,
+          "pixel_y": 0.018244549160161102,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000648",
+          "description": "model: vessel 0.88, round3.json - wake",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 71,
+          "unique_id": "00000000-0000-4000-8000-000000000649",
+          "class_name": "rock",
+          "pixel_x": 0.11133108013150514,
+          "pixel_y": 0.2466670104195342,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000650",
+          "description": "model: vessel 0.88, round3.json - no wake",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 73,
+          "unique_id": "00000000-0000-4000-8000-000000000653",
+          "class_name": "rock",
+          "pixel_x": 0.22882299496628974,
+          "pixel_y": 0.3093009933949395,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000654",
+          "description": "model: buoy 0.88, round3.json",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 74,
+          "unique_id": "00000000-0000-4000-8000-000000000655",
+          "class_name": "buoy",
+          "pixel_x": 0.5633041077929426,
+          "pixel_y": 0.14960832367094612,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000656",
+          "description": "model: vessel 0.88, round3.json",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 75,
+          "unique_id": "00000000-0000-4000-8000-000000000657",
+          "class_name": "rock",
+          "pixel_x": 0.530650009646082,
+          "pixel_y": 0.8008823248589765,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000658",
+          "description": "model: buoy 0.88, round3.json - no wake",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 76,
+          "unique_id": "00000000-0000-4000-8000-000000000659",
+          "class_name": "kelp",
+          "pixel_x": 0.23961292267377446,
+          "pixel_y": 0.17323136041975257,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000660",
+          "description": "model: vessel 0.88, round3.json - Wake",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 77,
+          "unique_id": "00000000-0000-4000-8000-000000000661",
+          "class_name": "rock",
+          "pixel_x": 0.08797148198982528,
+          "pixel_y": 0.13250373946708702,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000662",
+          "description": "model: buoy 0.88, round3.json - no wake",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 78,
+          "unique_id": "00000000-0000-4000-8000-000000000663",
+          "class_name": "buoy",
+          "pixel_x": 0.18234400259377728,
+          "pixel_y": 0.20878987760128317,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000664",
+          "description": "model: buoy 0.88, round3.json - Wake",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        },
+        {
+          "id": 79,
+          "unique_id": "00000000-0000-4000-8000-000000000665",
+          "class_name": "buoy",
+          "pixel_x": 0.21491215978516554,
+          "pixel_y": 0.34670684059250134,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000666",
+          "description": "model: buoy 0.88, round3.json - wake",
+          "attribution": {
+            "created": {
+              "by": "Tester",
+              "at": "2026-12-08T10:00:00Z"
+            }
+          }
+        }
+      ],
+      "original_width": 600,
+      "original_height": 400,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "D:/survey/c/geo.tif",
+      "name": "geo.tif",
+      "group": "east",
+      "labels": [
+        {
+          "id": 7,
+          "unique_id": "00000000-0000-4000-8000-000000000427",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.125,
+          "lon": 16.207976077843206,
+          "lat": 41.995209020566165,
+          "object_id": "00000000-0000-4000-8000-000000000428",
+          "geodesic_distance": 50.014
+        }
+      ],
+      "original_width": 1000,
+      "original_height": 800,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        600000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32633,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 41.995665604511956,
+          "lon": 16.207381032149506
+        },
+        "top_right": {
+          "lat": 41.9956019568618,
+          "lon": 16.2134166321459
+        },
+        "bottom_right": {
+          "lat": 41.99200009536854,
+          "lon": 16.21334821001394
+        },
+        "bottom_left": {
+          "lat": 41.99206373502604,
+          "lon": 16.207312950150918
+        }
+      },
+      "geodesic_width_m": 500.138,
+      "geodesic_height_m": 400.111
+    }
+  ],
+  "waypoints": [],
+  "_next_id": 80,
+  "_next_waypoint_id": 1
+}

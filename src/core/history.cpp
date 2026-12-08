@@ -185,6 +185,9 @@ ListStates list_states(const Project& project,
             case ProjectList::NextWaypointId:
                 states.next_waypoint_id = project.next_waypoint_id;
                 break;
+            case ProjectList::ModelReview:
+                states.model_review = project.model_review;
+                break;
         }
     }
     return states;
@@ -289,6 +292,7 @@ void apply(Project& project, const Step& step, bool undo) {
     if (lists.next_waypoint_id) {
         project.next_waypoint_id = *lists.next_waypoint_id;
     }
+    if (lists.model_review) project.model_review = *lists.model_review;
     // The label id counter is left alone: it only ever rises. Redo makes
     // the labels again from the copies, ids included, and the counter is
     // already past them.
@@ -321,6 +325,8 @@ bool Step::carries(ProjectList list) const {
             return either(&ListStates::waypoints);
         case ProjectList::NextWaypointId:
             return either(&ListStates::next_waypoint_id);
+        case ProjectList::ModelReview:
+            return either(&ListStates::model_review);
     }
     return false;
 }
@@ -698,6 +704,7 @@ void EditHistory::merge(Step& into, const Step& later) {
     join(&ListStates::mask_names);
     join(&ListStates::waypoints);
     join(&ListStates::next_waypoint_id);
+    join(&ListStates::model_review);
 
     into.next_id_after = later.next_id_after;
     if (later.image_order) {

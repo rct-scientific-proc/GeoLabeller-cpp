@@ -9,7 +9,9 @@
 // The tables are Python 3.14's (Unicode 16), written out by
 // tests/oracle/make_text_tables.py.
 
+#include <cstdint>
 #include <optional>
+#include <stdexcept>
 #include <string>
 #include <string_view>
 
@@ -71,5 +73,31 @@ bool python_truthy(const Json& value);
 // None, and a list or an object with the repr() of what it holds (quotes,
 // escapes for what cannot be printed).
 std::string python_str(const Json& value);
+
+// repr(text): the text in quotes, with escapes for what cannot be printed.
+std::string python_repr(std::string_view text);
+
+// Python raised OverflowError: int() of an infinite float. what() is
+// Python's message.
+class PythonOverflowError : public std::runtime_error {
+public:
+    using std::runtime_error::runtime_error;
+};
+
+// float(value): a number as a float, True and False as 1.0 and 0.0, a
+// text by python_float; nullopt where Python raises TypeError or
+// ValueError (null, a list, an object, a text that spells no number).
+// (Python also raises OverflowError for an integer too large for a float;
+// python_json_load has already made such an integer an infinite float.)
+std::optional<double> python_float_of(const Json& value);
+
+// int(value): a whole number as it is, a float cut toward zero, True and
+// False as 1 and 0, a text that spells a whole number in base 10 (white
+// space around it, a sign, digits of any script, single underscores
+// between digits). nullopt where Python raises TypeError or ValueError (a
+// NaN among them) - and, unlike Python, whose integers are unbounded, for
+// a number beyond 64 bits. Throws PythonOverflowError for an infinite
+// float, as Python does.
+std::optional<std::int64_t> python_int_of(const Json& value);
 
 }  // namespace geolabeller

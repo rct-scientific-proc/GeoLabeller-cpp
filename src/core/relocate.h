@@ -66,6 +66,10 @@ struct ParsedPath {
 // components are dropped; ".." is kept. (The Python app's _parse.)
 ParsedPath parse_path(std::string_view path);
 
+// The path read by one system's rules whatever it holds: PureWindowsPath
+// (``windows``) or PurePosixPath.
+ParsedPath parse_path_as(std::string_view path, bool windows);
+
 // One part of a parsed path, comparable across the two systems: lower
 // case (python_lower), and either system's root as "/".
 std::string part_key(std::string_view part);

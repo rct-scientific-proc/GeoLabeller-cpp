@@ -20,6 +20,7 @@
 #include "core/display_settings.h"
 #include "core/geo.h"
 #include "core/json.h"
+#include "core/review_ledger.h"
 
 namespace geolabeller {
 
@@ -168,6 +169,16 @@ public:
     LabelId next_id = 1;
     std::int64_t next_waypoint_id = 1;
 
+    // Model Review's memory as projects of formats 5.0 to 5.2 kept it
+    // (core/review_ledger.h): one Verdict per chip of the model team's
+    // mistakes that a person looked at. Read for the review window to move
+    // into the review file as that file is opened; never written again -
+    // the labels say what is labelled, the file what was ignored - so it
+    // goes at the next save. A Rename Class renames what an entry became,
+    // a re-seat moves the entries on its image, and Combine keeps both
+    // projects' entries.
+    std::vector<Verdict> model_review;
+
     // -- images, in the order they were added -------------------------------
     const std::vector<std::unique_ptr<ImageEntry>>& images() const {
         return images_;
@@ -205,8 +216,10 @@ public:
     bool add_class(std::string_view name);
     // The class and every label of it.
     void remove_class(std::string_view name);
-    // ``old_name`` becomes ``new_name`` on the list and on every label; a
-    // name already on the list merges the two. How many labels changed.
+    // ``old_name`` becomes ``new_name`` on the list, on every label and in
+    // what the old review memory says a chip became (what the model called
+    // it is the model's own word and stays); a name already on the list
+    // merges the two. How many labels changed.
     int rename_class(std::string_view old_name, std::string_view new_name);
 
     // -- labels -------------------------------------------------------------------

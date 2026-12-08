@@ -1,0 +1,277 @@
+{
+  "version": "5.3",
+  "classes": [
+    "vessel",
+    "buoy",
+    "rock"
+  ],
+  "images": [
+    {
+      "path": "D:/survey/a/geo.tif",
+      "name": "geo.tif",
+      "group": "north",
+      "labels": [
+        {
+          "id": 1,
+          "unique_id": "00000000-0000-4000-8000-000000000521",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.125,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000522",
+          "attribution": {
+            "created": {
+              "by": "Ann",
+              "at": "2026-10-01T00:00:00Z"
+            }
+          },
+          "geodesic_distance": 4889731.552
+        },
+        {
+          "id": 2,
+          "unique_id": "00000000-0000-4000-8000-000000000523",
+          "class_name": "buoy",
+          "pixel_x": 0.3,
+          "pixel_y": 0.375,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000524",
+          "attribution": {
+            "created": {
+              "by": "Ann",
+              "at": "2026-10-01T00:00:00Z"
+            }
+          },
+          "geodesic_distance": 4889638.742
+        },
+        {
+          "id": 3,
+          "unique_id": "00000000-0000-4000-8000-000000000525",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000526",
+          "geodesic_distance": 4889592.337
+        },
+        {
+          "id": 7,
+          "unique_id": "00000000-0000-4000-8000-000000000533",
+          "class_name": "vessel",
+          "pixel_x": 0.7,
+          "pixel_y": 0.875,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000534",
+          "attribution": {
+            "created": {
+              "by": "Ann",
+              "at": "2026-12-01T00:00:00Z"
+            }
+          },
+          "geodesic_distance": 4889453.122
+        },
+        {
+          "id": 9,
+          "unique_id": "00000000-0000-4000-8000-000000000537",
+          "class_name": "rock",
+          "pixel_x": 0.905,
+          "pixel_y": 0.125,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000538",
+          "geodesic_distance": 4889731.552
+        }
+      ],
+      "original_width": 1000,
+      "original_height": 800,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        500000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32633,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 42.002015468347004,
+          "lon": 14.999999999999982
+        },
+        "top_right": {
+          "lat": 42.00201530957638,
+          "lon": 15.006037552993751
+        },
+        "bottom_right": {
+          "lat": 41.99841264263526,
+          "lon": 15.006037212446431
+        },
+        "bottom_left": {
+          "lat": 41.99841280138595,
+          "lon": 14.999999999999982
+        }
+      },
+      "geodesic_width_m": 500.2,
+      "geodesic_height_m": 400.16
+    },
+    {
+      "path": "D:/survey/b/plain.tif",
+      "name": "plain.tif",
+      "group": "south",
+      "labels": [
+        {
+          "id": 4,
+          "unique_id": "00000000-0000-4000-8000-000000000527",
+          "class_name": "rock",
+          "pixel_x": 0.08333333333333333,
+          "pixel_y": 0.125,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000528"
+        },
+        {
+          "id": 5,
+          "unique_id": "00000000-0000-4000-8000-000000000529",
+          "class_name": "vessel",
+          "pixel_x": 0.3333333333333333,
+          "pixel_y": 0.25,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000530"
+        },
+        {
+          "id": 8,
+          "unique_id": "00000000-0000-4000-8000-000000000535",
+          "class_name": "buoy",
+          "pixel_x": 0.6666666666666666,
+          "pixel_y": 0.75,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000536"
+        }
+      ],
+      "original_width": 600,
+      "original_height": 400,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "D:/survey/c/geo.tif",
+      "name": "geo.tif",
+      "group": "east",
+      "labels": [
+        {
+          "id": 6,
+          "unique_id": "00000000-0000-4000-8000-000000000531",
+          "class_name": "vessel",
+          "pixel_x": 0.1,
+          "pixel_y": 0.125,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000532",
+          "geodesic_distance": 4927764.774
+        }
+      ],
+      "original_width": 1000,
+      "original_height": 800,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        600000.0,
+        0.0,
+        -0.5,
+        4650000.0
+      ],
+      "crs_epsg": 32633,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 41.995665604511956,
+          "lon": 16.207381032149506
+        },
+        "top_right": {
+          "lat": 41.9956019568618,
+          "lon": 16.2134166321459
+        },
+        "bottom_right": {
+          "lat": 41.99200009536854,
+          "lon": 16.21334821001394
+        },
+        "bottom_left": {
+          "lat": 41.99206373502604,
+          "lon": 16.207312950150918
+        }
+      },
+      "geodesic_width_m": 500.138,
+      "geodesic_height_m": 400.111
+    }
+  ],
+  "waypoints": [],
+  "_next_id": 10,
+  "_next_waypoint_id": 1,
+  "model_review": [
+    {
+      "image": "plain.tif",
+      "x": 200.0,
+      "y": 100.0,
+      "predicted": "vessel",
+      "score": 0.5,
+      "became": "vessel",
+      "source": "old.json",
+      "label_id": 5,
+      "by": "Ann",
+      "at": "2026-09-01T00:00:00Z",
+      "group": "north"
+    },
+    {
+      "image": "PLAIN.TIF",
+      "x": 201.0,
+      "y": 100.0,
+      "predicted": "vessel",
+      "score": 0.5,
+      "became": "vessel",
+      "source": "old.json",
+      "label_id": 5,
+      "by": "Ann",
+      "at": "2026-09-01T00:00:00Z",
+      "group": "south"
+    },
+    {
+      "image": "plain.tif",
+      "x": 400.0,
+      "y": 303.0,
+      "predicted": "buoy",
+      "score": 0.5,
+      "became": "ignore",
+      "source": "old.json"
+    },
+    {
+      "image": "geo.tif",
+      "x": 100.0,
+      "y": 100.0,
+      "predicted": "vessel",
+      "score": 0.5,
+      "became": "buoy",
+      "label_id": 2,
+      "group": "north"
+    },
+    {
+      "image": "nowhere.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "predicted": "vessel",
+      "score": 0.5,
+      "became": "vessel"
+    },
+    "not an entry"
+  ]
+}

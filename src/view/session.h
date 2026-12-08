@@ -311,7 +311,13 @@ public:
     // thread, and ``then`` is given the plans on it.
     void plan_reseat_later(std::vector<std::string> paths,
                            std::function<void(std::vector<ReseatPlan>)> then);
-    void apply_reseat_plans(const std::vector<ReseatPlan>& plans);
+    // Each applied plan counts the old review memory entries it moved
+    // (ReseatPlan::memory_moved), for the report.
+    void apply_reseat_plans(std::vector<ReseatPlan>& plans);
+    void apply_reseat_plans(const std::vector<ReseatPlan>& plans) {
+        std::vector<ReseatPlan> applied = plans;
+        apply_reseat_plans(applied);
+    }
     // Copies of these images' records without their labels: what a search
     // on another thread may read while the project goes on being used.
     std::vector<ImageEntry> records_of(

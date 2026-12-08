@@ -7,26 +7,11 @@
 
 #include "core/canonical_path.h"
 #include "core/hypot.h"
+#include "core/numbers.h"
 
 namespace geolabeller {
 
 namespace {
-
-// Python's a // b for floats (float_floor_div): not floor(a / b), which
-// rounds 1.0 / 0.1 up to 10 where 1.0 // 0.1 is 9. The square a label
-// falls in decides which of two labels as near is met first, so the
-// squares are Python's.
-double python_floordiv(double a, double b) {
-    double mod = std::fmod(a, b);
-    double div = (a - mod) / b;
-    if (mod != 0.0 && (b < 0.0) != (mod < 0.0)) div -= 1.0;
-    if (div != 0.0) {
-        double whole = std::floor(div);
-        if (div - whole > 0.5) whole += 1.0;
-        return whole;
-    }
-    return std::copysign(0.0, a / b);
-}
 
 // A whole number of squares as an integer. Python's are unbounded; here
 // one past any image a file could hold stays put, with room left to step
