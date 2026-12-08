@@ -1,0 +1,681 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Survey &lt;1&gt; &amp; "two"	tab
+line 'three'</name>
+    <description>Labels written by GeoLabeller 2.11.6 on 2026-01-02T03:04:05Z</description>
+    <Style id="class-0">
+      <IconStyle>
+        <color>ffffffff</color>
+        <scale>1.0</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0.8</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="class-1">
+      <IconStyle>
+        <color>ffffffff</color>
+        <scale>1.0</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0.8</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="class-2">
+      <IconStyle>
+        <color>ffffffff</color>
+        <scale>1.0</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0.8</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="class-3">
+      <IconStyle>
+        <color>ffffffff</color>
+        <scale>1.0</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0.8</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="class-4">
+      <IconStyle>
+        <color>ffffffff</color>
+        <scale>1.0</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0.8</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="class-5">
+      <IconStyle>
+        <color>ffffffff</color>
+        <scale>1.0</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0.8</scale>
+      </LabelStyle>
+    </Style>
+    <Style id="class-6">
+      <IconStyle>
+        <color>ffffffff</color>
+        <scale>1.0</scale>
+        <Icon>
+          <href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href>
+        </Icon>
+      </IconStyle>
+      <LabelStyle>
+        <scale>0.8</scale>
+      </LabelStyle>
+    </Style>
+    <Folder>
+      <name>vessel</name>
+      <Placemark id="label-1">
+        <name>vessel</name>
+        <description>white hull</description>
+        <TimeStamp>
+          <when>2026-11-01T10:00:00Z</when>
+        </TimeStamp>
+        <styleUrl>#class-0</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>vessel</value>
+          </Data>
+          <Data name="image">
+            <value>tile_014.tif</value>
+          </Data>
+          <Data name="group">
+            <value>survey/north</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>1024.50</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>768.25</value>
+          </Data>
+          <Data name="label_id">
+            <value>1</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000001</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000002</value>
+          </Data>
+          <Data name="length_m">
+            <value>41.50</value>
+          </Data>
+          <Data name="width_m">
+            <value>8.00</value>
+          </Data>
+          <Data name="heading_deg">
+            <value>135.2</value>
+          </Data>
+          <Data name="confidence">
+            <value>4</value>
+          </Data>
+          <Data name="review">
+            <value>accepted</value>
+          </Data>
+          <Data name="created_by">
+            <value>ryan</value>
+          </Data>
+          <Data name="created_at">
+            <value>2026-11-01T10:00:00Z</value>
+          </Data>
+          <Data name="description">
+            <value>white hull</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>-74.01366932,40.70756064,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-3">
+        <name>vessel</name>
+        <styleUrl>#class-0</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>vessel</value>
+          </Data>
+          <Data name="image">
+            <value>tile_014.tif</value>
+          </Data>
+          <Data name="group">
+            <value>survey/north</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>2000.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>100.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>3</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000005</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000006</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>-74.01006229,40.70939594,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-5">
+        <name>vessel</name>
+        <description>bell return
+escape delete next line separator  last￾￿</description>
+        <TimeStamp>
+          <when>not a time</when>
+        </TimeStamp>
+        <styleUrl>#class-0</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>vessel</value>
+          </Data>
+          <Data name="image">
+            <value>tile_014.tif</value>
+          </Data>
+          <Data name="group">
+            <value>survey/north</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>50.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>60.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>5</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000009</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000010</value>
+          </Data>
+          <Data name="confidence">
+            <value>5</value>
+          </Data>
+          <Data name="created_by">
+            <value>tab bed</value>
+          </Data>
+          <Data name="created_at">
+            <value>not a time</value>
+          </Data>
+          <Data name="description">
+            <value>bell return
+escape delete next line separator  last￾￿</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>-74.01721599,40.70956877,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-8">
+        <name>vessel</name>
+        <styleUrl>#class-0</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>vessel</value>
+          </Data>
+          <Data name="image">
+            <value>tile_014.tif</value>
+          </Data>
+          <Data name="group">
+            <value>survey/north</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>110.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>120.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>8</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000015</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000002</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>-74.01699829,40.70939936,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-17">
+        <name>vessel</name>
+        <styleUrl>#class-0</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>vessel</value>
+          </Data>
+          <Data name="image">
+            <value>holiday snap.png</value>
+          </Data>
+          <Data name="group">
+            <value />
+          </Data>
+          <Data name="pixel_x">
+            <value>403.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>300.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>17</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000033</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000034</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>-45.25000000,12.50000000,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-18">
+        <name>vessel</name>
+        <styleUrl>#class-0</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>vessel</value>
+          </Data>
+          <Data name="image">
+            <value>holiday snap.png</value>
+          </Data>
+          <Data name="group">
+            <value />
+          </Data>
+          <Data name="pixel_x">
+            <value>404.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>300.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>18</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000035</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000036</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>0.00000000,0.00000000,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>rock &amp; &lt;reef&gt;</name>
+      <Placemark id="label-4">
+        <name>rock &amp; &lt;reef&gt;</name>
+        <description>a &lt; b &amp; c &gt; d "quoted" 'single'	tab
+new line ]]&gt; end</description>
+        <styleUrl>#class-2</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>rock &amp; &lt;reef&gt;</value>
+          </Data>
+          <Data name="image">
+            <value>tile_014.tif</value>
+          </Data>
+          <Data name="group">
+            <value>survey/north</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>300.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>400.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>4</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000007</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000008</value>
+          </Data>
+          <Data name="confidence">
+            <value>1</value>
+          </Data>
+          <Data name="review">
+            <value>recheck</value>
+          </Data>
+          <Data name="created_by">
+            <value>Zoë &lt;admin&gt; &amp; co</value>
+          </Data>
+          <Data name="description">
+            <value>a &lt; b &amp; c &gt; d "quoted" 'single'	tab
+new line ]]&gt; end</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>-74.01631261,40.70861158,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-21">
+        <name>rock &amp; &lt;reef&gt;</name>
+        <styleUrl>#class-2</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>rock &amp; &lt;reef&gt;</value>
+          </Data>
+          <Data name="image">
+            <value>half.tif</value>
+          </Data>
+          <Data name="group">
+            <value>pictures</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>7.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>5.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>21</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000041</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000042</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>151.25000000,-33.50000000,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>buoy</name>
+      <Placemark id="label-6">
+        <name>buoy</name>
+        <description />
+        <styleUrl>#class-1</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>buoy</value>
+          </Data>
+          <Data name="image">
+            <value>tile_014.tif</value>
+          </Data>
+          <Data name="group">
+            <value>survey/north</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>70.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>80.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>6</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000011</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000012</value>
+          </Data>
+          <Data name="description">
+            <value />
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>-74.01714342,40.70951230,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-7">
+        <name>buoy</name>
+        <styleUrl>#class-1</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>buoy</value>
+          </Data>
+          <Data name="image">
+            <value>tile_014.tif</value>
+          </Data>
+          <Data name="group">
+            <value>survey/north</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>90.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>100.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>7</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000013</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000014</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>0.00000000,0.00000000,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-12">
+        <name>buoy</name>
+        <styleUrl>#class-1</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>buoy</value>
+          </Data>
+          <Data name="image">
+            <value>fiji.tif</value>
+          </Data>
+          <Data name="group">
+            <value>survey/dateline</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>150.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>50.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>12</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000023</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000024</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>-179.99500000,-17.00500000,0</coordinates>
+        </Point>
+      </Placemark>
+      <Placemark id="label-13">
+        <name>buoy</name>
+        <styleUrl>#class-1</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>buoy</value>
+          </Data>
+          <Data name="image">
+            <value>fiji.tif</value>
+          </Data>
+          <Data name="group">
+            <value>survey/dateline</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>160.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>50.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>13</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000025</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000026</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>-179.99400000,-17.00500000,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>船</name>
+      <Placemark id="label-9">
+        <name>船</name>
+        <description>café – 船 🚢</description>
+        <styleUrl>#class-4</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>船</value>
+          </Data>
+          <Data name="image">
+            <value>été.tif</value>
+          </Data>
+          <Data name="group">
+            <value>survey/Åland</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>150.50</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>99.50</value>
+          </Data>
+          <Data name="label_id">
+            <value>9</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000017</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000018</value>
+          </Data>
+          <Data name="heading_deg">
+            <value>0.0</value>
+          </Data>
+          <Data name="description">
+            <value>café – 船 🚢</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>12.41505000,41.79005000,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>Schiff über 30 m</name>
+      <Placemark id="label-10">
+        <name>Schiff über 30 m</name>
+        <description> </description>
+        <styleUrl>#class-3</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>Schiff über 30 m</value>
+          </Data>
+          <Data name="image">
+            <value>été.tif</value>
+          </Data>
+          <Data name="group">
+            <value>survey/Åland</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>1.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>2.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>10</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000019</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000020</value>
+          </Data>
+          <Data name="description">
+            <value> </value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>12.40010000,41.79980000,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+    <Folder>
+      <name>wreck "old"</name>
+      <Placemark id="label-11">
+        <name>wreck "old"</name>
+        <styleUrl>#class-6</styleUrl>
+        <ExtendedData>
+          <Data name="class">
+            <value>wreck "old"</value>
+          </Data>
+          <Data name="image">
+            <value>été.tif</value>
+          </Data>
+          <Data name="group">
+            <value>survey/Åland</value>
+          </Data>
+          <Data name="pixel_x">
+            <value>3.00</value>
+          </Data>
+          <Data name="pixel_y">
+            <value>4.00</value>
+          </Data>
+          <Data name="label_id">
+            <value>11</value>
+          </Data>
+          <Data name="unique_id">
+            <value>00000000-0000-4000-8000-000000000021</value>
+          </Data>
+          <Data name="object_id">
+            <value>00000000-0000-4000-8000-000000000022</value>
+          </Data>
+        </ExtendedData>
+        <Point>
+          <coordinates>12.40030000,41.79960000,0</coordinates>
+        </Point>
+      </Placemark>
+    </Folder>
+  </Document>
+</kml>

@@ -1,0 +1,1108 @@
+{
+ "created": "2026-01-02T03:04:05Z",
+ "app_version": "2.11.6",
+ "extension": ".kml",
+ "cases": [
+  {
+   "case": "survey",
+   "project": "survey",
+   "name": "Spring survey",
+   "colours": {
+    "vessel": "#ff0000",
+    "buoy": "#00FF7f",
+    "rock & <reef>": "#123",
+    "船": "#0a141e",
+    "wreck \"old\"": "12AbCd",
+    "not a class": "#000000"
+   },
+   "written": 15,
+   "no_ground": 5,
+   "rejected": 1,
+   "classes": [
+    [
+     "vessel",
+     6
+    ],
+    [
+     "rock & <reef>",
+     2
+    ],
+    [
+     "buoy",
+     4
+    ],
+    [
+     "船",
+     1
+    ],
+    [
+     "Schiff über 30 m",
+     1
+    ],
+    [
+     "wreck \"old\"",
+     1
+    ]
+   ],
+   "summary": "15 labels (6 vessel, 4 buoy, 2 rock & <reef>, 1 Schiff über 30 m, 1 wreck \"old\", 1 船); 5 without ground left out; 1 rejected left out"
+  },
+  {
+   "case": "survey_plain",
+   "project": "survey",
+   "name": null,
+   "colours": null,
+   "written": 15,
+   "no_ground": 5,
+   "rejected": 1,
+   "classes": [
+    [
+     "vessel",
+     6
+    ],
+    [
+     "rock & <reef>",
+     2
+    ],
+    [
+     "buoy",
+     4
+    ],
+    [
+     "船",
+     1
+    ],
+    [
+     "Schiff über 30 m",
+     1
+    ],
+    [
+     "wreck \"old\"",
+     1
+    ]
+   ],
+   "summary": "15 labels (6 vessel, 4 buoy, 2 rock & <reef>, 1 Schiff über 30 m, 1 wreck \"old\", 1 船); 5 without ground left out; 1 rejected left out"
+  },
+  {
+   "case": "survey_named_oddly",
+   "project": "survey",
+   "name": "Survey <1> & \"two\"\u0001\ttab\nline 'three'",
+   "colours": {},
+   "written": 15,
+   "no_ground": 5,
+   "rejected": 1,
+   "classes": [
+    [
+     "vessel",
+     6
+    ],
+    [
+     "rock & <reef>",
+     2
+    ],
+    [
+     "buoy",
+     4
+    ],
+    [
+     "船",
+     1
+    ],
+    [
+     "Schiff über 30 m",
+     1
+    ],
+    [
+     "wreck \"old\"",
+     1
+    ]
+   ],
+   "summary": "15 labels (6 vessel, 4 buoy, 2 rock & <reef>, 1 Schiff über 30 m, 1 wreck \"old\", 1 船); 5 without ground left out; 1 rejected left out"
+  },
+  {
+   "case": "numbers",
+   "project": "numbers",
+   "name": "numbers",
+   "colours": {
+    "mark": "#abcdef"
+   },
+   "written": 15,
+   "no_ground": 0,
+   "rejected": 0,
+   "classes": [
+    [
+     "mark",
+     15
+    ]
+   ],
+   "summary": "15 labels (15 mark)"
+  },
+  {
+   "case": "unsorted",
+   "project": "unsorted",
+   "name": "unsorted",
+   "colours": {
+    "zulu": "#010203",
+    "listed": "#040506"
+   },
+   "written": 9,
+   "no_ground": 0,
+   "rejected": 0,
+   "classes": [
+    [
+     "zulu",
+     2
+    ],
+    [
+     "listed",
+     1
+    ],
+    [
+     "alpha",
+     3
+    ],
+    [
+     "mike",
+     2
+    ],
+    [
+     "november",
+     1
+    ]
+   ],
+   "summary": "9 labels (3 alpha, 2 mike, 2 zulu, 1 listed, 1 november)"
+  },
+  {
+   "case": "empty",
+   "project": "empty",
+   "name": "",
+   "colours": {
+    "buoy": "#0000ff"
+   },
+   "written": 0,
+   "no_ground": 0,
+   "rejected": 0,
+   "classes": [],
+   "summary": "0 labels"
+  },
+  {
+   "case": "empty_name_cleaned_away",
+   "project": "empty",
+   "name": "\u0001\u0002",
+   "colours": null,
+   "written": 0,
+   "no_ground": 0,
+   "rejected": 0,
+   "classes": [],
+   "summary": "0 labels"
+  },
+  {
+   "case": "bare",
+   "project": "bare",
+   "name": null,
+   "colours": null,
+   "written": 0,
+   "no_ground": 0,
+   "rejected": 0,
+   "classes": [],
+   "summary": "0 labels"
+  }
+ ],
+ "colours": [
+  {
+   "rgb": null,
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "#",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "###",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "#ff0000",
+   "kml": "ff0000ff"
+  },
+  {
+   "rgb": "#00FF7f",
+   "kml": "ff7fff00"
+  },
+  {
+   "rgb": "FF8800",
+   "kml": "ff0088ff"
+  },
+  {
+   "rgb": "#FF8800",
+   "kml": "ff0088ff"
+  },
+  {
+   "rgb": "abc",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "#abc",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "#12345g",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "##00ff00",
+   "kml": "ff00ff00"
+  },
+  {
+   "rgb": "#0x1f2e",
+   "kml": "ff2e1f0x"
+  },
+  {
+   "rgb": "0X12AB",
+   "kml": "ffab120x"
+  },
+  {
+   "rgb": "+12345",
+   "kml": "ff4523+1"
+  },
+  {
+   "rgb": "-0x1f2",
+   "kml": "fff2x1-0"
+  },
+  {
+   "rgb": "+0x1f2",
+   "kml": "fff2x1+0"
+  },
+  {
+   "rgb": " 1234 ",
+   "kml": "ff4 23 1"
+  },
+  {
+   "rgb": "1_2_3a",
+   "kml": "ff3a2_1_"
+  },
+  {
+   "rgb": "_12345",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "12345_",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "1__234",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "0x_1f2",
+   "kml": "fff2_10x"
+  },
+  {
+   "rgb": "0x__12",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "0x12_3",
+   "kml": "ff_3120x"
+  },
+  {
+   "rgb": "0x    ",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "0b1101",
+   "kml": "ff01110b"
+  },
+  {
+   "rgb": "0o1234",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "1e5f2a",
+   "kml": "ff2a5f1e"
+  },
+  {
+   "rgb": "１２３４５６",
+   "kml": "ff５６３４１２"
+  },
+  {
+   "rgb": "٠١٢٣٤٥",
+   "kml": "ff٤٥٢٣٠١"
+  },
+  {
+   "rgb": "#ｆｆ００００",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "ＡＢＣＤＥＦ",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": " 1234 ",
+   "kml": "ff4 23 1"
+  },
+  {
+   "rgb": "\u001c12345",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": " abcd　",
+   "kml": "ffd　bc a"
+  },
+  {
+   "rgb": "12 345",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "123456789",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "#1234567",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "ÀBCDEF",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "abcdef\n",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "\tabcde",
+   "kml": "ffdebc\ta"
+  },
+  {
+   "rgb": "      ",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "+_1234",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "+ 1234",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "++1234",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "-12345",
+   "kml": "ff4523-1"
+  },
+  {
+   "rgb": "12345-",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "0x1234",
+   "kml": "ff34120x"
+  },
+  {
+   "rgb": "0x123",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "x12345",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "ABCDEF",
+   "kml": "ffefcdab"
+  },
+  {
+   "rgb": "abcdef",
+   "kml": "ffefcdab"
+  },
+  {
+   "rgb": "AbCdEf",
+   "kml": "ffefcdab"
+  },
+  {
+   "rgb": "#A1B2C3",
+   "kml": "ffc3b2a1"
+  },
+  {
+   "rgb": "gggggg",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "12.456",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "1,2345",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "#\u000012345",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "12345\u0000",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "é12345",
+   "kml": "ffffffff"
+  },
+  {
+   "rgb": "𝟙𝟚𝟛𝟜𝟝𝟞",
+   "kml": "ff𝟝𝟞𝟛𝟜𝟙𝟚"
+  },
+  {
+   "rgb": "१२३४५६",
+   "kml": "ff५६३४१२"
+  },
+  {
+   "rgb": "a१b२c३",
+   "kml": "ffc३b२a१"
+  },
+  {
+   "rgb": "0x१२३४",
+   "kml": "ff३४१२0x"
+  },
+  {
+   "rgb": "0x\u001c123",
+   "kml": "ffffffff"
+  }
+ ],
+ "names": [
+  {
+   "path": "D:/survey/north/tile_014.tif",
+   "name": "tile_014.tif"
+  },
+  {
+   "path": "D:\\survey\\north\\tile.tif",
+   "name": "tile.tif"
+  },
+  {
+   "path": "tile.tif",
+   "name": "tile.tif"
+  },
+  {
+   "path": "",
+   "name": ""
+  },
+  {
+   "path": ".",
+   "name": ""
+  },
+  {
+   "path": "..",
+   "name": ".."
+  },
+  {
+   "path": "/",
+   "name": ""
+  },
+  {
+   "path": "//",
+   "name": ""
+  },
+  {
+   "path": "///",
+   "name": ""
+  },
+  {
+   "path": "////",
+   "name": ""
+  },
+  {
+   "path": "a/",
+   "name": "a"
+  },
+  {
+   "path": "a//b/",
+   "name": "b"
+  },
+  {
+   "path": "a/./b",
+   "name": "b"
+  },
+  {
+   "path": "a/b/.",
+   "name": "b"
+  },
+  {
+   "path": "a/b/..",
+   "name": ".."
+  },
+  {
+   "path": "./",
+   "name": ""
+  },
+  {
+   "path": "./a",
+   "name": "a"
+  },
+  {
+   "path": ".a",
+   "name": ".a"
+  },
+  {
+   "path": "a/.b",
+   "name": ".b"
+  },
+  {
+   "path": "...",
+   "name": "..."
+  },
+  {
+   "path": "a/...",
+   "name": "..."
+  },
+  {
+   "path": "C:",
+   "name": ""
+  },
+  {
+   "path": "C:/",
+   "name": ""
+  },
+  {
+   "path": "C:file.tif",
+   "name": "file.tif"
+  },
+  {
+   "path": "C:/dir/file.tif",
+   "name": "file.tif"
+  },
+  {
+   "path": "c:\\dir\\file",
+   "name": "file"
+  },
+  {
+   "path": "C:a/b",
+   "name": "b"
+  },
+  {
+   "path": "C:/a/b/",
+   "name": "b"
+  },
+  {
+   "path": "C:.",
+   "name": ""
+  },
+  {
+   "path": "C:./f",
+   "name": "f"
+  },
+  {
+   "path": "C:/./.",
+   "name": ""
+  },
+  {
+   "path": "C:..",
+   "name": ".."
+  },
+  {
+   "path": "//server/share",
+   "name": ""
+  },
+  {
+   "path": "//server/share/",
+   "name": ""
+  },
+  {
+   "path": "//server/share/file.tif",
+   "name": "file.tif"
+  },
+  {
+   "path": "//server/share/dir/file.tif",
+   "name": "file.tif"
+  },
+  {
+   "path": "//server",
+   "name": ""
+  },
+  {
+   "path": "//server/",
+   "name": ""
+  },
+  {
+   "path": "//server//share/x",
+   "name": "x"
+  },
+  {
+   "path": "///server/share/x",
+   "name": "x"
+  },
+  {
+   "path": "////x/y/z",
+   "name": "z"
+  },
+  {
+   "path": "\\\\server\\share\\file.tif",
+   "name": "file.tif"
+  },
+  {
+   "path": "/\\server/share/f",
+   "name": "f"
+  },
+  {
+   "path": "//?/C:/dir/file.tif",
+   "name": "file.tif"
+  },
+  {
+   "path": "//?/C:",
+   "name": ""
+  },
+  {
+   "path": "//?/C:/",
+   "name": ""
+  },
+  {
+   "path": "//?/c:file",
+   "name": ""
+  },
+  {
+   "path": "//?/UNC/server/share/file.tif",
+   "name": "file.tif"
+  },
+  {
+   "path": "//?/unc/server/share/dir/f",
+   "name": "f"
+  },
+  {
+   "path": "//?/UNC/",
+   "name": ""
+  },
+  {
+   "path": "//?/UNC/server",
+   "name": ""
+  },
+  {
+   "path": "//?/UNC/server/share",
+   "name": ""
+  },
+  {
+   "path": "//?/UNC/server/share/",
+   "name": ""
+  },
+  {
+   "path": "//?/",
+   "name": ""
+  },
+  {
+   "path": "//?/x",
+   "name": ""
+  },
+  {
+   "path": "//?/x/y",
+   "name": "y"
+  },
+  {
+   "path": "//?/x/y/z",
+   "name": "z"
+  },
+  {
+   "path": "//?",
+   "name": ""
+  },
+  {
+   "path": "//./pipe/name",
+   "name": "name"
+  },
+  {
+   "path": "//./pipe",
+   "name": ""
+  },
+  {
+   "path": "//./C:/x",
+   "name": "x"
+  },
+  {
+   "path": "//a/b/c/./d/",
+   "name": "d"
+  },
+  {
+   "path": "//a/b/.",
+   "name": ""
+  },
+  {
+   "path": "//a/b/..",
+   "name": ".."
+  },
+  {
+   "path": "//a/b/c/..",
+   "name": ".."
+  },
+  {
+   "path": "/abs/unix/file.tif",
+   "name": "file.tif"
+  },
+  {
+   "path": "/file",
+   "name": "file"
+  },
+  {
+   "path": "é:/x/y.tif",
+   "name": "y.tif"
+  },
+  {
+   "path": "船:/x",
+   "name": "x"
+  },
+  {
+   "path": "船:x",
+   "name": "x"
+  },
+  {
+   "path": "🚢:/x",
+   "name": "x"
+  },
+  {
+   "path": "ab:/x/y",
+   "name": "y"
+  },
+  {
+   "path": "a:b:c",
+   "name": "b:c"
+  },
+  {
+   "path": "1:/x",
+   "name": "x"
+  },
+  {
+   "path": ":/x",
+   "name": "x"
+  },
+  {
+   "path": ":",
+   "name": ":"
+  },
+  {
+   "path": "::",
+   "name": ""
+  },
+  {
+   "path": "a:",
+   "name": ""
+  },
+  {
+   "path": "a::",
+   "name": ":"
+  },
+  {
+   "path": "dir/file.tif:stream",
+   "name": "file.tif:stream"
+  },
+  {
+   "path": "dir.with.dots/file.tar.gz",
+   "name": "file.tar.gz"
+  },
+  {
+   "path": "  spaced / name .tif ",
+   "name": " name .tif "
+  },
+  {
+   "path": "con",
+   "name": "con"
+  },
+  {
+   "path": "x:y/z",
+   "name": "z"
+  },
+  {
+   "path": "x/C:",
+   "name": "C:"
+  },
+  {
+   "path": "x/C:/y",
+   "name": "y"
+  },
+  {
+   "path": "/C:/y",
+   "name": "y"
+  },
+  {
+   "path": "/C:",
+   "name": "C:"
+  },
+  {
+   "path": "D:/survey/Åland/été.tif",
+   "name": "été.tif"
+  },
+  {
+   "path": "D:/a/b.tif/",
+   "name": "b.tif"
+  },
+  {
+   "path": "D:/a/b.tif//",
+   "name": "b.tif"
+  },
+  {
+   "path": "D:/a/b.tif/.",
+   "name": "b.tif"
+  },
+  {
+   "path": "D:/a/b.tif/./",
+   "name": "b.tif"
+  },
+  {
+   "path": "D://a//b.tif",
+   "name": "b.tif"
+  },
+  {
+   "path": "D:a",
+   "name": "a"
+  },
+  {
+   "path": "D:/",
+   "name": ""
+  },
+  {
+   "path": "D:\\",
+   "name": ""
+  },
+  {
+   "path": "D:\\.\\a.tif",
+   "name": "a.tif"
+  },
+  {
+   "path": "~/x",
+   "name": "x"
+  },
+  {
+   "path": "~",
+   "name": "~"
+  },
+  {
+   "path": "a\\b/c\\d",
+   "name": "d"
+  },
+  {
+   "path": "tab\tname.tif",
+   "name": "tab\tname.tif"
+  },
+  {
+   "path": "new\nline.tif",
+   "name": "new\nline.tif"
+  },
+  {
+   "path": "D:/dir/ ",
+   "name": " "
+  },
+  {
+   "path": "D:/dir/. ",
+   "name": ". "
+  },
+  {
+   "path": "D:/dir/.. ",
+   "name": ".. "
+  },
+  {
+   "path": "D:/dir/.x.",
+   "name": ".x."
+  },
+  {
+   "path": "//server/share/.",
+   "name": ""
+  },
+  {
+   "path": "//server/share/..",
+   "name": ".."
+  }
+ ],
+ "summaries": [
+  {
+   "written": 0,
+   "no_ground": 0,
+   "rejected": 0,
+   "classes": [],
+   "summary": "0 labels"
+  },
+  {
+   "written": 1,
+   "no_ground": 0,
+   "rejected": 0,
+   "classes": [
+    [
+     "vessel",
+     1
+    ]
+   ],
+   "summary": "1 label (1 vessel)"
+  },
+  {
+   "written": 2,
+   "no_ground": 0,
+   "rejected": 0,
+   "classes": [
+    [
+     "vessel",
+     2
+    ]
+   ],
+   "summary": "2 labels (2 vessel)"
+  },
+  {
+   "written": 5,
+   "no_ground": 1,
+   "rejected": 1,
+   "classes": [
+    [
+     "vessel",
+     1
+    ],
+    [
+     "rock",
+     2
+    ],
+    [
+     "barge",
+     2
+    ]
+   ],
+   "summary": "5 labels (2 barge, 2 rock, 1 vessel); 1 without ground left out; 1 rejected left out"
+  },
+  {
+   "written": 6,
+   "no_ground": 0,
+   "rejected": 2,
+   "classes": [
+    [
+     "b",
+     2
+    ],
+    [
+     "a",
+     2
+    ],
+    [
+     "c",
+     2
+    ]
+   ],
+   "summary": "6 labels (2 a, 2 b, 2 c); 2 rejected left out"
+  },
+  {
+   "written": 3,
+   "no_ground": 4,
+   "rejected": 0,
+   "classes": [
+    [
+     "Zulu",
+     1
+    ],
+    [
+     "alpha",
+     1
+    ],
+    [
+     "Alpha",
+     1
+    ]
+   ],
+   "summary": "3 labels (1 Alpha, 1 Zulu, 1 alpha); 4 without ground left out"
+  },
+  {
+   "written": 4,
+   "no_ground": 0,
+   "rejected": 0,
+   "classes": [
+    [
+     "über",
+     1
+    ],
+    [
+     "zebra",
+     1
+    ],
+    [
+     "船",
+     1
+    ],
+    [
+     "éclair",
+     1
+    ]
+   ],
+   "summary": "4 labels (1 zebra, 1 éclair, 1 über, 1 船)"
+  },
+  {
+   "written": 0,
+   "no_ground": 3,
+   "rejected": 0,
+   "classes": [],
+   "summary": "0 labels; 3 without ground left out"
+  },
+  {
+   "written": 0,
+   "no_ground": 0,
+   "rejected": 7,
+   "classes": [],
+   "summary": "0 labels; 7 rejected left out"
+  },
+  {
+   "written": 0,
+   "no_ground": 1,
+   "rejected": 1,
+   "classes": [],
+   "summary": "0 labels; 1 without ground left out; 1 rejected left out"
+  },
+  {
+   "written": 12,
+   "no_ground": 10,
+   "rejected": 11,
+   "classes": [
+    [
+     "ten",
+     10
+    ],
+    [
+     "two",
+     2
+    ]
+   ],
+   "summary": "12 labels (10 ten, 2 two); 10 without ground left out; 11 rejected left out"
+  },
+  {
+   "written": 1,
+   "no_ground": 1,
+   "rejected": 1,
+   "classes": [
+    [
+     "a, b",
+     1
+    ]
+   ],
+   "summary": "1 label (1 a, b); 1 without ground left out; 1 rejected left out"
+  },
+  {
+   "written": 3,
+   "no_ground": 0,
+   "rejected": 0,
+   "classes": [
+    [
+     "",
+     1
+    ],
+    [
+     " ",
+     2
+    ]
+   ],
+   "summary": "3 labels (2  , 1 )"
+  },
+  {
+   "written": 1000001,
+   "no_ground": 2000000,
+   "rejected": 3000000,
+   "classes": [
+    [
+     "many",
+     1000001
+    ]
+   ],
+   "summary": "1000001 labels (1000001 many); 2000000 without ground left out; 3000000 rejected left out"
+  }
+ ]
+}
