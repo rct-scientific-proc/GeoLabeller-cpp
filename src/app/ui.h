@@ -50,6 +50,7 @@
 #include "render/map_renderer.h"
 #include "render/picture.h"
 #include "view/session.h"
+#include "app/snippet_editor.h"
 
 struct GLFWwindow;
 
@@ -347,6 +348,12 @@ private:
     std::optional<bool> run_export_command(const std::string& verb,
                                            const std::string& rest,
                                            const std::vector<double>& numbers);
+
+    // The Snippet Editor's save line: what it says, and whether all is on
+    // disk.
+    std::pair<std::string, bool> editor_save_state() const;
+    // Show on Map, Cycle Object on Map: the main window to the front.
+    void raise_main_window();
 
     // ui_hover.cpp: View > Hover Snippet
     void menu_hover_snippet();
@@ -722,6 +729,8 @@ private:
     bool about_fresh_ = false;
     bool about_copied_ = false;
     bool shortcuts_open_ = false;
+    // Labels > Snippet Editor...: a window of its own.
+    std::unique_ptr<SnippetEditor> snippet_editor_;
 };
 
 }  // namespace geolabeller::app

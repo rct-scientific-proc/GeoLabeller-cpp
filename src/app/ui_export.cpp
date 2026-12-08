@@ -63,6 +63,7 @@ void form_label(const char* text) {
 }  // namespace
 
 void Ui::closing() {
+    snippet_editor_->closing();
     if (export_run_) {
         export_run_->cancel = true;
         export_run_->hold = false;

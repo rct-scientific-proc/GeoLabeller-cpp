@@ -398,7 +398,9 @@ public:
     void set_chain_link(bool active);
     void chain_new();
     // Shift+O, or the Mode menu's Object Cycle.
-    void object_cycle_key();
+    // ``in_hand``: the Snippet Editor's snippet in hand, the label to
+    // start from when none is under the pointer.
+    void object_cycle_key(std::optional<LabelId> in_hand = std::nullopt);
     void start_object_cycle(LabelId label);
     void cycle_next();
     void cycle_prev();
@@ -476,6 +478,10 @@ public:
     // A length and width the Size section measured; unset clears. One label
     // at a time; reports in one turn (a size shared to the linked labels)
     // are one step.
+    // The Single view's Move label: another place on the label's own
+    // image, in its pixels - the map's move found from a pixel, one undo
+    // step, nothing else on the label touched.
+    void move_label_in_image(LabelId id, double pixel_x, double pixel_y);
     void set_label_size(LabelId id, std::optional<double> length_m,
                         std::optional<double> width_m);
     // The label's full new mask list. A mask unchanged since last time

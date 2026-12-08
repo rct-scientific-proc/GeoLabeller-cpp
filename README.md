@@ -22,8 +22,10 @@ Help > Release Notes). The list for running it beside the Python app is
 [docs/SIGNOFF.md](docs/SIGNOFF.md). In short: the labelling side - projects, the map and
 layer tree, labelling, the cycle modes, the project tools and the exchange
 formats - reading and writing the same project files as the Python app
-(format 5.3). The Snippet Editor, Model Review and the HDF5 export stay in
-the Python app, which is still the released one.
+(format 5.3). The Snippet Editor is coming across (Labels > Snippet
+Editor...: the list, the Single and Grid views, the linked row; its
+sections are next). Model Review and the HDF5 export stay in the Python
+app, which is still the released one.
 
 ## What you need
 

@@ -132,6 +132,14 @@ int run(const Options& options) {
     const char* system_font = "C:\\Windows\\Fonts\\segoeui.ttf";
     if (std::filesystem::exists(system_font)) {
         io.Fonts->AddFontFromFileTTF(system_font, 17.0f);
+        // What Segoe UI has no glyph for (the save line's check mark, the
+        // Grid's arrows) from Segoe UI Symbol, as Qt falls back to it.
+        const char* symbol_font = "C:\\Windows\\Fonts\\seguisym.ttf";
+        if (std::filesystem::exists(symbol_font)) {
+            ImFontConfig merge;
+            merge.MergeMode = true;
+            io.Fonts->AddFontFromFileTTF(symbol_font, 17.0f, &merge);
+        }
     } else {
         io.Fonts->AddFontDefault();
     }
