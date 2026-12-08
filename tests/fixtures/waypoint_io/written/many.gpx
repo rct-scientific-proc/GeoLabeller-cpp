@@ -1,0 +1,1206 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1" creator="GeoLabeller test">
+  <metadata>
+    <time>2026-01-02T03:04:05Z</time>
+  </metadata>
+  <wpt lat="82.10000000" lon="155.29416392">
+    <name>WP 1</name>
+  </wpt>
+  <wpt lat="-63.97620000" lon="-68.19702754">
+    <name>WP 2</name>
+  </wpt>
+  <wpt lat="-74.90000000" lon="38.60369484">
+    <name>WP 3</name>
+  </wpt>
+  <wpt lat="55.33000000" lon="13.33385254">
+    <name>WP 4</name>
+  </wpt>
+  <wpt lat="67.74000000" lon="-175.89851171">
+    <name>WP 5</name>
+  </wpt>
+  <wpt lat="-53.98857800" lon="-134.58391103">
+    <name>WP 6</name>
+  </wpt>
+  <wpt lat="-53.27168000" lon="131.16827558">
+    <name>WP 7</name>
+  </wpt>
+  <wpt lat="25.52868690" lon="53.30875929">
+    <name>WP 8</name>
+  </wpt>
+  <wpt lat="-2.24114400" lon="-134.00163624">
+    <name>WP 9</name>
+  </wpt>
+  <wpt lat="56.98170000" lon="43.84778280">
+    <name>WP 10</name>
+  </wpt>
+  <wpt lat="27.00000000" lon="56.57288388">
+    <name>WP 11</name>
+  </wpt>
+  <wpt lat="24.13421107" lon="162.65604823">
+    <name>WP 12</name>
+  </wpt>
+  <wpt lat="13.30000000" lon="-169.76907254">
+    <name>WP 13</name>
+  </wpt>
+  <wpt lat="-24.92280035" lon="73.94904170">
+    <name>WP 14</name>
+  </wpt>
+  <wpt lat="65.87519300" lon="62.29889858">
+    <name>WP 15</name>
+  </wpt>
+  <wpt lat="56.55028000" lon="56.28882514">
+    <name>WP 16</name>
+  </wpt>
+  <wpt lat="-61.00000000" lon="131.47224541">
+    <name>WP 17</name>
+  </wpt>
+  <wpt lat="62.64314821" lon="72.52777844">
+    <name>WP 18</name>
+  </wpt>
+  <wpt lat="51.32000000" lon="-179.05750308">
+    <name>WP 19</name>
+  </wpt>
+  <wpt lat="-1.50234400" lon="129.82462092">
+    <name>WP 20</name>
+  </wpt>
+  <wpt lat="22.40000000" lon="153.72094950">
+    <name>WP 21</name>
+  </wpt>
+  <wpt lat="-79.67020000" lon="30.53112804">
+    <name>WP 22</name>
+  </wpt>
+  <wpt lat="65.89862632" lon="46.20176349">
+    <name>WP 23</name>
+  </wpt>
+  <wpt lat="33.70000000" lon="-124.25917770">
+    <name>WP 24</name>
+  </wpt>
+  <wpt lat="81.25050000" lon="58.74543091">
+    <name>WP 25</name>
+  </wpt>
+  <wpt lat="41.98844400" lon="-77.02621456">
+    <name>WP 26</name>
+  </wpt>
+  <wpt lat="-67.39711029" lon="118.64258957">
+    <name>WP 27</name>
+  </wpt>
+  <wpt lat="-68.00000000" lon="-11.97979525">
+    <name>WP 28</name>
+  </wpt>
+  <wpt lat="35.57703000" lon="131.44422651">
+    <name>WP 29</name>
+  </wpt>
+  <wpt lat="10.00000000" lon="50.68069513">
+    <name>WP 30</name>
+  </wpt>
+  <wpt lat="-58.04641197" lon="-161.32600295">
+    <name>WP 31</name>
+  </wpt>
+  <wpt lat="26.96000000" lon="33.82746265">
+    <name>WP 32</name>
+  </wpt>
+  <wpt lat="85.24254067" lon="-78.79979114">
+    <name>WP 33</name>
+  </wpt>
+  <wpt lat="74.46188987" lon="80.99345689">
+    <name>WP 34</name>
+  </wpt>
+  <wpt lat="-85.13580000" lon="84.45569668">
+    <name>WP 35</name>
+  </wpt>
+  <wpt lat="-23.36476400" lon="103.26987701">
+    <name>WP 36</name>
+  </wpt>
+  <wpt lat="52.77223300" lon="-18.25473746">
+    <name>WP 37</name>
+  </wpt>
+  <wpt lat="36.00000000" lon="149.93633776">
+    <name>WP 38</name>
+  </wpt>
+  <wpt lat="-59.00000000" lon="-90.63408847">
+    <name>WP 39</name>
+  </wpt>
+  <wpt lat="-37.45151745" lon="147.82563219">
+    <name>WP 40</name>
+  </wpt>
+  <wpt lat="-5.19402080" lon="72.66450690">
+    <name>WP 41</name>
+  </wpt>
+  <wpt lat="77.38000000" lon="72.13207408">
+    <name>WP 42</name>
+  </wpt>
+  <wpt lat="24.19203940" lon="-93.58527923">
+    <name>WP 43</name>
+  </wpt>
+  <wpt lat="20.84668916" lon="-106.25824591">
+    <name>WP 44</name>
+  </wpt>
+  <wpt lat="-64.87444600" lon="1.80022456">
+    <name>WP 45</name>
+  </wpt>
+  <wpt lat="-45.73163000" lon="143.58587223">
+    <name>WP 46</name>
+  </wpt>
+  <wpt lat="-72.76042230" lon="138.44298095">
+    <name>WP 47</name>
+  </wpt>
+  <wpt lat="-81.98186000" lon="168.89010590">
+    <name>WP 48</name>
+  </wpt>
+  <wpt lat="62.86059000" lon="-56.50493407">
+    <name>WP 49</name>
+  </wpt>
+  <wpt lat="-42.40000000" lon="-67.85706804">
+    <name>WP 50</name>
+  </wpt>
+  <wpt lat="74.00000000" lon="113.69710489">
+    <name>WP 51</name>
+  </wpt>
+  <wpt lat="-76.02680000" lon="53.32161007">
+    <name>WP 52</name>
+  </wpt>
+  <wpt lat="-76.18383190" lon="80.04734991">
+    <name>WP 53</name>
+  </wpt>
+  <wpt lat="59.70000000" lon="93.67516920">
+    <name>WP 54</name>
+  </wpt>
+  <wpt lat="13.41430500" lon="14.27951307">
+    <name>WP 55</name>
+  </wpt>
+  <wpt lat="35.48494927" lon="137.16182279">
+    <name>WP 56</name>
+  </wpt>
+  <wpt lat="42.72150000" lon="62.29950919">
+    <name>WP 57</name>
+  </wpt>
+  <wpt lat="-70.60000000" lon="102.03695302">
+    <name>WP 58</name>
+  </wpt>
+  <wpt lat="34.44230000" lon="-154.17839699">
+    <name>WP 59</name>
+  </wpt>
+  <wpt lat="-23.90000000" lon="-72.40286087">
+    <name>WP 60</name>
+  </wpt>
+  <wpt lat="-80.39744000" lon="-10.36657267">
+    <name>WP 61</name>
+  </wpt>
+  <wpt lat="-73.04000000" lon="-38.30993831">
+    <name>WP 62</name>
+  </wpt>
+  <wpt lat="-83.19788640" lon="-155.38403746">
+    <name>WP 63</name>
+  </wpt>
+  <wpt lat="58.87173997" lon="-107.88722217">
+    <name>WP 64</name>
+  </wpt>
+  <wpt lat="-68.58800000" lon="-62.57091669">
+    <name>WP 65</name>
+  </wpt>
+  <wpt lat="-86.72078680" lon="15.04572949">
+    <name>WP 66</name>
+  </wpt>
+  <wpt lat="57.42300000" lon="53.77355359">
+    <name>WP 67</name>
+  </wpt>
+  <wpt lat="7.64140000" lon="158.23851738">
+    <name>WP 68</name>
+  </wpt>
+  <wpt lat="-12.97500000" lon="-87.78332889">
+    <name>WP 69</name>
+  </wpt>
+  <wpt lat="-83.70211990" lon="-26.80446836">
+    <name>WP 70</name>
+  </wpt>
+  <wpt lat="81.13903300" lon="-56.10946001">
+    <name>WP 71</name>
+  </wpt>
+  <wpt lat="-15.13798800" lon="-150.93226010">
+    <name>WP 72</name>
+  </wpt>
+  <wpt lat="-72.00000000" lon="-165.49364276">
+    <name>WP 73</name>
+  </wpt>
+  <wpt lat="-59.91437800" lon="-66.60289079">
+    <name>WP 74</name>
+  </wpt>
+  <wpt lat="43.20000000" lon="-115.67991948">
+    <name>WP 75</name>
+  </wpt>
+  <wpt lat="-13.00000000" lon="24.16678615">
+    <name>WP 76</name>
+  </wpt>
+  <wpt lat="8.52100000" lon="-130.22990878">
+    <name>WP 77</name>
+  </wpt>
+  <wpt lat="41.36858581" lon="28.43518436">
+    <name>WP 78</name>
+  </wpt>
+  <wpt lat="-67.80900000" lon="-172.73354439">
+    <name>WP 79</name>
+  </wpt>
+  <wpt lat="76.00000000" lon="-94.05480574">
+    <name>WP 80</name>
+  </wpt>
+  <wpt lat="38.79300000" lon="83.19813111">
+    <name>WP 81</name>
+  </wpt>
+  <wpt lat="-83.08994969" lon="-107.01836496">
+    <name>WP 82</name>
+  </wpt>
+  <wpt lat="-18.00000000" lon="48.85937790">
+    <name>WP 83</name>
+  </wpt>
+  <wpt lat="34.74910140" lon="79.64016933">
+    <name>WP 84</name>
+  </wpt>
+  <wpt lat="27.49104355" lon="109.62048908">
+    <name>WP 85</name>
+  </wpt>
+  <wpt lat="-83.51521539" lon="140.46259391">
+    <name>WP 86</name>
+  </wpt>
+  <wpt lat="-11.39290000" lon="-152.57288861">
+    <name>WP 87</name>
+  </wpt>
+  <wpt lat="77.92281301" lon="117.74574553">
+    <name>WP 88</name>
+  </wpt>
+  <wpt lat="53.60000000" lon="-111.61022370">
+    <name>WP 89</name>
+  </wpt>
+  <wpt lat="39.01514000" lon="122.62128250">
+    <name>WP 90</name>
+  </wpt>
+  <wpt lat="-52.15000000" lon="52.26415973">
+    <name>WP 91</name>
+  </wpt>
+  <wpt lat="-1.50012000" lon="-129.56022694">
+    <name>WP 92</name>
+  </wpt>
+  <wpt lat="-69.82169891" lon="35.76771410">
+    <name>WP 93</name>
+  </wpt>
+  <wpt lat="-17.49063531" lon="90.15616523">
+    <name>WP 94</name>
+  </wpt>
+  <wpt lat="68.00000000" lon="84.85568773">
+    <name>WP 95</name>
+  </wpt>
+  <wpt lat="39.15515530" lon="111.02183694">
+    <name>WP 96</name>
+  </wpt>
+  <wpt lat="-63.07270000" lon="156.55231735">
+    <name>WP 97</name>
+  </wpt>
+  <wpt lat="66.56105700" lon="91.05249492">
+    <name>WP 98</name>
+  </wpt>
+  <wpt lat="11.38238490" lon="36.53858635">
+    <name>WP 99</name>
+  </wpt>
+  <wpt lat="-3.72537186" lon="-111.33476322">
+    <name>WP 100</name>
+  </wpt>
+  <wpt lat="28.24010000" lon="144.04228242">
+    <name>WP 101</name>
+  </wpt>
+  <wpt lat="-37.25500000" lon="-146.29506088">
+    <name>WP 102</name>
+  </wpt>
+  <wpt lat="62.14320000" lon="-73.93500507">
+    <name>WP 103</name>
+  </wpt>
+  <wpt lat="-74.92000000" lon="-43.54314994">
+    <name>WP 104</name>
+  </wpt>
+  <wpt lat="52.82021334" lon="169.76962377">
+    <name>WP 105</name>
+  </wpt>
+  <wpt lat="1.83745300" lon="22.10517682">
+    <name>WP 106</name>
+  </wpt>
+  <wpt lat="-20.10975400" lon="22.37829790">
+    <name>WP 107</name>
+  </wpt>
+  <wpt lat="-78.00000000" lon="68.92907811">
+    <name>WP 108</name>
+  </wpt>
+  <wpt lat="-21.90360000" lon="-132.41976239">
+    <name>WP 109</name>
+  </wpt>
+  <wpt lat="72.95000000" lon="15.17676311">
+    <name>WP 110</name>
+  </wpt>
+  <wpt lat="-43.85747084" lon="-107.03363997">
+    <name>WP 111</name>
+  </wpt>
+  <wpt lat="48.90587000" lon="-88.29333240">
+    <name>WP 112</name>
+  </wpt>
+  <wpt lat="80.24892581" lon="-39.67064687">
+    <name>WP 113</name>
+  </wpt>
+  <wpt lat="24.10000000" lon="68.32035924">
+    <name>WP 114</name>
+  </wpt>
+  <wpt lat="-23.00000000" lon="-32.74207896">
+    <name>WP 115</name>
+  </wpt>
+  <wpt lat="-8.00000000" lon="174.62733516">
+    <name>WP 116</name>
+  </wpt>
+  <wpt lat="59.85172880" lon="-141.52311720">
+    <name>WP 117</name>
+  </wpt>
+  <wpt lat="-30.36218999" lon="82.59261983">
+    <name>WP 118</name>
+  </wpt>
+  <wpt lat="-44.14430000" lon="-170.10871437">
+    <name>WP 119</name>
+  </wpt>
+  <wpt lat="75.26100000" lon="-114.22488909">
+    <name>WP 120</name>
+  </wpt>
+  <wpt lat="-62.36000000" lon="-43.09416995">
+    <name>WP 121</name>
+  </wpt>
+  <wpt lat="13.40000000" lon="-9.28440306">
+    <name>WP 122</name>
+  </wpt>
+  <wpt lat="86.80000000" lon="-23.27768729">
+    <name>WP 123</name>
+  </wpt>
+  <wpt lat="-19.00000000" lon="-173.25382502">
+    <name>WP 124</name>
+  </wpt>
+  <wpt lat="50.83084800" lon="72.37812280">
+    <name>WP 125</name>
+  </wpt>
+  <wpt lat="-58.00000000" lon="9.96632257">
+    <name>WP 126</name>
+  </wpt>
+  <wpt lat="-12.05980400" lon="19.02139787">
+    <name>WP 127</name>
+  </wpt>
+  <wpt lat="-89.65700000" lon="28.18504687">
+    <name>WP 128</name>
+  </wpt>
+  <wpt lat="39.72833104" lon="-76.88371426">
+    <name>WP 129</name>
+  </wpt>
+  <wpt lat="87.84000000" lon="-50.04721799">
+    <name>WP 130</name>
+  </wpt>
+  <wpt lat="42.57978193" lon="-28.13609977">
+    <name>WP 131</name>
+  </wpt>
+  <wpt lat="-61.60100000" lon="78.19637463">
+    <name>WP 132</name>
+  </wpt>
+  <wpt lat="2.00000000" lon="3.74007621">
+    <name>WP 133</name>
+  </wpt>
+  <wpt lat="-13.41332515" lon="96.62465218">
+    <name>WP 134</name>
+  </wpt>
+  <wpt lat="37.51391494" lon="-68.45877507">
+    <name>WP 135</name>
+  </wpt>
+  <wpt lat="43.77509000" lon="116.38697078">
+    <name>WP 136</name>
+  </wpt>
+  <wpt lat="-42.86900000" lon="-87.37141580">
+    <name>WP 137</name>
+  </wpt>
+  <wpt lat="-73.12000000" lon="-29.14866943">
+    <name>WP 138</name>
+  </wpt>
+  <wpt lat="36.69960186" lon="106.79976420">
+    <name>WP 139</name>
+  </wpt>
+  <wpt lat="60.30680000" lon="128.20914732">
+    <name>WP 140</name>
+  </wpt>
+  <wpt lat="84.63412639" lon="46.07506024">
+    <name>WP 141</name>
+  </wpt>
+  <wpt lat="76.12500000" lon="-103.64087654">
+    <name>WP 142</name>
+  </wpt>
+  <wpt lat="-55.29132267" lon="-28.30015248">
+    <name>WP 143</name>
+  </wpt>
+  <wpt lat="23.30000000" lon="-104.52977266">
+    <name>WP 144</name>
+  </wpt>
+  <wpt lat="4.00000000" lon="81.94336529">
+    <name>WP 145</name>
+  </wpt>
+  <wpt lat="-67.74000000" lon="-3.79655268">
+    <name>WP 146</name>
+  </wpt>
+  <wpt lat="41.30000000" lon="138.49907549">
+    <name>WP 147</name>
+  </wpt>
+  <wpt lat="88.09600000" lon="87.29547609">
+    <name>WP 148</name>
+  </wpt>
+  <wpt lat="-8.62828000" lon="124.79527579">
+    <name>WP 149</name>
+  </wpt>
+  <wpt lat="-26.01900000" lon="-115.07032361">
+    <name>WP 150</name>
+  </wpt>
+  <wpt lat="-21.06393660" lon="20.41426252">
+    <name>WP 151</name>
+  </wpt>
+  <wpt lat="-38.63000000" lon="62.87642286">
+    <name>WP 152</name>
+  </wpt>
+  <wpt lat="-30.12000000" lon="65.74930376">
+    <name>WP 153</name>
+  </wpt>
+  <wpt lat="60.50000000" lon="0.52964663">
+    <name>WP 154</name>
+  </wpt>
+  <wpt lat="50.10000000" lon="154.60717537">
+    <name>WP 155</name>
+  </wpt>
+  <wpt lat="75.48335660" lon="-66.82234645">
+    <name>WP 156</name>
+  </wpt>
+  <wpt lat="-7.62982080" lon="32.61030380">
+    <name>WP 157</name>
+  </wpt>
+  <wpt lat="28.73300000" lon="11.96328057">
+    <name>WP 158</name>
+  </wpt>
+  <wpt lat="25.85664340" lon="-109.42027694">
+    <name>WP 159</name>
+  </wpt>
+  <wpt lat="30.27976000" lon="-39.14571327">
+    <name>WP 160</name>
+  </wpt>
+  <wpt lat="8.20551620" lon="-157.85386581">
+    <name>WP 161</name>
+  </wpt>
+  <wpt lat="48.84970800" lon="73.75580189">
+    <name>WP 162</name>
+  </wpt>
+  <wpt lat="-9.00000000" lon="-2.70647321">
+    <name>WP 163</name>
+  </wpt>
+  <wpt lat="-18.00000000" lon="20.16418764">
+    <name>WP 164</name>
+  </wpt>
+  <wpt lat="-10.04992521" lon="130.71478520">
+    <name>WP 165</name>
+  </wpt>
+  <wpt lat="-70.75980900" lon="-96.39795970">
+    <name>WP 166</name>
+  </wpt>
+  <wpt lat="65.89756165" lon="22.26143017">
+    <name>WP 167</name>
+  </wpt>
+  <wpt lat="-7.64100000" lon="-90.18023656">
+    <name>WP 168</name>
+  </wpt>
+  <wpt lat="-78.00000000" lon="-157.46886083">
+    <name>WP 169</name>
+  </wpt>
+  <wpt lat="-5.07476320" lon="-111.05194716">
+    <name>WP 170</name>
+  </wpt>
+  <wpt lat="32.44047340" lon="-50.49015604">
+    <name>WP 171</name>
+  </wpt>
+  <wpt lat="39.49270000" lon="-69.44687456">
+    <name>WP 172</name>
+  </wpt>
+  <wpt lat="21.18000000" lon="109.53292230">
+    <name>WP 173</name>
+  </wpt>
+  <wpt lat="-61.93850000" lon="56.08650394">
+    <name>WP 174</name>
+  </wpt>
+  <wpt lat="37.53500000" lon="-101.43493611">
+    <name>WP 175</name>
+  </wpt>
+  <wpt lat="-14.69178000" lon="-149.52352530">
+    <name>WP 176</name>
+  </wpt>
+  <wpt lat="22.70418848" lon="41.63898072">
+    <name>WP 177</name>
+  </wpt>
+  <wpt lat="6.37326647" lon="58.54554189">
+    <name>WP 178</name>
+  </wpt>
+  <wpt lat="-6.37000000" lon="-95.77543475">
+    <name>WP 179</name>
+  </wpt>
+  <wpt lat="15.91441736" lon="-151.57362610">
+    <name>WP 180</name>
+  </wpt>
+  <wpt lat="-60.75916135" lon="-109.82221071">
+    <name>WP 181</name>
+  </wpt>
+  <wpt lat="-83.74249000" lon="151.85608832">
+    <name>WP 182</name>
+  </wpt>
+  <wpt lat="12.32985172" lon="124.62541152">
+    <name>WP 183</name>
+  </wpt>
+  <wpt lat="-73.60799360" lon="-121.87800942">
+    <name>WP 184</name>
+  </wpt>
+  <wpt lat="-48.82598682" lon="-161.90326332">
+    <name>WP 185</name>
+  </wpt>
+  <wpt lat="-25.62000000" lon="156.91969910">
+    <name>WP 186</name>
+  </wpt>
+  <wpt lat="55.20996764" lon="-131.33823970">
+    <name>WP 187</name>
+  </wpt>
+  <wpt lat="-9.82296000" lon="-31.64676132">
+    <name>WP 188</name>
+  </wpt>
+  <wpt lat="-23.63000000" lon="-43.11631592">
+    <name>WP 189</name>
+  </wpt>
+  <wpt lat="11.00000000" lon="93.10386139">
+    <name>WP 190</name>
+  </wpt>
+  <wpt lat="-86.57000000" lon="-98.07050966">
+    <name>WP 191</name>
+  </wpt>
+  <wpt lat="87.73020000" lon="132.77259268">
+    <name>WP 192</name>
+  </wpt>
+  <wpt lat="-21.16537000" lon="-2.82958456">
+    <name>WP 193</name>
+  </wpt>
+  <wpt lat="89.50000000" lon="69.41863100">
+    <name>WP 194</name>
+  </wpt>
+  <wpt lat="8.09000000" lon="177.91493683">
+    <name>WP 195</name>
+  </wpt>
+  <wpt lat="5.62806000" lon="141.49541886">
+    <name>WP 196</name>
+  </wpt>
+  <wpt lat="59.00000000" lon="96.99070692">
+    <name>WP 197</name>
+  </wpt>
+  <wpt lat="-78.06320000" lon="152.48870930">
+    <name>WP 198</name>
+  </wpt>
+  <wpt lat="-35.80000000" lon="-10.62807978">
+    <name>WP 199</name>
+  </wpt>
+  <wpt lat="66.31000000" lon="133.92063990">
+    <name>WP 200</name>
+  </wpt>
+  <wpt lat="58.62094933" lon="129.32733591">
+    <name>WP 201</name>
+  </wpt>
+  <wpt lat="55.14393800" lon="45.48200989">
+    <name>WP 202</name>
+  </wpt>
+  <wpt lat="-21.56307800" lon="171.01665606">
+    <name>WP 203</name>
+  </wpt>
+  <wpt lat="-1.29138700" lon="-19.77137364">
+    <name>WP 204</name>
+  </wpt>
+  <wpt lat="59.86000000" lon="-88.32294433">
+    <name>WP 205</name>
+  </wpt>
+  <wpt lat="-67.00000000" lon="-107.64410407">
+    <name>WP 206</name>
+  </wpt>
+  <wpt lat="42.60260000" lon="47.04998633">
+    <name>WP 207</name>
+  </wpt>
+  <wpt lat="-27.59072718" lon="129.08939189">
+    <name>WP 208</name>
+  </wpt>
+  <wpt lat="-83.92890000" lon="59.85317725">
+    <name>WP 209</name>
+  </wpt>
+  <wpt lat="-22.00960000" lon="108.66279863">
+    <name>WP 210</name>
+  </wpt>
+  <wpt lat="-54.36800000" lon="-149.91589214">
+    <name>WP 211</name>
+  </wpt>
+  <wpt lat="-63.99594774" lon="-18.67055871">
+    <name>WP 212</name>
+  </wpt>
+  <wpt lat="88.06257229" lon="-61.81864062">
+    <name>WP 213</name>
+  </wpt>
+  <wpt lat="41.03831915" lon="-148.42123894">
+    <name>WP 214</name>
+  </wpt>
+  <wpt lat="-10.90000000" lon="-0.29388401">
+    <name>WP 215</name>
+  </wpt>
+  <wpt lat="84.50300000" lon="80.96395878">
+    <name>WP 216</name>
+  </wpt>
+  <wpt lat="-63.10000000" lon="152.05252287">
+    <name>WP 217</name>
+  </wpt>
+  <wpt lat="70.41167550" lon="113.01694795">
+    <name>WP 218</name>
+  </wpt>
+  <wpt lat="74.68331000" lon="177.97801044">
+    <name>WP 219</name>
+  </wpt>
+  <wpt lat="1.13600000" lon="-16.56314795">
+    <name>WP 220</name>
+  </wpt>
+  <wpt lat="-13.10005839" lon="-165.92398472">
+    <name>WP 221</name>
+  </wpt>
+  <wpt lat="22.91634200" lon="-150.54187614">
+    <name>WP 222</name>
+  </wpt>
+  <wpt lat="-30.00000000" lon="85.96101598">
+    <name>WP 223</name>
+  </wpt>
+  <wpt lat="-6.55192220" lon="-106.54286311">
+    <name>WP 224</name>
+  </wpt>
+  <wpt lat="-21.12100000" lon="44.93069361">
+    <name>WP 225</name>
+  </wpt>
+  <wpt lat="39.26342000" lon="-80.97695004">
+    <name>WP 226</name>
+  </wpt>
+  <wpt lat="55.26000000" lon="-85.31623779">
+    <name>WP 227</name>
+  </wpt>
+  <wpt lat="86.00000000" lon="-9.53010720">
+    <name>WP 228</name>
+  </wpt>
+  <wpt lat="-55.60000000" lon="-95.53205942">
+    <name>WP 229</name>
+  </wpt>
+  <wpt lat="64.20900000" lon="-33.54850115">
+    <name>WP 230</name>
+  </wpt>
+  <wpt lat="18.19000000" lon="24.06678477">
+    <name>WP 231</name>
+  </wpt>
+  <wpt lat="9.14000000" lon="71.98250607">
+    <name>WP 232</name>
+  </wpt>
+  <wpt lat="-81.43873577" lon="-133.14724687">
+    <name>WP 233</name>
+  </wpt>
+  <wpt lat="38.51000000" lon="102.75053200">
+    <name>WP 234</name>
+  </wpt>
+  <wpt lat="-46.11000000" lon="102.21702147">
+    <name>WP 235</name>
+  </wpt>
+  <wpt lat="74.22704220" lon="-140.73062130">
+    <name>WP 236</name>
+  </wpt>
+  <wpt lat="56.34600000" lon="-106.78155887">
+    <name>WP 237</name>
+  </wpt>
+  <wpt lat="-34.31089000" lon="-68.07996278">
+    <name>WP 238</name>
+  </wpt>
+  <wpt lat="-68.83714000" lon="-175.43668876">
+    <name>WP 239</name>
+  </wpt>
+  <wpt lat="60.64520000" lon="77.25637173">
+    <name>WP 240</name>
+  </wpt>
+  <wpt lat="62.57998530" lon="131.90164513">
+    <name>WP 241</name>
+  </wpt>
+  <wpt lat="24.85062000" lon="-54.51252854">
+    <name>WP 242</name>
+  </wpt>
+  <wpt lat="33.07920000" lon="-47.98428797">
+    <name>WP 243</name>
+  </wpt>
+  <wpt lat="-11.00000000" lon="-93.03693369">
+    <name>WP 244</name>
+  </wpt>
+  <wpt lat="32.74700000" lon="154.33611133">
+    <name>WP 245</name>
+  </wpt>
+  <wpt lat="77.77730000" lon="152.13335833">
+    <name>WP 246</name>
+  </wpt>
+  <wpt lat="-40.00000000" lon="-129.28818630">
+    <name>WP 247</name>
+  </wpt>
+  <wpt lat="82.33878800" lon="-116.54368351">
+    <name>WP 248</name>
+  </wpt>
+  <wpt lat="-75.68690172" lon="52.14187803">
+    <name>WP 249</name>
+  </wpt>
+  <wpt lat="89.81000000" lon="-16.89485003">
+    <name>WP 250</name>
+  </wpt>
+  <wpt lat="-22.00000000" lon="-60.79822435">
+    <name>WP 251</name>
+  </wpt>
+  <wpt lat="85.52786676" lon="16.72080280">
+    <name>WP 252</name>
+  </wpt>
+  <wpt lat="36.00000000" lon="-102.95595511">
+    <name>WP 253</name>
+  </wpt>
+  <wpt lat="-10.71000000" lon="-73.40882147">
+    <name>WP 254</name>
+  </wpt>
+  <wpt lat="-5.84638953" lon="19.17075820">
+    <name>WP 255</name>
+  </wpt>
+  <wpt lat="79.38763000" lon="70.09824191">
+    <name>WP 256</name>
+  </wpt>
+  <wpt lat="-31.75381744" lon="107.93124683">
+    <name>WP 257</name>
+  </wpt>
+  <wpt lat="75.73385300" lon="-105.12745719">
+    <name>WP 258</name>
+  </wpt>
+  <wpt lat="87.24801910" lon="120.75659338">
+    <name>WP 259</name>
+  </wpt>
+  <wpt lat="25.11342700" lon="-25.77383226">
+    <name>WP 260</name>
+  </wpt>
+  <wpt lat="47.90000000" lon="-158.66151691">
+    <name>WP 261</name>
+  </wpt>
+  <wpt lat="-7.33460000" lon="-119.70274418">
+    <name>WP 262</name>
+  </wpt>
+  <wpt lat="-41.88946040" lon="7.48679959">
+    <name>WP 263</name>
+  </wpt>
+  <wpt lat="-6.88770000" lon="-53.04056570">
+    <name>WP 264</name>
+  </wpt>
+  <wpt lat="87.35883670" lon="112.45111676">
+    <name>WP 265</name>
+  </wpt>
+  <wpt lat="-10.00000000" lon="-26.78171661">
+    <name>WP 266</name>
+  </wpt>
+  <wpt lat="51.97324823" lon="144.06677881">
+    <name>WP 267</name>
+  </wpt>
+  <wpt lat="20.00000000" lon="-85.08233799">
+    <name>WP 268</name>
+  </wpt>
+  <wpt lat="88.77678500" lon="90.97244699">
+    <name>WP 269</name>
+  </wpt>
+  <wpt lat="28.87740000" lon="126.39523758">
+    <name>WP 270</name>
+  </wpt>
+  <wpt lat="-21.58450000" lon="176.88849370">
+    <name>WP 271</name>
+  </wpt>
+  <wpt lat="-61.14800000" lon="14.16262414">
+    <name>WP 272</name>
+  </wpt>
+  <wpt lat="83.00000000" lon="13.31613223">
+    <name>WP 273</name>
+  </wpt>
+  <wpt lat="-89.92468620" lon="-106.71290365">
+    <name>WP 274</name>
+  </wpt>
+  <wpt lat="5.90000000" lon="-131.68150845">
+    <name>WP 275</name>
+  </wpt>
+  <wpt lat="57.70000000" lon="-69.98831838">
+    <name>WP 276</name>
+  </wpt>
+  <wpt lat="-3.60000000" lon="74.52179068">
+    <name>WP 277</name>
+  </wpt>
+  <wpt lat="-29.46700000" lon="-39.38488819">
+    <name>WP 278</name>
+  </wpt>
+  <wpt lat="30.00000000" lon="-103.35669842">
+    <name>WP 279</name>
+  </wpt>
+  <wpt lat="-41.13069200" lon="-137.01832023">
+    <name>WP 280</name>
+  </wpt>
+  <wpt lat="2.66800000" lon="-86.64493896">
+    <name>WP 281</name>
+  </wpt>
+  <wpt lat="84.54556000" lon="-93.53384458">
+    <name>WP 282</name>
+  </wpt>
+  <wpt lat="-88.70648500" lon="41.72425220">
+    <name>WP 283</name>
+  </wpt>
+  <wpt lat="-49.39890000" lon="47.05514839">
+    <name>WP 284</name>
+  </wpt>
+  <wpt lat="86.90060000" lon="-80.32079037">
+    <name>WP 285</name>
+  </wpt>
+  <wpt lat="-57.07272470" lon="164.39938978">
+    <name>WP 286</name>
+  </wpt>
+  <wpt lat="70.10453429" lon="-134.79102167">
+    <name>WP 287</name>
+  </wpt>
+  <wpt lat="-19.52528000" lon="-139.17546149">
+    <name>WP 288</name>
+  </wpt>
+  <wpt lat="70.98000000" lon="-122.61282026">
+    <name>WP 289</name>
+  </wpt>
+  <wpt lat="14.00000000" lon="-75.55717062">
+    <name>WP 290</name>
+  </wpt>
+  <wpt lat="39.43737240" lon="148.66181825">
+    <name>WP 291</name>
+  </wpt>
+  <wpt lat="29.68800000" lon="23.00231420">
+    <name>WP 292</name>
+  </wpt>
+  <wpt lat="86.77068700" lon="-89.90729064">
+    <name>WP 293</name>
+  </wpt>
+  <wpt lat="20.54259250" lon="3.22970031">
+    <name>WP 294</name>
+  </wpt>
+  <wpt lat="58.97649885" lon="-26.68660525">
+    <name>WP 295</name>
+  </wpt>
+  <wpt lat="9.80000000" lon="137.29206069">
+    <name>WP 296</name>
+  </wpt>
+  <wpt lat="13.61799000" lon="-108.07786387">
+    <name>WP 297</name>
+  </wpt>
+  <wpt lat="41.58421900" lon="62.27137001">
+    <name>WP 298</name>
+  </wpt>
+  <wpt lat="61.47797678" lon="131.44814143">
+    <name>WP 299</name>
+  </wpt>
+  <wpt lat="-24.22299680" lon="133.38108219">
+    <name>WP 300</name>
+  </wpt>
+  <wpt lat="-41.45000000" lon="174.53043855">
+    <name>WP 301</name>
+  </wpt>
+  <wpt lat="82.97930000" lon="-153.40311678">
+    <name>WP 302</name>
+  </wpt>
+  <wpt lat="-61.39800000" lon="-66.99734110">
+    <name>WP 303</name>
+  </wpt>
+  <wpt lat="68.17500000" lon="79.92873443">
+    <name>WP 304</name>
+  </wpt>
+  <wpt lat="85.31550000" lon="-83.94534411">
+    <name>WP 305</name>
+  </wpt>
+  <wpt lat="15.35000000" lon="6.18925191">
+    <name>WP 306</name>
+  </wpt>
+  <wpt lat="74.06640000" lon="109.94213873">
+    <name>WP 307</name>
+  </wpt>
+  <wpt lat="-50.50697530" lon="7.74424015">
+    <name>WP 308</name>
+  </wpt>
+  <wpt lat="52.85931000" lon="-165.12549689">
+    <name>WP 309</name>
+  </wpt>
+  <wpt lat="19.00000000" lon="-28.31263307">
+    <name>WP 310</name>
+  </wpt>
+  <wpt lat="-26.80000000" lon="-124.17668780">
+    <name>WP 311</name>
+  </wpt>
+  <wpt lat="12.37918100" lon="77.86691264">
+    <name>WP 312</name>
+  </wpt>
+  <wpt lat="-42.71801283" lon="-138.21772062">
+    <name>WP 313</name>
+  </wpt>
+  <wpt lat="13.55368984" lon="161.56548329">
+    <name>WP 314</name>
+  </wpt>
+  <wpt lat="27.63796300" lon="-54.93531092">
+    <name>WP 315</name>
+  </wpt>
+  <wpt lat="-34.82996689" lon="-129.36097472">
+    <name>WP 316</name>
+  </wpt>
+  <wpt lat="-82.43150000" lon="-9.64387144">
+    <name>WP 317</name>
+  </wpt>
+  <wpt lat="-58.00000000" lon="128.78704722">
+    <name>WP 318</name>
+  </wpt>
+  <wpt lat="-78.63288000" lon="179.60644796">
+    <name>WP 319</name>
+  </wpt>
+  <wpt lat="56.51428470" lon="42.54902078">
+    <name>WP 320</name>
+  </wpt>
+  <wpt lat="73.57000000" lon="46.67766702">
+    <name>WP 321</name>
+  </wpt>
+  <wpt lat="-62.03052854" lon="-144.75320220">
+    <name>WP 322</name>
+  </wpt>
+  <wpt lat="34.65939000" lon="107.97001596">
+    <name>WP 323</name>
+  </wpt>
+  <wpt lat="-54.13799000" lon="-55.49577928">
+    <name>WP 324</name>
+  </wpt>
+  <wpt lat="55.39530000" lon="26.37699945">
+    <name>WP 325</name>
+  </wpt>
+  <wpt lat="-86.72520000" lon="-9.67367927">
+    <name>WP 326</name>
+  </wpt>
+  <wpt lat="9.00000000" lon="154.01985309">
+    <name>WP 327</name>
+  </wpt>
+  <wpt lat="43.80241540" lon="-21.41369690">
+    <name>WP 328</name>
+  </wpt>
+  <wpt lat="-18.26061062" lon="-108.25863554">
+    <name>WP 329</name>
+  </wpt>
+  <wpt lat="71.26600000" lon="-76.87211283">
+    <name>WP 330</name>
+  </wpt>
+  <wpt lat="-74.00400000" lon="19.84124447">
+    <name>WP 331</name>
+  </wpt>
+  <wpt lat="89.06835000" lon="124.54728109">
+    <name>WP 332</name>
+  </wpt>
+  <wpt lat="-4.62360000" lon="-135.15423696">
+    <name>WP 333</name>
+  </wpt>
+  <wpt lat="1.37717000" lon="41.03846713">
+    <name>WP 334</name>
+  </wpt>
+  <wpt lat="42.61482005" lon="-43.56741246">
+    <name>WP 335</name>
+  </wpt>
+  <wpt lat="76.19088700" lon="-162.07205784">
+    <name>WP 336</name>
+  </wpt>
+  <wpt lat="-54.00000000" lon="80.26361736">
+    <name>WP 337</name>
+  </wpt>
+  <wpt lat="-58.93548000" lon="-70.62511689">
+    <name>WP 338</name>
+  </wpt>
+  <wpt lat="32.40366789" lon="-168.48676721">
+    <name>WP 339</name>
+  </wpt>
+  <wpt lat="-23.09560800" lon="-111.51909320">
+    <name>WP 340</name>
+  </wpt>
+  <wpt lat="30.96220000" lon="40.44142811">
+    <name>WP 341</name>
+  </wpt>
+  <wpt lat="-12.05500000" lon="102.44543337">
+    <name>WP 342</name>
+  </wpt>
+  <wpt lat="-33.00000000" lon="-91.76529297">
+    <name>WP 343</name>
+  </wpt>
+  <wpt lat="81.47356000" lon="117.13136112">
+    <name>WP 344</name>
+  </wpt>
+  <wpt lat="-60.83000000" lon="42.49598173">
+    <name>WP 345</name>
+  </wpt>
+  <wpt lat="27.58000000" lon="164.58298667">
+    <name>WP 346</name>
+  </wpt>
+  <wpt lat="66.41000000" lon="154.50641432">
+    <name>WP 347</name>
+  </wpt>
+  <wpt lat="-88.38000000" lon="-156.81489867">
+    <name>WP 348</name>
+  </wpt>
+  <wpt lat="-39.00000000" lon="141.92694027">
+    <name>WP 349</name>
+  </wpt>
+  <wpt lat="-39.92300000" lon="23.71941140">
+    <name>WP 350</name>
+  </wpt>
+  <wpt lat="42.26693800" lon="13.24442283">
+    <name>WP 351</name>
+  </wpt>
+  <wpt lat="-81.03000000" lon="-100.78400103">
+    <name>WP 352</name>
+  </wpt>
+  <wpt lat="85.97000000" lon="34.71036858">
+    <name>WP 353</name>
+  </wpt>
+  <wpt lat="20.55630333" lon="-131.93877601">
+    <name>WP 354</name>
+  </wpt>
+  <wpt lat="4.32558140" lon="-18.23865456">
+    <name>WP 355</name>
+  </wpt>
+  <wpt lat="-62.22457310" lon="-145.53731219">
+    <name>WP 356</name>
+  </wpt>
+  <wpt lat="86.22271200" lon="-138.58414405">
+    <name>WP 357</name>
+  </wpt>
+  <wpt lat="18.50000000" lon="-76.12647389">
+    <name>WP 358</name>
+  </wpt>
+  <wpt lat="83.68430000" lon="-24.30349162">
+    <name>WP 359</name>
+  </wpt>
+  <wpt lat="-32.06283900" lon="178.35106392">
+    <name>WP 360</name>
+  </wpt>
+  <wpt lat="-3.22000000" lon="69.97765275">
+    <name>WP 361</name>
+  </wpt>
+  <wpt lat="-82.84425500" lon="-27.34390090">
+    <name>WP 362</name>
+  </wpt>
+  <wpt lat="80.74000000" lon="67.36401902">
+    <name>WP 363</name>
+  </wpt>
+  <wpt lat="-45.54400000" lon="76.91476140">
+    <name>WP 364</name>
+  </wpt>
+  <wpt lat="-13.76990000" lon="-33.13404710">
+    <name>WP 365</name>
+  </wpt>
+  <wpt lat="-19.93058099" lon="-100.39203403">
+    <name>WP 366</name>
+  </wpt>
+  <wpt lat="-47.85459740" lon="23.20822270">
+    <name>WP 367</name>
+  </wpt>
+  <wpt lat="-76.78400000" lon="176.55003224">
+    <name>WP 368</name>
+  </wpt>
+  <wpt lat="63.30000000" lon="116.73564999">
+    <name>WP 369</name>
+  </wpt>
+  <wpt lat="-25.36426019" lon="116.67605572">
+    <name>WP 370</name>
+  </wpt>
+  <wpt lat="44.86700000" lon="107.47052003">
+    <name>WP 371</name>
+  </wpt>
+  <wpt lat="59.83420000" lon="92.86426511">
+    <name>WP 372</name>
+  </wpt>
+  <wpt lat="-57.97000000" lon="47.48058397">
+    <name>WP 373</name>
+  </wpt>
+  <wpt lat="-4.71852500" lon="13.06422531">
+    <name>WP 374</name>
+  </wpt>
+  <wpt lat="1.55915500" lon="122.63835006">
+    <name>WP 375</name>
+  </wpt>
+  <wpt lat="-36.43093480" lon="-82.82001598">
+    <name>WP 376</name>
+  </wpt>
+  <wpt lat="69.49121818" lon="141.66418524">
+    <name>WP 377</name>
+  </wpt>
+  <wpt lat="56.83116951" lon="87.49400078">
+    <name>WP 378</name>
+  </wpt>
+  <wpt lat="4.57354074" lon="-95.25823433">
+    <name>WP 379</name>
+  </wpt>
+  <wpt lat="-32.12969000" lon="6.63258130">
+    <name>WP 380</name>
+  </wpt>
+  <wpt lat="27.25334000" lon="-3.98036234">
+    <name>WP 381</name>
+  </wpt>
+  <wpt lat="-58.76217680" lon="120.04093631">
+    <name>WP 382</name>
+  </wpt>
+  <wpt lat="85.67004100" lon="89.62969559">
+    <name>WP 383</name>
+  </wpt>
+  <wpt lat="-2.20230000" lon="-142.79704509">
+    <name>WP 384</name>
+  </wpt>
+  <wpt lat="-29.80128656" lon="-119.99629140">
+    <name>WP 385</name>
+  </wpt>
+  <wpt lat="-4.00599443" lon="-127.31185943">
+    <name>WP 386</name>
+  </wpt>
+  <wpt lat="76.44595000" lon="-86.39227015">
+    <name>WP 387</name>
+  </wpt>
+  <wpt lat="-1.60000000" lon="52.29524707">
+    <name>WP 388</name>
+  </wpt>
+  <wpt lat="71.43194620" lon="-60.13486294">
+    <name>WP 389</name>
+  </wpt>
+  <wpt lat="-43.50700000" lon="-2.35754185">
+    <name>WP 390</name>
+  </wpt>
+  <wpt lat="60.87000000" lon="-100.11207838">
+    <name>WP 391</name>
+  </wpt>
+  <wpt lat="49.46387000" lon="162.71309448">
+    <name>WP 392</name>
+  </wpt>
+  <wpt lat="-82.14613000" lon="-62.05736054">
+    <name>WP 393</name>
+  </wpt>
+  <wpt lat="-22.00000000" lon="-107.47887030">
+    <name>WP 394</name>
+  </wpt>
+  <wpt lat="24.00000000" lon="-81.01336626">
+    <name>WP 395</name>
+  </wpt>
+  <wpt lat="-3.44144400" lon="103.14041929">
+    <name>WP 396</name>
+  </wpt>
+  <wpt lat="73.49496780" lon="48.07460600">
+    <name>WP 397</name>
+  </wpt>
+  <wpt lat="-27.44209231" lon="-151.18103414">
+    <name>WP 398</name>
+  </wpt>
+  <wpt lat="31.86410150" lon="5.68974787">
+    <name>WP 399</name>
+  </wpt>
+  <wpt lat="-8.13339864" lon="-136.83621376">
+    <name>WP 400</name>
+  </wpt>
+</gpx>

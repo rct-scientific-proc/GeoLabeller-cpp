@@ -1,0 +1,42 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1" creator="GeoLabeller test">
+  <metadata>
+    <time>2026-01-02T03:04:05Z</time>
+  </metadata>
+  <wpt lat="12.00000001" lon="-0.00000001">
+    <name>tie</name>
+  </wpt>
+  <wpt lat="0.00000001" lon="0.00000001">
+    <name>tie</name>
+  </wpt>
+  <wpt lat="89.99999999" lon="-179.99999999">
+    <name>edge</name>
+  </wpt>
+  <wpt lat="0.00000000" lon="-0.00000000">
+    <name>zero</name>
+  </wpt>
+  <wpt lat="0.00000000" lon="-0.00000000">
+    <name>small</name>
+  </wpt>
+  <wpt lat="0.00000000" lon="-0.00000000">
+    <name>smaller</name>
+  </wpt>
+  <wpt lat="10000000000000000000000.00000000" lon="-10000000000000000000000.00000000">
+    <name>large</name>
+  </wpt>
+  <wpt lat="123.45600000" lon="456.78900000">
+    <name>beyond</name>
+  </wpt>
+  <wpt lat="nan" lon="inf">
+    <name>no number</name>
+  </wpt>
+  <wpt lat="nan" lon="-inf">
+    <name>no number either</name>
+  </wpt>
+  <wpt lat="45.12345679" lon="7.12345678">
+    <name>long</name>
+  </wpt>
+  <wpt lat="90.00000000" lon="-180.00000000">
+    <name>whole</name>
+  </wpt>
+</gpx>

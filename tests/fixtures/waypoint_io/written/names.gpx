@@ -1,0 +1,38 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1" creator="GeoLabeller test">
+  <metadata>
+    <time>2026-01-02T03:04:05Z</time>
+  </metadata>
+  <wpt lat="1.00000000" lon="2.00000000">
+    <name>a &lt; b &amp; c &gt; d "quoted" 'single'</name>
+  </wpt>
+  <wpt lat="3.00000000" lon="4.00000000">
+    <name>tab	here
+new line</name>
+  </wpt>
+  <wpt lat="5.00000000" lon="6.00000000">
+    <name>bell return
+escape delete</name>
+  </wpt>
+  <wpt lat="7.00000000" lon="8.00000000">
+    <name />
+  </wpt>
+  <wpt lat="9.00000000" lon="10.00000000">
+    <name> </name>
+  </wpt>
+  <wpt lat="11.00000000" lon="12.00000000">
+    <name />
+  </wpt>
+  <wpt lat="13.00000000" lon="14.00000000">
+    <name>  padded  </name>
+  </wpt>
+  <wpt lat="15.00000000" lon="16.00000000">
+    <name>Åland – 船 🚢</name>
+  </wpt>
+  <wpt lat="17.00000000" lon="18.00000000">
+    <name>]]&gt; &amp;amp; &lt;![CDATA[x]]&gt;</name>
+  </wpt>
+  <wpt lat="19.00000000" lon="20.00000000">
+    <name>next line separator  last￾￿</name>
+  </wpt>
+</gpx>

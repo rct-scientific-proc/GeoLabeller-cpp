@@ -67,10 +67,9 @@ std::string python_fixed(double value, int digits);
 // object.
 bool python_truthy(const Json& value);
 
-// str(value). Exact for text, numbers, true, false and null. A list or
-// an object is spelled as Python spells it, except that a character past
-// ASCII inside a text is written as it is (Python escapes the unprintable
-// ones).
+// str(value): a text as it is, a number as Python spells it, True, False,
+// None, and a list or an object with the repr() of what it holds (quotes,
+// escapes for what cannot be printed).
 std::string python_str(const Json& value);
 
 }  // namespace geolabeller
