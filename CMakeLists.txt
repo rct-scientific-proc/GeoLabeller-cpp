@@ -4,7 +4,10 @@ cmake_minimum_required(VERSION 3.26)
 # so there is no Debug configuration: RelWithDebInfo is the one to develop in.
 set(CMAKE_CONFIGURATION_TYPES "RelWithDebInfo;Release" CACHE STRING "" FORCE)
 
-project(GeoLabeller VERSION 0.1.0 LANGUAGES C CXX)
+# The version is the Python app's release this draft matches (its VERSION
+# file, checked below): the two installers carry one number.
+# packaging/build_msi.ps1 will not package a draft whose number differs.
+project(GeoLabeller VERSION 2.11.7 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -55,6 +58,20 @@ endfunction()
 # project file the ICD describes is the same for both.
 set(GEOLABELLER_PYTHON_DIR "${CMAKE_SOURCE_DIR}/../python" CACHE PATH
     "The Python app's repository, for the ICD the C++ app ships")
+# The Python app moves on first; say so when this draft's number is no
+# longer its.
+if(EXISTS "${GEOLABELLER_PYTHON_DIR}/VERSION")
+    file(STRINGS "${GEOLABELLER_PYTHON_DIR}/VERSION" python_version LIMIT_COUNT 1)
+    string(STRIP "${python_version}" python_version)
+    string(REGEX REPLACE "^v" "" python_version "${python_version}")
+    if(NOT python_version STREQUAL PROJECT_VERSION)
+        message(WARNING "This draft is ${PROJECT_VERSION}, the Python app "
+                "beside it is ${python_version} (${GEOLABELLER_PYTHON_DIR}/"
+                "VERSION). Bring the draft up to that release and set "
+                "project(GeoLabeller VERSION ...) to match: "
+                "packaging/build_msi.ps1 will not package it until then.")
+    endif()
+endif()
 set(GEOLABELLER_DOCUMENTS "${CMAKE_SOURCE_DIR}/docs/RELEASE_NOTES.md")
 foreach(name GeoLabeller-HowTo.pdf GeoLabeller-ICD.pdf)
     set(document "${CMAKE_SOURCE_DIR}/docs/${name}")

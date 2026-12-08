@@ -38,8 +38,9 @@ inline constexpr const char* kFolderTitle =
     "Select Output Directory for Sub-images";
 inline constexpr const char* kProgress = "Exporting sub-images...";
 inline constexpr const char* kCancel = "Cancel";
-// The title of the message at the end.
+// The title of the message at the end (subimage_summary_title).
 inline constexpr const char* kDoneTitle = "Export Complete";
+inline constexpr const char* kCancelledTitle = "Export Cancelled";
 }  // namespace subimage_text
 
 // The transform of the part of an image that starts at (column, row).
@@ -89,6 +90,9 @@ struct SubimageResult {
     int rejected = 0;                   // left out: rejected in review
     std::vector<std::string> errors;    // one sentence per label not written
     bool cancelled = false;
+    // The labels meant to be written - every label not rejected in
+    // review - for a cancelled export's "N of M".
+    int to_export = 0;
 };
 
 // A sub-image for every label of the project, image by image in the
@@ -105,9 +109,11 @@ int subimage_label_count(const Project& project);
 
 // The message at the end. It is a warning when there were errors
 // (subimage_summary_is_warning); when there were none it is also what the
-// status bar shows.
+// status bar shows. A cancelled export says so and how far it got, under
+// its own title (Python 2.11.7: it was reported as complete).
 std::string subimage_summary_text(const SubimageResult& result,
                                   const std::string& output_dir);
 bool subimage_summary_is_warning(const SubimageResult& result);
+const char* subimage_summary_title(const SubimageResult& result);
 
 }  // namespace geolabeller::raster

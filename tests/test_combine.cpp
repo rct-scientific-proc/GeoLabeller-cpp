@@ -234,8 +234,8 @@ TEST_CASE("The second project's labels that sit on the first's are settled "
             const std::string saved_as = run["saved_as"].get<std::string>();
             CHECK(combined_file_name(run["output"].get<std::string>()) ==
                   saved_as);
-            CHECK(combined_summary(combined.project,
-                                   combined.duplicates.clause, saved_as) ==
+            CHECK(combined_summary(combined, combined.duplicates.clause,
+                                   saved_as) ==
                   run["summary"].get<std::string>());
             CHECK(combined_status(saved_as) ==
                   run["status"].get<std::string>());

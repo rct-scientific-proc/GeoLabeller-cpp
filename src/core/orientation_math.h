@@ -37,9 +37,12 @@ std::optional<double> principal_angle_rad(double col_start, double row_start,
 // The pixel-space angle on ``image`` that matches a true-north heading at
 // ``place``: how a heading drawn on one linked label is carried to a label
 // of the same object on another image. Walks ten metres along the heading
-// and takes the angle between the two ends' pixels. nullopt without a
-// heading, without a place to walk from, or on an image that cannot say
-// where a place falls.
+// and takes the angle between the two ends' pixels. Where that walk
+// crosses the 180th meridian and lands on the far side of the world (in
+// the image's coordinates, as the Python app reads them), the same walk
+// backwards, ending at ``place``, is taken instead (Python 2.11.7). nullopt
+// without a heading, without a place to walk from, or on an image that
+// cannot say where a place falls.
 std::optional<double> pixel_angle_from_heading(
     std::optional<double> heading_deg, std::optional<LatLon> place,
     const ImageEntry& image);

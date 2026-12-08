@@ -156,8 +156,11 @@ TEST_CASE("Every label gets the sub-image the Python app cuts for it",
                 return true;
             });
         // Python's progress window is told each label's place, then the
-        // number of labels when it is over.
-        reported.push_back(raster::subimage_label_count(project));
+        // number of labels when it is over; a cancelled export closes it
+        // instead (2.11.7).
+        if (!result.cancelled) {
+            reported.push_back(raster::subimage_label_count(project));
+        }
         CHECK(differences(reported, run["progress"]) == "");
         CHECK(raster::subimage_label_count(project) ==
               run["progress_made"][3].get<int>());
@@ -169,7 +172,7 @@ TEST_CASE("Every label gets the sub-image the Python app cuts for it",
               run["message"].get<std::string>());
         CHECK(raster::subimage_summary_is_warning(result) ==
               (run["kind"] == "warning"));
-        CHECK(run["title"] == raster::subimage_text::kDoneTitle);
+        CHECK(run["title"] == raster::subimage_summary_title(result));
         if (!run["note"].is_null()) {
             // With no errors the status bar says the same.
             CHECK(result.errors.empty());

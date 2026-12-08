@@ -2,6 +2,30 @@
 
 Newest first.
 
+## 2.11.7 (2026-12-08) - The draft takes the Python app's version number and its 2.11.7 fixes
+
+The draft is now numbered as the Python release it matches: this is the
+draft of GeoLabeller 2.11.7. It was 0.1.0.
+
+- Undo after several labels were removed in one gesture puts each one back
+  in its own place. Two labels of one image that were not next to each
+  other came back swapped.
+- Re-seat Labels to Imagery says "Ctrl+Z takes it back" only when it moved
+  labels. Bringing the records of unlabelled images up to date is not an
+  undo step, and Ctrl+Z would have undone your last edit instead.
+- A heading carried to another image (a label moved there, or linked
+  labels sharing a heading) keeps its direction within ten metres of the
+  180 degree meridian on imagery in Web Mercator or in degrees. It came out
+  half a turn out.
+- Combine Projects keeps a waypoint both projects hold (the same place and
+  name, case and padding aside) once, not twice, and says how many repeats
+  it left out. Its box reads "Duplicates: 3 duplicates dropped, ..." where
+  it read "Duplicates; 3 ...".
+- A cancelled Export > Sub-images says "Export cancelled: N of M
+  sub-images written to <folder> before it stopped", under the title
+  "Export Cancelled". It said "Exported N sub-images" under "Export
+  Complete".
+
 ## 0.1.0 (2026-12-08) - First draft of the C++ labelling app
 
 A first draft of GeoLabeller's labelling side written in C++ (OpenGL and

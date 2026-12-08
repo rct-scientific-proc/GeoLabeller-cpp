@@ -548,7 +548,7 @@ void Ui::run_combine(const std::string& first, const std::string& second,
         const std::string output_name = name_of(output);
         debug("projects combined into " + output);
         message(kCombinedTitle,
-                combined_summary(combined->project, clause, output_name));
+                combined_summary(*combined, clause, output_name));
         session_.say(combined_status(output_name), 5000);
     };
     if (asked.empty()) {

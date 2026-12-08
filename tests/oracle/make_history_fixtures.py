@@ -944,12 +944,14 @@ def places_in_a_list(s):
     s.redo()
     s.undo()
     # Not neighbours, the one nearer the front first: the second is
-    # recorded at the place it had once the first was gone, and returns
-    # to that place - one before its own. As the Python app does it.
+    # recorded at the place it had once the first was gone, and the joined
+    # step takes that place back through the first removal, so both
+    # return to their own places (2.11.7; 2.11.6 put the second one place
+    # early).
     for label_id in (order[3], order[20]):
         s.remove(label_id, coalesce=6)
     s.undo()
-    assert s.ids(A) == (order[:19] + [order[20], order[19]] + order[21:])
+    assert s.ids(A) == order
     s.redo()
     s.undo()
     # A label the edit named and left alone, moved up one place by the
@@ -1448,6 +1450,89 @@ def a_gesture_goes_on(s):
            labels=[ids[0]], coalesce=9)
     assert s.names()[0] == ["Describe label", "Review labels"]
     s.round_trip()
+
+
+@session("test_history.py CoalescedPlacesTest (2.11.7): edits joined into "
+         "one step put every label back in its place, undone or redone")
+def joined_edits_keep_places(s):
+    s.outside({"do": "set_classes", "values": ["car"]},
+              add_image(A), add_image(B),
+              *[add_label(A, "car", 10 + i, 10) for i in range(4)],
+              add_label(B, "car", 50, 50))
+    order = s.ids(A)
+    a, b, c, d = order
+    # Two removals apart, either one first.
+    for first, second in ((a, c), (c, a), (a, d), (b, c), (c, b)):
+        depth = len(s.h)
+        token = s.new_turn()
+        s.remove(first, coalesce=token)
+        s.remove(second, coalesce=token)
+        assert len(s.h) == depth + 1
+        after = s.ids(A)
+        s.undo()
+        assert s.ids(A) == order
+        s.redo()
+        assert s.ids(A) == after
+        s.undo()
+    # Three in one turn.
+    token = s.new_turn()
+    for label_id in (b, d, a):
+        s.remove(label_id, coalesce=token)
+    assert s.ids(A) == [c]
+    s.undo()
+    assert s.ids(A) == order
+    # An edit, then a removal in front of the edited label: the edited
+    # label's place was recorded before that removal, and redo puts it
+    # where it was left, not a place too far.
+    token = s.new_turn()
+    s.edit("Edit", [set_label(c, "description", "wake")], labels=[c],
+           coalesce=token)
+    s.edit("Edit", [remove_label(a)], labels=[a], coalesce=token)
+    after = s.ids(A)
+    s.undo()
+    assert s.ids(A) == order
+    s.redo()
+    assert s.ids(A) == after
+    s.round_trip()
+
+
+@session("test_history.py CoalescedPlacesTest, any run: removing, placing, "
+         "describing and moving labels between two images, joined into "
+         "one step, undone and redone (2.11.7)")
+def any_run_of_joined_edits(s):
+    s.outside({"do": "set_classes", "values": ["car"]},
+              add_image(A), add_image(B),
+              *[add_label(A, "car", 10 + i, 10) for i in range(4)],
+              add_label(B, "car", 50, 50))
+    rng = random.Random(2117)
+    for trial in range(60):
+        start = (s.ids(A), s.ids(B), s.p.content_digest())
+        depth = len(s.h)
+        token = s.new_turn()
+        for _ in range(rng.randint(2, 6)):
+            ids = s.all_ids()
+            kind = rng.choice(("remove", "place", "describe", "move")
+                              if ids else ("place",))
+            target = rng.choice(ids) if ids else None
+            named = [target] if target is not None else []
+            if kind == "remove":
+                actions = [remove_label(target)]
+            elif kind == "place":
+                actions = [add_label(rng.choice((A, B)), "car", 1, 1)]
+            elif kind == "describe":
+                actions = [set_label(target, "description", f"d{trial}")]
+            else:
+                other = B if target in s.ids(A) else A
+                actions = [move_label(target, 2, 2, path=other)]
+            s.edit("Edit", actions, labels=named, coalesce=token)
+        after = (s.ids(A), s.ids(B), s.p.content_digest())
+        if len(s.h) != depth + 1:
+            continue
+        s.undo()
+        assert (s.ids(A), s.ids(B), s.p.content_digest()) == start, trial
+        s.redo()
+        assert (s.ids(A), s.ids(B), s.p.content_digest()) == after, trial
+        s.undo()
 
 
 @session("What the Python history does at its edges, kept as it is")

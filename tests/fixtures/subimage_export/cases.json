@@ -10607,13 +10607,11 @@
      "review": ""
     }
    ],
-   "message": "Exported 0 sub-images to {OUT}/r14",
+   "message": "Export cancelled: 0 of 7 sub-images written to {OUT}/r14 before it stopped",
    "kind": "information",
-   "title": "Export Complete",
-   "note": "Exported 0 sub-images to {OUT}/r14",
-   "progress": [
-    7
-   ],
+   "title": "Export Cancelled",
+   "note": "Export cancelled: 0 of 7 sub-images written to {OUT}/r14 before it stopped",
+   "progress": [],
    "progress_made": [
     "Exporting sub-images...",
     "Cancel",
@@ -10693,15 +10691,14 @@
      "review": ""
     }
    ],
-   "message": "Exported 3 sub-images to {OUT}/r15",
+   "message": "Export cancelled: 3 of 7 sub-images written to {OUT}/r15 before it stopped",
    "kind": "information",
-   "title": "Export Complete",
-   "note": "Exported 3 sub-images to {OUT}/r15",
+   "title": "Export Cancelled",
+   "note": "Export cancelled: 3 of 7 sub-images written to {OUT}/r15 before it stopped",
    "progress": [
     0,
     1,
-    2,
-    7
+    2
    ],
    "progress_made": [
     "Exporting sub-images...",
@@ -11036,18 +11033,17 @@
      "review": ""
     }
    ],
-   "message": "Exported 6 sub-images to {OUT}/r16",
+   "message": "Export cancelled: 6 of 7 sub-images written to {OUT}/r16 before it stopped",
    "kind": "information",
-   "title": "Export Complete",
-   "note": "Exported 6 sub-images to {OUT}/r16",
+   "title": "Export Cancelled",
+   "note": "Export cancelled: 6 of 7 sub-images written to {OUT}/r16 before it stopped",
    "progress": [
     0,
     1,
     2,
     3,
     4,
-    5,
-    7
+    5
    ],
    "progress_made": [
     "Exporting sub-images...",
@@ -11715,6 +11711,283 @@
    ],
    "left": [],
    "files": {}
+  },
+  {
+   "name": "cancel_with_rejected",
+   "folder": "r19",
+   "size": 10.0,
+   "cancel_at": 4,
+   "labels": [
+    {
+     "image": "{SRC}/p030.tif",
+     "id": 1,
+     "class_name": "ship",
+     "pixel_x": 200.5,
+     "pixel_y": 200.5,
+     "object_id": "object-19-0",
+     "review": ""
+    },
+    {
+     "image": "{SRC}/p100.tif",
+     "id": 2,
+     "class_name": "ship",
+     "pixel_x": 200.5,
+     "pixel_y": 200.5,
+     "object_id": "object-19-1",
+     "review": ""
+    },
+    {
+     "image": "{SRC}/p100_far.tif",
+     "id": 3,
+     "class_name": "ship",
+     "pixel_x": 200.5,
+     "pixel_y": 200.5,
+     "object_id": "object-19-2",
+     "review": ""
+    },
+    {
+     "image": "{SRC}/p100.tif",
+     "id": 4,
+     "class_name": "ship",
+     "pixel_x": 100.0,
+     "pixel_y": 100.0,
+     "object_id": "object-19-3",
+     "review": "rejected"
+    },
+    {
+     "image": "{SRC}/p100.tif",
+     "id": 5,
+     "class_name": "ship",
+     "pixel_x": 120.0,
+     "pixel_y": 100.0,
+     "object_id": "object-19-4",
+     "review": "rejected"
+    },
+    {
+     "image": "{SRC}/p300.tif",
+     "id": 6,
+     "class_name": "ship",
+     "pixel_x": 200.5,
+     "pixel_y": 200.5,
+     "object_id": "object-19-5",
+     "review": ""
+    },
+    {
+     "image": "{SRC}/p1000.tif",
+     "id": 7,
+     "class_name": "ship",
+     "pixel_x": 200.5,
+     "pixel_y": 200.5,
+     "object_id": "object-19-6",
+     "review": ""
+    },
+    {
+     "image": "{SRC}/p3000.tif",
+     "id": 8,
+     "class_name": "ship",
+     "pixel_x": 200.5,
+     "pixel_y": 200.5,
+     "object_id": "object-19-7",
+     "review": ""
+    },
+    {
+     "image": "{SRC}/wide.tif",
+     "id": 9,
+     "class_name": "ship",
+     "pixel_x": 200.5,
+     "pixel_y": 200.5,
+     "object_id": "object-19-8",
+     "review": ""
+    }
+   ],
+   "message": "Export cancelled: 2 of 7 sub-images written to {OUT}/r19 before it stopped\n\n2 label(s) rejected in review were left out.",
+   "kind": "information",
+   "title": "Export Cancelled",
+   "note": "Export cancelled: 2 of 7 sub-images written to {OUT}/r19 before it stopped\n\n2 label(s) rejected in review were left out.",
+   "progress": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "progress_made": [
+    "Exporting sub-images...",
+    "Cancel",
+    0,
+    9
+   ],
+   "left": [
+    "ship/object-19-0_000001.tif",
+    "ship/object-19-1_000002.tif"
+   ],
+   "files": {
+    "ship/object-19-0_000001.tif": {
+     "width": 33,
+     "height": 33,
+     "count": 1,
+     "dtypes": [
+      "uint32"
+     ],
+     "transform": [
+      520055.2,
+      0.3,
+      0.0,
+      4649944.8,
+      0.0,
+      -0.3
+     ],
+     "crs": "PROJCS[\"WGS 84 / UTM zone 18N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-75],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32618\"]]",
+     "nodata": [
+      null
+     ],
+     "colorinterp": [
+      "gray"
+     ],
+     "mask_flags": [
+      1
+     ],
+     "blocks": [
+      [
+       33,
+       33
+      ]
+     ],
+     "structure": {
+      "COMPRESSION": "LZW",
+      "INTERLEAVE": "BAND"
+     },
+     "tags": {
+      "AREA_OR_POINT": "Area"
+     },
+     "band_tags": [
+      {}
+     ],
+     "rio_overview": {},
+     "descriptions": [
+      null
+     ],
+     "scales": [
+      1.0
+     ],
+     "offsets": [
+      0.0
+     ],
+     "units": [
+      null
+     ],
+     "colormaps": [
+      null
+     ],
+     "pixels": [
+      "b9d140f8dde37891772494987ccd53e8b08b7f19a5758a85d2e0826bdaa52572"
+     ],
+     "samples": [
+      [
+       73784.0
+      ],
+      [
+       80200.0
+      ],
+      [
+       77015.0
+      ],
+      [
+       86193.0
+      ],
+      [
+       82588.0
+      ],
+      [
+       86215.0
+      ]
+     ],
+     "mask": "da9e9b6f0f76b4f3d85c39e9a2d6af7a9a97d4f2218f6e4ab1ec07a554440a8d",
+     "overviews": []
+    },
+    "ship/object-19-1_000002.tif": {
+     "width": 10,
+     "height": 10,
+     "count": 1,
+     "dtypes": [
+      "uint32"
+     ],
+     "transform": [
+      520195.0,
+      1.0,
+      0.0,
+      4649805.0,
+      0.0,
+      -1.0
+     ],
+     "crs": "PROJCS[\"WGS 84 / UTM zone 18N\",GEOGCS[\"WGS 84\",DATUM[\"WGS_1984\",SPHEROID[\"WGS 84\",6378137,298.257223563,AUTHORITY[\"EPSG\",\"7030\"]],AUTHORITY[\"EPSG\",\"6326\"]],PRIMEM[\"Greenwich\",0,AUTHORITY[\"EPSG\",\"8901\"]],UNIT[\"degree\",0.0174532925199433,AUTHORITY[\"EPSG\",\"9122\"]],AUTHORITY[\"EPSG\",\"4326\"]],PROJECTION[\"Transverse_Mercator\"],PARAMETER[\"latitude_of_origin\",0],PARAMETER[\"central_meridian\",-75],PARAMETER[\"scale_factor\",0.9996],PARAMETER[\"false_easting\",500000],PARAMETER[\"false_northing\",0],UNIT[\"metre\",1,AUTHORITY[\"EPSG\",\"9001\"]],AXIS[\"Easting\",EAST],AXIS[\"Northing\",NORTH],AUTHORITY[\"EPSG\",\"32618\"]]",
+     "nodata": [
+      null
+     ],
+     "colorinterp": [
+      "gray"
+     ],
+     "mask_flags": [
+      1
+     ],
+     "blocks": [
+      [
+       10,
+       10
+      ]
+     ],
+     "structure": {
+      "COMPRESSION": "LZW",
+      "INTERLEAVE": "BAND"
+     },
+     "tags": {
+      "AREA_OR_POINT": "Area"
+     },
+     "band_tags": [
+      {}
+     ],
+     "rio_overview": {},
+     "descriptions": [
+      null
+     ],
+     "scales": [
+      1.0
+     ],
+     "offsets": [
+      0.0
+     ],
+     "units": [
+      null
+     ],
+     "colormaps": [
+      null
+     ],
+     "pixels": [
+      "dba785b28a52ecf68081fcae2106e65d2cc765630b8ea4c7fa724b2c0e873650"
+     ],
+     "samples": [
+      [
+       78195.0
+      ],
+      [
+       79799.0
+      ],
+      [
+       79003.0
+      ],
+      [
+       81397.0
+      ],
+      [
+       80596.0
+      ],
+      [
+       81403.0
+      ]
+     ],
+     "mask": "da6f14970ce356ce01a5b340291e9d8b2652eb63fbf8f328ca6a87a727fde4d9",
+     "overviews": []
+    }
+   }
   }
  ]
 }

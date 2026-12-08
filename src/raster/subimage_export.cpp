@@ -313,6 +313,11 @@ SubimageResult export_subimages(
     const std::function<bool(int, int)>& progress) {
     SubimageResult result;
     const int total = subimage_label_count(project);
+    for (const auto& image : project.images()) {
+        for (const Label& label : image->labels) {
+            if (label.review != kReviewRejected) ++result.to_export;
+        }
+    }
     int index = -1;
     // The image the labels in hand are on, kept open from one label to
     // the next.
@@ -369,8 +374,13 @@ SubimageResult export_subimages(
 
 std::string subimage_summary_text(const SubimageResult& result,
                                   const std::string& output_dir) {
-    std::string text = "Exported " + std::to_string(result.exported) +
-                       " sub-images to " + output_dir;
+    std::string text =
+        result.cancelled
+            ? "Export cancelled: " + std::to_string(result.exported) + " of " +
+                  std::to_string(result.to_export) + " sub-images written to " +
+                  output_dir + " before it stopped"
+            : "Exported " + std::to_string(result.exported) +
+                  " sub-images to " + output_dir;
     if (result.rejected != 0) {
         text += "\n\n" + std::to_string(result.rejected) +
                 " label(s) rejected in review were left out.";
@@ -390,6 +400,11 @@ std::string subimage_summary_text(const SubimageResult& result,
 
 bool subimage_summary_is_warning(const SubimageResult& result) {
     return !result.errors.empty();
+}
+
+const char* subimage_summary_title(const SubimageResult& result) {
+    return result.cancelled ? subimage_text::kCancelledTitle
+                            : subimage_text::kDoneTitle;
 }
 
 }  // namespace geolabeller::raster

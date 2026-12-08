@@ -8,10 +8,10 @@
   variables:
 
       wix build -arch x64 -ext WixToolset.UI.wixext ^
-        -d Version=0.1.0 -d PayloadDir=out\package\stage ^
+        -d Version=2.11.7 -d PayloadDir=out\package\stage ^
         -d Manufacturer="RCT Scientific Processing" ^
         -d IconFile=packaging\geolabel_icon.ico ^
-        -o GeoLabeller-Cpp-0.1.0-win64.msi GeoLabeller.wxs
+        -o GeoLabeller-Cpp-2.11.7-win64.msi GeoLabeller.wxs
 
   Two more are optional: AboutUrl (the link Add/Remove Programs shows) and
   LicenseRtf (the licence the installer asks to be accepted; without it

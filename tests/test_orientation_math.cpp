@@ -179,22 +179,27 @@ TEST_CASE("A heading is carried to the pixel angle the image itself gives") {
         }
         REQUIRE(angle.has_value());
         ++carried;
-        const double expected = number_of(entry["by_image"]);
-        CHECK(turned(*angle, expected, 2.0 * std::numbers::pi) <=
+        // The Python app's own function (2.11.7).
+        const double python = number_of(entry["python"]);
+        CHECK(turned(*angle, python, 2.0 * std::numbers::pi) <=
               kAngleToleranceRad);
 
-        // Python's own function agrees with the image, except where the
-        // ten-metre walk crosses the 180th meridian on a file written
-        // past it: there it places the two ends a whole turn apart and
-        // answers with a line along the rows.
-        const double python = number_of(entry["python"]);
+        // The same walk with both ends placed by the image agrees, except
+        // within ten metres of the 180th meridian. There the walk forward
+        // crosses it: on an image whose CRS wraps there and is not written
+        // past it, the image's walk is half a turn out; elsewhere the
+        // function's walk back differs from it in the sixth decimal.
+        const double expected = number_of(entry["by_image"]);
         if (turned(python, expected, 2.0 * std::numbers::pi) > 1e-6) {
             ++python_differs;
             const std::string name = entry["image"].get<std::string>();
-            CHECK((name == "past 180" || name == "before -180"));
+            CHECK((name == "past 180" || name == "before -180" ||
+                   name == "degrees to 180" ||
+                   name == "web mercator at 180"));
         }
     }
     CHECK(carried > 1500);
     CHECK(nothing > 100);
-    CHECK(python_differs == 70);
+    // (The oracle's own count, 82, takes pi and -pi as different.)
+    CHECK(python_differs == 78);
 }

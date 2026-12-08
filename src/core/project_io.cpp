@@ -12,6 +12,7 @@
 #include "core/numbers.h"
 #include "core/paths.h"
 #include "core/sha256.h"
+#include "core/waypoint_io.h"
 
 namespace geolabeller {
 
@@ -822,10 +823,21 @@ Project combine_projects(const Project& first, const Project& second) {
         combined.display_settings[group] = settings;
     }
     // Both projects number waypoints from 1: renumber, keeping the names.
-    for (const Project* source : {&first, &second}) {
-        for (const Waypoint& point : source->waypoints) {
-            combined.add_waypoint(point.lat, point.lon, point.name);
-        }
+    // The second project's waypoints that the first holds already - every
+    // one, when the two are copies of one project that two people worked
+    // on - are left out by Import Waypoints' rule: the same place and the
+    // same name, case and padding aside (Python 2.11.7; they were
+    // doubled).
+    for (const Waypoint& point : first.waypoints) {
+        combined.add_waypoint(point.lat, point.lon, point.name);
+    }
+    std::vector<FoundWaypoint> theirs;
+    theirs.reserve(second.waypoints.size());
+    for (const Waypoint& point : second.waypoints) {
+        theirs.push_back({point.name, point.lat, point.lon});
+    }
+    for (const FoundWaypoint& point : plan_import(combined, theirs).fresh) {
+        combined.add_waypoint(point.lat, point.lon, point.name);
     }
     combined.next_id = max_id + 1;
     combined.rebuild_index();

@@ -263,6 +263,12 @@ RUNS = [
      "labels": [label("small.tif", 10.0, 7.0)]},
     {"name": "past_half", "size": 32.0,
      "labels": [label("small.tif", 10.0, 7.0)]},
+    # A cancelled export says "N of M", M the labels not rejected in
+    # review (2.11.7).
+    {"name": "cancel_with_rejected", "size": 10.0, "cancel_at": 4,
+     "labels": M2[:3] + [label("p100.tif", 100.0, 100.0, review="rejected"),
+                         label("p100.tif", 120.0, 100.0,
+                               review="rejected")] + M2[3:]},
 ]
 
 
@@ -301,6 +307,10 @@ class FakeProgress:
 
     def setValue(self, value):
         self.values.append(value)
+
+    def close(self):
+        """A cancelled export closes the window (2.11.7)."""
+        self.closed = True
 
 
 def export(project, size, output_dir):
