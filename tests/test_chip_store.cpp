@@ -111,7 +111,7 @@ TEST_CASE("the eight views of a chip are the Python app's", "[learn][store]") {
 TEST_CASE("a chip is scaled to 64 px as Pillow's box filter scales it",
           "[learn][store]") {
     const Json data = json_file(rules_dir() + "pixels.json");
-    REQUIRE(data["resized"].size() == 16);
+    REQUIRE(data["resized"].size() == 22);
     for (const Json& r : data["resized"]) {
         const int h = r["height"].get<int>();
         const int w = r["width"].get<int>();

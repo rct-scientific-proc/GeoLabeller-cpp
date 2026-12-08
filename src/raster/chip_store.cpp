@@ -214,67 +214,98 @@ std::filesystem::path default_chip_store_root() {
            "chips-cpp";
 }
 
-RgbImage resize_box(const RgbImage& picture, int px) {
-    if (picture.width == px && picture.height == px) return picture;
-    const int in_w = picture.width;
-    const int in_h = picture.height;
-    const Coefficients horizontal = box_coefficients(in_w, px);
-    Coefficients vertical = box_coefficients(in_h, px);
-    const bool need_horizontal = px != in_w;
-    const bool need_vertical = px != in_h;
-    const int ybox_first = vertical.start.front();
-    const int ybox_last = vertical.start.back() + vertical.count.back();
+namespace {
 
-    // Horizontal pass: the rows the vertical pass will use.
-    RgbImage middle;
-    const RgbImage* source = &picture;
-    if (need_horizontal) {
-        middle.width = px;
-        middle.height = ybox_last - ybox_first;
-        middle.rgb.assign(static_cast<size_t>(middle.width) * middle.height * 3,
-                          0);
-        for (int y = 0; y < middle.height; ++y) {
-            for (int xx = 0; xx < px; ++xx) {
-                const int xmin = horizontal.start[static_cast<size_t>(xx)];
-                const int xmax = horizontal.count[static_cast<size_t>(xx)];
-                const auto& k = horizontal.weights[static_cast<size_t>(xx)];
-                for (int c = 0; c < 3; ++c) {
-                    std::int64_t ss = std::int64_t{1} << (kPrecisionBits - 1);
-                    for (int x = 0; x < xmax; ++x) {
-                        ss += std::int64_t{picture.at(x + xmin,
-                                                      y + ybox_first)[c]} *
-                              k[static_cast<size_t>(x)];
-                    }
-                    middle.rgb[(static_cast<size_t>(y) * px + xx) * 3 +
-                               static_cast<size_t>(c)] = clip8(ss);
-                }
-            }
-        }
-        for (int& start : vertical.start) start -= ybox_first;
-        source = &middle;
-    }
-    if (!need_vertical) return *source;
+// ResampleHorizontal: ``rows`` rows of ``source`` from ``first_row``, each
+// to coefficients.start.size() pixels.
+RgbImage horizontal_pass(const RgbImage& source, const Coefficients& coeffs,
+                         int first_row, int rows) {
     RgbImage out;
-    out.width = source->width;
-    out.height = px;
-    out.rgb.assign(static_cast<size_t>(out.width) * px * 3, 0);
-    for (int yy = 0; yy < px; ++yy) {
-        const int ymin = vertical.start[static_cast<size_t>(yy)];
-        const int ymax = vertical.count[static_cast<size_t>(yy)];
-        const auto& k = vertical.weights[static_cast<size_t>(yy)];
+    out.width = static_cast<int>(coeffs.start.size());
+    out.height = rows;
+    out.rgb.assign(static_cast<size_t>(out.width) * rows * 3, 0);
+    for (int y = 0; y < rows; ++y) {
         for (int xx = 0; xx < out.width; ++xx) {
+            const int xmin = coeffs.start[static_cast<size_t>(xx)];
+            const int xmax = coeffs.count[static_cast<size_t>(xx)];
+            const auto& k = coeffs.weights[static_cast<size_t>(xx)];
             for (int c = 0; c < 3; ++c) {
                 std::int64_t ss = std::int64_t{1} << (kPrecisionBits - 1);
-                for (int y = 0; y < ymax; ++y) {
-                    ss += std::int64_t{source->at(xx, y + ymin)[c]} *
-                          k[static_cast<size_t>(y)];
+                for (int x = 0; x < xmax; ++x) {
+                    ss += std::int64_t{source.at(x + xmin, y + first_row)[c]} *
+                          k[static_cast<size_t>(x)];
                 }
-                out.rgb[(static_cast<size_t>(yy) * out.width + xx) * 3 +
+                out.rgb[(static_cast<size_t>(y) * out.width + xx) * 3 +
                         static_cast<size_t>(c)] = clip8(ss);
             }
         }
     }
     return out;
+}
+
+// ResampleVertical: ``columns`` columns of ``source`` from
+// ``first_column``, each to coefficients.start.size() pixels.
+RgbImage vertical_pass(const RgbImage& source, const Coefficients& coeffs,
+                       int first_column, int columns) {
+    RgbImage out;
+    out.width = columns;
+    out.height = static_cast<int>(coeffs.start.size());
+    out.rgb.assign(static_cast<size_t>(columns) * out.height * 3, 0);
+    for (int yy = 0; yy < out.height; ++yy) {
+        const int ymin = coeffs.start[static_cast<size_t>(yy)];
+        const int ymax = coeffs.count[static_cast<size_t>(yy)];
+        const auto& k = coeffs.weights[static_cast<size_t>(yy)];
+        for (int xx = 0; xx < columns; ++xx) {
+            for (int c = 0; c < 3; ++c) {
+                std::int64_t ss = std::int64_t{1} << (kPrecisionBits - 1);
+                for (int y = 0; y < ymax; ++y) {
+                    ss += std::int64_t{
+                              source.at(xx + first_column, y + ymin)[c]} *
+                          k[static_cast<size_t>(y)];
+                }
+                out.rgb[(static_cast<size_t>(yy) * columns + xx) * 3 +
+                        static_cast<size_t>(c)] = clip8(ss);
+            }
+        }
+    }
+    return out;
+}
+
+}  // namespace
+
+RgbImage resize_box(const RgbImage& picture, int px) {
+    if (picture.width == px && picture.height == px) return picture;
+    const int in_w = picture.width;
+    const int in_h = picture.height;
+    Coefficients horizontal = box_coefficients(in_w, px);
+    Coefficients vertical = box_coefficients(in_h, px);
+    const bool need_horizontal = px != in_w;
+    const bool need_vertical = px != in_h;
+    // Pillow (Resample.c, ImagingResampleInner) runs the vertical pass
+    // first when the height shrinks by more than twice what the width
+    // does; each pass rounds to bytes, so the order shows in the pixels.
+    const bool horizontal_first =
+        !((in_h - px) > 0 && (in_h - px) > (in_w - px) * 2);
+
+    if (horizontal_first) {
+        // The rows the vertical pass will use, and its bounds shifted.
+        const int ybox_first = vertical.start.front();
+        const int ybox_last = vertical.start.back() + vertical.count.back();
+        if (!need_horizontal) return vertical_pass(picture, vertical, 0, in_w);
+        RgbImage middle =
+            horizontal_pass(picture, horizontal, ybox_first, ybox_last - ybox_first);
+        if (!need_vertical) return middle;
+        for (int& start : vertical.start) start -= ybox_first;
+        return vertical_pass(middle, vertical, 0, middle.width);
+    }
+    // Vertical first: the columns the horizontal pass will use.
+    const int xbox_first = horizontal.start.front();
+    const int xbox_last = horizontal.start.back() + horizontal.count.back();
+    RgbImage middle =
+        vertical_pass(picture, vertical, xbox_first, xbox_last - xbox_first);
+    if (!need_horizontal) return middle;
+    for (int& start : horizontal.start) start -= xbox_first;
+    return horizontal_pass(middle, horizontal, 0, middle.height);
 }
 
 StoredChips read_chip_file(const std::filesystem::path& file) {

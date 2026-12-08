@@ -567,7 +567,17 @@ def pixel_cases():
                        (48, 48, 3), (100, 37, 4), (37, 100, 5), (64, 40, 6),
                        (40, 64, 7), (1, 1, 8), (2, 3, 9), (65, 65, 10),
                        (63, 64, 11), (480, 480, 12), (13, 200, 13),
-                       (64, 64, 14), (300, 17, 15)):
+                       (64, 64, 14), (300, 17, 15),
+                       # Six pixels a box: a sum that is 3 more than a
+                       # multiple of 6 is a half, and only Pillow's rounded
+                       # weights round it up.
+                       (384, 384, 16), (384, 100, 17),
+                       # Pillow runs the vertical pass first when the
+                       # height shrinks by more than twice the width: the
+                       # order shows in the bytes of these (and not in
+                       # the last, horizontal first).
+                       (420, 75, 18), (250, 140, 19), (224, 100, 20),
+                       (500, 300, 21)):
         arr = chip_formula(h, w, salt)
         got = snippet_store._resized(arr, 64)
         entry = {"height": h, "width": w, "salt": salt, "sha256": sha(got)}
