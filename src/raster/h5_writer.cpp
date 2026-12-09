@@ -17,6 +17,7 @@
 
 #include "core/paths.h"
 #include "core/python_text.h"
+#include "raster/h5_library.h"
 #include "raster/h5_plan.h"
 
 namespace geolabeller::raster {
@@ -28,109 +29,13 @@ constexpr int kGzipLevel = 4;
 
 // -- the library ----------------------------------------------------------------
 
-// HDF5 is built without thread safety (vcpkg cannot make it so for a
-// static Windows build): one lock over every call made here.
-std::recursive_mutex& hdf5_lock() {
-    static std::recursive_mutex lock;
-    return lock;
-}
+// The lock, the handles and h5py's error words are the library's own
+// (h5_library.h): one lock over every HDF5 call this library makes.
+using h5::Id;
+using h5::Lock;
 
-// Once: no error stacks printed to the console (each failure is turned
-// into a message instead), and h5py's LZF filter registered, so "lzf" is
-// written and read as h5py does.
-void init_library() {
-    static std::once_flag once;
-    std::call_once(once, [] {
-        H5open();
-        H5Eset_auto2(H5E_DEFAULT, nullptr, nullptr);
-        register_lzf();
-    });
-}
-
-class Lock {
-public:
-    Lock() : guard_(hdf5_lock()) { init_library(); }
-
-private:
-    std::lock_guard<std::recursive_mutex> guard_;
-};
-
-// An HDF5 identifier, closed with its own function when it goes.
-class Id {
-public:
-    using Closer = herr_t (*)(hid_t);
-    Id() = default;
-    Id(hid_t id, Closer closer) : id_(id), closer_(closer) {}
-    ~Id() { reset(); }
-    Id(Id&& other) noexcept : id_(other.id_), closer_(other.closer_) {
-        other.id_ = H5I_INVALID_HID;
-    }
-    Id& operator=(Id&& other) noexcept {
-        if (this != &other) {
-            reset();
-            id_ = other.id_;
-            closer_ = other.closer_;
-            other.id_ = H5I_INVALID_HID;
-        }
-        return *this;
-    }
-    Id(const Id&) = delete;
-    Id& operator=(const Id&) = delete;
-
-    void reset() {
-        if (id_ >= 0 && closer_ != nullptr) closer_(id_);
-        id_ = H5I_INVALID_HID;
-    }
-    hid_t get() const { return id_; }
-    explicit operator bool() const { return id_ >= 0; }
-
-private:
-    hid_t id_ = H5I_INVALID_HID;
-    Closer closer_ = nullptr;
-};
-
-herr_t note_entry(unsigned, const H5E_error2_t* entry, void* data) {
-    auto* descriptions = static_cast<std::vector<std::string>*>(data);
-    descriptions->push_back(entry->desc != nullptr ? entry->desc : "");
-    return 0;
-}
-
-// The message h5py raises for the error HDF5 just reported: the API
-// call's description, capitalised as Python's str.capitalize() does, and
-// the innermost cause in brackets ("Unable to synchronously open file
-// (file signature not found)").
 std::string stack_message(const std::string& fallback) {
-    std::vector<std::string> descriptions;
-    H5Ewalk2(H5E_DEFAULT, H5E_WALK_DOWNWARD, note_entry, &descriptions);
-    H5Eclear2(H5E_DEFAULT);
-    if (descriptions.empty()) return fallback;
-    std::string top = descriptions.front();
-    for (char& c : top) {
-        c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
-    }
-    if (!top.empty()) {
-        top[0] = static_cast<char>(
-            std::toupper(static_cast<unsigned char>(top[0])));
-    }
-    const std::string& bottom = descriptions.back();
-    std::string message = top + " (" + bottom + ")";
-    // An error the system gave a number to is raised as an OSError that
-    // carries it: "[Errno 2] Unable to synchronously create file (...)".
-    const std::string marker = "errno = ";
-    const size_t at = bottom.find(marker);
-    if (at != std::string::npos) {
-        size_t end = at + marker.size();
-        while (end < bottom.size() &&
-               std::isdigit(static_cast<unsigned char>(bottom[end]))) {
-            ++end;
-        }
-        const std::string number =
-            bottom.substr(at + marker.size(), end - at - marker.size());
-        if (!number.empty() && number != "0") {
-            message = "[Errno " + number + "] " + message;
-        }
-    }
-    return message;
+    return h5::error_message(fallback);
 }
 
 [[noreturn]] void fail(const std::string& fallback) {
