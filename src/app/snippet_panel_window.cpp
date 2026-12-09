@@ -15,8 +15,8 @@ namespace geolabeller::app {
 namespace {
 
 constexpr const char* kHeaderTip =
-    "Each label as the exports would write it: raw source pixels, export "
-    "framing and stretch.";
+    "Each label's snippet: un-warped, framed as the exports frame it, and "
+    "drawn with its image's Display Settings.";
 constexpr ImU32 kTileGround = IM_COL32(30, 30, 30, 255);
 constexpr ImU32 kUnreadable = IM_COL32(150, 150, 150, 255);
 // The share of the map's width it takes when first shown: the Python

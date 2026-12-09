@@ -1012,9 +1012,12 @@ void SnippetEditor::frame() {
 
     const float em = ImGui::GetFontSize();
     const ImGuiViewport* main = ImGui::GetMainViewport();
+    // Tall enough that the canvas keeps the Python canvas's 360 px with
+    // the linked row showing (3.0.0: at em*50 it had ~290 px, and a
+    // 448 px snippet scrolled).
     ImGui::SetNextWindowSize(
         ImVec2(std::min(em * 80.0f, main->Size.x * 0.95f),
-               std::min(em * 50.0f, main->Size.y * 0.95f)),
+               std::min(em * 57.0f, main->Size.y * 0.95f)),
         ImGuiCond_FirstUseEver);
     ImGui::SetNextWindowPos(main->GetCenter(), ImGuiCond_FirstUseEver,
                             ImVec2(0.5f, 0.5f));

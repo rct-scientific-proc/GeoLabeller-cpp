@@ -299,9 +299,9 @@ void Session::set_labels_confidence(const std::vector<LabelId>& wanted_ids,
         }
     });
     const size_t n = ids.size();
-    say(value == 0 ? "Confidence cleared for " + std::to_string(n) + " labels"
-                   : std::to_string(n) + " labels rated " +
-                         std::to_string(value) + " of 5",
+    const std::string counted = std::to_string(n) + (n == 1 ? " label" : " labels");
+    say(value == 0 ? "Confidence cleared for " + counted
+                   : counted + " rated " + std::to_string(value) + " of 5",
         3000);
 }
 

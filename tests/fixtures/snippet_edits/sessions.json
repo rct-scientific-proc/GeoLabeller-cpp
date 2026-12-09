@@ -4311,7 +4311,7 @@
      ]
     },
     {
-     "status": "1 labels rated 2 of 5",
+     "status": "1 label rated 2 of 5",
      "undo": "Rate confidence",
      "redo": "",
      "depth": 7,
@@ -4382,7 +4382,7 @@
      ]
     },
     {
-     "status": "1 labels rated 2 of 5",
+     "status": "1 label rated 2 of 5",
      "undo": "Rate confidence",
      "redo": "",
      "depth": 7,
@@ -5389,7 +5389,7 @@
      ]
     },
     {
-     "status": "Confidence cleared for 1 labels",
+     "status": "Confidence cleared for 1 label",
      "undo": "Rate confidence",
      "redo": "",
      "depth": 5,
@@ -5456,7 +5456,7 @@
      ]
     },
     {
-     "status": "Confidence cleared for 1 labels",
+     "status": "Confidence cleared for 1 label",
      "undo": "Rate confidence",
      "redo": "",
      "depth": 5,

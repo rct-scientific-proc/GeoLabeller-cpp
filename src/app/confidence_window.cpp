@@ -760,11 +760,8 @@ void ConfidenceWindow::question() {
                                     ImGuiWindowFlags_NoSavedSettings)) {
         return;
     }
-    const int n = pending();
     ImGui::PushTextWrapPos(ImGui::GetFontSize() * 28.0f);
-    ImGui::TextUnformatted(("You rated " + plural(n, "snippet") +
-                            " here that are not in the project yet.")
-                               .c_str());
+    ImGui::TextUnformatted(model_.close_question().c_str());
     ImGui::Spacing();
     ImGui::TextUnformatted("Write those ratings to the project?");
     ImGui::PopTextWrapPos();

@@ -46,7 +46,7 @@ public:
     enum class Order { LeastSure, Surest };
 
     // ``page``: snippets a page (fewer in the tests).
-    explicit ConfidenceSuggest(int page = kPage) : page_size_(page) {}
+    explicit ConfidenceSuggest(int page = kPage) : page_size_(page) { fill_filters(); }
 
     // -- a training done ----------------------------------------------------------
     // Its suggestions replace the last ones; the corrections stay, each
@@ -138,6 +138,9 @@ public:
     std::string counts_text() const;
     // Corrections made and not accepted.
     int pending() const { return static_cast<int>(corrections_.size()); }
+    // What closing asks while there are: "You rated 1 snippet here that is
+    // not in the project yet." (3.0.0: was "that are" for one).
+    std::string close_question() const;
     // Every label with a suggestion or a correction.
     std::vector<LabelId> waiting() const;
 
@@ -153,7 +156,8 @@ private:
     bool trained_ = false;
     std::string note_;
 
-    // Empty until the first training fills them, as the Python boxes.
+    // Filled from the start: "All classes", "Every rating" and the rest
+    // (3.0.0; they were empty until the first training, in both apps).
     std::vector<Choice> class_choices_;
     int class_index_ = 0;
     std::vector<Choice> show_choices_;

@@ -275,6 +275,13 @@ TEST_CASE("Suggested Confidence Ratings' corrections forgotten",
     REQUIRE(t.model.pending() == 2);
     REQUIRE(t.model.corrections() == std::map<LabelId, int>{{page[0], 3}, {page[1], 3}});
     CHECK(t.model.caption(page[0]) == "3  yours");
+    CHECK(t.model.close_question() ==
+          "You rated 2 snippets here that are not in the project yet.");
+    t.model.set_picked({page[1]});
+    t.model.clear_picked();
+    REQUIRE(t.model.pending() == 1);
+    CHECK(t.model.close_question() ==
+          "You rated 1 snippet here that is not in the project yet.");
     t.model.forget_corrections();
     CHECK(t.model.pending() == 0);
     CHECK(t.model.corrections().empty());
@@ -295,4 +302,18 @@ TEST_CASE("Suggested Confidence Ratings' threshold keeps two decimals",
     model.set_accept_threshold(2.0);
     CHECK(model.accept_threshold() == 1.0);
     CHECK(model.counts_text() == "No suggestions yet: Train to get them.");
+}
+
+TEST_CASE("Suggested Confidence Ratings' boxes are filled before a training",
+          "[confidence_suggest]") {
+    // 3.0.0: they were empty until the first Train, in both apps.
+    const ConfidenceSuggest model;
+    REQUIRE(model.class_choices().size() == 1);
+    CHECK(model.class_choices()[0].text == "All classes");
+    CHECK(model.class_index() == 0);
+    std::vector<std::string> shows;
+    for (const auto& choice : model.show_choices()) shows.push_back(choice.text);
+    CHECK(shows == std::vector<std::string>{"Every rating", "Rated 5", "Rated 4", "Rated 3",
+                                            "Rated 2", "Rated 1", "Corrected by you"});
+    CHECK(model.show_index() == 0);
 }

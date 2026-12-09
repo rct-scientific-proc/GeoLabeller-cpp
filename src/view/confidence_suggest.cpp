@@ -343,4 +343,10 @@ std::string ConfidenceSuggest::counts_text() const {
     return text + ".";
 }
 
+std::string ConfidenceSuggest::close_question() const {
+    const int n = pending();
+    return "You rated " + std::to_string(n) + plural(n, " snippet", " snippets") +
+           " here that " + plural(n, "is", "are") + " not in the project yet.";
+}
+
 }  // namespace geolabeller::view

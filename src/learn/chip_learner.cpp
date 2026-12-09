@@ -538,6 +538,9 @@ std::vector<std::optional<ClassSuggestion>> ChipLearner::suggest(
         progress("Suggesting", static_cast<std::int64_t>(kept.size()),
                  static_cast<std::int64_t>(kept.size()));
     }
+    // This call's chips, not a running total: Model Review's suggest-again
+    // on another file reports that file alone. A caller that suggests in
+    // batches totals them itself, as ConfidenceTrainer does.
     if (report_) report_->suggested = static_cast<std::int64_t>(kept.size());
     return results;
 }

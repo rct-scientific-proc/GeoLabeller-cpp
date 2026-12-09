@@ -273,7 +273,7 @@ def capped_cases():
     for items in lists:
         # Each example by its place in the list.
         items = [(i, r) for i, (_n, r) in enumerate(items)]
-        for limit in (1, 3, 7, 10, 500):
+        for limit in (0, 1, 3, 7, 10, 500):     # 0 keeps none (3.0.0)
             kept = ratings.capped(items, limit)
             out.append({"ratings": [r for _n, r in items], "limit": limit,
                         "kept": [n for n, _r in kept]})
