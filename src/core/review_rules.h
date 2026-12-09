@@ -54,15 +54,42 @@ std::optional<std::int64_t> iso_instant(std::string_view text);
 // it.
 bool made_after(const Label& label, const Verdict& note);
 
+// What _migrate_memory found in the project's old memory.
+struct MigratedMemory {
+    // The notes for the file, {chip key: note}, in the order taken.
+    std::vector<std::pair<std::int64_t, Verdict>> moved;
+    // The entry each of those came from: {chip key: its place in the
+    // memory}, in the same order (Python's _moving).
+    std::vector<std::pair<std::int64_t, size_t>> moving;
+    // The entries whose notes the file holds already (Python's
+    // _moved_before, by place in the memory): a project not saved after
+    // its memory moved. They go at once (drop_moved_memory).
+    std::vector<size_t> held;
+};
+
+// _holds: does the file's note on a chip say what an entry of the old
+// memory says - the same verdict, label, person, and time when it has a
+// person: the entry has been moved into the file already.
+bool memory_held(const Verdict& note, const Verdict& entry);
+
 // _migrate_memory's pairing: the project's old memory (formats 5.0 to 5.2)
 // answering for chips the file has no note on. Each chip takes an entry's
 // note, the best matches first - the chip's group, then the class the
 // model called it, then the nearest, then the chip's key - and one entry
-// answers for one chip. Each chip that took one has it as ``earlier``; the
-// notes for the file, {chip key: note}, in the order taken.
-std::vector<std::pair<std::int64_t, Verdict>> migrate_memory(
-    std::vector<Chip>& chips, const std::vector<Verdict>& memory,
-    double tolerance);
+// answers for one chip. Each chip that took one has it as ``earlier``,
+// with the file the verdict was given in (3.0.0). Then each chip the file
+// has a note on, in turn, takes the first entry by the same order that is
+// not taken and that it holds (memory_held): ``held``.
+MigratedMemory migrate_memory(std::vector<Chip>& chips, const std::vector<Verdict>& memory,
+                              double tolerance);
+
+// The last of _note_places (3.0.0, Ryan: "Keep them until moved"): the
+// entries the file now holds go from the project's memory - those it held
+// already, and, once ``written``, those moved in - and the rest stay, to be
+// written back at every save until their own file is opened. The places
+// are the memory's as ``migrated`` was found in it. How many went.
+size_t drop_moved_memory(std::vector<Verdict>& memory, const MigratedMemory& migrated,
+                         bool written);
 
 // What the seat rule needs of the window: the chips held for this session
 // only (keys), the Import Options distance, and the chip size in pixels.

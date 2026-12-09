@@ -202,11 +202,25 @@ Session::ReviewImported Session::import_model_review(
         for (const LabelId id : done.result.label_ids) {
             if (!spared.contains(id)) added.push_back(id);
         }
+        const std::vector<Overlap> pairs =
+            find_overlaps(project_, added, options.distance_px);
         done.settled = settle_duplicates(project_, added, options, note,
                                          "Already here", source);
+        // A note names the label kept, not a duplicate removed (3.0.0);
+        // an Ask answered later does the same (settle_imported's caller).
+        name_kept_labels(done.result, project_, pairs, done.settled.removed_new);
     });
     end_gestures_without_a_label();
     return done;
+}
+
+size_t Session::drop_review_memory(const MigratedMemory& migrated, bool written) {
+    const size_t dropped = drop_moved_memory(project_.model_review, migrated, written);
+    if (dropped > 0) {
+        changed_outside_history_ = true;
+        edited();
+    }
+    return dropped;
 }
 
 void Session::set_waypoints_shown(bool shown) {

@@ -102,7 +102,7 @@ def note_out(note):
     if note is None:
         return None
     out = {"became": note["became"], "label_id": whole(note["label_id"]),
-           "by": note["by"], "at": note["at"]}
+           "by": note["by"], "at": note["at"], "source": note["source"]}
     if "label_x" in note:
         out["label_x"] = num(note["label_x"])
         out["label_y"] = num(note["label_y"])
@@ -159,6 +159,14 @@ def ledger_cases():
         from_dict.append({"record": text_of(record),
                           **_wrap(attempt(ledger.Verdict.from_dict, record),
                                   verdict_out)})
+    # An integer beyond a float (3.0.0): no centre, a score of none, as
+    # an infinite one - the C++ reads it as one.
+    for key in ("x", "y", "score"):
+        for value in (10 ** 400, -(10 ** 400)):
+            record = {**base, key: value}
+            from_dict.append({"record": text_of(record),
+                              **_wrap(attempt(ledger.Verdict.from_dict,
+                                              record), verdict_out)})
 
     note = {"became": "vessel", "label_id": 7, "by": "Ryan",
             "at": "2026-10-27T10:00:00Z", "label_x": 10.5, "label_y": 20.25}
@@ -171,7 +179,15 @@ def ledger_cases():
              {**note, "label_y": float("nan")}, {**note, "label_x": "x"},
              {**note, "label_x": [1]}, {**note, "by": None, "at": 0},
              {**note, "by": 5, "at": [2]}, {"became": "ignore"},
-             {**note, "extra": {"kept": True}}]
+             {**note, "extra": {"kept": True}},
+             # The file a moved note was given in (3.0.0).
+             {**note, "source": "round0.json"}, {**note, "source": 5},
+             {**note, "source": None}, {**note, "source": ""},
+             {**note, "source": [1]}, {**note, "source": "  "},
+             {"became": "ignore", "source": "r\u00e9.json"},
+             # Places beyond a float: none (3.0.0).
+             {**note, "label_x": 10 ** 400},
+             {**note, "label_y": -(10 ** 400)}]
     for value in [12, 12.9, "12", "x", None, True, 1e30, float("nan"), [],
                   2 ** 64, "\u0663"]:
         notes.append({**note, "label_id": value})
@@ -197,7 +213,8 @@ def ledger_cases():
         dict(label_id=0, label_x=0.0, label_y=1e-07),
         dict(pixel_x=1e16, pixel_y=-0.0, score=1e-05),
         dict(became="ignore", label_id=None),
-        dict(image="\u00c9t\u00e9.tif", by="Zo\u00eb")]
+        dict(image="\u00c9t\u00e9.tif", by="Zo\u00eb"),
+        dict(by="", source="r\u00e9.json"), dict(source="", by="Ann")]
     for change in variants:
         v = ledger.Verdict(image="scene_01.tif", pixel_x=120.5,
                            pixel_y=64.25, predicted="vessel", score=0.875,
@@ -403,6 +420,15 @@ def parse_cases():
         '{"chips": [{"image": "a.tif", "x": 1, "y": 2, "class": "vessel"}],'
         ' "chips": 5}',
         '[{"image": "a.tif", "x": -0, "y": 2.50, "class": "vessel"}]',
+        # Integers beyond a float (3.0.0: OverflowError escaped): no
+        # centre, no score, no size, no place - as infinite numbers.
+        '[{"image": "a.tif", "x": 1' + "0" * 400 + ', "y": 3,'
+        ' "class": "vessel"}, {"image": "a.tif", "x": 1, "y": -1'
+        + "0" * 400 + ', "class": "vessel"}, {"image": "a.tif", "x": 1,'
+        ' "y": 2, "class": "vessel", "score": 1' + "0" * 400 + ','
+        ' "image_width": 1' + "0" * 400 + ', "h": -1' + "0" * 400 + ','
+        ' "review": {"became": "rock", "label_id": 3, "label_x": 1'
+        + "0" * 400 + ', "label_y": 4, "source": "r0.json"}}]',
     ]
     for text in raw:
         data = json.loads(text)
@@ -430,6 +456,11 @@ def parse_cases():
         b'{"a": 1} {"b": 2}',
         b"[" + b"1" * 4301 + b"]",
         b'["\\ud800"]',
+        # A note's infinite label id: the file's fault, said (3.0.0).
+        b'[{"image": "a.tif", "x": 1, "y": 2, "class": "vessel",'
+        b' "review": {"became": "rock", "label_id": Infinity}}]',
+        b'[{"image": "a.tif", "x": 1' + b"0" * 400 + b', "y": 2,'
+        b' "class": "vessel"}]',
     ]
     folder = Path(tempfile.mkdtemp())
     for i, content in enumerate(contents):
@@ -539,7 +570,7 @@ def match_records():
                 "at": "2026-10-27T10:00:00Z", "label_x": 101.5,
                 "label_y": 99.0})
     add("half.tif", 120, 100, image_width=1000, image_height=800,
-        review={"became": "ignore"})
+        review={"became": "ignore", "source": "round0.json"})
     add("half.tif", 140, 100, description="  looks like a wake ")
     r.append({"image": "half.tif", "x": 1, "class": "vessel"})  # malformed
     r.append(7)

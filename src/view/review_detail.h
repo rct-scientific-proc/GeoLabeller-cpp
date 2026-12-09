@@ -108,7 +108,9 @@ enum class DetailButton { Left, Right, Middle };
 // size is known, else the square round the rounded centre.
 std::array<int, 4> review_frame_of(const Chip& chip, int size);
 
-// The picture fitted in a widget of this size; nullopt for no picture.
+// The picture fitted in a widget of this size; nullopt for no picture, or
+// no room for one - a widget of no width or height has no picture point
+// (Python 3.0.0: a press there divided by a scale of 0).
 std::optional<DetailGeometry> detail_geometry(int picture_w, int picture_h, int widget_w,
                                               int widget_h);
 

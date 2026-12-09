@@ -244,6 +244,24 @@ def write_cases():
         write_case("duplicate keys", b'[{"image": "a.tif", "x": 1, "x": 2,'
                    b' "y": 2, "class": "v", "image": "b.tif"}]',
                    [(0, verdict(image="b.tif"))]),
+        # Half a surrogate pair is written as U+FFFD (3.0.0: the write
+        # raised UnicodeEncodeError); a whole pair stays the character.
+        write_case("half a surrogate pair", b'[{"image": "a.tif", "x": 1,'
+                   b' "y": 2, "class": "v", "s": "\\ud800 \\udfff x",'
+                   b' "t": "\\ud83d\\ude00 \\ude00\\ud83d",'
+                   b' "\\udc00": ["\\ud800"]}]',
+                   [(0, verdict(image="a.tif", x=1, y=2, predicted="v"))]),
+        # A note moved in from a project's old memory names the file
+        # its verdict was given in (3.0.0).
+        write_case("a source", plain,
+                   [(0, verdict(source="round0.json")),
+                    (1, verdict(image="scene_01.tif", x=10, y=20,
+                                predicted="buoy", became="ignore",
+                                label_id=None, by="", at="",
+                                source="r\u00e9.json"))]),
+        write_case("a source merged", plain,
+                   [(2, verdict(image="scene_02.tif", x=5, y=6,
+                                predicted="rock", source="round0.json"))]),
     ]
     # Many records, many notes.
     records = []

@@ -389,11 +389,15 @@ bool made_after(const Label& label, const Verdict& note) {
 
 // -- the old project memory ----------------------------------------------------------
 
-std::vector<std::pair<std::int64_t, Verdict>> migrate_memory(
-    std::vector<Chip>& chips, const std::vector<Verdict>& memory,
-    double tolerance) {
-    std::vector<std::pair<std::int64_t, Verdict>> moved;
-    if (memory.empty()) return moved;
+bool memory_held(const Verdict& note, const Verdict& entry) {
+    return note.became == entry.became && note.label_id == entry.label_id &&
+           note.by == entry.by && (entry.by.empty() || note.at == entry.at);
+}
+
+MigratedMemory migrate_memory(std::vector<Chip>& chips, const std::vector<Verdict>& memory,
+                              double tolerance) {
+    MigratedMemory migrated;
+    if (memory.empty()) return migrated;
     const LedgerIndex index(memory, tolerance);
     struct Pair {
         LedgerGoodness goodness;
@@ -402,8 +406,12 @@ std::vector<std::pair<std::int64_t, Verdict>> migrate_memory(
         size_t entry = 0;
     };
     std::vector<Pair> pairs;
+    std::vector<const Chip*> noted;
     for (Chip& chip : chips) {
-        if (chip.earlier) continue;
+        if (chip.earlier) {
+            noted.push_back(&chip);
+            continue;
+        }
         for (const LedgerMatch& match :
              index.candidates(chip.image_name, chip.source_x, chip.source_y,
                               chip.predicted, chip.group)) {
@@ -428,15 +436,46 @@ std::vector<std::pair<std::int64_t, Verdict>> migrate_memory(
         note.predicted = chip.predicted;
         note.score = chip.score;
         note.became = entry.became;
+        note.source = entry.source;
         note.label_id = entry.label_id;
         note.by = entry.by;
         note.at = entry.at;
         note.group = chip.group;
         chip.earlier = note;
         done.insert(pair.key);
-        moved.emplace_back(pair.key, std::move(note));
+        migrated.moved.emplace_back(pair.key, std::move(note));
+        migrated.moving.emplace_back(pair.key, pair.entry);
     }
-    return moved;
+    for (const Chip* chip : noted) {
+        for (const LedgerMatch& match :
+             index.candidates(chip->image_name, chip->source_x, chip->source_y,
+                              chip->predicted, chip->group)) {
+            if (!taken.contains(match.index) &&
+                memory_held(*chip->earlier, memory[match.index])) {
+                taken.insert(match.index);
+                migrated.held.push_back(match.index);
+                break;
+            }
+        }
+    }
+    return migrated;
+}
+
+size_t drop_moved_memory(std::vector<Verdict>& memory, const MigratedMemory& migrated,
+                         bool written) {
+    std::set<size_t> gone(migrated.held.begin(), migrated.held.end());
+    if (written) {
+        for (const auto& [key, entry] : migrated.moving) gone.insert(entry);
+    }
+    if (gone.empty() || memory.empty()) return 0;
+    std::vector<Verdict> kept;
+    kept.reserve(memory.size());
+    for (size_t i = 0; i < memory.size(); ++i) {
+        if (!gone.contains(i)) kept.push_back(std::move(memory[i]));
+    }
+    const size_t dropped = memory.size() - kept.size();
+    memory = std::move(kept);
+    return dropped;
 }
 
 // -- the seat ---------------------------------------------------------------------------

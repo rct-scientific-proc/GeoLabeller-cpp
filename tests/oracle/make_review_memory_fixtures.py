@@ -13,16 +13,21 @@ test run needs no Python; run this again only when those modules change.
 Projects of formats 5.0 to 5.2 kept the Model Review verdicts in the
 project file ("model_review"); 5.3 moved them into the review file. The
 app still reads the entry, to move it into the review file when that file
-is next opened, and never writes it. Until then, Rename Class renames
-what the verdicts became, Combine Projects keeps both projects' entries
-(the second's label ids shifted as its labels are), and a re-seat moves
-the entries of the image with it.
+is next opened, and writes it back at every save until then (3.0.0, Ryan:
+"Keep them until moved"; 2.9.4 to 2.11.7 never wrote it, so a project
+saved before its review file was opened lost it). Until then, Rename
+Class renames what the verdicts became, Combine Projects keeps both
+projects' entries (the second's label ids shifted as its labels are), and
+a re-seat moves the entries of the image with it.
 
 What it writes:
   memory.geolabel     a project with a memory of good and bad entries
   overflow.geolabel   the same with an entry whose label id is infinite
   notalist.geolabel   the same with "model_review" an object
   second.geolabel     a second project with a memory, to combine
+  kept.geolabel       memory.geolabel as the app saves it: its memory
+                      written back, the format still 5.3
+  emptied.geolabel    the same with its memory all moved: no entry
   memory.json         what the app read from each, and what Rename Class,
                       Combine Projects and each re-seat made of the memory
 """
@@ -116,8 +121,8 @@ def project_of(labels):
 
 
 def saved(project, name, memory):
-    """Saved as the app saves (5.3: no memory), the memory then put in as
-    formats 5.0 to 5.2 kept it."""
+    """Saved as the app saves (5.3: no memory of its own), the memory
+    then put in as formats 5.0 to 5.2 kept it."""
     path = OUT / f"{name}.geolabel"
     project.save(path)
     data = json.loads(path.read_text(encoding="utf-8"))
@@ -180,6 +185,20 @@ def load_cases():
     other.write_text(json.dumps(data, indent=2), encoding="utf-8")
     out["notalist"] = {"file": other.name,
                        "memory": memory_out(L.LabelProject.load(other))}
+    # Saved again: the memory written back, as read (3.0.0) - and once
+    # all of it has moved, no entry at all.
+    project = L.LabelProject.load(path)
+    kept = OUT / "kept.geolabel"
+    project.save(kept)
+    data = json.loads(kept.read_text(encoding="utf-8"))
+    out["kept"] = {"file": kept.name, "version": data["version"],
+                   "keys": list(data),
+                   "memory": memory_out(L.LabelProject.load(kept))}
+    project.model_review = []
+    emptied = OUT / "emptied.geolabel"
+    project.save(emptied)
+    out["emptied"] = {"file": emptied.name, "keys": list(json.loads(
+        emptied.read_text(encoding="utf-8")))}
     return out
 
 

@@ -24,12 +24,16 @@ What it writes:
                     (microseconds from 0001-01-01 UTC) or null; and
                     _made_after on labels and notes
   seat.json         _seat on chips against a project's labels, with
-                    _at_its_place's answer; _migrate_memory's pairing
+                    _at_its_place's answer; _migrate_memory's pairing,
+                    with the entry each note came from and the entries the
+                    file holds already (3.0.0)
   session.json      a review session as data: a project with an old
                     memory, a review file, and steps (open, map edits,
                     verdicts, import, rename, an image removed) with the
                     chips, the borrowed set, the file's bytes and the
-                    project after each
+                    project after each; and the memory after the open's
+                    write - the entries the file then holds gone (3.0.0,
+                    "Keep them until moved")
   session*.geolabel    its project, as opened and after an import or
                        a rename (the review file is in session.json)
   measure.json      length_text on a georeferenced image, a plain one, none
@@ -203,6 +207,9 @@ def stand_in(project, path=None, chips=(), name="review.json"):
     s.labelled_spin = Spin(LABELLED_PX)
     s._say = s._said.append
     s.note = s._notes.append
+    s._memory_moved = []
+    s.memory_moved = types.SimpleNamespace(
+        emit=lambda: s._memory_moved.append(True))
     s.listed_keys = lambda: []
     s._listed_chips = lambda: []
     for name_ in ("_fill_filter", "_rebuild", "_refresh_cells",
@@ -593,15 +600,68 @@ def migrate_cases():
             if rng.random() < 0.15:
                 chip.earlier = note_for(chip, "vessel", 1)
             chips.append(chip)
-        before = [chip_out(c) for c in chips]
-        s = stand_in(types.SimpleNamespace(model_review=memory), chips=chips)
-        moved = s._migrate_memory(chips, s._project())
-        out.append({"tolerance": TOLERANCE,
-                    "memory": [verdict_out(v) for v in memory],
-                    "chips": before,
-                    "moved": [[k, verdict_out(v)] for k, v in moved.items()],
-                    "after": [chip_out(c) for c in chips]})
+        out.append(migrate_case(memory, chips))
+    out.append(migrate_case(*held_case()))
     return out
+
+
+def migrate_case(memory, chips):
+    before = [chip_out(c) for c in chips]
+    s = stand_in(types.SimpleNamespace(model_review=memory), chips=chips)
+    moved = s._migrate_memory(chips, s._project())
+    where = {id(v): i for i, v in enumerate(memory)}
+    return {"tolerance": TOLERANCE,
+            "memory": [verdict_out(v) for v in memory],
+            "chips": before,
+            "moved": [[k, verdict_out(v)] for k, v in moved.items()],
+            "moving": [[k, where[id(v)]] for k, v in s._moving.items()],
+            "held": [where[id(v)] for v in s._moved_before],
+            "after": [chip_out(c) for c in chips]}
+
+
+def held_case():
+    """Chips the file has notes on, and entries that say the same - the
+    memory of a project not saved after it moved - or not quite (3.0.0)."""
+    memory, chips = [], []
+
+    def entry(x, became="vessel", label_id=1, by="Ann",
+              at="2026-11-01T09:00:00Z", **more):
+        memory.append(Verdict(
+            image="geo.tif", pixel_x=x, pixel_y=100.0, predicted="vessel",
+            score=0.5, became=became, source="old.json", label_id=label_id,
+            by=by, at=at, group=more.pop("group", "north"), **more))
+
+    def chip(key, x, **note):
+        c = plain_chip(key, GEO, x, 100.0)
+        c.earlier = note_for(c, **{"became": "vessel", "label_id": 1,
+                                   **note})
+        chips.append(c)
+
+    entry(100.0)                                # held
+    chip(0, 100.0)
+    entry(200.0, at="2026-12-01T00:00:00Z")     # another time: not held
+    chip(1, 200.0)
+    entry(300.0, by="", at="")                  # no person: time not asked
+    chip(2, 302.0, by="", at="2026-11-01T09:00:00Z")
+    entry(400.0, became="ignore", label_id=None)    # another verdict
+    chip(3, 400.0)
+    entry(500.0, label_id=2)                    # another label
+    chip(4, 500.0)
+    entry(600.0)                                # two entries, one chip:
+    entry(603.0)                                # the nearer is held
+    chip(5, 604.0)
+    entry(700.0)                                # one entry, two chips:
+    chip(6, 700.0)                              # the first in turn holds
+    chip(7, 701.0)
+    entry(800.0)                                # taken by a plain chip
+    c = plain_chip(8, GEO, 800.0, 100.0)
+    chips.append(c)
+    chip(9, 801.0)
+    entry(900.0, group="south")                 # another group: still
+    chip(10, 900.0)
+    entry(1000.0, by="Bob")                     # another person
+    chip(11, 1000.0)
+    return memory, chips
 
 
 # -- a session ---------------------------------------------------------------------
@@ -719,7 +779,8 @@ def session_cases():
     s = stand_in(project, work, chips)
     steps = []
 
-    # Open: the memory moved in, the chips seated, the places written.
+    # Open: the memory moved in, the chips seated, the places written,
+    # and the entries the file now holds gone from the project (3.0.0).
     moved = s._migrate_memory(chips, project)
     places = {c.key: (c.earlier.label_x, c.earlier.label_y)
               for c in chips if c.earlier is not None}
@@ -730,7 +791,9 @@ def session_cases():
         "places": [[k, [None if a is None else num(a),
                         None if b is None else num(b)]]
                    for k, (a, b) in places.items()],
-        "refresh": found})})
+        "refresh": found,
+        "memory_moved": bool(s._memory_moved),
+        "memory_after": [verdict_out(v) for v in project.model_review]})})
 
     def do(op, **args):
         extra = {}

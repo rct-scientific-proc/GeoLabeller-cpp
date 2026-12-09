@@ -319,27 +319,30 @@ void Ui::import_model_review(std::vector<Chip> chips, std::string source) {
     debug("model review imported from " + source + ": " +
           std::to_string(done.result.label_ids.size()) + " labels made or changed, " +
           std::to_string(done.asked.size()) + " pairs to decide");
-    const auto finish = [this, result = done.result, source](const std::string& clause) {
+    const auto finish = [this, source](const VerdictImport& result,
+                                       const std::string& clause) {
         const std::string summary = result.summary(source) + clause;
         review_->imported(result, summary);
         session_.say("Model review: " + summary, 12000);
     };
     if (done.asked.empty()) {
-        finish(done.settled.clause);
+        finish(done.result, done.settled.clause);
         return;
     }
     review_duplicates(
         session_.project(), std::move(done.asked), "Already here", source,
         options.distance_px,
-        [this, finish, both_kept = done.settled.clause,
-         step = done.step](bool answered, const std::vector<Overlap>& overlaps) {
+        [this, finish, result = std::move(done.result), both_kept = done.settled.clause,
+         step = done.step](bool answered, const std::vector<Overlap>& overlaps) mutable {
             if (!answered) {
-                finish(both_kept);
+                finish(result, both_kept);
                 return;
             }
             const SettledDuplicates settled =
                 session_.settle_imported(overlaps, step, kReviewImportStepName);
-            finish(settled.clause);
+            // A note names the label kept, not a duplicate removed (3.0.0).
+            name_kept_labels(result, session_.project(), overlaps, settled.removed_new);
+            finish(result, settled.clause);
         });
 }
 

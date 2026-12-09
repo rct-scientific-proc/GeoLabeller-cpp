@@ -37,6 +37,7 @@
 #include "core/relocate.h"
 #include "core/reseat.h"
 #include "core/review_import.h"
+#include "core/review_rules.h"
 #include "core/file_seen.h"
 #include "core/gt_import.h"
 #include "core/waypoint_io.h"
@@ -562,7 +563,9 @@ public:
     // settled by ``options``, as one undo step, kReviewImportStepName.
     // As with Import Ground Truth, the pairs of an Ask policy come back in
     // ``asked`` with both of each kept, for settle_imported(answers, step,
-    // kReviewImportStepName). A label asked for beside one already there
+    // kReviewImportStepName) - whose caller then names in the notes the
+    // labels kept (name_kept_labels, core/review_import.h), as this does
+    // for a standing answer. A label asked for beside one already there
     // is never a duplicate of it. The message ("Model review: " + the
     // result's summary + the clause) is left to the caller.
     struct ReviewImported {
@@ -574,6 +577,11 @@ public:
     ReviewImported import_model_review(const std::vector<Chip>& chips,
                                        const std::string& source,
                                        const DuplicateOptions& options);
+    // Model Review opened a file and moved the project's old memory into
+    // it (core/review_rules.h): the entries the file now holds go from the
+    // project (drop_moved_memory), which has then changed - not an undo
+    // step, as in Python (memory_moved -> _mark_unsaved). How many went.
+    size_t drop_review_memory(const MigratedMemory& migrated, bool written);
     // ``width_m`` across the view on the ground; 0 = as last time.
     void go_to(double lat, double lon, double width_m = 0.0);
     double goto_width_m() const { return goto_width_m_; }

@@ -496,8 +496,13 @@ TEST_CASE("The picture point and the near marks fit the picture in its widget",
         const int pw = c[0].get<int>(), ph = c[1].get<int>();
         const int ww = c[2].get<int>(), wh = c[3].get<int>();
         const auto geometry = detail_geometry(pw, ph, ww, wh);
-        REQUIRE(geometry);
-        CHECK(Json::array({geometry->left, geometry->top, geometry->scale}) == c[6]);
+        if (c[6].is_null()) {
+            // A widget of no width or height: no room for the picture.
+            CHECK_FALSE(geometry);
+        } else {
+            REQUIRE(geometry);
+            CHECK(Json::array({geometry->left, geometry->top, geometry->scale}) == c[6]);
+        }
         const auto point = detail_picture_point(pw, ph, ww, wh, c[4].get<double>(),
                                                 c[5].get<double>());
         CHECK(pair_json(point) == c[7]);
@@ -665,4 +670,63 @@ TEST_CASE("The parts' numbers and words are the Python modules'", "[review_parts
     CHECK(p.at("offset_px") == kDescriptionOffsetPx);
     CHECK(p.at("screen_share") == kDescriptionScreenShare);
     CHECK(p.at("ellipsis") == "\xe2\x80\xa6");
+}
+
+TEST_CASE("Details lets go of what the last chip left", "[review_parts]") {
+    // Python 3.0.0: the near marks stayed on a picture that failed to
+    // read; clear() left the "as a new label" tick and the moved mark.
+    Chip chip;
+    chip.key = 1;
+    chip.image_path = "C:/review/a.tif";
+    chip.image_name = "a.tif";
+    chip.pixel_x = 120.0;
+    chip.pixel_y = 100.0;
+    chip.source_x = chip.anchor_x = 100.0;
+    chip.source_y = chip.anchor_y = 100.0;
+    chip.as_new = true;
+    chip.near = {Near{5, "rock", 110.0, 100.0, 10.0}};
+    ReviewDetail detail;
+    detail.show_chip(chip, nullptr, nullptr);
+    detail.set_picture(chip, {96, 96}, {52.0, 52.0}, {68, 68, 64, 64});
+    REQUIRE(detail.marks().size() == 1);
+    CHECK(detail.moved());
+    CHECK(detail.as_new_checked());
+    detail.picture_failed();
+    CHECK(detail.marks().empty());
+    detail.set_picture(chip, {96, 96}, {52.0, 52.0}, {68, 68, 64, 64});
+    detail.clear();
+    CHECK_FALSE(detail.as_new_checked());
+    CHECK_FALSE(detail.moved());
+    CHECK(detail.marks().empty());
+}
+
+TEST_CASE("Details' words are escaped wherever a file or a person gave them",
+          "[review_parts]") {
+    Chip chip;
+    chip.key = 2;
+    chip.image_path = "C:/review/a.tif";
+    chip.image_name = "a<b>&c.tif";
+    chip.predicted = "v<i>";
+    chip.score = 0.9;
+    chip.pixel_x = chip.source_x = chip.anchor_x = 100.0;
+    chip.pixel_y = chip.source_y = chip.anchor_y = 100.0;
+    Verdict earlier;
+    earlier.became = "x&y";
+    earlier.by = "<Ann>";
+    earlier.source = "r<1>.json";
+    chip.earlier = earlier;
+    chip.near = {Near{5, "r<o>ck", 110.0, 100.0, 10.0}};
+    ReviewSuggestion suggestion;
+    suggestion.class_name = "s<1>";
+    suggestion.confidence = 0.75;
+    suggestion.probabilities = {{"s<1>", 0.75}, {"t&u", 0.25}};
+    ReviewDetail detail;
+    detail.show_chip(chip, nullptr, &suggestion);
+    const std::string text = detail.info_text();
+    CHECK(text.find("suggested: s&lt;1&gt; 0.75") != std::string::npos);
+    CHECK(text.find("t&amp;u") != std::string::npos);
+    CHECK(text.find("<b>a&lt;b&gt;&amp;c.tif</b>") != std::string::npos);
+    CHECK(text.find("model: v&lt;i&gt; 0.90") != std::string::npos);
+    CHECK(text.find("earlier: x&amp;y by &lt;Ann&gt; (r&lt;1&gt;.json)") != std::string::npos);
+    CHECK(text.find("r&lt;o&gt;ck at (110, 100)") != std::string::npos);
 }

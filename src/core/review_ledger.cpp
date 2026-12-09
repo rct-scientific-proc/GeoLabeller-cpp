@@ -53,6 +53,7 @@ std::optional<ReviewNote> outcome_from_record(const Json& record) {
     }
     found.by = text_or_empty(*note, "by");
     found.at = text_or_empty(*note, "at");
+    found.source = text_or_empty(*note, "source");
     // float(note["label_x"]), float(note["label_y"]): both, or neither.
     const Json* label_x = member(*note, "label_x");
     const Json* label_y = member(*note, "label_y");
@@ -82,6 +83,7 @@ Json outcome_to_dict(const Verdict& verdict) {
         note["by"] = verdict.by;
         if (!verdict.at.empty()) note["at"] = verdict.at;
     }
+    if (!verdict.source.empty()) note["source"] = verdict.source;
     return note;
 }
 

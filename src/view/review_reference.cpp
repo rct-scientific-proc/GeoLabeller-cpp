@@ -116,7 +116,9 @@ bool ReviewReference::set_examples(std::vector<LearnExample> examples,
         same = key_of(examples[i]) == key_of(examples_[i]);
     }
     if (same) {
-        if (!text.empty()) count_ = text;
+        // The line as for a new set: given no words, the old ones stayed
+        // (Python 3.0.0).
+        count_ = !text.empty() ? text : (examples_.empty() ? kReferenceNoneYet : "");
         return false;
     }
     examples_ = std::move(examples);

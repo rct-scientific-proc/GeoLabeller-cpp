@@ -220,3 +220,54 @@ TEST_CASE("The review grid's keys answer what the window must do", "[review_grid
     CHECK(review_key_hint(9) == "\xe2\x87\xa7" "1");
     CHECK(review_key_hint(18) == " ");
 }
+
+TEST_CASE("Add class refuses the HDF5 export's own class", "[review_grid]") {
+    // Python 3.0.0: Model Review's Add class took "hard_negative", which
+    // Edit Classes, Rename Class and the Snippet Editor refuse - unless
+    // the project has it already (written before the guard).
+    Settings settings;
+    ReviewGrid grid(settings);
+    Project project;
+    project.classes = {"vessel", "rock"};
+    grid.project = [&project]() { return &project; };
+    std::vector<std::string> asked;
+    int refused = 0;
+    grid.on_class_requested = [&](const std::string& name) {
+        asked.push_back(name);
+        project.classes.push_back(name);
+        grid.set_classes(project.classes, {});
+    };
+    grid.on_reserved_refused = [&refused]() { ++refused; };
+    grid.set_classes(project.classes, {});
+    grid.add_class("  hard_negative ");
+    CHECK(refused == 1);
+    CHECK(asked.empty());
+    CHECK(grid.active() == std::optional<std::string>("vessel"));
+    grid.add_class("shadow");
+    CHECK(asked == std::vector<std::string>{"shadow"});
+    CHECK(grid.active() == std::optional<std::string>("shadow"));
+    project.classes.push_back(kReservedClass);
+    grid.set_classes(project.classes, {});
+    grid.add_class(kReservedClass);
+    CHECK(refused == 1);
+    CHECK(asked.size() == 1);
+    CHECK(grid.active() == std::optional<std::string>(kReservedClass));
+}
+
+TEST_CASE("The classes given again change no verdict", "[review_grid]") {
+    // Python 3.0.0: set_classes marked the reference strip out of date at
+    // every call, and an import - which calls it between its notes and
+    // its rebuild - had the strip ask for its pictures twice.
+    Settings settings;
+    ReviewGrid grid(settings);
+    Project project;
+    grid.project = [&project]() { return &project; };
+    grid.set_classes({"vessel", "rock"}, {});
+    const std::uint64_t before = grid.verdict_changes();
+    grid.set_classes({"vessel", "rock"}, {});
+    CHECK(grid.verdict_changes() == before);
+    grid.set_classes({"vessel", "rock", "shadow"}, {});
+    CHECK(grid.verdict_changes() == before + 1);
+    grid.set_classes({"rock", "vessel", "shadow"}, {});
+    CHECK(grid.verdict_changes() == before + 2);
+}

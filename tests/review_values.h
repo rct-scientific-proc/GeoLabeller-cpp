@@ -74,6 +74,7 @@ inline void check_note(const std::optional<ReviewNote>& note, const Json& want) 
     check_id(note->label_id, want["label_id"]);
     CHECK(note->by == want["by"].get<std::string>());
     CHECK(note->at == want["at"].get<std::string>());
+    CHECK(note->source == want["source"].get<std::string>());
     if (want.contains("label_x")) {
         REQUIRE(note->label_x.has_value());
         REQUIRE(note->label_y.has_value());
