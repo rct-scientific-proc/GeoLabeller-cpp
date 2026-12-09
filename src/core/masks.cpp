@@ -212,19 +212,15 @@ double pairwise_sum(const double* a, size_t n) {
     return pairwise_sum(a, half) + pairwise_sum(a + half, n - half);
 }
 
-// What .sum() of a contiguous float64 row gives: the reduction starts
-// from 0.0 and adds the pairwise sum of the lot.
-double numpy_sum(const std::vector<double>& values) {
-    return 0.0 + pairwise_sum(values.data(), values.size());
+// What .sum() of a contiguous run of float64 gives - a 1-D array, or one
+// row of the last axis of a C-ordered one: the reduction starts from 0.0
+// and adds the pairwise sum of the lot.
+double numpy_sum(const double* values, size_t n) {
+    return 0.0 + pairwise_sum(values, n);
 }
 
-// What .sum(axis=1) gives for a row of a (bands, n) array laid out band
-// fastest: numpy's inner loop then runs across the bands, so each band's
-// values are added to 0.0 one after another, in order.
-double sequential_sum(const std::vector<double>& values) {
-    double sum = 0.0;
-    for (const double value : values) sum += value;
-    return sum;
+double numpy_sum(const std::vector<double>& values) {
+    return numpy_sum(values.data(), values.size());
 }
 
 bool is_valid(double value, const std::optional<double>& nodata) {
@@ -232,27 +228,28 @@ bool is_valid(double value, const std::optional<double>& nodata) {
     return std::isfinite(value) && !(nodata && value == *nodata);
 }
 
-// One of the previous window's numbers in merged_entry's form without an
-// image size, which Python reads as it is: a whole number or true / false.
-std::optional<std::int64_t> legacy_number(const Json& entry, const char* key) {
-    const auto found = entry.find(key);
-    if (found == entry.end()) return std::nullopt;
-    std::int64_t value = 0;
-    if (found->is_boolean()) {
-        value = found->get<bool>() ? 1 : 0;
-    } else if (found->is_number_unsigned()) {
-        const auto n = found->get<std::uint64_t>();
-        if (n > static_cast<std::uint64_t>(kIntMax)) return std::nullopt;
-        value = static_cast<std::int64_t>(n);
-    } else if (found->is_number_integer()) {
-        value = found->get<std::int64_t>();
-    } else {
-        return std::nullopt;
+// Count, sum and spread (the sum of squared deviations from the values'
+// own mean) of some values, as the Python app's _moments: two passes, so
+// a near-constant run of values has a spread of about nothing however far
+// it lies from zero. ``values`` is used up.
+struct Moments {
+    std::int64_t count = 0;
+    double total = 0.0;
+    double spread = 0.0;
+};
+
+Moments moments_of(std::vector<double>& values) {
+    Moments out;
+    out.count = static_cast<std::int64_t>(values.size());
+    if (out.count == 0) return out;
+    out.total = numpy_sum(values);
+    const double mean = out.total / static_cast<double>(out.count);
+    for (double& value : values) {
+        value -= mean;
+        value *= value;
     }
-    if (value < std::numeric_limits<int>::min() || value > kIntMax) {
-        return std::nullopt;
-    }
-    return value;
+    out.spread = numpy_sum(values);
+    return out;
 }
 
 }  // namespace
@@ -344,8 +341,11 @@ std::optional<PreparedEntry> prepare_entry(const Json& entry) {
     for_each_span(*prepared, [&](std::int64_t row, std::int64_t c0,
                                  std::int64_t c1) {
         if (!any) {
-            box.row0 = row;                 // spans arrive in raster order
+            // Spans arrive in raster order. The box starts at the first
+            // span, columns too.
+            box.row0 = row;
             box.col0 = c0;
+            box.col1 = c1;
             any = true;
         }
         box.row1 = row + 1;
@@ -360,20 +360,10 @@ std::optional<PreparedEntry> prepare_entry(const Json& entry) {
 std::optional<Bitmap> entry_array(const Json& entry) {
     if (!entry.is_object()) return std::nullopt;
     const auto runs = entry_runs(entry);
-    const auto width = entry.find("width");
-    const auto height = entry.find("height");
-    if (!runs || width == entry.end() || height == entry.end() ||
-        !width->is_number_integer() || !height->is_number_integer()) {
-        return std::nullopt;
-    }
-    if ((width->is_number_unsigned() &&
-         width->get<std::uint64_t>() > static_cast<std::uint64_t>(kIntMax)) ||
-        (height->is_number_unsigned() &&
-         height->get<std::uint64_t>() > static_cast<std::uint64_t>(kIntMax))) {
-        return std::nullopt;
-    }
-    return decode_rle(*runs, width->get<std::int64_t>(),
-                      height->get<std::int64_t>());
+    const auto width = entry_window_number(entry, "width");
+    const auto height = entry_window_number(entry, "height");
+    if (!runs || !width || !height) return std::nullopt;
+    return decode_rle(*runs, *width, *height);
 }
 
 std::optional<Bitmap> entry_in_window(const Json& entry, std::int64_t x0,
@@ -448,10 +438,10 @@ std::optional<Json> merged_entry(const std::string& name, std::int64_t x0,
                                  const Json* previous) {
     if (previous == nullptr) return mask_entry(name, x0, y0, layer);
     if (!previous->is_object()) return std::nullopt;
-    const auto px0 = legacy_number(*previous, "x0");
-    const auto py0 = legacy_number(*previous, "y0");
-    const auto pw = legacy_number(*previous, "width");
-    const auto ph = legacy_number(*previous, "height");
+    const auto px0 = entry_window_number(*previous, "x0");
+    const auto py0 = entry_window_number(*previous, "y0");
+    const auto pw = entry_window_number(*previous, "width");
+    const auto ph = entry_window_number(*previous, "height");
     if (!px0 || !py0 || !pw || !ph) return std::nullopt;
     const std::int64_t ux0 = std::min(x0, *px0);
     const std::int64_t uy0 = std::min(y0, *py0);
@@ -502,8 +492,6 @@ std::optional<ByteImage> pixel_difference(const DisplayPixels& pixels, int x,
     require_window(pixels);
     const int width = pixels.width;
     const int height = pixels.height;
-    if (x < 0) x += width;
-    if (y < 0) y += height;
     if (x < 0 || x >= width || y < 0 || y >= height) return std::nullopt;
     const auto channels = static_cast<size_t>(pixels.channels);
     const std::uint8_t* value = pixels.data + cell(x, y, width) * channels;
@@ -661,14 +649,13 @@ Tidied remove_specks(const Bitmap& mask, std::int64_t smaller_than) {
     return {std::move(cleaned), removed};
 }
 
-std::optional<Tidied> fill_enclosed(const Bitmap& mask,
-                                    const Bitmap* barrier) {
+Tidied fill_enclosed(const Bitmap& mask, const Bitmap* barrier) {
     const int width = mask.width;
     const int height = mask.height;
-    if (width == 0 || height == 0) return std::nullopt;
     if (barrier != nullptr) {
         require_same_size(*barrier, width, height, "the barrier");
     }
+    if (width == 0 || height == 0) return {mask, 0};    // encloses nothing
     const auto open_ground = [&](int x, int y) {
         const size_t at = cell(x, y, width);
         return mask.bits[at] == 0 &&
@@ -735,11 +722,16 @@ std::optional<Tidied> fill_enclosed(const Bitmap& mask,
     return Tidied{std::move(filled), added};
 }
 
-std::optional<Bitmap> polygon_mask(const std::vector<PolygonPoint>& points,
-                                   int width, int height) {
-    if (width < 0 || height < 0) return std::nullopt;
+Bitmap polygon_mask(const std::vector<PolygonPoint>& points, int width,
+                    int height) {
+    width = std::max(width, 0);             // a negative size holds nothing
+    height = std::max(height, 0);
     Bitmap inside(width, height);
     if (points.size() < 3 || width == 0 || height == 0) return inside;
+    for (const PolygonPoint& point : points) {
+        // A corner that is not a finite number encloses nothing.
+        if (!std::isfinite(point.x) || !std::isfinite(point.y)) return inside;
+    }
     // Where "inside" flips along each row: a column per crossing, the
     // count kept only as odd or even.
     const auto stride = static_cast<size_t>(width) + 1;
@@ -755,14 +747,10 @@ std::optional<Bitmap> polygon_mask(const std::vector<PolygonPoint>& points,
             std::swap(y1, y2);
         }
         // Rows whose centre (r + 0.5) lies in [y1, y2): half-open, so a
-        // corner exactly on a centre line counts once. Python's int()
-        // of a ceiling that is not finite raises.
-        const double top = std::ceil(y1 - 0.5);
-        const double bottom = std::ceil(y2 - 0.5);
-        if (!std::isfinite(top) || !std::isfinite(bottom)) return std::nullopt;
-        const double first = std::max(0.0, top);
-        const double last =
-            std::min(static_cast<double>(height - 1), bottom - 1.0);
+        // corner exactly on a centre line counts once.
+        const double first = std::max(0.0, std::ceil(y1 - 0.5));
+        const double last = std::min(static_cast<double>(height - 1),
+                                     std::ceil(y2 - 0.5) - 1.0);
         if (last < first) continue;
         const auto row0 = static_cast<int>(first);
         const auto row1 = static_cast<int>(last);
@@ -770,11 +758,12 @@ std::optional<Bitmap> polygon_mask(const std::vector<PolygonPoint>& points,
             const double crossing =
                 x1 + (static_cast<double>(row) + 0.5 - y1) * (x2 - x1) /
                          (y2 - y1);
+            // Corners so far out that the crossing overflows: as a corner
+            // at infinity, nothing.
+            if (!std::isfinite(crossing)) return Bitmap(width, height);
             // The first column whose centre is at or right of the
-            // crossing. A crossing of no number is a column numpy cannot
-            // index: Python raises.
+            // crossing.
             const double column = std::ceil(crossing - 0.5);
-            if (std::isnan(column)) return std::nullopt;
             const double clipped =
                 std::min(std::max(column, 0.0), static_cast<double>(width));
             flips[static_cast<size_t>(row) * stride +
@@ -800,35 +789,55 @@ WindowTotals window_totals(const RawWindow& pixels,
     if (pixels.width < 0 || pixels.height < 0) {
         throw std::invalid_argument("a raw window of negative size");
     }
-    const size_t area = static_cast<size_t>(pixels.width) *
-                        static_cast<size_t>(pixels.height);
-    const size_t bands = pixels.bands.size();
+    const int width = pixels.width;
+    const size_t area =
+        static_cast<size_t>(width) * static_cast<size_t>(pixels.height);
     WindowTotals out;
-    out.shift.assign(bands, 0.0);
-    out.count.assign(bands, 0);
-    out.total.assign(bands, 0.0);
-    out.squares.assign(bands, 0.0);
-    std::vector<double> data;
-    for (size_t band = 0; band < bands; ++band) {
-        const std::vector<double>& values = pixels.bands[band];
+    out.rows = pixels.height;
+    out.strips = (width + kStatisticsStrip - 1) / kStatisticsStrip;
+    const size_t cells =
+        static_cast<size_t>(out.rows) * static_cast<size_t>(out.strips);
+    out.bands.reserve(pixels.bands.size());
+    // One strip as Python sums it - a row of its (rows, strips, 64) array:
+    // the valid values where they are, 0.0 for the rest and for the
+    // columns past the window's edge that make the last strip whole.
+    double strip[kStatisticsStrip];
+    bool kept[kStatisticsStrip];
+    for (const std::vector<double>& values : pixels.bands) {
         if (values.size() != area) {
             throw std::invalid_argument(
                 "a raw band does not hold width * height values");
         }
-        data.clear();
-        for (const double value : values) {
-            if (is_valid(value, nodata)) data.push_back(value);
+        WindowTotals::Band band;
+        band.count.resize(cells);
+        band.total.resize(cells);
+        band.spread.resize(cells);
+        size_t at = 0;
+        for (int row = 0; row < out.rows; ++row) {
+            const double* line =
+                values.data() + static_cast<size_t>(row) *
+                                    static_cast<size_t>(width);
+            for (int s = 0; s < out.strips; ++s, ++at) {
+                std::int64_t count = 0;
+                for (int k = 0; k < kStatisticsStrip; ++k) {
+                    const int column = s * kStatisticsStrip + k;
+                    kept[k] = column < width && is_valid(line[column], nodata);
+                    strip[k] = kept[k] ? line[column] : 0.0;
+                    count += kept[k] ? 1 : 0;
+                }
+                const double total = numpy_sum(strip, kStatisticsStrip);
+                const double mean =
+                    count > 0 ? total / static_cast<double>(count) : 0.0;
+                for (int k = 0; k < kStatisticsStrip; ++k) {
+                    const double apart = kept[k] ? strip[k] - mean : 0.0;
+                    strip[k] = apart * apart;
+                }
+                band.count[at] = count;
+                band.total[at] = total;
+                band.spread[at] = numpy_sum(strip, kStatisticsStrip);
+            }
         }
-        out.count[band] = static_cast<std::int64_t>(data.size());
-        if (data.empty()) continue;
-        const double shift =
-            numpy_sum(data) / static_cast<double>(data.size());
-        out.shift[band] = shift;
-        for (double& value : data) value -= shift;
-        out.total[band] = numpy_sum(data);
-        // Python takes this with np.dot (BLAS): see the header.
-        for (double& value : data) value *= value;
-        out.squares[band] = numpy_sum(data);
+        out.bands.push_back(std::move(band));
     }
     return out;
 }
@@ -838,92 +847,133 @@ std::optional<MaskStatistics> mask_statistics(const RawWindow& pixels,
                                               std::optional<double> nodata,
                                               const WindowTotals* totals) {
     require_same_size(mask, pixels.width, pixels.height, "the mask");
-    std::vector<size_t> object;
-    for (size_t at = 0; at < mask.bits.size(); ++at) {
-        if (mask.bits[at] != 0) object.push_back(at);
+    const int width = mask.width;
+    const int height = mask.height;
+    // How many pixels the mask holds, and its box: rows r0 to r1, columns
+    // left to right (ends included).
+    std::int64_t n_object = 0;
+    int r0 = height;
+    int r1 = 0;
+    int left = width;
+    int right = -1;
+    for (int y = 0; y < height; ++y) {
+        const std::uint8_t* line = mask.bits.data() + cell(0, y, width);
+        for (int x = 0; x < width; ++x) {
+            if (line[x] == 0) continue;
+            ++n_object;
+            r0 = std::min(r0, y);
+            r1 = y + 1;
+            left = std::min(left, x);
+            right = std::max(right, x);
+        }
     }
-    const auto n_object = static_cast<std::int64_t>(object.size());
     const auto n_window = static_cast<std::int64_t>(mask.bits.size());
-    if (n_object == 0 || n_object == n_window) return std::nullopt;
+    const size_t bands = pixels.bands.size();
+    if (n_object == 0 || n_object == n_window || bands == 0) {
+        return std::nullopt;
+    }
     WindowTotals found;
     if (totals == nullptr) {
         found = window_totals(pixels, nodata);
         totals = &found;
     }
-    const size_t bands = pixels.bands.size();
-    if (totals->shift.size() != bands || totals->count.size() != bands ||
-        totals->total.size() != bands || totals->squares.size() != bands) {
+    const int strips = (width + kStatisticsStrip - 1) / kStatisticsStrip;
+    const size_t cells =
+        static_cast<size_t>(height) * static_cast<size_t>(strips);
+    bool fits = totals->bands.size() == bands && totals->rows == height &&
+                totals->strips == strips;
+    for (const WindowTotals::Band& band : totals->bands) {
+        fits = fits && band.count.size() == cells &&
+               band.total.size() == cells && band.spread.size() == cells;
+    }
+    if (!fits) {
         throw std::invalid_argument(
-            "the window totals are not for as many bands as the window");
+            "the window totals are not for this window");
     }
-    if (bands == 0) return std::nullopt;    // Python: min() of nothing raises
 
-    std::vector<std::int64_t> count(bands, 0);
-    std::vector<double> total(bands, 0.0);
-    std::vector<double> squares(bands, 0.0);
-    // The object's values about the shift, nodata as 0.0 in its place: the
-    // array Python sums, so the sums are taken over the same places.
-    //
-    // And in the same order. Python picks the object out with
-    // pixels[:, mask], and numpy lays the (bands, n) result out band
-    // fastest, so its sum over each band is a plain sequential one - but
-    // with a single band the array is one contiguous row, which numpy
-    // sums pairwise.
-    const auto sum = [bands](const std::vector<double>& values) {
-        return bands == 1 ? numpy_sum(values) : sequential_sum(values);
-    };
-    std::vector<double> inside(object.size());
-    for (size_t band = 0; band < bands; ++band) {
-        const std::vector<double>& values = pixels.bands[band];
-        if (values.size() != mask.bits.size()) {
-            throw std::invalid_argument(
-                "a raw band does not hold width * height values");
-        }
-        const double shift = totals->shift[band];
-        std::int64_t valid = 0;
-        for (size_t i = 0; i < object.size(); ++i) {
-            const double value = values[object[i]];
-            if (is_valid(value, nodata)) {
-                inside[i] = value - shift;
-                ++valid;
-            } else {
-                inside[i] = 0.0;
-            }
-        }
-        count[band] = valid;
-        total[band] = sum(inside);
-        for (double& value : inside) value *= value;
-        squares[band] = sum(inside);
-    }
-    for (size_t band = 0; band < bands; ++band) {
-        // A band with nothing valid on one side has no comparison.
-        if (count[band] == 0 || totals->count[band] - count[band] == 0) {
-            return std::nullopt;
-        }
-    }
+    // The strips the box touches, s0 to s1, are read pixel by pixel:
+    // columns c0 to c1.
+    const int s0 = left / kStatisticsStrip;
+    const int s1 = (right + kStatisticsStrip) / kStatisticsStrip;
+    const int c0 = s0 * kStatisticsStrip;
+    const int c1 = std::min(width, s1 * kStatisticsStrip);
 
     MaskStatistics out;
     out.pixels_object = n_object;
     out.pixels_background = n_window - n_object;
-    const auto moments = [&](std::int64_t n, double first, double second,
-                             double shift, std::vector<double>& means,
-                             std::vector<double>& spreads) {
-        const auto many = static_cast<double>(n);
-        const double mean = first / many;
-        const double spread =
-            std::sqrt(std::max(second / many - mean * mean, 0.0));
-        means.push_back(mean + shift);
-        spreads.push_back(spread);
-    };
-    for (size_t band = 0; band < bands; ++band) {
-        moments(count[band], total[band], squares[band], totals->shift[band],
-                out.object_mean, out.object_std);
-    }
-    for (size_t band = 0; band < bands; ++band) {
-        moments(totals->count[band] - count[band],
-                totals->total[band] - total[band],
-                totals->squares[band] - squares[band], totals->shift[band],
-                out.background_mean, out.background_std);
+    std::vector<double> inside;
+    std::vector<double> beside;
+    std::vector<std::int64_t> counts;
+    std::vector<double> sums;
+    std::vector<double> spreads;
+    std::vector<double> between;
+    for (size_t b = 0; b < bands; ++b) {
+        const std::vector<double>& values = pixels.bands[b];
+        if (values.size() != mask.bits.size()) {
+            throw std::invalid_argument(
+                "a raw band does not hold width * height values");
+        }
+        // The box's valid values in reading order, the object's and the
+        // background's apart: what Python's data[box & valid] and
+        // data[~box & valid] pick.
+        inside.clear();
+        beside.clear();
+        for (int y = r0; y < r1; ++y) {
+            for (int x = c0; x < c1; ++x) {
+                const size_t at = cell(x, y, width);
+                const double value = values[at];
+                if (!is_valid(value, nodata)) continue;
+                (mask.bits[at] != 0 ? inside : beside).push_back(value);
+            }
+        }
+        const Moments object = moments_of(inside);
+        const Moments near = moments_of(beside);
+
+        // The background: the strips away from the box, row by row, and
+        // the box's own background after them, the strips with nothing
+        // valid left out.
+        const WindowTotals::Band& band = totals->bands[b];
+        counts.clear();
+        sums.clear();
+        spreads.clear();
+        const auto add = [&](std::int64_t n, double total, double spread) {
+            if (n <= 0) return;
+            counts.push_back(n);
+            sums.push_back(total);
+            spreads.push_back(spread);
+        };
+        for (int y = 0; y < height; ++y) {
+            for (int s = 0; s < strips; ++s) {
+                if (r0 <= y && y < r1 && s0 <= s && s < s1) continue;
+                const size_t at = static_cast<size_t>(y) *
+                                      static_cast<size_t>(strips) +
+                                  static_cast<size_t>(s);
+                add(band.count[at], band.total[at], band.spread[at]);
+            }
+        }
+        add(near.count, near.total, near.spread);
+        std::int64_t n_background = 0;
+        for (const std::int64_t n : counts) n_background += n;
+        // A band with nothing valid on one side has no comparison.
+        if (object.count == 0 || n_background == 0) return std::nullopt;
+
+        // Within-strip spread plus between-strip spread: nothing
+        // subtracted, so nothing cancels.
+        const double mean =
+            numpy_sum(sums) / static_cast<double>(n_background);
+        between.resize(counts.size());
+        for (size_t i = 0; i < counts.size(); ++i) {
+            const auto n = static_cast<double>(counts[i]);
+            const double apart = sums[i] / n - mean;
+            between[i] = n * (apart * apart);
+        }
+        const double spread = numpy_sum(spreads) + numpy_sum(between);
+        const auto n_in = static_cast<double>(object.count);
+        out.object_mean.push_back(object.total / n_in);
+        out.object_std.push_back(std::sqrt(object.spread / n_in));
+        out.background_mean.push_back(mean);
+        out.background_std.push_back(
+            std::sqrt(spread / static_cast<double>(n_background)));
     }
     return out;
 }

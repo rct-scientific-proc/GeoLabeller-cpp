@@ -2562,15 +2562,12 @@ void SnippetEditor::masks_panel() {
         ImGui::PopStyleColor();
     }
 
-    const char* read_only = view::SnippetMasks::read_only_tip();
     ImGui::BeginDisabled(!editable);
     if (ImGui::Button("Add Mask")) masks_.add_mask();
-    ImGui::SetItemTooltip("%s", editable ? "Add a mask with the name above and start "
-                                           "painting it."
-                                         : read_only);
+    ImGui::SetItemTooltip("%s", masks_.add_tip());
     flow(button_width("Delete"));
     if (ImGui::Button("Delete##mask")) masks_.delete_mask();
-    if (!editable) ImGui::SetItemTooltip("%s", read_only);
+    if (*masks_.delete_tip() != '\0') ImGui::SetItemTooltip("%s", masks_.delete_tip());
     if (ImGui::Button("Fill Enclosed")) masks_.fill_enclosed();
     ImGui::SetItemTooltip(
         "Draw a closed outline with a thin brush, then fill its\ninside in one "

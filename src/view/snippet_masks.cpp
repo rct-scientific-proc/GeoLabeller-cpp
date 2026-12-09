@@ -123,6 +123,15 @@ const char* SnippetMasks::read_only_tip() {
     return "The image could not be read, so its masks are read-only.";
 }
 
+const char* SnippetMasks::add_tip() const {
+    return editable_ ? "Add a mask with the name above and start painting it."
+                     : read_only_tip();
+}
+
+const char* SnippetMasks::delete_tip() const {
+    return editable_ ? "" : read_only_tip();
+}
+
 // -- settings --------------------------------------------------------------------------------
 
 void SnippetMasks::restore_settings(const Settings& settings) {
@@ -252,10 +261,21 @@ void SnippetMasks::set_section_shown(bool shown) {
 }
 
 void SnippetMasks::set_tool(const std::string& tool) {
+    // A brush stroke under way ends as another tool is taken up, what it
+    // painted kept and stored, as when the snippet changes under it. (It
+    // went on painting with the other tool in hand until 3.0.0.)
+    if (painting_ && tool != tool_) {
+        abandon_stroke();
+        emit_masks();
+        refresh_stats();
+    }
     tool_ = tool;
     polygon_.clear();
     polygon_cursor_.reset();
     wand_.reset();
+    // What a wand press given up would have taken goes with it (it was
+    // kept until the next press, 3.0.0).
+    wand_pending_.reset();
     preview_.reset();
     touch();
 }
@@ -519,22 +539,21 @@ void SnippetMasks::polygon_drawn(const std::vector<PolygonPoint>& points,
     const auto found = layers_.find(*name);
     if (found == layers_.end()) return;
     Bitmap& layer = found->second;
-    std::optional<Bitmap> shape = polygon_mask(points, layer.width, layer.height);
-    if (!shape) return;
+    Bitmap shape = polygon_mask(points, layer.width, layer.height);
     if (frame_) {
         // The surround of a context window is for looking.
-        Bitmap kept(shape->width, shape->height);
-        paste(kept, *frame_, cut(*shape, *frame_));
+        Bitmap kept(shape.width, shape.height);
+        paste(kept, *frame_, cut(shape, *frame_));
         shape = std::move(kept);
     }
     if (erase) {
         for (size_t i = 0; i < layer.bits.size(); ++i) {
-            if (shape->bits[i]) layer.bits[i] = 0;
+            if (shape.bits[i]) layer.bits[i] = 0;
         }
     } else {
         const std::optional<Bitmap> wall = walls(*name);
         for (size_t i = 0; i < layer.bits.size(); ++i) {
-            if (shape->bits[i] && !(wall && wall->bits[i])) layer.bits[i] = 1;
+            if (shape.bits[i] && !(wall && wall->bits[i])) layer.bits[i] = 1;
         }
     }
     touch();
@@ -846,6 +865,8 @@ void SnippetMasks::add_mask() {
     }
     set_active_row(name);
     emit_masks();
+    // The readout is the new mask's now, not the last one's (3.0.0).
+    refresh_stats();
 }
 
 void SnippetMasks::delete_mask() {
@@ -945,10 +966,9 @@ void SnippetMasks::fill_enclosed() {
     std::int64_t added = 0;
     const Bitmap filled =
         tidied_in_frame(*name, [&](const Bitmap& part, const Bitmap* wall) {
-            std::optional<Tidied> done = geolabeller::fill_enclosed(part, wall);
-            if (!done) return part;
-            added = done->changed;
-            return done->mask;
+            Tidied done = geolabeller::fill_enclosed(part, wall);
+            added = done.changed;
+            return done.mask;
         });
     if (added == 0) {
         if (on_message) {

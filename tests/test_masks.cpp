@@ -139,12 +139,27 @@ RawWindow raw_window(const Json& recipe) {
     out.height = recipe["height"].get<int>();
     const auto area =
         static_cast<size_t>(out.width) * static_cast<size_t>(out.height);
+    // A rectangle raised above the rest: an object standing out of its
+    // background.
+    const Json* lift = recipe.contains("raise") ? &recipe["raise"] : nullptr;
+    const auto raised = [&](size_t index) {
+        if (lift == nullptr) return false;
+        const auto x = static_cast<std::int64_t>(index % static_cast<size_t>(out.width));
+        const auto y = static_cast<std::int64_t>(index / static_cast<size_t>(out.width));
+        const auto x0 = (*lift)["x0"].get<std::int64_t>();
+        const auto y0 = (*lift)["y0"].get<std::int64_t>();
+        return x0 <= x && x < x0 + (*lift)["w"].get<std::int64_t>() && y0 <= y &&
+               y < y0 + (*lift)["h"].get<std::int64_t>();
+    };
+    const double by = lift != nullptr ? float_of((*lift)["by"]) : 0.0;
     out.bands.assign(recipe["bands"].get<size_t>(), std::vector<double>(area));
     for (std::vector<double>& band : out.bands) {
-        for (double& value : band) {
+        for (size_t index = 0; index < area; ++index) {
+            double& value = band[index];
             value = offset +
                     scale * (static_cast<double>(generator.next() >> 11) *
                              0x1p-53);
+            if (raised(index)) value += by;
             if (dtype == "int32") {
                 value = std::floor(value);
             } else if (dtype == "float32") {
@@ -361,6 +376,7 @@ TEST_CASE("Flooding goes where the Python app's flood goes", "[masks]") {
 
 TEST_CASE("The Wand takes what the Python app's Wand takes", "[masks]") {
     int found = 0;
+    int off = 0;
     for (const Json& one : section("pixel_difference")) {
         CAPTURE(one["name"].get<std::string>(), one["error"]);
         const auto mine =
@@ -368,6 +384,7 @@ TEST_CASE("The Wand takes what the Python app's Wand takes", "[masks]") {
                              one["x"].get<int>(), one["y"].get<int>());
         if (one["expected"].is_null()) {
             CHECK_FALSE(mine);
+            ++off;
             continue;
         }
         REQUIRE(mine);
@@ -375,6 +392,7 @@ TEST_CASE("The Wand takes what the Python app's Wand takes", "[masks]") {
         ++found;
     }
     CHECK(found >= 70);
+    CHECK(off >= 7);            // a negative x or y among them
     int taken = 0;
     for (const Json& one : section("similar_region")) {
         CAPTURE(one["name"].get<std::string>());
@@ -443,55 +461,65 @@ TEST_CASE("A mask's pieces are numbered as the Python app numbers them",
 
 TEST_CASE("Fill Enclosed fills what the Python app fills", "[masks]") {
     int filled = 0;
-    int refused = 0;
+    int empty = 0;
     for (const Json& one : section("fill_enclosed")) {
         CAPTURE(one["name"].get<std::string>(), one["error"]);
         const std::optional<Bitmap> barrier = optional_bitmap(one["barrier"]);
-        const auto mine = fill_enclosed(bitmap_of(one["mask"]),
-                                        barrier ? &*barrier : nullptr);
-        if (one["expected"].is_null()) {
-            CHECK_FALSE(mine);
-            ++refused;
-            continue;
-        }
-        REQUIRE(mine);
-        CHECK(mine->mask == bitmap_of(one["expected"]));
-        CHECK(mine->changed == one["added"].get<std::int64_t>());
-        filled += mine->changed > 0 ? 1 : 0;
+        const Bitmap mask = bitmap_of(one["mask"]);
+        // Python raises for nothing since 3.0.0: a window of no rows or no
+        // columns comes back as it was.
+        REQUIRE_FALSE(one["expected"].is_null());
+        const Tidied mine = fill_enclosed(mask, barrier ? &*barrier : nullptr);
+        CHECK(mine.mask == bitmap_of(one["expected"]));
+        CHECK(mine.changed == one["added"].get<std::int64_t>());
+        filled += mine.changed > 0 ? 1 : 0;
+        empty += mask.bits.empty() ? 1 : 0;
     }
     CHECK(filled >= 60);
-    CHECK(refused >= 14);
+    CHECK(empty >= 14);
 }
 
 TEST_CASE("A polygon covers the pixels the Python app's covers", "[masks]") {
     int drawn = 0;
-    int refused = 0;
+    int not_finite = 0;
+    int negative = 0;
     for (const Json& one : section("polygon")) {
         CAPTURE(one["name"].get<std::string>(), one["error"]);
         std::vector<PolygonPoint> points;
+        bool finite = true;
         for (const Json& point : one["points"]) {
             points.push_back({float_of(point[0]), float_of(point[1])});
+            finite = finite && std::isfinite(points.back().x) &&
+                     std::isfinite(points.back().y);
         }
-        const auto mine = polygon_mask(points, one["width"].get<int>(),
-                                       one["height"].get<int>());
-        CHECK(mine == optional_bitmap(one["expected"]));
-        ++(mine ? drawn : refused);
+        const int width = one["width"].get<int>();
+        const int height = one["height"].get<int>();
+        // Python raises for nothing since 3.0.0: a negative size is a
+        // window of none, and corners that are not finite fill nothing.
+        REQUIRE_FALSE(one["expected"].is_null());
+        const Bitmap mine = polygon_mask(points, width, height);
+        const Bitmap expected = bitmap_of(one["expected"]);
+        CHECK(mine == expected);
+        const bool any =
+            std::count(expected.bits.begin(), expected.bits.end(), 1) > 0;
+        drawn += any ? 1 : 0;
+        not_finite += finite ? 0 : 1;
+        negative += width < 0 || height < 0 ? 1 : 0;
+        if (!finite) CHECK_FALSE(any);
     }
-    CHECK(drawn >= 130);
-    CHECK(refused >= 7);
+    CHECK(drawn >= 120);
+    CHECK(not_finite >= 7);
+    CHECK(negative >= 3);
 }
 
 TEST_CASE("Mask statistics are the Python app's to the bit", "[masks]") {
-    // window_totals' sum of squares is np.dot in Python: the BLAS kernel
-    // of the machine picks the order of its adds, so no other program can
-    // promise its bits. Here it is summed pairwise; the two agree to a few
-    // units in the last place. Everything else - the means, the sums, the
-    // counts, every statistic given Python's totals - is compared exactly.
-    constexpr double kSquaresTolerance = 1e-13;     // relative
+    // Every number exactly: the strips' counts, sums and spreads, and every
+    // statistic, on Python's totals and on this program's own. (Until 3.0.0
+    // Python took a sum of squares with np.dot, whose order the BLAS kernel
+    // picks, and that alone was compared to a tolerance.)
     int compared = 0;
     int refused = 0;
-    double worst_squares = 0.0;
-    double worst_spread = 0.0;
+    size_t strips = 0;
     for (const Json& one : section("statistics")) {
         CAPTURE(one["name"].get<std::string>(), one["error"]);
         const RawWindow pixels = raw_window(one["recipe"]);
@@ -501,27 +529,25 @@ TEST_CASE("Mask statistics are the Python app's to the bit", "[masks]") {
                 ? std::nullopt
                 : std::optional<double>(float_of(one["nodata"]));
 
-        const Json& totals = one["totals"];
-        WindowTotals python;
-        python.shift = floats_of(totals["shift"]);
-        python.count = totals["count"].get<std::vector<std::int64_t>>();
-        python.total = floats_of(totals["total"]);
-        python.squares = floats_of(totals["squares"]);
-
         const WindowTotals mine = window_totals(pixels, nodata);
-        CHECK(same_numbers(mine.shift, python.shift));
-        CHECK(mine.count == python.count);
-        CHECK(same_numbers(mine.total, python.total));
-        REQUIRE(mine.squares.size() == python.squares.size());
-        for (size_t band = 0; band < mine.squares.size(); ++band) {
-            const double expected = python.squares[band];
-            const double apart = std::abs(mine.squares[band] - expected);
-            if (std::isfinite(expected) && expected != 0.0) {
-                worst_squares = std::max(worst_squares, apart / expected);
-                CHECK(apart <= kSquaresTolerance * expected);
-            } else {
-                CHECK(same_number(mine.squares[band], expected));
-            }
+        CHECK(mine.rows == pixels.height);
+        CHECK(mine.strips == (pixels.width + kStatisticsStrip - 1) /
+                                 kStatisticsStrip);
+        const Json& totals = one["totals"];
+        REQUIRE(mine.bands.size() == totals.size());
+        WindowTotals python;
+        python.rows = pixels.height;
+        python.strips = mine.strips;
+        for (size_t band = 0; band < totals.size(); ++band) {
+            WindowTotals::Band strip;
+            strip.count = totals[band]["count"].get<std::vector<std::int64_t>>();
+            strip.total = floats_of(totals[band]["total"]);
+            strip.spread = floats_of(totals[band]["spread"]);
+            CHECK(mine.bands[band].count == strip.count);
+            CHECK(same_numbers(mine.bands[band].total, strip.total));
+            CHECK(same_numbers(mine.bands[band].spread, strip.spread));
+            strips += strip.count.size();
+            python.bands.push_back(std::move(strip));
         }
 
         const Json& expected = one["expected"];
@@ -546,55 +572,38 @@ TEST_CASE("Mask statistics are the Python app's to the bit", "[masks]") {
                                floats_of(expected["object_std"])));
             CHECK(same_numbers(result->background_mean,
                                floats_of(expected["background_mean"])));
-        }
-        const std::vector<double> spread =
-            floats_of(expected["background_std"]);
-        INFO("given Python's totals: " << text_of(given->background_std));
-        INFO("expected: " << text_of(spread));
-        CHECK(same_numbers(given->background_std, spread));
-        // On this program's own totals the background's spread carries
-        // the sum of squares' last digits. Its square is the background's
-        // second moment less its mean squared, so the two programs' squares
-        // differ by no more than that tolerance of the second moment. (Where
-        // the background is nearly constant and far from the window's mean
-        // the subtraction cancels to rounding noise: Python can say 7.8e-05
-        // where this says 0, both nothing.)
-        REQUIRE(own->background_std.size() == spread.size());
-        for (size_t band = 0; band < spread.size(); ++band) {
-            const double a = own->background_std[band];
-            const double b = spread[band];
-            if (!std::isfinite(b)) {
-                CHECK(same_number(a, b));
-                continue;
-            }
-            // The valid background pixels: the window's less the
-            // object's.
-            std::int64_t object_valid = 0;
-            for (size_t at = 0; at < mask.bits.size(); ++at) {
-                const double value = pixels.bands[band][at];
-                if (mask.bits[at] != 0 && std::isfinite(value) &&
-                    !(nodata && value == *nodata)) {
-                    ++object_valid;
-                }
-            }
-            const double second =
-                python.squares[band] /
-                static_cast<double>(python.count[band] - object_valid);
-            const double apart = std::abs(a * a - b * b);
-            if (second > 0.0) {
-                worst_spread = std::max(worst_spread, apart / second);
-            }
-            CHECK(apart <= kSquaresTolerance * second);
+            const std::vector<double> spread =
+                floats_of(expected["background_std"]);
+            INFO("got " << text_of(result->background_std));
+            INFO("expected " << text_of(spread));
+            CHECK(same_numbers(result->background_std, spread));
         }
         ++compared;
     }
-    INFO("worst difference from Python: window squares "
-         << worst_squares << " of the value, background spread squared "
-         << worst_spread << " of the second moment");
-    CHECK(worst_squares <= kSquaresTolerance);
-    CHECK(worst_spread <= kSquaresTolerance);
-    CHECK(compared >= 130);
-    CHECK(refused >= 10);
+    CHECK(compared >= 150);
+    CHECK(refused >= 25);
+    CHECK(strips >= 19000);
+}
+
+TEST_CASE("A background of one value has no spread, however bright the "
+          "object",
+          "[masks]") {
+    // The fault 3.0.0 mends: the background was the window less the object,
+    // and where it was flat and far from the window's mean the two
+    // cancelled to rounding noise (7.8e-05 in the Python app).
+    RawWindow raw{150, 90, {std::vector<double>(150 * 90, 7.25)}};
+    Bitmap mask(150, 90);
+    for (int y = 10; y < 70; ++y) {
+        for (int x = 20; x < 120; ++x) {
+            raw.bands[0][static_cast<size_t>(y) * 150 + x] = 905.47 + x % 3;
+            mask.set(x, y, true);
+        }
+    }
+    const auto stats = mask_statistics(raw, mask);
+    REQUIRE(stats);
+    CHECK(stats->background_mean[0] == 7.25);
+    CHECK(stats->background_std[0] == 0.0);
+    CHECK(stats->object_std[0] > 0.8);
 }
 
 TEST_CASE("Masks: what the C++ refuses that Python would not, and the "
@@ -623,6 +632,20 @@ TEST_CASE("Masks: what the C++ refuses that Python would not, and the "
     CHECK_THROWS_AS(pixel_difference(pixels, 0, 0), std::invalid_argument);
     RawWindow raw{4, 3, {std::vector<double>(12, 1.0)}};
     CHECK_THROWS_AS(mask_statistics(raw, other), std::invalid_argument);
+    // Totals of another window (Python raises for another count of bands
+    // since 3.0.0, and fails on another size).
+    Bitmap corner(4, 3);
+    corner.set(0, 0, true);
+    raw.bands[0][1] = 2.0;
+    REQUIRE(mask_statistics(raw, corner));
+    const WindowTotals wider =
+        window_totals(RawWindow{70, 3, {std::vector<double>(210, 1.0)}});
+    CHECK_THROWS_AS(mask_statistics(raw, corner, std::nullopt, &wider),
+                    std::invalid_argument);
+    const WindowTotals two_bands = window_totals(
+        RawWindow{4, 3, {std::vector<double>(12, 1.0), std::vector<double>(12, 1.0)}});
+    CHECK_THROWS_AS(mask_statistics(raw, corner, std::nullopt, &two_bands),
+                    std::invalid_argument);
     raw.bands.push_back(std::vector<double>(11, 1.0));
     CHECK_THROWS_AS(window_totals(raw), std::invalid_argument);
 }
