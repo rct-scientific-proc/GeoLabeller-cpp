@@ -14,6 +14,7 @@
 #include "core/python_text.h"
 #include "core/review_ledger.h"
 #include "core/sha256.h"
+#include "core/snippet_spec.h"
 #include "core/waypoint_io.h"
 
 namespace geolabeller {
@@ -533,12 +534,9 @@ Json image_to_json(const ImageEntry& image) {
         block["bottom_right"] = place(corners->bottom_right);
         block["bottom_left"] = place(corners->bottom_left);
         d["corners_wgs84"] = std::move(block);
-        d["geodesic_width_m"] = round3(geodesic_distance(
-            corners->top_left.lat, corners->top_left.lon,
-            corners->top_right.lat, corners->top_right.lon));
-        d["geodesic_height_m"] = round3(geodesic_distance(
-            corners->top_left.lat, corners->top_left.lon,
-            corners->bottom_left.lat, corners->bottom_left.lon));
+        const PerAxis extent = geodesic_extent(*corners);
+        d["geodesic_width_m"] = extent.x;
+        d["geodesic_height_m"] = extent.y;
     }
     return d;
 }

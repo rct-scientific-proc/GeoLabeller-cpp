@@ -19,6 +19,7 @@
 #include "core/paths.h"
 #include "core/python_text.h"
 #include "core/sha256.h"
+#include "raster/pillow_resample.h"
 
 namespace geolabeller::raster {
 
@@ -28,62 +29,6 @@ constexpr char kMagic[8] = {'G', 'L', 'C', 'H', 'I', 'P', 'S', '1'};
 constexpr const char* kExtension = ".chips";
 constexpr const char* kTmpTail = ".tmp.chips";
 constexpr size_t kChipSize = size_t{kChipStorePx} * kChipStorePx * 3;
-
-// -- Pillow's box filter --------------------------------------------------------
-
-// Pillow's fixed point for 8-bit pictures (Resample.c, PRECISION_BITS).
-constexpr int kPrecisionBits = 32 - 8 - 2;
-
-struct Coefficients {
-    std::vector<int> start;              // first input pixel of each output
-    std::vector<int> count;              // how many it covers
-    std::vector<std::vector<std::int32_t>> weights;
-};
-
-// precompute_coeffs with the box filter (support 0.5), then
-// normalize_coeffs_8bpc: in Pillow's own order of operations.
-Coefficients box_coefficients(int in_size, int out_size) {
-    Coefficients out;
-    const double in0 = 0.0;
-    const double in1 = static_cast<double>(static_cast<float>(in_size));
-    const double scale = (in1 - in0) / out_size;
-    const double filterscale = std::max(scale, 1.0);
-    const double support = 0.5 * filterscale;
-    for (int xx = 0; xx < out_size; ++xx) {
-        const double center = in0 + (xx + 0.5) * scale;
-        const double ss = 1.0 / filterscale;
-        int xmin = static_cast<int>(center - support + 0.5);
-        if (xmin < 0) xmin = 0;
-        int xmax = static_cast<int>(center + support + 0.5);
-        if (xmax > in_size) xmax = in_size;
-        xmax -= xmin;
-        std::vector<double> k(static_cast<size_t>(std::max(xmax, 0)));
-        double ww = 0.0;
-        for (int x = 0; x < xmax; ++x) {
-            const double v = (x + xmin - center + 0.5) * ss;
-            const double w = (v > -0.5 && v <= 0.5) ? 1.0 : 0.0;
-            k[static_cast<size_t>(x)] = w;
-            ww += w;
-        }
-        std::vector<std::int32_t> fixed(k.size());
-        for (size_t x = 0; x < k.size(); ++x) {
-            if (ww != 0.0) k[x] /= ww;
-            const double scaled = k[x] * (1 << kPrecisionBits);
-            fixed[x] = static_cast<std::int32_t>(k[x] < 0 ? -0.5 + scaled
-                                                          : 0.5 + scaled);
-        }
-        out.start.push_back(xmin);
-        out.count.push_back(xmax);
-        out.weights.push_back(std::move(fixed));
-    }
-    return out;
-}
-
-std::uint8_t clip8(std::int64_t in) {
-    if (in >= (std::int64_t{1} << kPrecisionBits << 8)) return 255;
-    if (in <= 0) return 0;
-    return static_cast<std::uint8_t>(in >> kPrecisionBits);
-}
 
 // -- the store's files ----------------------------------------------------------
 
@@ -214,98 +159,8 @@ std::filesystem::path default_chip_store_root() {
            "chips-cpp";
 }
 
-namespace {
-
-// ResampleHorizontal: ``rows`` rows of ``source`` from ``first_row``, each
-// to coefficients.start.size() pixels.
-RgbImage horizontal_pass(const RgbImage& source, const Coefficients& coeffs,
-                         int first_row, int rows) {
-    RgbImage out;
-    out.width = static_cast<int>(coeffs.start.size());
-    out.height = rows;
-    out.rgb.assign(static_cast<size_t>(out.width) * rows * 3, 0);
-    for (int y = 0; y < rows; ++y) {
-        for (int xx = 0; xx < out.width; ++xx) {
-            const int xmin = coeffs.start[static_cast<size_t>(xx)];
-            const int xmax = coeffs.count[static_cast<size_t>(xx)];
-            const auto& k = coeffs.weights[static_cast<size_t>(xx)];
-            for (int c = 0; c < 3; ++c) {
-                std::int64_t ss = std::int64_t{1} << (kPrecisionBits - 1);
-                for (int x = 0; x < xmax; ++x) {
-                    ss += std::int64_t{source.at(x + xmin, y + first_row)[c]} *
-                          k[static_cast<size_t>(x)];
-                }
-                out.rgb[(static_cast<size_t>(y) * out.width + xx) * 3 +
-                        static_cast<size_t>(c)] = clip8(ss);
-            }
-        }
-    }
-    return out;
-}
-
-// ResampleVertical: ``columns`` columns of ``source`` from
-// ``first_column``, each to coefficients.start.size() pixels.
-RgbImage vertical_pass(const RgbImage& source, const Coefficients& coeffs,
-                       int first_column, int columns) {
-    RgbImage out;
-    out.width = columns;
-    out.height = static_cast<int>(coeffs.start.size());
-    out.rgb.assign(static_cast<size_t>(columns) * out.height * 3, 0);
-    for (int yy = 0; yy < out.height; ++yy) {
-        const int ymin = coeffs.start[static_cast<size_t>(yy)];
-        const int ymax = coeffs.count[static_cast<size_t>(yy)];
-        const auto& k = coeffs.weights[static_cast<size_t>(yy)];
-        for (int xx = 0; xx < columns; ++xx) {
-            for (int c = 0; c < 3; ++c) {
-                std::int64_t ss = std::int64_t{1} << (kPrecisionBits - 1);
-                for (int y = 0; y < ymax; ++y) {
-                    ss += std::int64_t{
-                              source.at(xx + first_column, y + ymin)[c]} *
-                          k[static_cast<size_t>(y)];
-                }
-                out.rgb[(static_cast<size_t>(yy) * columns + xx) * 3 +
-                        static_cast<size_t>(c)] = clip8(ss);
-            }
-        }
-    }
-    return out;
-}
-
-}  // namespace
-
 RgbImage resize_box(const RgbImage& picture, int px) {
-    if (picture.width == px && picture.height == px) return picture;
-    const int in_w = picture.width;
-    const int in_h = picture.height;
-    Coefficients horizontal = box_coefficients(in_w, px);
-    Coefficients vertical = box_coefficients(in_h, px);
-    const bool need_horizontal = px != in_w;
-    const bool need_vertical = px != in_h;
-    // Pillow (Resample.c, ImagingResampleInner) runs the vertical pass
-    // first when the height shrinks by more than twice what the width
-    // does; each pass rounds to bytes, so the order shows in the pixels.
-    const bool horizontal_first =
-        !((in_h - px) > 0 && (in_h - px) > (in_w - px) * 2);
-
-    if (horizontal_first) {
-        // The rows the vertical pass will use, and its bounds shifted.
-        const int ybox_first = vertical.start.front();
-        const int ybox_last = vertical.start.back() + vertical.count.back();
-        if (!need_horizontal) return vertical_pass(picture, vertical, 0, in_w);
-        RgbImage middle =
-            horizontal_pass(picture, horizontal, ybox_first, ybox_last - ybox_first);
-        if (!need_vertical) return middle;
-        for (int& start : vertical.start) start -= ybox_first;
-        return vertical_pass(middle, vertical, 0, middle.width);
-    }
-    // Vertical first: the columns the horizontal pass will use.
-    const int xbox_first = horizontal.start.front();
-    const int xbox_last = horizontal.start.back() + horizontal.count.back();
-    RgbImage middle =
-        vertical_pass(picture, vertical, xbox_first, xbox_last - xbox_first);
-    if (!need_horizontal) return middle;
-    for (int& start : horizontal.start) start -= xbox_first;
-    return horizontal_pass(middle, horizontal, 0, middle.height);
+    return pillow_resize(picture, px, px, ResampleFilter::Box);
 }
 
 StoredChips read_chip_file(const std::filesystem::path& file) {
