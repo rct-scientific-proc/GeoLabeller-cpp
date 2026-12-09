@@ -37,6 +37,7 @@ std::optional<DetailGeometry> detail_geometry(int picture_w, int picture_h, int 
     if (picture_w <= 0 || picture_h <= 0) return std::nullopt;
     const double scale = std::min(static_cast<double>(widget_w) / picture_w,
                                   static_cast<double>(widget_h) / picture_h);
+    if (!(scale > 0.0)) return std::nullopt;
     const double shown_w = picture_w * scale;
     const double shown_h = picture_h * scale;
     return DetailGeometry{(widget_w - shown_w) / 2.0, (widget_h - shown_h) / 2.0, scale};
@@ -179,7 +180,9 @@ void ReviewDetail::clear() {
     info_lines_ = {kDetailNothing};
     measure_info_.clear();
     image_button_ = false;
+    as_new_checked_ = false;        // Python 3.0.0: stayed ticked
     as_new_shown_ = false;
+    moved_ = false;                 // ...and kept the last chip's
     description_.clear();
     description_shown_ = false;
 }
@@ -220,16 +223,20 @@ bool ReviewDetail::show_chip(const Chip& chip, const ImageEntry* image,
     as_new_shown_ = chip.labelled_already();
     update_marks();
 
+    // Rich text: every word from a file or a person escaped, so a name
+    // with < or & in it reads as written (Python 3.0.0: the image's name,
+    // the classes and the user's name went in as markup).
     std::vector<std::string> lines;
-    lines.push_back("<b>" + chip.image_name + "</b>  (" + python_fixed(chip.pixel_x, 1) +
-                    ", " + python_fixed(chip.pixel_y, 1) + ")");
+    lines.push_back("<b>" + html_escape_text(chip.image_name) + "</b>  (" +
+                    python_fixed(chip.pixel_x, 1) + ", " + python_fixed(chip.pixel_y, 1) +
+                    ")");
     if (image != nullptr) {
         if (const std::optional<LatLon> at = image->pixel_to_latlon(chip.pixel_x, chip.pixel_y)) {
             lines.push_back("lat " + python_fixed(at->lat, 6) + ", lon " +
                             python_fixed(at->lon, 6));
         }
     }
-    lines.push_back(called(chip));
+    lines.push_back(html_escape_text(called(chip)));
     std::string standing = standing_of(chip);
     if (chip.reviewed_before()) {
         const Verdict& earlier = *chip.earlier;
@@ -237,8 +244,10 @@ bool ReviewDetail::show_chip(const Chip& chip, const ImageEntry* image,
         if (!earlier.at.empty()) standing += " on " + first_characters(earlier.at, 10);
         if (!earlier.source.empty()) standing += " (" + earlier.source + ")";
     }
-    lines.push_back(standing);
-    if (suggestion != nullptr) lines.push_back("suggested: " + suggestion->describe());
+    lines.push_back(html_escape_text(standing));
+    if (suggestion != nullptr) {
+        lines.push_back("suggested: " + html_escape_text(suggestion->describe()));
+    }
     if (chip.moved()) {
         lines.push_back("centre moved " + python_fixed(chip.offset(), 0) +
                         " px from the file's (" + python_fixed(chip.source_x, 1) + ", " +
@@ -251,7 +260,7 @@ bool ReviewDetail::show_chip(const Chip& chip, const ImageEntry* image,
         for (size_t i = 0; i < std::min(kShown, near_.size()); ++i) {
             const Near& n = near_[i];
             if (i) line += "; ";
-            line += n.class_name + " at (" + python_fixed(n.pixel_x, 0) + ", " +
+            line += html_escape_text(n.class_name) + " at (" + python_fixed(n.pixel_x, 0) + ", " +
                     python_fixed(n.pixel_y, 0) + "), " + python_fixed(n.distance, 0) +
                     " px off";
         }
@@ -330,6 +339,7 @@ void ReviewDetail::picture_failed() {
     reading_ = false;
     failed_ = true;
     drop_measure();
+    update_marks();             // Python 3.0.0: they stayed, on no picture
 }
 
 void ReviewDetail::take_pixels(ChipKey key, std::optional<std::array<int, 2>> size,

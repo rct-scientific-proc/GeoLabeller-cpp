@@ -165,6 +165,9 @@ public:
     // A class to add to the project (Add class...); the host adds it and
     // calls set_classes before returning, as Python's main window does.
     std::function<void(const std::string&)> on_class_requested;
+    // Add class... given the reserved name (kReservedClass) the project
+    // does not have: the window says why not (Python's _refuse_reserved).
+    std::function<void()> on_reserved_refused;
     // Notes for the review file (_write_outcomes after its labels'
     // places); true when written.
     std::function<bool(ReviewNotes&)> write_notes;
@@ -305,7 +308,7 @@ public:
     // The Ignore (0) button clicked.
     void click_ignore();
     // Add class...: the typed name, cleaned; asked of the host, then
-    // active.
+    // active. The reserved name is refused unless the project has it.
     void add_class(std::string_view typed);
     void clear_verdicts(const std::vector<ChipKey>& keys);
     // Ignore the rest of the page (I).

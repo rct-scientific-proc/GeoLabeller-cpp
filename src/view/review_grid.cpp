@@ -163,6 +163,7 @@ ReviewScroll ReviewGrid::take_scroll() {
 // -- data in ---------------------------------------------------------------------------
 
 void ReviewGrid::set_classes(std::vector<std::string> names, std::vector<Colour> colours) {
+    const bool renamed = names != project_classes_;
     project_classes_ = std::move(names);
     colours_ = std::move(colours);
     colour_by_name_.clear();
@@ -191,7 +192,9 @@ void ReviewGrid::set_classes(std::vector<std::string> names, std::vector<Colour>
     if (orphaned) {
         note_ = plural(orphaned, "verdict") + " of a class no longer in the project taken back.";
     }
-    ++verdict_changes_;
+    // Not at every call (Python 3.0.0): an import calls this between its
+    // notes and its rebuild, and the strip asked for its pictures twice.
+    if (renamed || orphaned) ++verdict_changes_;
     refresh_cells();
     show_counts();
 }
@@ -1199,6 +1202,13 @@ void ReviewGrid::ignore_clicked(bool checked) {
 void ReviewGrid::add_class(std::string_view typed) {
     const std::string name = clean_user_name(typed);
     if (name.empty()) return;
+    if (name == kReservedClass &&
+        std::find(classes_.begin(), classes_.end(), name) == classes_.end()) {
+        // The HDF5 export's own class, refused as Edit Classes, Rename
+        // Class and the Snippet Editor refuse it (Python 3.0.0).
+        if (on_reserved_refused) on_reserved_refused();
+        return;
+    }
     if (std::find(classes_.begin(), classes_.end(), name) == classes_.end() &&
         on_class_requested) {
         on_class_requested(name);

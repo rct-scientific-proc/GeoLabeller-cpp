@@ -686,6 +686,13 @@ void ReviewWindow::make_model() {
         sync_classes();
     };
     model_->write_notes = [this](ReviewNotes& notes) { return write_notes(notes, quiet_write_); };
+    model_->on_reserved_refused = [this]() {
+        // reserved_name_warning, as Edit Classes and Rename Class say it.
+        Question question;
+        question.title = kReservedClassTitle;
+        question.text = reserved_class_text();
+        ask(std::move(question));
+    };
     // The side parts start afresh with it, their boxes as they were.
     detail_loader_.cancel_all();
     reference_loader_.cancel_all();

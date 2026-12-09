@@ -1139,9 +1139,9 @@ def pure_cases(rng):
         point = view.picture_point(QPointF(x, y))
         picture_points.append([pw, ph, ww, wh, x, y,
                                [off_x, off_y, scale], pair(point)])
-    # A widget of no width or no height: the picture is drawn in a
-    # rectangle of no size, which holds no mark (there is no point on it
-    # to press: the scale is 0).
+    # A widget of no width or no height: no room for the picture, so no
+    # geometry (3.0.0: the scale was 0, and a press on it divided by it),
+    # no point on it to press, and no mark drawn.
     view.setMinimumSize(0, 0)
     for _ in range(60):
         pw, ph = rng.randint(1, 400), rng.randint(1, 400)
@@ -1150,12 +1150,12 @@ def pure_cases(rng):
         size[rng.randint(0, 1)] = 0
         view.resize(*size)
         ww, wh = view.width(), view.height()
-        off_x, off_y, scale = view._geometry()
+        assert view._geometry() is None
         col, row = rng.uniform(0, pw), rng.uniform(0, ph)
-        target = QRectF(off_x, off_y, pw * scale, ph * scale)
-        shown = target.contains(QPointF(off_x + (col + 0.5) * scale,
-                                        off_y + (row + 0.5) * scale))
-        marks.append([pw, ph, ww, wh, col, row, shown])
+        marks.append([pw, ph, ww, wh, col, row, False])
+        x, y = rng.uniform(-10, ww + 10), rng.uniform(-10, wh + 10)
+        point = view.picture_point(QPointF(x, y))
+        picture_points.append([pw, ph, ww, wh, x, y, None, pair(point)])
     view._pixmap = None
     view.resize(0, 0)
     cases["picture_point"] = picture_points
@@ -1301,9 +1301,11 @@ def pure_cases(rng):
 
 def info_cases(rng):
     """Details' words for chips made here, every field the words read
-    set some way - among them what no file or import gives today: an
-    earlier note naming its source file (Verdict.source is only ever
-    read from an old project's memory, and never handed on to a chip)."""
+    set some way - among them an earlier note naming its source file
+    (since 3.0.0 a note moved in from an old project's memory keeps it),
+    and words with <, > and & in them wherever a file or a person gives
+    words (3.0.0: the image's name, the classes and the user's name went
+    into the rich text unescaped)."""
     from app.model_review.labelled import Near
     from app.model_review.ledger import IGNORE, Verdict
     from app.model_review.source import Chip
@@ -1316,7 +1318,7 @@ def info_cases(rng):
             key=i, image_path=f"C:/review/img{i % 3}.tif",
             image_name=rng.choice(["img0.tif", "b<1>&.tif", "Ögat.tif"]),
             group=rng.choice(["", "north"]), pixel_x=x, pixel_y=y,
-            predicted=rng.choice(["rock", "wake", "Ögat"]),
+            predicted=rng.choice(["rock", "wake", "Ögat", "a<b>&c"]),
             score=rng.choice([0.5, 0.987, round(rng.random(), 3)]),
             rescaled=rng.random() < 0.2,
             verdict=rng.choice([None, None, "rock", "wake", IGNORE]),
@@ -1331,15 +1333,17 @@ def info_cases(rng):
                 image=chip.image_name, pixel_x=chip.source_x,
                 pixel_y=chip.source_y, predicted=chip.predicted,
                 score=float(chip.score),
-                became=rng.choice(["rock", "wake", IGNORE]),
-                source=rng.choice(["", "round1.json", "r (2).json"]),
+                became=rng.choice(["rock", "wake", IGNORE, "<i>x</i>"]),
+                source=rng.choice(["", "round1.json", "r (2).json",
+                                   "r<&>.json"]),
                 label_id=rng.choice([None, 7]),
-                by=rng.choice(["", "Ann"]),
+                by=rng.choice(["", "Ann", "<Ann & Bob>"]),
                 at=rng.choice(["", "2026-11-01T09:00:00Z", "2026", "Ö" * 12]),
                 group=chip.group)
             chip.label_gone = rng.random() < 0.2
         n_near = rng.choice([0, 0, 1, 3, 4, 5, 9])
-        chip.near = [Near(label_id=100 + k, class_name=rng.choice(["rock", "wake"]),
+        chip.near = [Near(label_id=100 + k,
+                          class_name=rng.choice(["rock", "wake", "r<o>&ck"]),
                           pixel_x=x + rng.uniform(-8, 8),
                           pixel_y=y + rng.uniform(-8, 8),
                           distance=rng.uniform(0, 12)) for k in range(n_near)]
