@@ -95,8 +95,15 @@ struct Written {
     std::int64_t kept = 0;          // answered, on images looked at, not
                                     // found again
     std::int64_t elsewhere = 0;     // on images the run did not look at
+    std::string set_aside;          // the name an unreadable file was kept
+                                    // under ("" when none)
     bool operator==(const Written&) const = default;
 };
+
+// aside_path: where an unreadable proposals file at ``path`` is kept -
+// beside it, "<name>.unreadable.json" (".json" taken off the name first),
+// then "-2", "-3"... when that is taken.
+std::string aside_path(const std::string& path);
 
 // The file's "created" and "creator". Left empty: now, in UTC
 // ("2026-12-09T14:41:00Z"), and "GeoLabeller Slim <version>". The tests
@@ -113,6 +120,11 @@ struct FileStamp {
 // covered ones). The new records take the notes of the proposals they find
 // again. The file is read as it stands - a verdict given while the run was
 // under way is kept - and replaced whole or not at all.
+//
+// A file there that is not a proposals file (not UTF-8, not JSON, holding
+// no list of chips, or a note that cannot be read) is not written over:
+// it is moved to aside_path's name (Written::set_aside) and the run's file
+// written new, as the Python app does since 2026-12-09.
 //
 // The file: {"created", "creator", then ``meta``'s keys (which may replace
 // those two), then "chips": the run's records, then those kept}.

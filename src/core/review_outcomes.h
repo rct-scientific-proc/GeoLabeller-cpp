@@ -114,8 +114,21 @@ struct FileRecords {
 // file of chips reads as no records and no notes; one that is there and
 // cannot be opened (a folder, no rights) throws ReviewFileError
 // ("PermissionError", "OSError"): to its writer it must not pass for
-// empty.
-FileRecords read_records(const std::filesystem::path& path);
+// empty. With ``strict``, one that is there and is not a file of chips
+// (not UTF-8, not JSON, no list of chips, a note that cannot be read)
+// throws NotAFileOfChips: a detector run keeps it aside rather than write
+// over it.
+class NotAFileOfChips : public std::runtime_error {
+public:
+    using std::runtime_error::runtime_error;
+};
+FileRecords read_records(const std::filesystem::path& path, bool strict = false);
+
+// os.replace(source, target): MoveFileExW with MOVEFILE_REPLACE_EXISTING,
+// as Python calls it; ReviewFileError ("PermissionError", "OSError") in
+// Python's words when it fails.
+void replace_file_or_throw(const std::filesystem::path& source,
+                           const std::filesystem::path& target);
 
 // verdict_of: the Verdict a record's note makes, placed at (pixel_x,
 // pixel_y) on ``image``. The candidate must have a note.

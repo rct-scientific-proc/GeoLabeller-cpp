@@ -39,9 +39,10 @@
 
 namespace geolabeller::raster::detectorfile {
 
+// The format an HDF5 detector file must say it is: formats 1 and 2 were
+// PyTorch's (.detector.pt), never HDF5 (the Python app read an HDF5 file
+// saying 1 or 2 as format 3 until 2026-12-09).
 inline constexpr int kFormat = 3;
-// The formats an HDF5 detector file may say it is: the Python app's READS.
-inline constexpr std::array<int, 3> kReads = {1, 2, 3};
 inline constexpr const char* kMark = "GeoLabeller detector";
 // The network the descriptions the heads learnt from came from (the
 // Python app's features.NETWORK; raster/training_set.h's kNetwork).

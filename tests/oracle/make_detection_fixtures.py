@@ -449,6 +449,13 @@ def settings_cases():
         '{"seed": 7.9}', '{"seed": "x"}', '{"seed": -5}', '{"seed": true}',
         '{"unknown": 5, "spec": 3, "to_dict": 1, "shares": [1]}',
         '{"batch": "64.5", "epochs": " 12 ", "mining": "1_0"}',
+        # 2026-12-09: an infinite number for a whole one escaped as
+        # OverflowError, and "__class__" crashed in setattr.
+        '{"pixels": Infinity, "metres": 12}', '{"seed": -Infinity}',
+        '{"batch": Infinity, "epochs": 50}',
+        '{"split": [Infinity, 15, 15]}', '{"mining": -Infinity}',
+        '{"__class__": "x", "epochs": 7}',
+        '{"__dict__": 1, "__init__": 2, "__module__": "m", "views": 1}',
     ]
     cases = []
     for text in texts:
@@ -599,7 +606,12 @@ def detections_cases(work: Path):
                        "images": images, "meta": meta, "tolerance": tolerance,
                        "after": path.read_bytes().decode("utf-8"),
                        "written": [written.chips, written.kept,
-                                   written.elsewhere]})
+                                   written.elsewhere],
+                       "set_aside": written.set_aside})
+        if written.set_aside:
+            kept = (path.parent / written.set_aside).read_bytes()
+            assert kept == (earlier if isinstance(earlier, bytes)
+                            else earlier.encode("utf-8")), name
 
     A, B, C = ("C:/data/scene_01.tif", "C:/data/scene_02.tif",
                "C:/data/scene_03.tif")
@@ -636,6 +648,12 @@ def detections_cases(work: Path):
     write_case("not json", "{ nope", first[:2], [A], [A, B])
     write_case("not utf-8", b"\xff\xfe\x00junk", first[:1], [A], [A])
     write_case("not chips", '{"items": 5}', first[:1], [A], [A])
+    # A note whose label id is an infinite number: not a file to write
+    # over either (2026-12-09).
+    write_case("a note that cannot be read", json.dumps({"chips": [
+        {**proposal_records(first[:1])[0],
+         "review": {"became": "car", "label_id": float("inf")}}]}),
+        first[:1], [A], [A])
     write_case("meta", None, first[:1], [A], [A],
                {"chips": "replaced", "creator": "someone", "\u00e9": 1})
     # Same-named images in two folders: the record names one by its tail.
@@ -796,6 +814,11 @@ def detector_files(work: Path):
         "format4": [["set", "/", "format", 4]],
         "format_text": [["set", "/", "format", "3"]],
         "format_nan": [["set", "/", "format", float("nan")]],
+        # 2026-12-09: an HDF5 file of format 1 or 2 read as 3, and a word or
+        # an infinity escaped as int()'s own errors.
+        "format2": [["set", "/", "format", 2]],
+        "format_word": [["set", "/", "format", "three"]],
+        "format_inf": [["set", "/", "format", float("inf")]],
         "no_mark": [["del_attr", "/", "mark"]],
         "other_mark": [["set", "/", "mark", "MIC"]],
         "fixed_text": [["set_bytes", "/", "mark", M.MARK],
@@ -819,6 +842,14 @@ def detector_files(work: Path):
         "two_mismatches": [["zeros", "/detector/layer1_bias", [5]],
                            ["zeros", "/detector/layer2_bias", [4, 1]]],
         "flat_weight": [["zeros", "/detector/layer1_weight", [256]]],
+        # 2026-12-09: a mean or std of another size read, to fail at first
+        # use (python_full's heads have 8 inputs).
+        "mean_short": [["zeros", "/detector/mean", [7]]],
+        "std_column": [["zeros", "/detector/std", [8, 1]]],
+        "std_scalar": [["zeros", "/detector/std", []]],
+        "namer_mean_long": [["zeros", "/namer/mean", [9]]],
+        "mean_short_no_std": [["zeros", "/detector/mean", [7]],
+                              ["del", "/detector/std"]],
         "float64_weights": [["float64", "/detector/layer2_bias", 1e-9]],
         "no_report": [["del_attr", "/", "report"]],
         "report_list": [["set", "/", "report", '[["a", 1], ["b", [2]]]']],
@@ -864,7 +895,7 @@ def detector_files(work: Path):
 
     # Not format 3.
     (FILES / "empty.h5").write_bytes(b"")
-    expected["empty.h5"] = {"error": "EOFError", "text": ""}
+    outcome("empty.h5", FILES / "empty.h5")
     (FILES / "text.h5").write_bytes(b"hello, not a detector\n")
     outcome("text.h5", FILES / "text.h5")
     with h5py.File(FILES / "training_set.h5", "w") as f:

@@ -179,7 +179,8 @@
     4,
     0,
     0
-   ]
+   ],
+   "set_aside": ""
   },
   {
    "name": "again on A and B",
@@ -247,7 +248,8 @@
     8,
     2,
     2
-   ]
+   ],
+   "set_aside": ""
   },
   {
    "name": "again, tolerance 2",
@@ -315,7 +317,8 @@
     8,
     2,
     2
-   ]
+   ],
+   "set_aside": ""
   },
   {
    "name": "no proposals",
@@ -342,7 +345,8 @@
     5,
     4,
     1
-   ]
+   ],
+   "set_aside": ""
   },
   {
    "name": "images none: the covered",
@@ -383,7 +387,8 @@
     7,
     2,
     3
-   ]
+   ],
+   "set_aside": ""
   },
   {
    "name": "not json",
@@ -427,7 +432,8 @@
     2,
     0,
     0
-   ]
+   ],
+   "set_aside": "write_5.detections.unreadable.json"
   },
   {
    "name": "not utf-8",
@@ -459,7 +465,8 @@
     1,
     0,
     0
-   ]
+   ],
+   "set_aside": "write_6.detections.unreadable.json"
   },
   {
    "name": "not chips",
@@ -491,7 +498,41 @@
     1,
     0,
     0
-   ]
+   ],
+   "set_aside": "write_7.detections.unreadable.json"
+  },
+  {
+   "name": "a note that cannot be read",
+   "earlier": "{\"chips\": [{\"image\": \"C:/data/scene_01.tif\", \"image_width\": 1000, \"image_height\": 800, \"x\": 100.0, \"y\": 100.0, \"class\": \"car\", \"score\": 0.9, \"class_score\": 0.8, \"size_px\": 20.0, \"description\": \"Detector: 90% sure something is here, 80% that it is a car\", \"review\": {\"became\": \"car\", \"label_id\": Infinity}}]}",
+   "earlier_bytes": false,
+   "proposals": [
+    [
+     "C:/data/scene_01.tif",
+     1000,
+     800,
+     100.0,
+     100.0,
+     "car",
+     0.9,
+     0.8,
+     40.0
+    ]
+   ],
+   "covered": [
+    "C:/data/scene_01.tif"
+   ],
+   "images": [
+    "C:/data/scene_01.tif"
+   ],
+   "meta": null,
+   "tolerance": 8.0,
+   "after": "{\r\n \"created\": \"2026-12-09T14:41:00Z\",\r\n \"creator\": \"GeoLabeller 3.0.0\",\r\n \"chips\": [\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 100.0,\r\n   \"y\": 100.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.9,\r\n   \"class_score\": 0.8,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 90% sure something is here, 80% that it is a car\"\r\n  }\r\n ]\r\n}",
+   "written": [
+    1,
+    0,
+    0
+   ],
+   "set_aside": "write_8.detections.unreadable.json"
   },
   {
    "name": "meta",
@@ -527,7 +568,8 @@
     1,
     0,
     0
-   ]
+   ],
+   "set_aside": ""
   },
   {
    "name": "two of one name",
@@ -560,7 +602,8 @@
     2,
     0,
     1
-   ]
+   ],
+   "set_aside": ""
   },
   {
    "name": "noted already",
@@ -622,7 +665,8 @@
     8,
     2,
     3
-   ]
+   ],
+   "set_aside": ""
   },
   {
    "name": "unicode",
@@ -652,7 +696,8 @@
     1,
     0,
     0
-   ]
+   ],
+   "set_aside": ""
   }
  ],
  "notes": [

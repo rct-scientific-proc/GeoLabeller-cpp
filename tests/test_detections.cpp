@@ -137,7 +137,7 @@ TEST_CASE("record_of writes the Python app's record", "[detections]") {
 TEST_CASE("write: the proposals file is the Python app's, byte for byte",
           "[detections]") {
     const Json& writes = cases()["writes"];
-    REQUIRE(writes.size() == 12);
+    REQUIRE(writes.size() == 13);
     const FileStamp stamp{cases()["created"].get<std::string>(),
                           cases()["creator"].get<std::string>()};
     const std::filesystem::path dir = work_dir("write");
@@ -159,7 +159,14 @@ TEST_CASE("write: the proposals file is the Python app's, byte for byte",
         CHECK(after == c["after"].get<std::string>());
         CHECK(written == Written{c["written"][0].get<std::int64_t>(),
                                  c["written"][1].get<std::int64_t>(),
-                                 c["written"][2].get<std::int64_t>()});
+                                 c["written"][2].get<std::int64_t>(),
+                                 c["set_aside"].get<std::string>()});
+        // A file that was not one is kept beside as it was.
+        if (!written.set_aside.empty()) {
+            const std::string text = c["earlier"].get<std::string>();
+            CHECK(file_bytes(to_utf8(dir / from_utf8(written.set_aside))) ==
+                  (c["earlier_bytes"].get<bool>() ? latin1(text) : text));
+        }
         // Nothing is left beside it.
         std::filesystem::path temporary = path;
         temporary += ".tmp";
@@ -190,6 +197,28 @@ TEST_CASE("write: a file that cannot be read is not taken for empty",
     std::filesystem::create_directories(path);
     CHECK_THROWS_AS(write(to_utf8(path), {}, {}, {}), ReviewFileError);
     CHECK(std::filesystem::is_directory(path));
+}
+
+TEST_CASE("an unreadable proposals file is kept under the first free name",
+          "[detections]") {
+    // aside_path, as the Python app's: ".json" off, ".unreadable.json" on,
+    // then "-2", "-3"...
+    const std::filesystem::path dir = work_dir("aside");
+    const std::string path = to_utf8(dir / "survey.detections.json");
+    const auto beside = [&](const char* name) { return to_utf8(dir / name); };
+    CHECK(aside_path(path) == beside("survey.detections.unreadable.json"));
+    write_bytes(dir / "survey.detections.unreadable.json", "kept");
+    CHECK(aside_path(path) == beside("survey.detections.unreadable-2.json"));
+    write_bytes(dir / "survey.detections.unreadable-2.json", "kept");
+    CHECK(aside_path(path) == beside("survey.detections.unreadable-3.json"));
+    CHECK(aside_path(to_utf8(dir / "plain")) == beside("plain.unreadable.json"));
+    // A run over a file of nonsense, with one kept before it.
+    write_bytes(dir / "survey.detections.json", "again");
+    const Written written = write(path, {}, {}, {});
+    CHECK(written.set_aside == "survey.detections.unreadable-3.json");
+    CHECK(file_bytes(beside("survey.detections.unreadable-3.json")) == "again");
+    CHECK(file_bytes(beside("survey.detections.unreadable.json")) == "kept");
+    CHECK(write(path, {}, {}, {}).set_aside == "");
 }
 
 TEST_CASE("read_notes reads what people did with the proposals", "[detections]") {

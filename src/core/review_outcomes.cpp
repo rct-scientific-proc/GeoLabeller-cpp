@@ -222,7 +222,7 @@ const Verdict* FileRecords::note_at(std::int64_t index) const {
     return nullptr;
 }
 
-FileRecords read_records(const std::filesystem::path& path) {
+FileRecords read_records(const std::filesystem::path& path, bool strict) {
     FileRecords out;
     try {
         Json data = load_review_file(path);
@@ -239,18 +239,31 @@ FileRecords read_records(const std::filesystem::path& path) {
     } catch (const ReviewFileError& failed) {
         // FileNotFoundError, ValueError (JSONDecodeError and
         // UnicodeDecodeError among them) and OverflowError are no file of
-        // chips; anything else is a file that cannot be opened.
+        // chips; anything else is a file that cannot be opened. (A note's
+        // infinite label id reaches here as parse_candidates' OverflowError.)
         const std::string& type = failed.python_type();
-        if (type == "FileNotFoundError" || type == "ValueError" ||
-            type == "JSONDecodeError" || type == "UnicodeDecodeError" ||
-            type == "OverflowError") {
+        if (type == "FileNotFoundError") return {};
+        if (type == "ValueError" || type == "JSONDecodeError" ||
+            type == "UnicodeDecodeError" || type == "OverflowError") {
+            if (strict) {
+                throw NotAFileOfChips("not a file of chips (" + type + ": " +
+                                      failed.what() + ")");
+            }
             return {};
         }
         throw;
-    } catch (const PythonOverflowError&) {
-        return {};
     }
     return out;
+}
+
+void replace_file_or_throw(const std::filesystem::path& source,
+                           const std::filesystem::path& target) {
+    const std::error_code failed = replace_file(source, target);
+    if (failed) {
+        throw ReviewFileError(
+            failed.value() == 5 ? "PermissionError" : "OSError",
+            windows_text(failed) + ": " + shown(source) + " -> " + shown(target));
+    }
 }
 
 Verdict verdict_of(const Candidate& candidate, double pixel_x, double pixel_y,

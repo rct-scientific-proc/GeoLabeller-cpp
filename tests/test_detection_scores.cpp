@@ -336,7 +336,7 @@ TEST_CASE("evaluate: match, summary and per_class_recall are the Python app's",
 
 TEST_CASE("Settings.from_dict and to_dict are the Python app's", "[detection_scores]") {
     const Json cases = fixture("settings.json");
-    REQUIRE(cases.size() == 54);
+    REQUIRE(cases.size() == 61);
     for (const Json& c : cases) {
         INFO(c["input"].get<std::string>());
         const Settings settings =
@@ -349,13 +349,15 @@ TEST_CASE("Settings.from_dict and to_dict are the Python app's", "[detection_sco
     }
 }
 
-TEST_CASE("Settings: int() of an infinite number is Python's OverflowError",
+TEST_CASE("Settings: an infinite number for a whole one is left at its default",
           "[detection_scores]") {
-    CHECK_THROWS_AS(Settings::from_dict(python_json_load(R"({"pixels": Infinity})")),
-                    PythonOverflowError);
-    CHECK_THROWS_AS(Settings::from_dict(python_json_load(R"({"seed": -Infinity})")),
-                    PythonOverflowError);
-    // A NaN is ValueError, which from_dict passes by.
+    // Python's OverflowError escaped from_dict until 2026-12-09.
+    const Settings read = Settings::from_dict(
+        python_json_load(R"({"pixels": Infinity, "seed": -Infinity, "epochs": 50})"));
+    CHECK(read.pixels == 100);
+    CHECK(read.seed == 0);
+    CHECK(read.epochs == 50);
+    // A NaN is ValueError, which from_dict passes by too.
     CHECK(Settings::from_dict(python_json_load(R"({"seed": NaN})")).seed == 0);
     const Settings zero{0.0, 100};
     CHECK_THROWS_AS(zero.spec(), std::invalid_argument);

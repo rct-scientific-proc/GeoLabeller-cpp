@@ -438,6 +438,16 @@ Array read_array(hid_t group, const char* name) {
     return out;
 }
 
+// tuple(shape) as Python writes it: (), (3,), (512, 1).
+std::string python_shape(const std::vector<hsize_t>& shape) {
+    std::string out = "(";
+    for (size_t i = 0; i < shape.size(); ++i) {
+        if (i > 0) out += ", ";
+        out += std::to_string(shape[i]);
+    }
+    return out + (shape.size() == 1 ? ",)" : ")");
+}
+
 // torch.Size([256, 4])
 std::string torch_size(const std::vector<hsize_t>& shape) {
     std::string out = "torch.Size([";
@@ -487,19 +497,20 @@ HeadWeights read_head(hid_t group, const std::string& group_name, int outputs) {
     head.layer1_bias = std::move(layers[1].values);
     head.layer2_weight = std::move(layers[2].values);
     head.layer2_bias = std::move(layers[3].values);
-    head.mean = read_array(group, "mean").values;
-    head.std = read_array(group, "std").values;
-    // The Python app reads a mean or spread of another size and fails at
-    // the first use; here it is refused with the file.
-    const auto sized = [&](const char* name, const std::vector<float>& values) {
-        if (values.size() != static_cast<size_t>(inputs)) {
-            damaged("ValueError", group_name + ": " + std::to_string(values.size()) +
-                                      " values of " + name + " for " +
+    // _sized: one per input, or refused (the Python app read a mean or std
+    // of another size, to fail at first use, until 2026-12-09). The mean is
+    // read and checked before the std is read, as Python's arguments are.
+    const auto sized = [&](const char* name) {
+        Array value = read_array(group, name);
+        if (value.shape.size() != 1 || value.shape[0] != inputs) {
+            damaged("ValueError", group_name + ": a " + name + " of shape " +
+                                      python_shape(value.shape) + " for " +
                                       std::to_string(inputs) + " inputs");
         }
+        return std::move(value.values);
     };
-    sized("mean", head.mean);
-    sized("std", head.std);
+    head.mean = sized("mean");
+    head.std = sized("std");
     return head;
 }
 
@@ -720,22 +731,13 @@ DetectorModel load(const std::string& path) {
     if (!mark || mark->kind == Value::Kind::kOther || text_of(*mark) != kMark) {
         throw DetectorFileRefused("not a detector file");
     }
-    // int(attrs.get("format", 0)) in READS. Python's int() fails here
-    // outside its account of damage: its own words (ValueError), or the
-    // exception named.
-    std::int64_t format = 0;
+    // _format(attrs) == FORMAT: int(attrs.get("format", 0)), none when
+    // int() fails (a NaN, a word, an infinity).
+    std::optional<std::int64_t> format = 0;
     const std::optional<Value> held = attribute(f, "format", nullptr);
     if (!held) H5Eclear2(H5E_DEFAULT);
-    if (held) {
-        const Whole whole = int_of(*held);
-        if (!whole.value) {
-            throw DetectorFileRefused(whole.type == "ValueError"
-                                          ? whole.text
-                                          : whole.type + ": " + whole.text);
-        }
-        format = *whole.value;
-    }
-    if (std::find(kReads.begin(), kReads.end(), format) == kReads.end()) {
+    if (held) format = int_of(*held).value;
+    if (format != kFormat) {
         throw DetectorFileRefused("not a detector file this version can read");
     }
     return read_file(f);

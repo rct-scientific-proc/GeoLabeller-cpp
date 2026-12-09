@@ -30,6 +30,18 @@ bool exists(const std::string& path) {
 
 }  // namespace
 
+std::string aside_path(const std::string& path) {
+    const std::filesystem::path file = from_utf8(path);
+    std::string stem = to_utf8(file.filename());
+    if (stem.ends_with(".json")) stem.resize(stem.size() - 5);
+    for (int number = 1;; ++number) {
+        const std::string tail = number == 1 ? "" : "-" + std::to_string(number);
+        std::filesystem::path aside =
+            file.parent_path() / from_utf8(stem + ".unreadable" + tail + ".json");
+        if (!exists(to_utf8(aside))) return to_utf8(aside);
+    }
+}
+
 std::string proposals_path(const std::string& project_path) {
     return beside(project_path, kProposalsSuffix);
 }
@@ -70,7 +82,15 @@ Written write(const std::string& path, std::vector<Json> records,
               const std::vector<std::string>& images, const Json& meta,
               double tolerance, const FileStamp& stamp) {
     const std::filesystem::path file = from_utf8(path);
-    const FileRecords earlier = read_records(file);
+    std::string set_aside;
+    FileRecords earlier;
+    try {
+        earlier = read_records(file, true);
+    } catch (const NotAFileOfChips&) {
+        const std::filesystem::path aside = from_utf8(aside_path(path));
+        replace_file_or_throw(file, aside);
+        set_aside = to_utf8(aside.filename());
+    }
     const KeptRecords kept = keep_earlier(
         records, earlier, covered, images.empty() ? covered : images,
         tolerance);
@@ -97,7 +117,7 @@ Written write(const std::string& path, std::vector<Json> records,
         bytes += c;
     }
     write_file_whole(file, bytes);
-    return {count, kept.answers, kept.elsewhere};
+    return {count, kept.answers, kept.elsewhere, set_aside};
 }
 
 Notes read_notes(const std::string& path, const std::vector<std::string>& images) {

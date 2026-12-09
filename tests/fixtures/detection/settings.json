@@ -484,5 +484,68 @@
    0.15,
    0.15
   ]
+ },
+ {
+  "input": "{\"pixels\": Infinity, \"metres\": 12}",
+  "output": "{\"metres\": 12.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"seed\": -Infinity}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"batch\": Infinity, \"epochs\": 50}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 50, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"split\": [Infinity, 15, 15]}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"mining\": -Infinity}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"__class__\": \"x\", \"epochs\": 7}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 7, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"__dict__\": 1, \"__init__\": 2, \"__module__\": \"m\", \"views\": 1}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 1, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
  }
 ]

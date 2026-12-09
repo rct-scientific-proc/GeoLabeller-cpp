@@ -89,39 +89,46 @@ Settings Settings::from_dict(const Json& data) {
     for (const auto& item : data.items()) {
         const std::string& key = item.key();
         const Json& value = item.value();
-        if (key == "metres") {
-            real(value, out.metres);
-        } else if (key == "pixels") {
-            if (const std::optional<std::int64_t> number = python_int_of(value)) {
-                pixels_beyond = *number > std::numeric_limits<int>::max() ||
-                                *number < std::numeric_limits<int>::min();
-                if (!pixels_beyond) out.pixels = static_cast<int>(*number);
+        // An infinite number for a whole one leaves the setting at its
+        // default (the Python app's OverflowError escaped until
+        // 2026-12-09); keys that are not settings are passed over.
+        try {
+            if (key == "metres") {
+                real(value, out.metres);
+            } else if (key == "pixels") {
+                if (const std::optional<std::int64_t> number = python_int_of(value)) {
+                    pixels_beyond = *number > std::numeric_limits<int>::max() ||
+                                    *number < std::numeric_limits<int>::min();
+                    if (!pixels_beyond) out.pixels = static_cast<int>(*number);
+                }
+            } else if (key == "left_out") {
+                if (value.is_array()) {
+                    out.left_out.clear();
+                    for (const Json& name : value) out.left_out.push_back(python_str(name));
+                }
+            } else if (key == "split") {
+                if (std::optional<std::vector<std::int64_t>> parts = whole_numbers(value)) {
+                    split = std::move(*parts);
+                }
+            } else if (key == "ratio") {
+                real(value, out.ratio);
+            } else if (key == "batch") {
+                whole(value, out.batch);
+            } else if (key == "epochs") {
+                whole(value, out.epochs);
+            } else if (key == "mining") {
+                whole(value, out.mining);
+            } else if (key == "second_look") {
+                out.second_look = python_truthy(value);
+            } else if (key == "views") {
+                whole(value, out.views);
+            } else if (key == "threshold") {
+                real(value, out.threshold);
+            } else if (key == "seed") {
+                whole(value, out.seed);
             }
-        } else if (key == "left_out") {
-            if (value.is_array()) {
-                out.left_out.clear();
-                for (const Json& name : value) out.left_out.push_back(python_str(name));
-            }
-        } else if (key == "split") {
-            if (std::optional<std::vector<std::int64_t>> parts = whole_numbers(value)) {
-                split = std::move(*parts);
-            }
-        } else if (key == "ratio") {
-            real(value, out.ratio);
-        } else if (key == "batch") {
-            whole(value, out.batch);
-        } else if (key == "epochs") {
-            whole(value, out.epochs);
-        } else if (key == "mining") {
-            whole(value, out.mining);
-        } else if (key == "second_look") {
-            out.second_look = python_truthy(value);
-        } else if (key == "views") {
-            whole(value, out.views);
-        } else if (key == "threshold") {
-            real(value, out.threshold);
-        } else if (key == "seed") {
-            whole(value, out.seed);
+        } catch (const PythonOverflowError&) {
+            continue;
         }
     }
     if (pixels_beyond || !(out.metres > 0.0) || !(out.pixels > 0)) {

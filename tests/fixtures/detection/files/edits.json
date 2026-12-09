@@ -31,6 +31,30 @@
    NaN
   ]
  ],
+ "format2": [
+  [
+   "set",
+   "/",
+   "format",
+   2
+  ]
+ ],
+ "format_word": [
+  [
+   "set",
+   "/",
+   "format",
+   "three"
+  ]
+ ],
+ "format_inf": [
+  [
+   "set",
+   "/",
+   "format",
+   Infinity
+  ]
+ ],
  "no_mark": [
   [
    "del_attr",
@@ -200,6 +224,54 @@
    [
     256
    ]
+  ]
+ ],
+ "mean_short": [
+  [
+   "zeros",
+   "/detector/mean",
+   [
+    7
+   ]
+  ]
+ ],
+ "std_column": [
+  [
+   "zeros",
+   "/detector/std",
+   [
+    8,
+    1
+   ]
+  ]
+ ],
+ "std_scalar": [
+  [
+   "zeros",
+   "/detector/std",
+   []
+  ]
+ ],
+ "namer_mean_long": [
+  [
+   "zeros",
+   "/namer/mean",
+   [
+    9
+   ]
+  ]
+ ],
+ "mean_short_no_std": [
+  [
+   "zeros",
+   "/detector/mean",
+   [
+    7
+   ]
+  ],
+  [
+   "del",
+   "/detector/std"
   ]
  ],
  "float64_weights": [

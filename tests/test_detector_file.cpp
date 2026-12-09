@@ -310,18 +310,6 @@ void check_outcome(const std::string& name, const Outcome& got) {
         CHECK(want.contains("model"));
         CHECK(got.kind == "old");
         CHECK(got.text == df::kOldFormatText);
-    } else if (name == "empty.h5" || name == "text.h5") {
-        // Python: EOFError '' and "not a detector file (KeyError: 101)",
-        // from torch.load's attempt at them.
-        CHECK(want["error"].get<std::string>() != "");
-        CHECK(got.kind == "refused");
-        CHECK(got.text == "not a detector file");
-    } else if (name == "flat_weight") {
-        // Python: a bare IndexError ("tuple index out of range") from
-        // reading the shape of a one-dimensional weight.
-        CHECK(want["error"].get<std::string>() == "IndexError");
-        CHECK(got.kind == "refused");
-        CHECK(got.text.starts_with("a damaged detector file ("));
     } else if (want.contains("model")) {
         REQUIRE(got.kind == "model");
         check_model(*got.model, want["model"]);
@@ -490,7 +478,7 @@ TEST_CASE("a detector file of the Python app's is read field by field",
 TEST_CASE("a changed detector file is read or refused as the Python app does",
           "[detector_file]") {
     const std::filesystem::path dir = work_dir("edits");
-    REQUIRE(edits().size() == 35);
+    REQUIRE(edits().size() == 43);
     for (const auto& [name, ops] : edits().items()) {
         const std::filesystem::path target = dir / (name + ".h5");
         edited_copy(target, ops);

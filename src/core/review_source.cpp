@@ -256,11 +256,14 @@ Json load_review_file(const std::filesystem::path& path) {
         throw ReviewFileError("FileNotFoundError",
                               "[Errno 2] No such file or directory: " + shown);
     }
+    // A folder is Python's PermissionError on Windows. (An ifstream never
+    // opened is not failed: a folder read as no text, a JSONDecodeError,
+    // until 2026-12-09.)
     std::ifstream in;
     if (!std::filesystem::is_directory(path, error)) {
         in.open(path, std::ios::binary);
     }
-    if (!in) {
+    if (!in.is_open() || !in) {
         throw ReviewFileError("PermissionError",
                               "[Errno 13] Permission denied: " + shown);
     }
