@@ -399,8 +399,12 @@ RESAMPLED = [
     ("rgb8.tif", (1.0, 1.0), DEFAULT, (16, 15), []),     # the same size
     ("rgb8.tif", (1.004, 0.996), DEFAULT, (16,), []),    # rounds to it
     ("rgb8.tif", (1.0, 0.5), DEFAULT, (16,), []),        # down only
-    ("rgb8.tif", (0.8, 1.2), DEFAULT, (16,), []),        # BOX both ways
-    ("rgb8.tif", (0.6, 1.9), DEFAULT, (16,), []),        # BICUBIC both
+    # A filter per axis: BOX across, BICUBIC down (once one for both, from
+    # fx * fy: BOX for the first and BICUBIC for the second)
+    ("rgb8.tif", (0.8, 1.2), DEFAULT, (16,), []),
+    ("rgb8.tif", (0.6, 1.9), DEFAULT, (16,), []),
+    ("rgb8.tif", (0.41, 2.6), DEFAULT, (16,), []),
+    ("rgb8.tif", (2.6, 0.41), DEFAULT, (16,), []),       # BICUBIC, BOX
     ("rgb8.tif", (0.1, 0.1), DEFAULT, (8,), []),
     ("rgb8.tif", spec_scale("rgb8.tif", 20.0, 32), DEFAULT, (32,), []),
     ("sq32.tif", (1.25, 1.25), DEFAULT, (16, 40), []),

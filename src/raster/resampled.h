@@ -8,8 +8,12 @@
 // would be gigabytes. A rectangle of it is read from the original pixels
 // under it (with a margin for the filter), drawn the way the group's
 // Display Settings draw them (as Model Review's chips are), and resampled
-// with Pillow's filters as the Python app resamples it: averaged (BOX) when
-// shrinking and BICUBIC when enlarging, a pass across and then a pass down.
+// with Pillow's filters as the Python app resamples it: a pass across and
+// then a pass down, each averaged (BOX) along an axis that shrinks and
+// BICUBIC along one that enlarges. BOX takes the original pixels whose
+// centres fall in a resampled pixel, so a centre exactly on the line
+// between two goes to either by rounding: there, and only there, a
+// rectangle can differ from the whole image by one original row or column.
 // Past the image's edge the picture is mirrored, as numpy's "symmetric"
 // padding mirrors it.
 

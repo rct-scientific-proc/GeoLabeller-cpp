@@ -135,15 +135,17 @@ RgbImage Resampled::read(int ox0, int oy0, int ow, int oh) {
         part = cut(crop, cx0 - rx0, cy0 - ry0, size_w, size_h);
     } else {
         // A pass across, then one down, as two calls: Pillow's one call
-        // with a box comes out otherwise for some shapes.
-        const bool shrinking = fx_ * fy_ < 1.0;
-        const ResampleFilter how =
-            shrinking ? ResampleFilter::Box : ResampleFilter::Bicubic;
+        // with a box comes out otherwise for some shapes. Each pass has its
+        // own filter: averaged (BOX) along an axis that shrinks, BICUBIC
+        // along one that enlarges (or stays).
+        const auto filter = [](double factor) {
+            return factor < 1.0 ? ResampleFilter::Box : ResampleFilter::Bicubic;
+        };
         const int rows = crop.height;
         const RgbImage across = pillow_resize(
-            crop, size_w, rows, how,
+            crop, size_w, rows, filter(fx_),
             ResampleBox{bx0 - rx0, 0.0, bx1 - rx0, static_cast<double>(rows)});
-        part = pillow_resize(across, size_w, size_h, how,
+        part = pillow_resize(across, size_w, size_h, filter(fy_),
                              ResampleBox{0.0, by0 - ry0,
                                          static_cast<double>(size_w),
                                          by1 - ry0});

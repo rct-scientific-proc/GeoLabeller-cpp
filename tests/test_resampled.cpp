@@ -333,7 +333,7 @@ TEST_CASE("A resampled image reads as the Python app reads it",
             ++reads;
         }
     }
-    CHECK(reads == 576);
+    CHECK(reads == 612);
 }
 
 TEST_CASE("Chips of a resampled image are the Python app's",
