@@ -564,7 +564,7 @@ TEST_CASE("The training set's constants are the Python app's",
     CHECK(ts::kViews == c["views"].get<int>());
     CHECK(ts::kMetaChunk == c["meta_chunk"].get<int>());
     CHECK(ts::kFeatureChunk == c["feature_chunk"].get<int>());
-    CHECK(std::string(ts::kNetwork) == c["network"].get<std::string>());
+    CHECK(std::string(kNetwork) == c["network"].get<std::string>());
 }
 
 TEST_CASE("The training set's file is one a size, named as the Python app "
@@ -910,7 +910,7 @@ TEST_CASE("Every append names the network its rows came from",
     {
         ts::TrainingSet set(path, 24.0, 16);
         RawFile raw(path, false);
-        CHECK(raw.text_attribute("trunk") == ts::kNetwork);
+        CHECK(raw.text_attribute("trunk") == kNetwork);
     }
     {
         RawFile raw(path, true);
@@ -930,7 +930,7 @@ TEST_CASE("Every append names the network its rows came from",
         CHECK((added.start == 0 && added.stop == 1));
     }
     RawFile raw(path, false);
-    CHECK(raw.text_attribute("trunk") == ts::kNetwork);
+    CHECK(raw.text_attribute("trunk") == kNetwork);
 }
 
 TEST_CASE("Another size or kind of file is refused", "[training_set]") {

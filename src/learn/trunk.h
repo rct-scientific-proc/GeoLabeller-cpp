@@ -12,6 +12,10 @@
 // ImageNet's rounded to half precision; ONNX Runtime widens them when it
 // loads the file and runs the network in 32 bits, so the two apps
 // describe a place alike.
+//
+// Its name, kNetwork (core/network.h), goes with what it describes: the
+// training set names it, and so does each image's mark, so a row
+// described by another network is cut again.
 
 #include <cstddef>
 #include <cstdint>
@@ -19,6 +23,8 @@
 #include <memory>
 #include <string>
 #include <vector>
+
+#include "core/network.h"
 
 namespace geolabeller::learn {
 

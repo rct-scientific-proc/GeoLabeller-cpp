@@ -17,11 +17,13 @@
 // Past the image's edge the picture is mirrored, as numpy's "symmetric"
 // padding mirrors it.
 
+#include <cstdint>
 #include <memory>
 #include <string>
 #include <vector>
 
 #include "core/display_settings.h"
+#include "core/resampled_picture.h"
 #include "core/snippet_spec.h"
 #include "raster/snippet_read.h"
 #include "raster/source.h"
@@ -89,6 +91,28 @@ private:
     int out_height_ = 0;
     double fx_ = 1.0;
     double fy_ = 1.0;
+};
+
+// A Resampled as the describing and the scan read one (learn/places.h,
+// learn/scan.h take a core ResampledPicture: learn cannot call raster).
+// The sizes and factors are the Resampled's own, and a read is its read's
+// bytes. It reads through ``resampled``, which must outlive it, on the
+// thread that made that.
+class ResampledReader : public ResampledPicture {
+public:
+    explicit ResampledReader(Resampled& resampled) : resampled_(resampled) {}
+
+    int out_width() const override { return resampled_.out_width(); }
+    int out_height() const override { return resampled_.out_height(); }
+    double fx() const override { return resampled_.fx(); }
+    double fy() const override { return resampled_.fy(); }
+
+    // height rows of width pixels, red, green, blue: Resampled::read.
+    std::vector<std::uint8_t> read(int x0, int y0, int width,
+                                   int height) override;
+
+private:
+    Resampled& resampled_;
 };
 
 }  // namespace geolabeller::raster

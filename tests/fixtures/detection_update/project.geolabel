@@ -1,0 +1,594 @@
+{
+  "version": "5.3",
+  "classes": [
+    "vessel",
+    "buoy",
+    "Schiff \u00fcber 30 m",
+    "it's"
+  ],
+  "images": [
+    {
+      "path": "D:/fo/alpha.tif",
+      "name": "alpha",
+      "group": "survey/north",
+      "labels": [
+        {
+          "id": 1,
+          "unique_id": "00000000-0000-4000-8000-000000000003",
+          "class_name": "vessel",
+          "pixel_x": 0.253125,
+          "pixel_y": 0.25833333333333336,
+          "lon": -74.0168088404503,
+          "lat": 40.70938152971925,
+          "object_id": "00000000-0000-4000-8000-000000000004",
+          "geodesic_distance": 50.641
+        },
+        {
+          "id": 2,
+          "unique_id": "00000000-0000-4000-8000-000000000005",
+          "class_name": "buoy",
+          "pixel_x": 0.75,
+          "pixel_y": 0.6666666666666666,
+          "lon": -74.01564068374586,
+          "lat": 40.70881980367002,
+          "object_id": "00000000-0000-4000-8000-000000000006",
+          "geodesic_distance": 150.047
+        },
+        {
+          "id": 3,
+          "unique_id": "00000000-0000-4000-8000-000000000007",
+          "class_name": "vessel",
+          "pixel_x": 0.125,
+          "pixel_y": 0.8333333333333334,
+          "lon": -74.0171235820441,
+          "lat": 40.708607227491065,
+          "object_id": "00000000-0000-4000-8000-000000000008",
+          "review": "rejected",
+          "geodesic_distance": 25.008
+        },
+        {
+          "id": 4,
+          "unique_id": "00000000-0000-4000-8000-000000000009",
+          "class_name": "",
+          "pixel_x": 0.02625,
+          "pixel_y": 0.06833333333333333,
+          "lon": -74.01734216120356,
+          "lat": 40.70964281317506,
+          "object_id": "00000000-0000-4000-8000-000000000010",
+          "geodesic_distance": 5.252
+        },
+        {
+          "id": 5,
+          "unique_id": "00000000-0000-4000-8000-000000000011",
+          "class_name": "Schiff \u00fcber 30 m",
+          "pixel_x": 0.976875,
+          "pixel_y": 0.04,
+          "lon": -74.01509111802334,
+          "lat": 40.70966191419079,
+          "object_id": "00000000-0000-4000-8000-000000000012",
+          "geodesic_distance": 195.437
+        },
+        {
+          "id": 6,
+          "unique_id": "00000000-0000-4000-8000-000000000013",
+          "class_name": "it's",
+          "pixel_x": 0.0175,
+          "pixel_y": 0.9966666666666667,
+          "lon": -74.01738131432776,
+          "lat": 40.708388713619506,
+          "object_id": "00000000-0000-4000-8000-000000000014",
+          "review": "accepted",
+          "geodesic_distance": 3.501
+        }
+      ],
+      "original_width": 400,
+      "original_height": 300,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.5,
+        0.0,
+        583000.0,
+        0.0,
+        -0.5,
+        4507000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 40.709735667690126,
+          "lon": -74.01740294740961
+        },
+        "top_right": {
+          "lat": 40.70971549122213,
+          "lon": -74.01503557624518
+        },
+        "bottom_right": {
+          "lat": 40.70836438707755,
+          "lon": -74.01505548538013
+        },
+        "bottom_left": {
+          "lat": 40.70838456258955,
+          "lon": -74.01742280871154
+        }
+      },
+      "geodesic_width_m": 200.063,
+      "geodesic_height_m": 150.047
+    },
+    {
+      "path": "D:/fo/beta.tif",
+      "name": "beta",
+      "group": "survey/south",
+      "labels": [
+        {
+          "id": 7,
+          "unique_id": "00000000-0000-4000-8000-000000000015",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5,
+          "lon": 14.179498555051786,
+          "lat": 41.38750493860148,
+          "object_id": "00000000-0000-4000-8000-000000000004",
+          "geodesic_distance": 160.055
+        },
+        {
+          "id": 8,
+          "unique_id": "00000000-0000-4000-8000-000000000017",
+          "class_name": "buoy",
+          "pixel_x": 0.015625,
+          "pixel_y": 0.020833333333333332,
+          "lon": 14.177190488825605,
+          "lat": 41.38747944955427,
+          "object_id": "00000000-0000-4000-8000-000000000018",
+          "geodesic_distance": 5.002
+        }
+      ],
+      "original_width": 640,
+      "original_height": 480,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.4,
+        0.3,
+        431200.0,
+        0.3,
+        -0.4,
+        4582100.0
+      ],
+      "crs_epsg": 32633,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 41.38748785757922,
+          "lon": 14.177106658938515
+        },
+        "top_right": {
+          "lat": 41.389238999846214,
+          "lon": 14.180146561141791
+        },
+        "bottom_right": {
+          "lat": 41.38752196991128,
+          "lon": 14.181890453223248
+        },
+        "bottom_left": {
+          "lat": 41.38577087350577,
+          "lon": 14.178850582710233
+        }
+      },
+      "geodesic_width_m": 320.109,
+      "geodesic_height_m": 240.082
+    },
+    {
+      "path": "D:/fo/gamma.tif",
+      "name": "gamma",
+      "group": "survey/north/deep",
+      "labels": [],
+      "original_width": 300,
+      "original_height": 200,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        1.0,
+        0.0,
+        584000.0,
+        0.0,
+        -1.0,
+        4507000.0
+      ],
+      "crs_epsg": 32618,
+      "hard_negative_source": true,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 40.70963429995477,
+          "lon": -74.00556611565364
+        },
+        "top_right": {
+          "lat": 40.70960365300522,
+          "lon": -74.00201507791063
+        },
+        "bottom_right": {
+          "lat": 40.70780218780564,
+          "lon": -74.00204197389077
+        },
+        "bottom_left": {
+          "lat": 40.707832832819065,
+          "lon": -74.00559291597081
+        }
+      },
+      "geodesic_width_m": 300.094,
+      "geodesic_height_m": 200.063
+    },
+    {
+      "path": "D:/fo/delta.tif",
+      "name": "delta",
+      "group": "survey/south",
+      "labels": [
+        {
+          "id": 9,
+          "unique_id": "00000000-0000-4000-8000-000000000019",
+          "class_name": "vessel",
+          "pixel_x": 0.25,
+          "pixel_y": 0.25,
+          "lon": 14.176498746284159,
+          "lat": 41.36741473708678,
+          "object_id": "00000000-0000-4000-8000-000000000020",
+          "geodesic_distance": 128.044
+        },
+        {
+          "id": 10,
+          "unique_id": "00000000-0000-4000-8000-000000000021",
+          "class_name": "buoy",
+          "pixel_x": 0.501953125,
+          "pixel_y": 0.7822265625,
+          "lon": 14.178071933409923,
+          "lat": 41.3649714283818,
+          "object_id": "00000000-0000-4000-8000-000000000022",
+          "geodesic_distance": 257.088
+        }
+      ],
+      "original_width": 256,
+      "original_height": 256,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        2.0,
+        0.0,
+        431000.0,
+        0.0,
+        -2.0,
+        4580000.0
+      ],
+      "crs_epsg": 32633,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 41.36855663628806,
+          "lon": 14.174953839860157
+        },
+        "top_right": {
+          "lat": 41.36860036278402,
+          "lon": 14.181075319399442
+        },
+        "bottom_right": {
+          "lat": 41.36398891069381,
+          "lon": 14.18113314147346
+        },
+        "bottom_left": {
+          "lat": 41.36394519124606,
+          "lon": 14.17501209403637
+        }
+      },
+      "geodesic_width_m": 512.175,
+      "geodesic_height_m": 512.175
+    },
+    {
+      "path": "D:/fo/epsilon.tif",
+      "name": "epsilon",
+      "group": "",
+      "labels": [],
+      "original_width": 500,
+      "original_height": 400,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.25,
+        0.0,
+        585000.0,
+        0.0,
+        -0.25,
+        4507000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 40.70953171874179,
+          "lon": -73.99372934449549
+        },
+        "top_right": {
+          "lat": 40.70951881076843,
+          "lon": -73.9922497523974
+        },
+        "bottom_right": {
+          "lat": 40.708618080920985,
+          "lon": -73.99226333222965
+        },
+        "bottom_left": {
+          "lat": 40.70863098848661,
+          "lon": -73.99374290439786
+        }
+      },
+      "geodesic_width_m": 125.039,
+      "geodesic_height_m": 100.031
+    },
+    {
+      "path": "D:/fo/zeta.tif",
+      "name": "zeta",
+      "group": "survey",
+      "labels": [],
+      "original_width": 100,
+      "original_height": 100,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        1.0,
+        0.0,
+        583000.0,
+        0.0,
+        -1.0,
+        4507000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 40.709735667690126,
+          "lon": -74.01740294740961
+        },
+        "top_right": {
+          "lat": 40.7097255855236,
+          "lon": -74.01621926152765
+        },
+        "bottom_right": {
+          "lat": 40.70882484914449,
+          "lon": -74.01623251848983
+        },
+        "bottom_left": {
+          "lat": 40.70883493099254,
+          "lon": -74.01741618842725
+        }
+      },
+      "geodesic_width_m": 100.032,
+      "geodesic_height_m": 100.032
+    },
+    {
+      "path": "D:/fo/eta.tif",
+      "name": "eta",
+      "group": "survey",
+      "labels": [
+        {
+          "id": 11,
+          "unique_id": "00000000-0000-4000-8000-000000000023",
+          "class_name": "vessel",
+          "pixel_x": 0.05,
+          "pixel_y": 0.05,
+          "lon": 0.0,
+          "lat": 0.0,
+          "object_id": "00000000-0000-4000-8000-000000000024"
+        }
+      ],
+      "original_width": 100,
+      "original_height": 100,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "D:/fo/theta.tif",
+      "name": "theta",
+      "group": "survey/east",
+      "labels": [
+        {
+          "id": 12,
+          "unique_id": "00000000-0000-4000-8000-000000000025",
+          "class_name": "buoy",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5,
+          "lon": 10.008,
+          "lat": 59.993,
+          "object_id": "00000000-0000-4000-8000-000000000026",
+          "geodesic_distance": 446.494
+        }
+      ],
+      "original_width": 160,
+      "original_height": 140,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.0001,
+        0.0,
+        10.0,
+        0.0,
+        -0.0001,
+        60.0
+      ],
+      "crs_epsg": 4326,
+      "hard_negative_source": true,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 60.0,
+          "lon": 10.0
+        },
+        "top_right": {
+          "lat": 60.0,
+          "lon": 10.016
+        },
+        "bottom_right": {
+          "lat": 59.986,
+          "lon": 10.016
+        },
+        "bottom_left": {
+          "lat": 59.986,
+          "lon": 10.0
+        }
+      },
+      "geodesic_width_m": 892.8,
+      "geodesic_height_m": 1559.77
+    },
+    {
+      "path": "D:/fo/iota.tif",
+      "name": "iota",
+      "group": "survey",
+      "labels": [],
+      "original_width": 90,
+      "original_height": 90,
+      "reader": {
+        "tif": "default"
+      }
+    },
+    {
+      "path": "D:/fo/O'Brien \u00e9t\u00e9.tif",
+      "name": "O'Brien \u00e9t\u00e9",
+      "group": "survey/north",
+      "labels": [
+        {
+          "id": 13,
+          "unique_id": "00000000-0000-4000-8000-000000000027",
+          "class_name": "vessel",
+          "pixel_x": 0.5,
+          "pixel_y": 0.5,
+          "lon": -74.01127345961946,
+          "lat": 40.709548200445106,
+          "object_id": "00000000-0000-4000-8000-000000000028",
+          "geodesic_distance": 18.006
+        },
+        {
+          "id": 14,
+          "unique_id": "00000000-0000-4000-8000-000000000029",
+          "class_name": "vessel",
+          "pixel_x": 0.5003333333333333,
+          "pixel_y": 0.5,
+          "lon": -74.01127331757777,
+          "lat": 40.70954819922844,
+          "object_id": "00000000-0000-4000-8000-000000000030",
+          "geodesic_distance": 18.018
+        },
+        {
+          "id": 15,
+          "unique_id": "00000000-0000-4000-8000-000000000031",
+          "class_name": "hard_negative",
+          "pixel_x": 0.08333333333333333,
+          "pixel_y": 0.905,
+          "lon": -74.0114526302772,
+          "lat": 40.70944028183649,
+          "object_id": "00000000-0000-4000-8000-000000000032",
+          "geodesic_distance": 3.001
+        }
+      ],
+      "original_width": 120,
+      "original_height": 100,
+      "reader": {
+        "tif": "default"
+      },
+      "affine_coeffs": [
+        0.3,
+        0.0,
+        583500.0,
+        0.0,
+        -0.3,
+        4507000.0
+      ],
+      "crs_epsg": 32618,
+      "corners_wgs84": {
+        "top_left": {
+          "lat": 40.70968513550828,
+          "lon": -74.01148452400193
+        },
+        "top_right": {
+          "lat": 40.709681485483436,
+          "lon": -74.01105839809668
+        },
+        "bottom_right": {
+          "lat": 40.70941126500281,
+          "lon": -74.01106239610395
+        },
+        "bottom_left": {
+          "lat": 40.70941491499306,
+          "lon": -74.01148852028719
+        }
+      },
+      "geodesic_width_m": 36.011,
+      "geodesic_height_m": 30.009
+    }
+  ],
+  "waypoints": [],
+  "_next_id": 16,
+  "_next_waypoint_id": 1,
+  "display_settings": {
+    "survey": {
+      "mode": "rgb",
+      "channels": [
+        {
+          "brightness": 0,
+          "contrast": 0,
+          "gamma": 1.0
+        },
+        {
+          "brightness": 0,
+          "contrast": 0,
+          "gamma": 1.0
+        },
+        {
+          "brightness": 0,
+          "contrast": 0,
+          "gamma": 1.0
+        }
+      ],
+      "palette": false
+    },
+    "survey/north": {
+      "mode": "rgb",
+      "bands": [
+        3,
+        2,
+        1
+      ],
+      "channels": [
+        {
+          "brightness": 10,
+          "contrast": 0,
+          "gamma": 1.0
+        },
+        {
+          "brightness": 0,
+          "contrast": 0,
+          "gamma": 1.0
+        },
+        {
+          "brightness": 0,
+          "contrast": 0,
+          "gamma": 1.25
+        }
+      ]
+    },
+    "survey/south": {
+      "mode": "single",
+      "band": 2,
+      "channels": [
+        {
+          "brightness": 0,
+          "contrast": 0,
+          "gamma": 1.0
+        }
+      ],
+      "stretch": {
+        "kind": "range",
+        "low": 600.0,
+        "high": 3200.0
+      }
+    }
+  }
+}

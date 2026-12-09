@@ -31,7 +31,8 @@
 // of 256), a path read with other display settings being a new entry.
 //
 // The file's attributes: geolabeller_training (the format, kFormat),
-// metres, pixels, height, width, channels, trunk (kNetwork, written again
+// metres, pixels, height, width, channels, trunk (core/network.h's
+// kNetwork, the network the rows' descriptions came from, written again
 // with every append), rows, looks, sources_count and created.
 //
 // Rows are only ever added. A row's count is written last, so an update
@@ -51,6 +52,8 @@
 #include <string>
 #include <utility>
 #include <vector>
+
+#include "core/network.h"
 
 namespace geolabeller {
 class NumpyGenerator;
@@ -87,10 +90,6 @@ inline constexpr int kFeatureChunk = 256;
 inline constexpr int kSourceChunk = 256;
 inline constexpr int kLookChunk = 64;
 inline constexpr int kImageGzip = 4;
-// The network the rows' descriptions came from: the Python app's
-// features.NETWORK (ResNet18 on ImageNet, its weights at half precision).
-// An image's rows are cut again when it changes.
-inline constexpr const char* kNetwork = "resnet18-imagenet-fp16";
 
 // What the Python app raises as ValueError: the base of the refusals.
 class TrainingSetError : public std::runtime_error {
