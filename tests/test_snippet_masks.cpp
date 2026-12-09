@@ -3,9 +3,10 @@
 // (tests/oracle/make_snippet_masks_fixtures.py): every action of the
 // scripted and random sessions repeated on view::SnippetMasks, and after
 // each the events (masks stored, names, a message) and the state - each
-// layer's runs, the list and the mask in hand, the texts, the preview, the
-// polygon, the brush, the tolerance, overlap and the canvas's flags. Then
-// what the model adds for drawing, which Python leaves to its painter.
+// layer's runs, the list and the mask in hand, the texts, Add Mask's and
+// Delete's tooltips, the preview, the polygon, the brush, the tolerance,
+// overlap and the canvas's flags. Then what the model adds for drawing,
+// which Python leaves to its painter.
 
 #include <algorithm>
 #include <cstdint>
@@ -145,6 +146,7 @@ Json state_of(const SnippetMasks& m) {
     out["tolerance"] = m.tolerance();
     out["overlap"] = m.allow_overlap();
     out["editable"] = m.editable();
+    out["tips"] = Json::array({m.add_tip(), m.delete_tip()});
     out["read_only"] = m.read_only();
     out["section"] = m.section_shown();
     out["peek"] = m.peeking();
@@ -549,8 +551,9 @@ TEST_CASE("The brush outline follows the pointer with the brush in hand",
 
 TEST_CASE("Add Mask with the name of a mask that will not decode puts it in hand",
           "[snippet_masks]") {
-    // A deliberate difference: Python adds a second entry of that name and
-    // then stores the unreadable one twice.
+    // As Python does since 3.0.0 (the script's session of masks that will
+    // not decode does it too); until then it added a second entry of that
+    // name, stored the unreadable one twice, and failed on the next Delete.
     Json broken = Json::object({{"name", "hull"}, {"x0", 0}, {"y0", 0},
                                 {"width", 20}, {"height", 12}, {"rle", "1,x"},
                                 {"zz", Json::object({{"b", 1}, {"a", 2}})}});
@@ -578,6 +581,78 @@ TEST_CASE("Add Mask with the name of a mask that will not decode puts it in hand
     m.press(at(2, 2));
     m.release(at(2, 2));
     CHECK(stored.size() == 1u);
+}
+
+TEST_CASE("Add Mask puts up the new mask's readout", "[snippet_masks]") {
+    // Until 3.0.0 the last mask's numbers stayed under the list.
+    SnippetMasks m;
+    const MaskSnippet snippet = plain_snippet(1, 20, 12);
+    m.show(&snippet);
+    m.set_mask_names({"hull", "deck"});
+    m.add_mask();
+    m.set_brush(3);
+    m.press(at(6, 6));
+    m.release(at(6, 6));
+    CHECK(m.stats_text().rfind("'hull': ", 0) == 0);
+    m.choose_mask_name("deck");
+    m.add_mask();
+    CHECK(m.stats_text() ==
+          "Paint some pixels to compare the object's raw values with the background.");
+}
+
+TEST_CASE("Add Mask's and Delete's tooltips follow the snippet", "[snippet_masks]") {
+    const std::string add = "Add a mask with the name above and start painting it.";
+    const std::string read_only = SnippetMasks::read_only_tip();
+    SnippetMasks m;
+    MaskSnippet unreadable = plain_snippet(1, 20, 12);
+    unreadable.readable = false;
+    const MaskSnippet readable = plain_snippet(2, 20, 12);
+    for (int round = 0; round < 2; ++round) {
+        m.show(&unreadable);
+        CHECK(m.add_tip() == read_only);
+        CHECK(m.delete_tip() == read_only);
+        m.show(&readable);
+        CHECK(m.add_tip() == add);
+        CHECK(m.delete_tip() == std::string());
+    }
+}
+
+TEST_CASE("Another tool ends a brush stroke and gives up a wand press", "[snippet_masks]") {
+    SnippetMasks m;
+    std::vector<Json> stored;
+    m.on_masks_changed = [&stored](LabelId, const Json& list) { stored.push_back(list); };
+    const MaskSnippet snippet = plain_snippet(1, 20, 12);
+    m.show(&snippet);
+    m.set_mask_names({"hull"});
+    m.add_mask();
+    const size_t before = stored.size();
+    m.set_brush(1);
+    m.press(at(1, 1));
+    m.move(at(3, 1));
+    m.set_tool(kMaskToolPaint);                 // the same tool: it goes on
+    CHECK(m.painting());
+    m.move(at(5, 1));
+    CHECK(stored.size() == before);
+    // An Orientation line taken up mid-stroke: the stroke ends there, kept
+    // and stored, and the drag goes on painting nothing.
+    m.set_tool("orient");
+    CHECK_FALSE(m.painting());
+    CHECK(stored.size() == before + 1);
+    CHECK(count(*m.layer("hull")) == 5u);
+    m.move(at(9, 1));
+    m.release(at(9, 1));
+    m.set_tool(kMaskToolPaint);
+    m.move(at(12, 1));
+    CHECK(count(*m.layer("hull")) == 5u);
+    CHECK(stored.size() == before + 1);
+    // A patch the Wand found goes with its press.
+    m.set_tool(kMaskToolWand);
+    m.press(at(6, 6));
+    REQUIRE(m.wand_pending());
+    m.set_tool(kMaskToolPaint);
+    CHECK_FALSE(m.wand_pending());
+    CHECK_FALSE(m.wand_down());
+    CHECK_FALSE(m.preview());
 }
 
 TEST_CASE("The raw values of a read window are handed over band by band",

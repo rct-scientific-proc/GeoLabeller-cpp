@@ -198,6 +198,11 @@ public:
     // read_only_tip() on Add and Delete when not.
     bool editable() const { return editable_; }
     static const char* read_only_tip();
+    // Add Mask's tooltip and Delete's ("" for none): what Add does, and
+    // nothing on Delete, while the masks can be changed; read_only_tip()
+    // on both when not.
+    const char* add_tip() const;
+    const char* delete_tip() const;
     // The canvas takes no tool: the image could not be read.
     bool read_only() const { return read_only_; }
 
@@ -205,7 +210,9 @@ public:
     // The Masks section on or off: off, no layer is drawn and no tool takes.
     void set_section_shown(bool shown);
     bool section_shown() const { return section_shown_; }
-    // The Single view's tool, by id: a shape or a wand press under way goes.
+    // The Single view's tool, by id: a shape or a wand press under way goes,
+    // and a brush stroke under way ends there when the tool is another,
+    // what it painted kept and stored.
     void set_tool(const std::string& tool);
     const std::string& tool() const { return tool_; }
 
@@ -313,6 +320,8 @@ public:
     const std::optional<std::array<int, 2>>& hover_cell() const { return hover_; }
     bool painting() const { return painting_; }
     bool wand_down() const { return wand_.has_value(); }
+    // A patch the Wand has found, to be taken when the button is let go.
+    bool wand_pending() const { return wand_pending_.has_value(); }
     bool panning() const { return panning_; }
 
     // The pixels one stamp of a brush paints, centred in a square of

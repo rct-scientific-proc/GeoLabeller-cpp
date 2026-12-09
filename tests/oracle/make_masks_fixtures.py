@@ -20,8 +20,10 @@ the code under test:
 - a float that must arrive exactly - polygon corners, statistics - as the
   sixteen hexadecimal digits of its 64 bits;
 - a raw window for the statistics as a recipe: a seed for splitmix64 and
-  how to turn its numbers into values. The test makes the same window
-  from it, so large windows cost a few bytes here.
+  how to turn its numbers into values (and, for some, a rectangle raised
+  above the rest: an object standing out of its background). The test
+  makes the same window from it, so large windows cost a few bytes here.
+  window_totals' strips are written out whole, every number exact.
 """
 import json
 import math
@@ -392,7 +394,7 @@ add_window("an entry with nothing set", M.mask_entry(
 add_prepare("an entry with nothing set", M.mask_entry(
     "m", 2, 2, np.zeros((4, 4), bool)))
 left = M.mask_entry("m", -10, 0, np.array([[0, 1, 0, 0, 0]], bool))
-add_prepare("a window left of the image: the box ends at column 0", left)
+add_prepare("a window left of the image: so does the box", left)
 add_window("a window left of the image", left, -12, 0, 4, 1)
 add_window("left of the image, nothing near", left, -3, 0, 2, 1)
 
@@ -517,6 +519,10 @@ add_merged("the stored window as true, no image size", "m", 5, 5,
            np.ones((2, 2), bool),
            {"name": "m", "x0": True, "y0": 0, "width": 2, "height": True,
             "rle": "1,1"}, None)
+add_merged("the stored size as text and fractions, no image size", "m", 5, 5,
+           np.ones((2, 2), bool), dict(SMALL, width=" 5 ", height=3.9), None)
+add_merged("the stored window as text that is no number, no image size",
+           "m", 5, 5, np.ones((2, 2), bool), dict(SMALL, y0="four"), None)
 add_merged("the stored window as text, the image size known", "m", 5, 5,
            np.ones((2, 2), bool), dict(SMALL, x0="9", y0=4.0), (20, 15))
 add_merged("no x0 stored", "m", 5, 5, np.ones((2, 2), bool),
@@ -657,10 +663,13 @@ for n in range(24):
     wall[:, w // 2] = True
     add_wand(f"{image_name}, a wall down the middle", image_name, image,
              0, 0, 255, barrier=wall)
-add_difference("a negative x counts from the right", "picture 0",
-               arrays["picture 0"], -1, -2)
+# Off the snippet: a negative x or y too (numpy would count it from the
+# far side; Python refuses it since 3.0.0).
+add_difference("a negative x and y", "picture 0", arrays["picture 0"],
+               -1, -2)
 add_difference("a negative x, one channel of three dimensions", "picture 1",
                arrays["picture 1"], -3, 0)
+add_difference("a negative y alone", "picture 1", arrays["picture 1"], 0, -1)
 p3 = arrays["picture 2"]
 add_difference("x one past the right", "picture 2", p3, images["picture 2"]
                ["w"], 0)
@@ -668,8 +677,10 @@ add_difference("x past the left even from the right", "picture 2", p3,
                -images["picture 2"]["w"] - 1, 0)
 add_difference("y one past the bottom", "picture 2", p3, 0,
                images["picture 2"]["h"])
-add_difference("both counted from the far side", "picture 2", p3,
+add_difference("both as far back as numpy would count", "picture 2", p3,
                -images["picture 2"]["w"], -images["picture 2"]["h"])
+add_difference("the last pixel", "picture 2", p3, images["picture 2"]["w"] - 1,
+               images["picture 2"]["h"] - 1)
 # A wide flat picture: the patch reaches past the first windows Python
 # tries round the click (129 pixels), so the widening is exercised.
 wide = np.full((40, 300, 3), 100, np.uint8)
@@ -804,9 +815,15 @@ add_fill("a ring a pixel in", np.pad(ring, 1))
 add_fill("one pixel", np.ones((1, 1), bool))
 add_fill("one empty pixel", np.zeros((1, 1), bool))
 add_fill("one row", np.array([[1, 0, 1]], bool))
+# A window of no rows or columns comes back as it was (it raised until
+# 3.0.0).
 add_fill("an empty window, no rows", np.zeros((0, 4), bool))
 add_fill("an empty window, no columns", np.zeros((4, 0), bool))
 add_fill("an empty window, nothing", np.zeros((0, 0), bool))
+add_fill("an empty window, no rows, walls", np.zeros((0, 4), bool),
+         np.zeros((0, 4), bool))
+add_fill("an empty window, no columns, walls", np.zeros((4, 0), bool),
+         np.zeros((4, 0), bool))
 
 
 # -- polygon_mask ----------------------------------------------------------------
@@ -902,7 +919,9 @@ add_polygon("a column edge exactly on a centre",
             [(2.5, 0), (5.5, 0), (5.5, 5), (2.5, 5)], 8, 5)
 add_polygon("huge coordinates",
             [(0, -1e300), (3, 1e300), (0, 5)], 5, 5)
-add_polygon("a corner at infinity that crosses cleanly",
+# Corners that are not finite enclose nothing (until 3.0.0 most raised,
+# and this first one filled).
+add_polygon("a corner at infinity that would cross cleanly",
             [(0, 0), (float("inf"), 10), (0, 10)], 5, 5)
 add_polygon("a corner at infinity on a centre line",
             [(0, 0.5), (float("inf"), 10), (0, 10)], 5, 5)
@@ -915,6 +934,14 @@ add_polygon("a y at infinity", [(0, 0), (3, float("inf")), (0, 10)], 5, 5)
 add_polygon("a level edge at infinity",
             [(0, float("inf")), (3, float("inf")), (3, 3)], 5, 5)
 add_polygon("whole numbers as ints", [(1, 1), (7, 2), (4, 7)], 8, 8)
+add_polygon("finite corners whose crossing overflows",
+            [(-1.7e308, -1.7e308), (1.7e308, 1.7e308), (0, 4)], 5, 5)
+add_polygon("finite corners whose crossing overflows to infinity",
+            [(-1.7e308, 0.0), (1.7e308, 3.0), (0, 4)], 5, 5)
+add_polygon("a corner at infinity, a negative width",
+            [(0, 0), (float("inf"), 10), (0, 10)], -2, 5)
+add_polygon("a triangle, both sizes negative", [(0, 0), (4, 0), (0, 4)],
+            -3, -1)
 
 
 # -- statistics ------------------------------------------------------------------
@@ -936,19 +963,32 @@ class SplitMix:
         return z ^ (z >> 31)
 
 
+def unhex(text):
+    return struct.unpack(">d", bytes.fromhex(text))[0]
+
+
 def raw_window(recipe):
     """The raw window a recipe makes: values offset + scale * u for u in
-    [0, 1) from the generator, cut to whole numbers or to float32 when
-    asked, then some made NaN, the nodata value or an infinity, by
-    thousandths. The dtype is the recipe's: float64, float32 or int32."""
+    [0, 1) from the generator - with ``raise``'s amount added inside its
+    rectangle, when the recipe has one - cut to whole numbers or to
+    float32 when asked, then some made NaN, the nodata value or an
+    infinity, by thousandths. The dtype is the recipe's: float64, float32
+    or int32."""
     gen = SplitMix(recipe["seed"])
-    offset = struct.unpack(">d", bytes.fromhex(recipe["offset"]))[0]
-    scale = struct.unpack(">d", bytes.fromhex(recipe["scale"]))[0]
+    offset = unhex(recipe["offset"])
+    scale = unhex(recipe["scale"])
     nodata = (None if recipe["nodata_value"] is None else
-              struct.unpack(">d", bytes.fromhex(recipe["nodata_value"]))[0])
+              unhex(recipe["nodata_value"]))
+    lift = recipe.get("raise")
+    width, height = recipe["width"], recipe["height"]
     values = []
-    for _ in range(recipe["bands"] * recipe["height"] * recipe["width"]):
+    for index in range(recipe["bands"] * height * width):
         value = offset + scale * ((gen.next() >> 11) * 2.0 ** -53)
+        if lift is not None:
+            x, y = index % width, (index // width) % height
+            if (lift["x0"] <= x < lift["x0"] + lift["w"]
+                    and lift["y0"] <= y < lift["y0"] + lift["h"]):
+                value += unhex(lift["by"])
         if recipe["dtype"] == "int32":
             value = float(math.floor(value))
         elif recipe["dtype"] == "float32":
@@ -979,24 +1019,37 @@ def add_statistics(name, recipe, mask, nodata):
         expected = {key: (value if isinstance(value, int)
                           else [hexf(v) for v in value])
                     for key, value in result.items()}
+    # Each band's strips, row by row: how many valid, their sum, their
+    # spread about their own mean.
     cases["statistics"].append({
         "name": name, "recipe": recipe, "mask": bits(mask),
         "nodata": None if nodata is None else hexf(nodata),
-        "totals": {"shift": [hexf(v) for v in totals[0]],
-                   "count": [int(v) for v in totals[1]],
-                   "total": [hexf(v) for v in totals[2]],
-                   "squares": [hexf(v) for v in totals[3]]},
+        "totals": [{"count": [int(v) for v in count.ravel()],
+                    "total": [hexf(v) for v in total.ravel()],
+                    "spread": [hexf(v) for v in spread.ravel()]}
+                   for count, total, spread in totals],
         "expected": expected, "error": error})
 
 
 def recipe(width, height, bands, *, dtype="float64", offset=0.0, scale=1.0,
-           nan=0, nodata=0, inf=0, nodata_value=None, seed=None):
-    return {"seed": rng.getrandbits(64) if seed is None else seed,
-            "width": width, "height": height, "bands": bands,
-            "dtype": dtype, "offset": hexf(offset), "scale": hexf(scale),
-            "nan": nan, "nodata": nodata, "inf": inf,
-            "nodata_value": None if nodata_value is None
-            else hexf(nodata_value)}
+           nan=0, nodata=0, inf=0, nodata_value=None, seed=None,
+           lift=None):
+    out = {"seed": rng.getrandbits(64) if seed is None else seed,
+           "width": width, "height": height, "bands": bands,
+           "dtype": dtype, "offset": hexf(offset), "scale": hexf(scale),
+           "nan": nan, "nodata": nodata, "inf": inf,
+           "nodata_value": None if nodata_value is None
+           else hexf(nodata_value)}
+    if lift is not None:
+        x0, y0, w, h, by = lift
+        out["raise"] = {"x0": x0, "y0": y0, "w": w, "h": h, "by": hexf(by)}
+    return out
+
+
+def box(width, height, x0, y0, w, h):
+    mask = np.zeros((height, width), bool)
+    mask[y0:y0 + h, x0:x0 + w] = True
+    return mask
 
 
 for n in range(140):
@@ -1067,6 +1120,34 @@ stripe[:, 0] = True
 add_statistics("one band all nodata on the object's side", recipe(
     12, 10, 1, nodata=0, nodata_value=0.0, dtype="int32", offset=0.0,
     scale=0.9), stripe, 0.0)
+
+# An object far above a background that is nearly constant: the window's
+# sums less the object's cancelled here, and the background read a spread
+# of rounding noise (5e-06) until 3.0.0.
+add_statistics("a flat sea round a bright object", recipe(
+    64, 64, 3, offset=7.3, scale=0.0, lift=(10, 10, 10, 10, 905.47)),
+    box(64, 64, 10, 10, 10, 10), None)
+add_statistics("a nearly flat sea round a bright object", recipe(
+    150, 90, 2, offset=1000.1, scale=1e-9, lift=(20, 15, 100, 60, 4000.2)),
+    box(150, 90, 20, 15, 100, 60), None)
+add_statistics("a bright object on noise", recipe(
+    130, 70, 1, offset=-20.0, scale=5.0, nan=20, lift=(60, 5, 9, 60, 3e4)),
+    box(130, 70, 60, 5, 9, 60), None)
+# Masks across the strips' edges (every 64 columns), windows whose last
+# strip is short, a mask in a single strip.
+for n, (w, h, bands) in enumerate(((65, 30, 2), (128, 9, 1), (129, 40, 3),
+                                   (200, 33, 2), (64, 64, 1), (191, 12, 2))):
+    for k in range(3):
+        x0, y0 = rng.randint(0, w - 1), rng.randint(0, h - 1)
+        mask = box(w, h, x0, y0, rng.randint(1, w - x0), rng.randint(1, h - y0))
+        if k == 2:
+            mask = blobs(h, w, 4)
+        add_statistics(f"strips {n}.{k}", recipe(
+            w, h, bands, offset=rng.choice((0.0, 273.15, -1e4)),
+            scale=rng.choice((1.0, 300.0)), nan=rng.choice((0, 30)),
+            nodata=20, nodata_value=-9999.0,
+            lift=(x0, y0, w // 3, h // 2, rng.choice((0.0, 5e3)))),
+            mask, -9999.0)
 
 (OUT / "cases.json").write_text(
     json.dumps({"images": images, **cases}, indent=0, ensure_ascii=False,

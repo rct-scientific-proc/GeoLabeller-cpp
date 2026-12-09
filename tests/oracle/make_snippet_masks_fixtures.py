@@ -27,9 +27,10 @@ window, frame, readability, image size and the keys of what was read (the
 raw values and display pixels, in tables of their own), and each pointer
 event's position on the canvas and the scale. After every step it records
 the events (the masks stored, the names, a message box) and the state:
-each layer's runs, the list, the mask in hand, the texts, the preview,
-the polygon, the brush, the tolerance, overlap, and the canvas's flags - a
-field the same as at the step before is left out.
+each layer's runs, the list, the mask in hand, the texts, Add Mask's and
+Delete's tooltips, the preview, the polygon, the brush, the tolerance,
+overlap, and the canvas's flags - a field the same as at the step before
+is left out.
 """
 import json
 import os
@@ -295,6 +296,7 @@ def capture(editor, canvas):
         "tolerance": editor.tolerance_spin.value(),
         "overlap": editor.allow_overlap(),
         "editable": buttons.pop(),
+        "tips": [editor.add_button.toolTip(), editor.delete_button.toolTip()],
         "read_only": canvas._read_only,
         "section": canvas._layers_shown,
         "peek": canvas._peek,
@@ -504,12 +506,9 @@ class Driver:
                   "specks": self.editor.specks_button}[which]
         if not widget.isEnabled():
             return False
-        if which == "add" and self.editor.active_mask_name() in getattr(
-                self.editor, "_undecodable", set()):
-            # Python adds a second mask of the name, stores the unreadable
-            # one twice and fails on the next Delete (KeyError); the C++
-            # puts the unreadable mask in hand instead (its own test).
-            return False
+        # Add Mask with the name of a mask that will not decode puts it in
+        # hand (until 3.0.0 Python added it again, and the next Delete
+        # raised KeyError).
         getattr(self.editor, TIDY[which])()
         self.step({"do": which})
         return True
@@ -638,10 +637,15 @@ def gesture(d, rng):
         if rng.random() < 0.03:
             d.show(rng.choice(list(d.entries)))
         if rng.random() < 0.03:
-            d.tool(rng.choice(["paint", "polygon", "wand", "none"]))
+            # Another tool mid-gesture: a stroke ends there (3.0.0), and a
+            # line tool's press after it draws a line, not paint.
+            d.tool(rng.choice(["paint", "polygon", "wand", "none", "orient",
+                               "measure"]))
         if rng.random() < 0.04:
             d.key(rng.choice(["[", "]", "H"]))
-    for held in list(d.held):
+    # In a fixed order: a set of strings is walked in an order that
+    # changes from run to run (string hashing), and so did the fixture.
+    for held in sorted(d.held):
         d.release(x, y, held, shift)
 
 
@@ -804,8 +808,12 @@ def undecodable_session():
     d.click(*d.at(8, 8))
     for which in ("fill", "grow", "shrink", "specks"):
         d.button(which)
+    d.pick(1)
     d.choose("hull")
+    d.button("add")         # will not decode: put in hand, not added again
+    d.click(*d.at(8, 8))    # and still not painted
     d.choose("wake")
+    d.button("add")
     d.pick(1)
     d.tool("wand")
     d.click(*d.at(10, 10))
@@ -1168,6 +1176,26 @@ def stroke_session():
     d.release(*d.at(9, 9), "R")
     d.move(*d.at(12, 12))
     d.release(*d.at(12, 12))
+    # Another tool taken up mid-stroke ends the stroke there, kept; a line
+    # drawn after it paints nothing (3.0.0).
+    d.press(*d.at(20, 4), "R")
+    d.move(*d.at(26, 8))
+    d.tool("orient")
+    d.move(*d.at(30, 10))
+    d.press(*d.at(30, 12))
+    d.move(*d.at(36, 16))
+    d.release(*d.at(36, 16))
+    d.move(*d.at(40, 20))
+    d.release(*d.at(40, 20), "R")
+    d.tool("paint")
+    d.press(*d.at(4, 20))
+    d.move(*d.at(10, 22))
+    d.tool("paint")                         # the same tool: the stroke goes on
+    d.move(*d.at(14, 24))
+    d.tool("measure")
+    d.move(*d.at(18, 26))
+    d.release(*d.at(18, 26))
+    d.tool("paint")
     d.size(16)                              # painted outside: kept
     d.click(*d.at(8, 8), "R")
     d.size(64)
