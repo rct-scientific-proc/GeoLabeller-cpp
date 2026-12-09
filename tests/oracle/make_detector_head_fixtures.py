@@ -287,6 +287,10 @@ def spread_input(kind, rows, cols, salt):
             .reshape(rows, cols)
     elif kind == "constant":
         X = np.full((rows, cols), np.float32(2.5))
+    elif kind == "mostly":
+        # Most columns one value, the median spread nought: the floor is
+        # the varying columns' (2026-12-09; it was nought).
+        X[:, 3:] = np.float32(0)
     return np.ascontiguousarray(X, np.float32)
 
 
@@ -299,8 +303,11 @@ def spread_cases():
             ("two rows", "plain", 2, 8, 33),
             ("large values, rounded as they are summed", "large", 500, 16,
              34),
-            ("every column one value: the floor nought", "constant", 9, 6,
-             35)):
+            ("every column one value: no spread to go by", "constant", 9,
+             6, 35),
+            ("most columns one value: the varying ones' floor", "mostly",
+             50, 8, 36),
+            ("one row", "plain", 1, 8, 37)):
         X = spread_input(kind, rows, cols, salt)
         s = train.spread(X)
         assert s.dtype == np.float32
@@ -336,6 +343,32 @@ def refusal():
     raise AssertionError("fit_focal learnt from nothing")
 
 
+def not_a_number():
+    """fit_focal's words for a NaN or infinity in a row it learns from or
+    checks on, and for a loss that was a number in no epoch (a NaN class
+    weight); the C++ builds the same inputs (2026-12-09)."""
+    out = []
+    for name, row, value, weight in (
+            ("a NaN in a train row", 4, np.nan, 1.0),
+            ("an infinity in a validation row", 1, np.inf, 1.0),
+            ("a test row is not looked at", 3, np.nan, 1.0),
+            ("a NaN class weight: no epoch's loss a number", None, 0.0,
+             np.nan)):
+        X = formula(12 * 4, 3, 64.0).reshape(12, 4)
+        if row is not None:
+            X[row, 2] = np.float32(value)
+        try:
+            train.fit_focal(torch, X, np.array([0, 1] * 6),
+                            np.array([0, 1, 0, 2] * 3), 2, max_epochs=2,
+                            alpha=np.array([weight, 1.0], np.float32))
+            text = ""
+        except ValueError as e:
+            text = str(e)
+        out.append({"name": name, "row": row, "value": str(value),
+                    "weight": str(weight), "text": text})
+    return out
+
+
 def probability_cases():
     out = []
     for name, inputs, outputs, n, salt in (
@@ -369,7 +402,7 @@ def main():
     (OUT / "rules.json").write_text(json.dumps(
         {"class_alphas": alpha_cases(), "spread": spread_cases(),
          "fit_normalisation": fit_normalisation_case(),
-         "refusal": refusal()}, indent=1) + "\n", encoding="utf-8")
+         "refusal": refusal(), "not_a_number": not_a_number()}, indent=1) + "\n", encoding="utf-8")
     (OUT / "probabilities.json").write_text(json.dumps(
         {"cases": probability_cases()}, indent=1) + "\n", encoding="utf-8")
     print("wrote", OUT)

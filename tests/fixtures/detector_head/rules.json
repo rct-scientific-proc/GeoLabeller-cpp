@@ -1822,7 +1822,7 @@
    ]
   },
   {
-   "name": "every column one value: the floor nought",
+   "name": "every column one value: no spread to go by",
    "kind": "constant",
    "rows": 9,
    "cols": 6,
@@ -1837,12 +1837,68 @@
    ],
    "median": 0.0,
    "spread": [
-    9.999999974752427e-07,
-    9.999999974752427e-07,
-    9.999999974752427e-07,
-    9.999999974752427e-07,
-    9.999999974752427e-07,
-    9.999999974752427e-07
+    1.0000009536743164,
+    1.0000009536743164,
+    1.0000009536743164,
+    1.0000009536743164,
+    1.0000009536743164,
+    1.0000009536743164
+   ]
+  },
+  {
+   "name": "most columns one value: the varying ones' floor",
+   "kind": "mostly",
+   "rows": 50,
+   "cols": 8,
+   "salt": 36,
+   "std": [
+    9.336605072021484,
+    9.3339262008667,
+    9.045490264892578,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "median": 0.0,
+   "spread": [
+    9.3366060256958,
+    9.333927154541016,
+    9.045491218566895,
+    0.933393657207489,
+    0.933393657207489,
+    0.933393657207489,
+    0.933393657207489,
+    0.933393657207489
+   ]
+  },
+  {
+   "name": "one row",
+   "kind": "plain",
+   "rows": 1,
+   "cols": 8,
+   "salt": 37,
+   "std": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "median": 0.0,
+   "spread": [
+    1.0000009536743164,
+    1.0000009536743164,
+    1.0000009536743164,
+    1.0000009536743164,
+    1.0000009536743164,
+    1.0000009536743164,
+    1.0000009536743164,
+    1.0000009536743164
    ]
   }
  ],
@@ -2001,5 +2057,35 @@
    8.621988296508789
   ]
  },
- "refusal": "nothing in the training split to learn from"
+ "refusal": "nothing in the training split to learn from",
+ "not_a_number": [
+  {
+   "name": "a NaN in a train row",
+   "row": 4,
+   "value": "nan",
+   "weight": "1.0",
+   "text": "a description to learn from is not a number (NaN or infinity): the training set is damaged"
+  },
+  {
+   "name": "an infinity in a validation row",
+   "row": 1,
+   "value": "inf",
+   "weight": "1.0",
+   "text": "a description to learn from is not a number (NaN or infinity): the training set is damaged"
+  },
+  {
+   "name": "a test row is not looked at",
+   "row": 3,
+   "value": "nan",
+   "weight": "1.0",
+   "text": ""
+  },
+  {
+   "name": "a NaN class weight: no epoch's loss a number",
+   "row": null,
+   "value": "0.0",
+   "weight": "nan",
+   "text": "the training went wrong: its loss was not a number in any epoch"
+  }
+ ]
 }

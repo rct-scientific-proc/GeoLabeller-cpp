@@ -8,6 +8,7 @@
 #include <algorithm>
 #include <cmath>
 #include <cstring>
+#include <limits>
 #include <regex>
 #include <string>
 #include <vector>
@@ -314,6 +315,10 @@ std::vector<float> spread_input(const std::string& kind, size_t rows,
         for (float& v : X) v = v + 131072.0f;
     } else if (kind == "constant") {
         std::fill(X.begin(), X.end(), 2.5f);
+    } else if (kind == "mostly") {
+        for (size_t r = 0; r < rows; ++r) {
+            for (size_t c = 3; c < cols; ++c) X[r * cols + c] = 0.0f;
+        }
     }
     return X;
 }
@@ -323,7 +328,7 @@ std::vector<float> spread_input(const std::string& kind, size_t rows,
 TEST_CASE("spread as the Python app's: numpy's float32 spread, floored at "
           "a tenth of the median", "[learn][detector_head]") {
     const Json data = json_file(dir() + "rules.json");
-    REQUIRE(data["spread"].size() == 5);
+    REQUIRE(data["spread"].size() == 7);
     for (const Json& c : data["spread"]) {
         INFO(c["name"].get<std::string>());
         const auto rows = c["rows"].get<size_t>();
@@ -388,6 +393,48 @@ TEST_CASE("fit_focal refuses a set with nothing in the training split, in "
     } catch (const LearnRefused& e) {
         CHECK(std::string(e.what()) == words);
     }
+}
+
+TEST_CASE("fit_focal refuses a NaN or infinity it would learn from or "
+          "check on, and a loss that was never a number, in the Python "
+          "app's words", "[learn][detector_head]") {
+    const Json cases = json_file(dir() + "rules.json")["not_a_number"];
+    REQUIRE(cases.size() == 4);
+    for (const Json& c : cases) {
+        INFO(c["name"].get<std::string>());
+        std::vector<float> X = formula(12 * 4, 3, 64.0);
+        if (!c["row"].is_null()) {
+            X[c["row"].get<size_t>() * 4 + 2] =
+                c["value"] == "nan" ? std::numeric_limits<float>::quiet_NaN()
+                                    : std::numeric_limits<float>::infinity();
+        }
+        std::vector<int> y;
+        std::vector<int> split;
+        for (int i = 0; i < 12; ++i) y.push_back(i % 2);
+        for (int i = 0; i < 3; ++i) {
+            for (const int s : {learn::kSplitTrain, learn::kSplitValidate,
+                                learn::kSplitTrain, learn::kSplitTest}) {
+                split.push_back(s);
+            }
+        }
+        learn::FocalFitOptions options;
+        options.max_epochs = 2;
+        options.alpha = std::vector<float>{
+            c["weight"] == "nan" ? std::numeric_limits<float>::quiet_NaN()
+                                 : 1.0f,
+            1.0f};
+        std::string text;
+        try {
+            (void)learn::fit_focal(X, 4, y, split, 2, options);
+        } catch (const LearnRefused& e) {
+            text = e.what();
+        }
+        CHECK(text == c["text"].get<std::string>());
+    }
+    CHECK(std::string(learn::kNotANumber) ==
+          cases[0]["text"].get<std::string>());
+    CHECK(std::string(learn::kLossNotANumber) ==
+          cases[3]["text"].get<std::string>());
 }
 
 TEST_CASE("the probabilities are Detector.probabilities': normalised, the "
@@ -733,7 +780,7 @@ TEST_CASE("fit_focal says each epoch's validation loss as the Python app "
         CHECK(said.done[i] == static_cast<std::int64_t>(i + 1));
         CHECK(said.total[i] == 6);
     }
-    // No epochs asked for: one is run, said against the nought asked.
+    // No epochs asked for: one is run, and said as one of one.
     options.max_epochs = 0;
     Said once;
     const learn::Fitted one = learn::fit_focal(s.X, s.columns, s.y, s.split, 3,
@@ -742,7 +789,7 @@ TEST_CASE("fit_focal says each epoch's validation loss as the Python app "
     CHECK(one.best_epoch == 1);
     REQUIRE(once.texts.size() == 1);
     CHECK(once.done[0] == 1);
-    CHECK(once.total[0] == 0);
+    CHECK(once.total[0] == 1);
 }
 
 TEST_CASE("fit_focal is the same from the same seed, and refuses labels "

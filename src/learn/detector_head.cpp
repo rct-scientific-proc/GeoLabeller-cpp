@@ -303,12 +303,27 @@ std::vector<float> column_mean(const float* X, size_t columns,
 std::vector<float> spread(const float* X, size_t columns,
                           std::span<const size_t> rows) {
     std::vector<float> out = column_std(X, columns, rows);
-    // floor = SPREAD_FLOOR * float(np.median(std)), a Python float; then
+    const auto tiny = static_cast<float>(1e-6);
+    // typical = float(np.median(std)); when that is nought (most columns
+    // never vary), the median of those that do; when none does, ones + 1e-6:
+    // no spread to go by, the columns left as they are.
+    double typical = static_cast<double>(numpy_median(out));
+    if (typical == 0.0) {
+        std::vector<float> varying;
+        for (const float s : out) {
+            if (s > 0.0f) varying.push_back(s);
+        }
+        if (varying.empty()) {
+            std::fill(out.begin(), out.end(), 1.0f + tiny);
+            return out;
+        }
+        typical = static_cast<double>(numpy_median(std::move(varying)));
+    }
+    // floor = SPREAD_FLOOR * typical, a Python float; then
     // np.maximum(std, floor) + 1e-6 in 32 bits, as numpy 2 takes a Python
     // number beside a float32 array.
-    const double floor = kSpreadFloor * static_cast<double>(numpy_median(out));
+    const double floor = kSpreadFloor * typical;
     const auto floor32 = static_cast<float>(floor);
-    const auto tiny = static_cast<float>(1e-6);
     for (float& s : out) {
         const float most = std::isnan(s) || std::isnan(floor32)
                                ? std::numeric_limits<float>::quiet_NaN()
@@ -621,6 +636,12 @@ Fitted fit_focal(std::span<const float> X, size_t columns,
                 throw std::invalid_argument(
                     "learn::fit_focal: a label past the outputs");
             }
+            const float* row = X.data() + r * columns;
+            for (size_t c = 0; c < columns; ++c) {
+                if (!std::isfinite(row[c])) {
+                    throw LearnRefused(std::string(kNotANumber));
+                }
+            }
         }
     }
 
@@ -700,7 +721,7 @@ Fitted fit_focal(std::span<const float> X, size_t columns,
         if (progress) {
             progress("Learning: epoch " + std::to_string(out.epochs) +
                          ", validation loss " + python_fixed(loss, 4),
-                     out.epochs, options.max_epochs);
+                     out.epochs, runs);
         }
         if (loss < best - 1e-6) {
             best = loss;
@@ -712,12 +733,8 @@ Fitted fit_focal(std::span<const float> X, size_t columns,
             if (waited >= options.patience) break;
         }
     }
-    // No epoch gave a loss to keep (a NaN every time). The Python app's
-    // load_state_dict(None) fails here too, with PyTorch's TypeError.
-    if (!best_head) {
-        throw std::runtime_error(
-            "learn::fit_focal: no epoch gave a validation loss to keep");
-    }
+    // No epoch gave a loss to keep (a NaN every time).
+    if (!best_head) throw LearnRefused(std::string(kLossNotANumber));
     out.head = std::move(*best_head);
     out.loss = best;
     return out;

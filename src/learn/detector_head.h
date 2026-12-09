@@ -53,6 +53,13 @@ inline constexpr double kDetectorWeightDecay = 1e-4;
 // ValueError says it.
 inline constexpr std::string_view kNothingToLearn =
     "nothing in the training split to learn from";
+// ... when a row it learns from or checks on is NaN or infinite,
+inline constexpr std::string_view kNotANumber =
+    "a description to learn from is not a number (NaN or infinity): the "
+    "training set is damaged";
+// ... and when no epoch's loss was a number.
+inline constexpr std::string_view kLossNotANumber =
+    "the training went wrong: its loss was not a number in any epoch";
 
 // make_head's network: Sequential(Linear(inputs, 256), ReLU(),
 // Dropout(0.2), Linear(256, outputs)). Its parameters are PyTorch's state,
@@ -91,8 +98,9 @@ std::vector<float> column_mean(const float* X, size_t columns,
                                std::span<const size_t> rows);
 
 // spread(): each column's standard deviation (numpy's, ddof 0, float32)
-// over ``rows`` of X, never under kSpreadFloor of the median one, plus
-// 1e-6.
+// over ``rows`` of X, never under kSpreadFloor of the median one (of the
+// median of those above nought when that is nought), plus 1e-6; all
+// 1 + 1e-6 when no column varies.
 std::vector<float> spread(const float* X, size_t columns,
                           std::span<const size_t> rows);
 // ... over every row of an X of ``rows`` rows.
@@ -203,9 +211,12 @@ struct Fitted {
 // stops after ``patience`` epochs without one.
 //
 // Progress after each epoch: "Learning: epoch N, validation loss 0.1234"
-// with (N, max_epochs). ``stop`` is asked before each batch (the Python
-// app asks before each epoch); a stop throws LearnCancelled. Throws
-// LearnRefused(kNothingToLearn) when no row is in the training split.
+// with (N, max_epochs), max_epochs at least 1. ``stop`` is asked before
+// each batch (the Python app asks before each epoch); a stop throws
+// LearnCancelled. Throws LearnRefused(kNothingToLearn) when no row is in
+// the training split, LearnRefused(kNotANumber) when a row it learns from
+// or checks on is NaN or infinite, LearnRefused(kLossNotANumber) when no
+// epoch's loss was a number.
 Fitted fit_focal(std::span<const float> X, size_t columns,
                  std::span<const int> y, std::span<const int> split,
                  int outputs, const FocalFitOptions& options = {},
