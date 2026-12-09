@@ -244,27 +244,31 @@ std::optional<Estimate> estimate_export(
             std::vector<Crop> crops;
             const bool fits = src_w >= width && src_h >= height;
             if (fits) {
-                // Each crop carries its label's class name where the
-                // export carries the object id, so the spread counts the
-                // class of the label a crop is framed on.
+                // A crop is counted under the class of the label it is
+                // framed on - the label its object id comes from in the
+                // export.
                 std::vector<LabelPoint> points;
                 for (const Label& label : request.labels) {
-                    points.push_back(
-                        {label.pixel_x, label.pixel_y, 0, label.class_name});
+                    points.push_back({label.pixel_x, label.pixel_y, 0, ""});
                 }
                 crops = positive_windows(points, src_w, src_h, width, height,
                                          offset);
-                for (const Crop& crop : crops) count_class(crop.object_id);
-            } else {
-                // Unknown or undersized: one crop a label, as the ring's
-                // merging at the edges cannot be told.
+                for (const Crop& crop : crops) {
+                    count_class(request.labels[crop.owner].class_name);
+                }
+                estimate.examples += static_cast<std::int64_t>(crops.size());
+            } else if (src_w <= 0 || src_h <= 0) {
+                // Unknown: every label still yields a crop at least; how
+                // the ring merges at the edges cannot be told.
                 for (const Label& label : request.labels) {
                     count_class(label.class_name);
                 }
+                estimate.examples +=
+                    static_cast<std::int64_t>(request.labels.size());
             }
-            estimate.examples += fits
-                ? static_cast<std::int64_t>(crops.size())
-                : static_cast<std::int64_t>(request.labels.size());
+            // Known to be smaller than a snippet: the export writes nothing
+            // from it, so nothing is counted (it was one crop a label
+            // before 3.0.0).
 
             if (request.examples_only || !fits) continue;
             std::vector<std::array<std::int64_t, 2>> guarded = places(crops);

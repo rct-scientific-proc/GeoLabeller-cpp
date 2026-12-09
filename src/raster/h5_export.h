@@ -109,12 +109,17 @@ std::optional<std::vector<float>> h5_window_floats(Source& source,
 // splits; ``rng`` shuffles them. ``cancelled`` (may be empty) is asked
 // before every crop and every grid window; a cancelled image returns what
 // it has added. Throws H5ImageError with Python's words when the image
-// cannot be exported (the snippets it had already added stay written).
+// cannot be exported - a mask of a label exported that cannot be read,
+// numbers or name, before anything is written - and the snippets it had
+// already added stay in the writer (run_h5_export takes them back). A
+// mask of a label only protected that cannot be read is left out, and
+// "label <id>: <why>" goes to ``skipped_masks`` (may be null).
 ImageExport export_image(H5DatasetWriter& writer, const ExportImage& image,
                          const H5Options& options, int hard_negative_index,
                          const std::function<bool()>& cancelled,
                          const std::array<double, 3>* negative_ratio,
-                         NumpyGenerator& rng);
+                         NumpyGenerator& rng,
+                         std::vector<std::string>* skipped_masks = nullptr);
 
 // What a run did (Python's summary dict and error string).
 struct H5ExportResult {
@@ -125,8 +130,11 @@ struct H5ExportResult {
     std::string path;
     bool cancelled = false;
     // Images that could not be exported: path and why ("file not found"
-    // for one that is not there).
+    // for one that is not there). Nothing of them is in the file.
     std::vector<std::pair<std::string, std::string>> errors;
+    // Unreadable masks of labels only protected, left out of images that
+    // were exported: path and "label <id>: <why>".
+    std::vector<std::pair<std::string, std::string>> skipped_masks;
     std::vector<std::string> added_classes;
     std::vector<std::string> dropped_classes;
     bool split_negatives = false;
@@ -145,7 +153,8 @@ using H5Cancelled = std::function<bool()>;
 
 // The whole export (Python's H5ExportWorker.process): opens or makes
 // ``out_path`` and writes every image's snippets into it, an image that
-// fails reported and skipped. ``seed`` fixes the generator that shuffles
+// fails reported, taken back out of the file and skipped. A split_value
+// other than 0, 1 or 2 is refused before the file is opened. ``seed`` fixes the generator that shuffles
 // the hard negatives over the splits (the app leaves it unset: a fresh one
 // each run, as Python's default_rng()). Runs on the caller's thread.
 H5ExportResult run_h5_export(const std::string& out_path,

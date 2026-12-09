@@ -270,7 +270,11 @@ void Ui::export_h5(std::vector<std::string> object_ids) {
     select_value(form.negatives, negatives,
                  form.selection ? raster::kNegativesNone : raster::kNegativesAll);
     h5_form_ = std::move(form);
-    // The last export's settings, then its file's own, which win.
+    // The last export's settings, then its file's own, which win. Read
+    // from the settings the first time: a restart remembers them too.
+    if (!h5_last_) {
+        h5_last_ = view::h5_remembered_in(settings_);
+    }
     if (h5_last_) {
         h5_apply(*h5_last_);
         h5_form_->path = h5_last_->out_path;
@@ -378,10 +382,8 @@ void Ui::h5_path_changed() {
         return;
     }
     form.note_red = false;
-    std::error_code ignored;
-    form.note = !text.empty() && std::filesystem::exists(from_utf8(text), ignored)
-                    ? "Existing file - snippets will be appended."
-                    : "";
+    // An existing file is appended to; one of no bytes is written as new.
+    form.note = raster::existing_file_note(text);
 }
 
 void Ui::draw_h5_export() {
@@ -612,6 +614,7 @@ void Ui::draw_h5_export() {
             return;
         }
         h5_last_ = start.remembered;
+        view::h5_remember(settings_, *h5_last_);
         run_h5(std::move(start), out_path);
     } else if (cancel) {
         h5_form_.reset();

@@ -696,7 +696,9 @@ private:
         double estimate_due = -1.0;     // a count asked for, at this time
     };
     std::optional<H5Form> h5_form_;
-    // What the last export leaves the next form (_h5_last_options).
+    // What the last export leaves the next form (_h5_last_options): read
+    // from the settings when the first form opens, written back after each
+    // export.
     std::optional<view::H5Remembered> h5_last_;
     bool script_h5_export_ = false;     // a script's Export, next frame
     bool export_hold_ = false;

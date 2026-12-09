@@ -8,18 +8,21 @@
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
+#include <iterator>
 #include <map>
 #include <optional>
 #include <string>
 #include <vector>
 
 #include <catch2/catch_test_macros.hpp>
+#include <hdf5.h>
 
 #include "core/canonical_path.h"
 #include "core/paths.h"
 #include "core/project.h"
 #include "core/project_io.h"
 #include "core/python_random.h"
+#include "core/settings.h"
 #include "core/sha256.h"
 #include "fixture_values.h"
 #include "h5_describe.h"
@@ -206,6 +209,11 @@ Json options_json(const H5Options& options, bool with_classes) {
 Json settings_json(const std::optional<H5Settings>& settings) {
     if (!settings) return nullptr;
     Json out = Json::object();
+    if (!settings->dataset) {
+        // No dataset: the refusal is all Python's dict holds.
+        out["refusal"] = settings->refusal;
+        return out;
+    }
     out["height"] = settings->height;
     out["width"] = settings->width;
     out["channels"] = settings->channels;
@@ -230,15 +238,19 @@ Json settings_json(const std::optional<H5Settings>& settings) {
 
 Json summary_json(const H5ExportResult& result) {
     if (result.failed()) return nullptr;
-    Json errors = Json::array();
-    for (const auto& [path, why] : result.errors) {
-        errors.push_back(Json::array({tokenised(path), tokenised(why)}));
-    }
+    const auto pairs = [](const auto& problems) {
+        Json out = Json::array();
+        for (const auto& [path, why] : problems) {
+            out.push_back(Json::array({tokenised(path), tokenised(why)}));
+        }
+        return out;
+    };
     Json out = Json::object();
     out["total"] = result.total;
     out["path"] = tokenised(result.path);
     out["cancelled"] = result.cancelled;
-    out["errors"] = errors;
+    out["errors"] = pairs(result.errors);
+    out["skipped_masks"] = pairs(result.skipped_masks);
     out["added_classes"] = result.added_classes;
     out["dropped_classes"] = result.dropped_classes;
     out["split_negatives"] = result.split_negatives;
@@ -386,6 +398,33 @@ void copy_file(const std::string& from, const std::string& to) {
     std::filesystem::copy_file(
         from_utf8(from), from_utf8(to),
         std::filesystem::copy_options::overwrite_existing);
+}
+
+// The sha256 of a file's bytes; "" when there is no file.
+std::string file_digest(const std::string& path) {
+    std::ifstream in(from_utf8(path), std::ios::binary);
+    if (!in) return "";
+    const std::string bytes((std::istreambuf_iterator<char>(in)),
+                            std::istreambuf_iterator<char>());
+    return sha256_hex(bytes);
+}
+
+// The memory as the oracle's parse_last_options gives it, over the
+// dialog's own defaults: every option, in one order.
+Json memory_json(const view::H5Remembered& memory) {
+    Json out = options_json(memory.options, false);
+    out.erase("examples_scope");
+    out.erase("negatives_scope");
+    out.erase("split_negatives");
+    out["out_path"] = memory.out_path;
+    if (memory.examples_scope) out["examples_scope"] = *memory.examples_scope;
+    if (memory.negatives_scope) {
+        out["negatives_scope"] = *memory.negatives_scope;
+    }
+    if (memory.split_negatives) {
+        out["split_negatives"] = *memory.split_negatives;
+    }
+    return out;
 }
 
 }  // namespace
@@ -573,6 +612,7 @@ TEST_CASE("An HDF5 export writes the file the Python one writes", "[h5]") {
         } else if (start == "empty") {
             std::ofstream(from_utf8(out_path), std::ios::binary);
         }
+        const std::string before = file_digest(out_path);
         const auto images = requests_of(c["requests"]);
         const H5Options options = options_of(c["options"]);
         const std::optional<std::int64_t> cancel_at =
@@ -594,6 +634,12 @@ TEST_CASE("An HDF5 export writes the file the Python one writes", "[h5]") {
 
         CHECK(differences(summary_json(result), c["summary"]) == "");
         CHECK(tokenised(result.error) == c["error"].get<std::string>());
+        // A file refused is left exactly as it was found, to the byte: an
+        // append refused for a class used to adopt the file's foreign
+        // columns first (3.0.0).
+        if (result.failed() && !before.empty()) {
+            CHECK(file_digest(out_path) == before);
+        }
         CHECK(progress == c["progress"]);
         CHECK(reads == c["reads"].get<std::int64_t>());
         CHECK(differences(
@@ -621,6 +667,153 @@ TEST_CASE("An HDF5 export writes the file the Python one writes", "[h5]") {
     }
 }
 
+TEST_CASE("An append keeps a foreign column's times, storage and attributes",
+          "[h5]") {
+    // A column another tool added with a limit on its length is made
+    // growable for the append; it used to be made anew from its values
+    // alone (3.0.0). The fixture's seeds carry no times - they would not be
+    // the same twice - so a column that records them is made here.
+    const World& w = world();
+    const std::string out_path = w.out + "/foreign_times.h5";
+    std::error_code ignored;
+    std::filesystem::remove(from_utf8(out_path), ignored);
+    H5Options options;
+    options.height = 16;
+    options.width = 16;
+    options.channels = 1;
+    options.classes = {"ship", kHardNegative};
+    ExportImage image;
+    image.path = w.src + "/gray8.tif";
+    image.examples_only = true;
+    Label label;
+    label.id = 1;
+    label.class_name = "ship";
+    label.pixel_x = 20.0;
+    label.pixel_y = 20.0;
+    image.labels = {label};
+    const H5ExportResult first =
+        run_h5_export(out_path, {image}, options, {}, {}, std::uint64_t{0});
+    REQUIRE(first.error == "");
+    REQUIRE(first.total > 0);
+    const auto rows = static_cast<hsize_t>(first.total);
+    {
+        const hid_t file = H5Fopen(out_path.c_str(), H5F_ACC_RDWR, H5P_DEFAULT);
+        REQUIRE(file >= 0);
+        const hid_t dcpl = H5Pcreate(H5P_DATASET_CREATE);
+        const hsize_t chunk[1] = {2};
+        H5Pset_chunk(dcpl, 1, chunk);
+        H5Pset_deflate(dcpl, 7);
+        H5Pset_obj_track_times(dcpl, 1);
+        H5Pset_attr_creation_order(dcpl,
+                                   H5P_CRT_ORDER_TRACKED | H5P_CRT_ORDER_INDEXED);
+        const hsize_t dims[1] = {rows};
+        const hid_t space = H5Screate_simple(1, dims, dims);
+        const hid_t column = H5Dcreate2(file, "foo", H5T_STD_I32LE, space,
+                                        H5P_DEFAULT, dcpl, H5P_DEFAULT);
+        REQUIRE(column >= 0);
+        std::vector<std::int32_t> values(rows);
+        for (size_t i = 0; i < values.size(); ++i) {
+            values[i] = static_cast<std::int32_t>(100 + i);
+        }
+        H5Dwrite(column, H5T_NATIVE_INT32, H5S_ALL, H5S_ALL, H5P_DEFAULT,
+                 values.data());
+        for (const char* name : {"zeta", "alpha"}) {
+            const hid_t scalar = H5Screate(H5S_SCALAR);
+            const hid_t attribute = H5Acreate2(column, name, H5T_STD_I32LE,
+                                               scalar, H5P_DEFAULT, H5P_DEFAULT);
+            const std::int32_t value = name[0];
+            H5Awrite(attribute, H5T_NATIVE_INT32, &value);
+            H5Aclose(attribute);
+            H5Sclose(scalar);
+        }
+        H5Dclose(column);
+        H5Sclose(space);
+        H5Pclose(dcpl);
+        H5Fclose(file);
+    }
+    const Json before = h5_describe(out_path)["datasets"]["foo"];
+    REQUIRE(before["times"].get<bool>());
+    REQUIRE(before["maxshape"] == Json::array({rows}));
+
+    image.labels[0].id = 2;
+    image.labels[0].pixel_x = 30.0;
+    const H5ExportResult second =
+        run_h5_export(out_path, {image}, options, {}, {}, std::uint64_t{0});
+    REQUIRE(second.error == "");
+    REQUIRE(second.total > first.total);
+    const Json after = h5_describe(out_path)["datasets"]["foo"];
+    CHECK(after["times"].get<bool>());
+    CHECK(after["maxshape"] == Json::array({-1}));
+    CHECK(after["shape"] == Json::array({second.total}));
+    CHECK(after["chunks"] == before["chunks"]);
+    CHECK(after["filters"] == before["filters"]);
+    CHECK(after["attr_order"] == before["attr_order"]);
+    CHECK(after["attr_names"] == Json::array({"zeta", "alpha"}));
+    CHECK(after["attrs"] == before["attrs"]);
+    for (size_t i = 0; i < rows; ++i) {
+        CHECK(after["values"][i] == before["values"][i]);
+    }
+}
+
+TEST_CASE("The HDF5 export's memory is kept in the settings as Python keeps it",
+          "[h5]") {
+    const Json& kept = cases()["last_options"];
+    CHECK(kept["key"].get<std::string>() == view::kH5LastOptionsKey);
+    const H5Options defaults;
+    size_t index = 0;
+    for (const Json& c : kept["cases"]) {
+        const std::string text = c["text"].get<std::string>();
+        INFO(text);
+        const Json& parsed = c["options"];
+        const auto memory = view::h5_remembered_from_text(text);
+        // Nothing the dialog takes: no memory, the dialog's own defaults.
+        REQUIRE(memory.has_value() == !parsed.empty());
+        ++index;
+        if (!memory) continue;
+        // The dialog's defaults with what Python read over them.
+        view::H5Remembered plain;
+        plain.options = defaults;
+        Json expected = memory_json(plain);
+        for (const auto& [key, item] : parsed.items()) expected[key] = item;
+        Json got = memory_json(*memory);
+        // One order for both: Python's dict is the stored text's.
+        Json in_order = Json::object();
+        for (const auto& [key, item] : expected.items()) {
+            in_order[key] = got.contains(key) ? got[key] : Json("(missing)");
+        }
+        for (const auto& [key, item] : got.items()) {
+            if (!in_order.contains(key)) in_order[key] = item;
+        }
+        CHECK(differences(in_order, expected) == "");
+        // Written back, it reads the same; the two an export leaves are
+        // spelt as Python spells them.
+        const std::string again = view::h5_remembered_text(*memory);
+        const auto reread = view::h5_remembered_from_text(again);
+        REQUIRE(reread.has_value());
+        CHECK(differences(memory_json(*reread), got) == "");
+        if (index <= 2) CHECK(again == text);
+    }
+
+    // Kept in a settings file, a restart (the file read again) finds it;
+    // it used to live in the window alone.
+    const std::filesystem::path file =
+        from_utf8(work_folder("h5/settings")) / "settings.json";
+    std::error_code ignored;
+    std::filesystem::remove(file, ignored);
+    const auto first = view::h5_remembered_from_text(
+        kept["cases"][0]["text"].get<std::string>());
+    REQUIRE(first.has_value());
+    {
+        Settings before(file);
+        CHECK(!view::h5_remembered_in(before).has_value());
+        view::h5_remember(before, *first);
+    }
+    const Settings after(file);
+    const auto found = view::h5_remembered_in(after);
+    REQUIRE(found.has_value());
+    CHECK(differences(memory_json(*found), memory_json(*first)) == "");
+}
+
 TEST_CASE("Files another tool wrote read as h5py reads them", "[h5]") {
     for (const Json& c : cases()["settings"]) {
         const std::string path = untokenised(c["path"].get<std::string>());
@@ -631,6 +824,8 @@ TEST_CASE("Files another tool wrote read as h5py reads them", "[h5]") {
             CHECK(differences(h5_describe(path), c["described"]) == "");
         }
         CHECK(fixed_size_refusal(path) == c["refusal"].get<std::string>());
+        // The note under a path the dialog reads no settings from.
+        CHECK(existing_file_note(path) == c["note"].get<std::string>());
     }
 }
 
@@ -788,6 +983,10 @@ TEST_CASE("The main window gathers an HDF5 export as Python's does", "[h5]") {
             for (const Json& e : r["errors"]) {
                 result.errors.emplace_back(e[0].get<std::string>(),
                                            e[1].get<std::string>());
+            }
+            for (const Json& e : r.value("skipped_masks", Json::array())) {
+                result.skipped_masks.emplace_back(e[0].get<std::string>(),
+                                                  e[1].get<std::string>());
             }
             result.added_classes =
                 r["added_classes"].get<std::vector<std::string>>();

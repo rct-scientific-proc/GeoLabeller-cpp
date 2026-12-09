@@ -198,6 +198,9 @@ constexpr Brought kBrought[] = {
     {"model_review/min_score", "model_review/min_score", Type::Number},
     {"model_review/details", "model_review/details", Type::Flag},
     {"model_review/context", "model_review/context", Type::Number},
+    // Export > HDF5 Dataset: the last export's options, a JSON text
+    // (3.0.0).
+    {"h5_export/last_options", "h5_export/last_options", Type::Text},
     {"model_review/labels_panel", "model_review/labels_panel", Type::Flag},
     {"model_review/accept", "model_review/accept", Type::Number},
     {"confidence_review/accept", "confidence_review/accept", Type::Number},

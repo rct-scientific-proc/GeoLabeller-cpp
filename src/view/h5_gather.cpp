@@ -1,8 +1,12 @@
 #include "view/h5_gather.h"
 
 #include <algorithm>
+#include <climits>
+#include <cmath>
 #include <set>
 
+#include "core/json.h"
+#include "core/python_json.h"
 #include "core/python_text.h"
 #include "raster/python_paths.h"
 #include "view/scene.h"
@@ -262,10 +266,183 @@ H5Start h5_prepare(const Project& project,
     return start;
 }
 
+// -- the memory, kept in the settings --------------------------------------------
+
+namespace {
+
+bool python_number(const Json& value) {
+    return value.is_number() &&
+           (!value.is_number_float() || std::isfinite(value.get<double>()));
+}
+
+// An int as Python holds it, into the dialog's int: one past its range is
+// pinned to the range (the spin boxes then pin it to theirs).
+int pinned_int(const Json& value) {
+    if (value.is_number_unsigned()) {
+        const auto held = value.get<std::uint64_t>();
+        return held > static_cast<std::uint64_t>(INT_MAX)
+                   ? INT_MAX
+                   : static_cast<int>(held);
+    }
+    const auto held = value.get<std::int64_t>();
+    return static_cast<int>(std::clamp<std::int64_t>(held, INT_MIN, INT_MAX));
+}
+
+}  // namespace
+
+std::string h5_remembered_text(const H5Remembered& remembered) {
+    // dict(options, out_path=out_path) in the dialog's order; an object
+    // export's three scope settings popped and put back after out_path.
+    const raster::H5Options& options = remembered.options;
+    const bool on_objects = !options.object_ids.empty();
+    Json out = Json::object();
+    out["height"] = options.height;
+    out["width"] = options.width;
+    out["overlap"] = options.overlap;
+    out["channels"] = options.channels;
+    out["pixel_dtype"] = options.pixel_dtype;
+    out["split_value"] = options.split_value;
+    out["chunk"] = options.chunk;
+    out["positive_offset"] = options.positive_offset;
+    out["compression"] = options.compression.empty()
+                             ? Json(nullptr)
+                             : Json(options.compression);
+    const auto scopes = [&] {
+        if (remembered.examples_scope) {
+            out["examples_scope"] = *remembered.examples_scope;
+        }
+        if (remembered.negatives_scope) {
+            out["negatives_scope"] = *remembered.negatives_scope;
+        }
+    };
+    if (!on_objects) scopes();
+    out["object_ids"] = options.object_ids;
+    if (!on_objects && remembered.split_negatives) {
+        out["split_negatives"] = *remembered.split_negatives;
+    }
+    out["negative_ratio"] = Json::array({options.negative_ratio[0],
+                                         options.negative_ratio[1],
+                                         options.negative_ratio[2]});
+    out["out_path"] = remembered.out_path;
+    if (on_objects) {
+        scopes();
+        if (remembered.split_negatives) {
+            out["split_negatives"] = *remembered.split_negatives;
+        }
+    }
+    return dump_python(out, std::nullopt, true);
+}
+
+std::optional<H5Remembered> h5_remembered_from_text(const std::string& text) {
+    if (text.empty()) return std::nullopt;
+    Json data;
+    try {
+        data = python_json_load(text);
+    } catch (const std::exception&) {
+        return std::nullopt;
+    }
+    if (!data.is_object()) return std::nullopt;
+    H5Remembered out;
+    raster::H5Options& options = out.options;
+    bool any = false;
+    for (const auto& [key, value] : data.items()) {
+        bool taken = true;
+        if (key == "height" || key == "width" || key == "channels" ||
+            key == "split_value" || key == "chunk" ||
+            key == "positive_offset") {
+            // isinstance(value, int), a bool not counted.
+            taken = value.is_number_integer();
+            if (taken) {
+                const int held = pinned_int(value);
+                if (key == "height") options.height = held;
+                if (key == "width") options.width = held;
+                if (key == "channels") options.channels = held;
+                if (key == "split_value") options.split_value = held;
+                if (key == "chunk") options.chunk = held;
+                if (key == "positive_offset") options.positive_offset = held;
+            }
+        } else if (key == "overlap") {
+            taken = python_number(value);
+            if (taken) options.overlap = value.get<double>();
+        } else if (key == "pixel_dtype" || key == "examples_scope" ||
+                   key == "negatives_scope" || key == "out_path") {
+            taken = value.is_string();
+            if (taken) {
+                const auto held = value.get<std::string>();
+                if (key == "pixel_dtype") options.pixel_dtype = held;
+                if (key == "examples_scope") out.examples_scope = held;
+                if (key == "negatives_scope") out.negatives_scope = held;
+                if (key == "out_path") out.out_path = held;
+            }
+        } else if (key == "compression") {
+            taken = value.is_null() || value.is_string();
+            if (taken) {
+                options.compression =
+                    value.is_null() ? std::string() : value.get<std::string>();
+            }
+        } else if (key == "split_negatives") {
+            taken = value.is_boolean();
+            if (taken) out.split_negatives = value.get<bool>();
+        } else if (key == "negative_ratio") {
+            taken = value.is_array() && value.size() == 3 &&
+                    std::all_of(value.begin(), value.end(), python_number);
+            if (taken) {
+                for (size_t i = 0; i < 3; ++i) {
+                    options.negative_ratio[i] = value[i].get<double>();
+                }
+            }
+        } else if (key == "object_ids") {
+            taken = value.is_array() &&
+                    std::all_of(value.begin(), value.end(),
+                                [](const Json& id) { return id.is_string(); });
+            if (taken) {
+                options.object_ids.clear();
+                for (const Json& id : value) {
+                    options.object_ids.push_back(id.get<std::string>());
+                }
+            }
+        } else {
+            taken = false;
+        }
+        any = any || taken;
+    }
+    if (!any) return std::nullopt;
+    return out;
+}
+
+std::optional<H5Remembered> h5_remembered_in(const Settings& settings) {
+    return h5_remembered_from_text(settings.text(kH5LastOptionsKey));
+}
+
+void h5_remember(Settings& settings, const H5Remembered& remembered) {
+    settings.set_text(kH5LastOptionsKey, h5_remembered_text(remembered));
+}
+
 std::string h5_progress_text(int index, int total, std::int64_t samples) {
     return "Image " + std::to_string(index + 1) + "/" +
            std::to_string(total) + "  (" + python_grouped(samples) +
            " snippets so far)";
+}
+
+std::string h5_listed_problems(
+    const std::vector<std::pair<std::string, std::string>>& problems,
+    size_t limit) {
+    std::string out;
+    const auto line = [&](const std::string& text) {
+        if (!out.empty()) out += "\n";
+        out += text;
+    };
+    const size_t shown = std::min(problems.size(), limit);
+    for (size_t i = 0; i < shown; ++i) {
+        line("- " + raster::pypath::base_name(problems[i].first) + ": " +
+             problems[i].second);
+    }
+    if (problems.size() > limit) {
+        line("...and " +
+             python_grouped(static_cast<std::int64_t>(problems.size() - limit)) +
+             " more.");
+    }
+    return out;
 }
 
 H5Finished h5_finished_message(const raster::H5ExportResult& result,
@@ -310,17 +487,18 @@ H5Finished h5_finished_message(const raster::H5ExportResult& result,
         text += "\n\nUnused class(es) dropped from the file's class list: " +
                 joined(result.dropped_classes) + ".";
     }
+    const bool skipped = !result.skipped_masks.empty();
+    if (skipped) {
+        text += "\n\n" + std::to_string(result.skipped_masks.size()) +
+                " unreadable mask(s) of labels not exported were left out:\n" +
+                h5_listed_problems(result.skipped_masks);
+    }
     const bool errors = !result.errors.empty();
     if (errors) {
         text += "\n\n" + std::to_string(result.errors.size()) +
-                " image error(s):";
-        const size_t shown = std::min<size_t>(result.errors.size(), 5);
-        for (size_t i = 0; i < shown; ++i) {
-            text += "\n- " + raster::pypath::base_name(result.errors[i].first) +
-                    ": " + result.errors[i].second;
-        }
+                " image error(s):\n" + h5_listed_problems(result.errors);
     }
-    finished.notice = {text, errors};
+    finished.notice = {text, errors || skipped};
     finished.status = "HDF5 dataset: " + python_grouped(result.total) +
                       " samples";
     return finished;

@@ -28,11 +28,18 @@ cases.json holds:
              message the main window shows, and what the file then holds
              (h5_describe: every dataset's type, shape, layout, filters,
              fill value and values, every attribute) and read_settings of it
-  settings   read_settings of the seeds and of paths that are no file
+  settings   read_settings of the seeds and of paths that are no file, and
+             the note the dialog shows under each (existing_file_note)
   gather     the main window's part over a project and the layers loaded:
              _h5_counts, _h5_selection, _h5_images_for for every pair of
              scopes, _h5_estimate, the refusals, what _export_h5 remembers
              for the next dialog, the progress text and the final message
+  last_options  the settings key the last export's options are kept
+             under, and what parse_last_options reads from texts of every
+             kind (last_options_text's among them)
+
+uuid4 is counted while it runs, so the project's label ids - and the whole
+file - come out the same each time.
 
 No image is committed (the repository ignores *.tif). Paths are written with
 {SRC} for the folder of the test images, {OUT} for the folder the files are
@@ -46,6 +53,7 @@ import shutil
 import sys
 import tempfile
 import types
+import uuid
 from pathlib import Path
 from unittest import mock
 
@@ -60,7 +68,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import h5py                                                 # noqa: E402
 import numpy as np                                          # noqa: E402
-from h5py import h5a, h5d, h5o, h5t                         # noqa: E402
+from h5py import h5, h5a, h5d, h5o, h5p, h5t                # noqa: E402
 from PyQt5.QtWidgets import QApplication                    # noqa: E402
 
 from app import gdal_config                                 # noqa: E402
@@ -194,6 +202,15 @@ def attributes(obj) -> dict:
     return out
 
 
+def attribute_order(d) -> list:
+    tracked = (d.id.get_create_plist().get_attr_creation_order()
+               & h5p.CRT_ORDER_TRACKED)
+    names = []
+    h5a.iterate(d.id, names.append,
+                index_type=h5.INDEX_CRT_ORDER if tracked else h5.INDEX_NAME)
+    return [n.decode("utf-8") if isinstance(n, bytes) else n for n in names]
+
+
 def dataset_info(d) -> dict:
     dcpl = d.id.get_create_plist()
     layout = dcpl.get_layout()
@@ -218,6 +235,10 @@ def dataset_info(d) -> dict:
         # reopens, so a header with times shows only in the object info.
         "times": bool(h5o.get_info(d.id).ctime or h5o.get_info(d.id).mtime),
         "attr_order": int(dcpl.get_attr_creation_order()),
+        # The attributes in the order the file lists them: as made when it
+        # tracks that order, else by name. An append that makes a column
+        # again keeps both (3.0.0).
+        "attr_names": attribute_order(d),
         "attrs": attributes(d),
     }
     if (info["fill_defined"] == "user"
@@ -757,6 +778,8 @@ def run_export(case):
             "total": result["total"], "path": tokens(result["path"]),
             "cancelled": bool(result["cancelled"]),
             "errors": [[tokens(p), tokens(e)] for p, e in result["errors"]],
+            "skipped_masks": [[tokens(p), tokens(n)]
+                              for p, n in result["skipped_masks"]],
             "added_classes": list(result["added_classes"]),
             "dropped_classes": list(result["dropped_classes"]),
             "split_negatives": bool(result["split_negatives"]),
@@ -810,6 +833,21 @@ def many_kinds(dtype_labels=True):
         out.append(basic(name, labels, [{"id": label_id}],
                          location=f"place {index}"))
     return out
+
+
+def failing_big():
+    """big.tif with 64 labels - 576 example crops, past a flush, each with
+    an object id, a rating and an orientation, and every one touched by
+    the first label's mask (576 masks, past a flush of those too) - and a
+    protected label off the raster, which fails the image after them all."""
+    sea = mask("sea", 0, 0, 300, 260, [(0, 0, 300, 260)])
+    labels = [lab(300 + 8 * j + i, 16.0 + 36.0 * i, 16.0 + 32.0 * j, "boat",
+                  f"big{8 * j + i}", 3, 0.25, 45.0,
+                  masks=[sea] if i == j == 0 else None)
+              for j in range(8) for i in range(8)]
+    return basic("big.tif", labels,
+                 [{"id": label["id"]} for label in labels]
+                 + [lab(399, "inf", 3.0)])
 
 
 M_ENTRY = mask("hull", 16, 10, 12, 10, [(2, 2, 8, 7)])
@@ -892,15 +930,50 @@ def export_cases():
                  {k: v for k, v in M_ENTRY.items() if k != "height"}])]),
              basic("masked.tif", [lab(34, 25.0, 25.0, masks=[
                  {k: v for k, v in M_ENTRY.items() if k != "rle"}])]),
-             # Read only where it touches a crop: written up to there.
+             # No name: the image fails before anything of it is written
+             # (it was asked for at the first crop the mask touched, and
+             # the crops before stayed in the file; 3.0.0).
              basic("rgba.tif", [lab(35, 25.0, 20.0, masks=[
                  {k: v for k, v in mask("x", 20, 15, 8, 8,
                                         [(0, 0, 8, 8)]).items()
                   if k != "name"}])]),
+             # On a label only protected: left out and said, the image
+             # exported (it failed the whole image; 3.0.0).
              basic("palette.tif", [lab(36, 20.0, 20.0)],
                    [{"id": 36}, lab(37, 5.0, 5.0, "boat", masks=[
                        dict(M_ENTRY, rle="1,1")])]),
-             basic("gray8.tif", [lab(38, 25.0, 20.0)])]},
+             basic("gray8.tif", [lab(38, 25.0, 20.0)],
+                   [{"id": 38}, lab(39, 40.0, 30.0, "ship", masks=[
+                       {k: v for k, v in M_ENTRY.items() if k != "name"},
+                       M_FAR])])]},
+        # An image that fails part way is taken back out of the file - here
+        # after its examples crossed a flush (512 rows) and made columns and
+        # the mask table; nothing of it stays (3.0.0).
+        {"name": "rollback_fresh", "out": "{OUT}/rollback_fresh.h5",
+         "options": {"channels": 1},
+         "requests": [basic("gray8.tif", [lab(120, 20.0, 20.0)],
+                            examples_only=True),
+                      failing_big(), basic("rgb8.tif", [lab(121, 30.0, 20.0)],
+                                           examples_only=True)]},
+        # The same, with rows of the image before it still buffered when
+        # the flush made those columns: they keep them.
+        {"name": "rollback_owed", "out": "{OUT}/rollback_owed.h5",
+         "options": {"channels": 1},
+         "requests": [basic("rgb8.tif", [lab(20, 22.0, 15.0, "ship", "m1", 4,
+                                             0.5, 30.0, masks=[M_ENTRY])],
+                            [{"id": 20}], examples_only=True),
+                      failing_big(),
+                      basic("gray8.tif", [lab(122, 20.0, 20.0)],
+                            examples_only=True)]},
+        {"name": "split_minus_one", "out": "{OUT}/split_minus_one.h5",
+         "options": {"split_value": -1, "split_negatives": True},
+         "requests": [basic("gray8.tif")]},
+        {"name": "split_three", "out": "{OUT}/split_three.h5",
+         "options": {"split_value": 3},
+         "requests": [basic("gray8.tif")]},
+        {"name": "no_hard_negative", "out": "{OUT}/no_hard_negative.h5",
+         "options": {"classes": ["ship", "boat"]},
+         "requests": [basic("rgb8.tif", R1, P1)]},
         {"name": "troubles", "out": "{OUT}/troubles.h5",
          "requests": [
              basic("missing.tif", [lab(40, 5.0, 5.0)]),
@@ -1019,7 +1092,14 @@ def export_cases():
             ("half.h5", {"pixel_dtype": "float16", "channels": 1}),
             ("gzip_masks.h5", {"compression": "gzip"}),
             ("no_classes.h5", {}), ("junk.h5", {}), ("other.h5", {}),
-            ("stranded_unused.h5", {})):
+            ("stranded_unused.h5", {}),
+            # 3.0.0: a limited column kept whole; a refused append that
+            # leaves the file as it was; other data refused up front; an
+            # HDF5 file of nothing written into; a mask table made on an
+            # append with the file's storage, not the export's.
+            ("foreign_settings.h5", {}), ("foreign_stranded.h5", {}),
+            ("other_many.h5", {}), ("nothing.h5", {}),
+            ("gzip_plain.h5", {"chunk": 1, "compression": None})):
         options = dict(extra)
         cases.append({
             "name": "seed_" + seed_name[:-3], "start": "seed:" + seed_name,
@@ -1176,6 +1256,64 @@ def make_seeds():
                   classes=["ship", "boat", "gone", "hard_negative"])
     notes["stranded_unused.h5"] = "a class no row uses, gone since"
 
+    # Columns another tool wrote with a limited length: an append makes
+    # each again unlimited with everything else of it kept - its type,
+    # chunks, filters, fill value, attributes and their order (3.0.0).
+    # (Not with times in the header: those would make the seed differ
+    # each time it is written. tests/test_h5_export.cpp checks them.)
+    path = SEEDS / "foreign_settings.h5"
+    python_export(path, SEED_REQUESTS)
+    with h5py.File(path, "a") as f:
+        rows = f["images"].shape[0]
+        removed = f.create_dataset(
+            "removed", data=np.array([i % 2 == 0 for i in range(rows)]),
+            maxshape=(rows + 3,), chunks=(2,), compression="gzip",
+            compression_opts=4, shuffle=True, fletcher32=True,
+            fillvalue=True, track_order=True)
+        removed.attrs["zeta"] = "set by the curation tool"
+        removed.attrs["alpha"] = np.array([1.5, 2.5])
+        removed.attrs["mid"] = np.int8(3)
+        removed.attrs["fixed"] = np.bytes_("abc")
+        removed.attrs["big"] = np.array([1, 2], dtype=">i4")
+        f["score"] = np.arange(rows, dtype=">i4")
+        f["score"].attrs["unit"] = "points"
+        f["score"].attrs["a_first"] = 1
+        f.create_dataset("weight", data=np.linspace(0, 1, rows,
+                                                    dtype="float32"),
+                         maxshape=(rows,), chunks=(4,), fillvalue=-1.0)
+    notes["foreign_settings.h5"] = ("limited columns with storage and "
+                                    "attributes of their own")
+
+    # Refused for a class in use that the project no longer has - with a
+    # limited column the refused append used to have made again already.
+    path = SEEDS / "foreign_stranded.h5"
+    python_export(path, [basic("gray8.tif", [lab(202, 20.0, 20.0, "gone")],
+                               [{"id": 202}], examples_only=True)],
+                  classes=["ship", "boat", "gone", "hard_negative"])
+    with h5py.File(path, "a") as f:
+        rows = f["images"].shape[0]
+        f.create_dataset("removed", data=np.zeros(rows, dtype=bool),
+                         maxshape=(rows,), chunks=(1,))
+        f["removed"].attrs["by"] = "curation"
+    notes["foreign_stranded.h5"] = ("a class in use the project lost, and "
+                                    "a limited column")
+
+    path = SEEDS / "other_many.h5"
+    with h5py.File(path, "w") as f:
+        for name in ("b", "a", "c", "d"):
+            f[name] = np.arange(3)
+        f.create_group("e")
+    notes["other_many.h5"] = "HDF5 without images, five names"
+
+    path = SEEDS / "nothing.h5"
+    with h5py.File(path, "w") as f:
+        f.attrs["made_by"] = "someone else"
+    notes["nothing.h5"] = "HDF5 holding nothing but an attribute"
+
+    path = SEEDS / "gzip_plain.h5"
+    python_export(path, SEED_REQUESTS, compression="gzip", chunk=3)
+    notes["gzip_plain.h5"] = "gzip in chunks of three, no masks yet"
+
     path = SEEDS / "odd_attrs.h5"
     python_export(path, SEED_REQUESTS)
     with h5py.File(path, "a") as f:
@@ -1223,13 +1361,53 @@ def settings_cases(notes):
                     "settings": settings_json(h5e.read_settings(
                         str(SEEDS / name))),
                     "described": h5_describe(SEEDS / name) if hdf5 else None,
-                    "refusal": refusal_of(SEEDS / name) if hdf5 else ""})
+                    "refusal": refusal_of(SEEDS / name) if hdf5 else "",
+                    "note": h5e.existing_file_note(str(SEEDS / name))})
     for path in ("", "{SEEDS}/missing.h5", "{SEEDS}"):
         real = path.replace("{SEEDS}", SEEDS.as_posix())
         out.append({"path": path,
                     "settings": settings_json(h5e.read_settings(real)),
-                    "described": None, "refusal": ""})
+                    "described": None, "refusal": "",
+                    "note": h5e.existing_file_note(real)})
     return out
+
+
+def last_options_cases():
+    """The last export's options as the settings keep them (3.0.0): the
+    text an export leaves, and what is read back from texts of every
+    kind - each option of the type the dialog takes, or left out."""
+    whole = {"height": 96, "width": 64, "overlap": 0.25, "channels": 3,
+             "pixel_dtype": "uint8", "split_value": 1, "chunk": 4,
+             "positive_offset": 12, "compression": "gzip",
+             "examples_scope": "visible", "negatives_scope": "flagged",
+             "object_ids": [], "split_negatives": True,
+             "negative_ratio": (0.6, 0.2, 0.2), "out_path": "C:/data/ä 船.h5"}
+    on_object = {key: item for key, item in whole.items()
+                 if key not in ("examples_scope", "negatives_scope",
+                                "split_negatives")}
+    on_object.update(object_ids=["A", "B"], compression=None,
+                     pixel_dtype="float16", channels=1, positive_offset=0)
+    texts = [h5e.last_options_text(whole), h5e.last_options_text(on_object),
+             "", "not json", "[1, 2]", "null", "3", "{}", '"text"',
+             '{"mystery": 1}',
+             json.dumps({"height": "96", "width": True, "overlap": "0.5",
+                         "split_negatives": 1, "negative_ratio": [0.5, 0.5],
+                         "object_ids": ["a", 2], "compression": 4,
+                         "chunk": 2.5, "channels": 1, "split_value": -1,
+                         "out_path": None, "pixel_dtype": 8,
+                         "examples_scope": ["all"]}),
+             json.dumps({"overlap": 1, "negative_ratio": [1, 0, 0],
+                         "positive_offset": False, "split_negatives": False,
+                         "compression": "lzf", "negatives_scope": "",
+                         "object_ids": []}),
+             '{"overlap": NaN}', '{"overlap": 1e400}']
+    cases = []
+    for text in texts:
+        parsed = h5e.parse_last_options(text)
+        if "negative_ratio" in parsed:
+            parsed["negative_ratio"] = list(parsed["negative_ratio"])
+        cases.append({"text": text, "options": parsed})
+    return {"key": h5e.LAST_OPTIONS_KEY, "cases": cases}
 
 
 # --- the main window's part ---------------------------------------------------
@@ -1499,7 +1677,20 @@ def gather_cases():
             ({"total": 0, "path": "y.h5", "cancelled": False, "errors": [],
               "added_classes": ["a"], "dropped_classes": [],
               "split_negatives": True, "negative_counts": [0, 0, 0],
-              "excluded": 1}, "", 1234)):
+              "excluded": 1}, "", 1234),
+            # 3.0.0: past five, how many more; the masks left out.
+            ({"total": 7, "path": "C:/o.h5", "cancelled": False,
+              "errors": [[f"C:/img/{i}.tif", f"why {i}"] for i in range(1207)],
+              "skipped_masks": [[f"D:\\m\\{i}.tif", f"label {i}: bad RLE"]
+                                for i in range(6)],
+              "added_classes": [], "dropped_classes": [],
+              "split_negatives": False, "negative_counts": [0, 0, 0],
+              "excluded": 0}, "", 0),
+            ({"total": 2, "path": "p.h5", "cancelled": False, "errors": [],
+              "skipped_masks": [["C:/a.tif", "label 3: 'name'"]],
+              "added_classes": [], "dropped_classes": [],
+              "split_negatives": False, "negative_counts": [0, 0, 0],
+              "excluded": 0}, "", 0)):
         messages.append({"result": result, "error": error,
                          "rejected": rejected,
                          "message": finished_message(result, error,
@@ -1536,7 +1727,7 @@ def main():
 
     data = {"images": images, "seeds": notes, "plan": plan,
             "windows": windows, "exports": exports, "settings": settings,
-            "gather": gather}
+            "gather": gather, "last_options": last_options_cases()}
     text = json.dumps(data, indent=1, ensure_ascii=False, allow_nan=False)
     (OUT / "cases.json").write_text(text + "\n", encoding="utf-8")
     print(f"{len(exports)} exports, {len(windows)} windows, "
@@ -1544,5 +1735,13 @@ def main():
     shutil.rmtree(WORK, ignore_errors=True)
 
 
+def counted_uuids():
+    """uuid4 as a count, so the project's label ids - and the fixture -
+    are the same each time it is made."""
+    made = iter(range(1, 1 << 30))
+    return lambda: uuid.UUID(int=next(made))
+
+
 if __name__ == "__main__":
-    main()
+    with mock.patch("uuid.uuid4", counted_uuids()):
+        main()

@@ -237,6 +237,30 @@ std::vector<std::string> attribute_names(hid_t object) {
     return names;
 }
 
+// The attributes in the order the file lists them: as made when ``dcpl``
+// tracks that order, else by name - in increasing order, as h5py iterates
+// by default (the oracle's attribute_order). Not the native order: for
+// attributes kept in the object header that is the header's, whatever
+// the index.
+Json attribute_order(hid_t object, hid_t dcpl) {
+    unsigned order = 0;
+    H5Pget_attr_creation_order(dcpl, &order);
+    const H5_index_t index = (order & H5P_CRT_ORDER_TRACKED) != 0
+                                 ? H5_INDEX_CRT_ORDER
+                                 : H5_INDEX_NAME;
+    std::vector<std::string> names;
+    H5Aiterate2(
+        object, index, H5_ITER_INC, nullptr,
+        [](hid_t, const char* name, const H5A_info_t*, void* data) -> herr_t {
+            static_cast<std::vector<std::string>*>(data)->push_back(name);
+            return 0;
+        },
+        &names);
+    Json out = Json::array();
+    for (const std::string& name : names) out.push_back(name);
+    return out;
+}
+
 Json attributes(hid_t object) {
     Json out = Json::object();
     for (const std::string& name : attribute_names(object)) {
@@ -345,6 +369,8 @@ Json dataset_info(hid_t file, const std::string& name) {
     unsigned order = 0;
     H5Pget_attr_creation_order(dcpl.get(), &order);
     info["attr_order"] = order;
+    // An append that makes a column again keeps both orders (3.0.0).
+    info["attr_names"] = attribute_order(dataset.get(), dcpl.get());
     info["attrs"] = attributes(dataset.get());
 
     const H5T_class_t type_class = H5Tget_class(type.get());

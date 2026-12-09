@@ -77,6 +77,19 @@ inline constexpr const char* kFixedSizeRefusal =
     "(optimize_h5.py does this) and its datasets are fixed-size, so it "
     "must be re-created - export to a new file, or have that tool write "
     "resizable datasets.";
+// A folder named as the output (3.0.0): it read as no settings, so the
+// dialog promised an append the writer then failed in HDF5's words.
+inline constexpr const char* kFolderRefusal =
+    "Cannot export into a folder - name the .h5 file to write (or one to "
+    "append to) instead.";
+// What the dialog says under an output file that is no dataset it reads
+// settings from and is not refused: one of no bytes is written as new
+// (3.0.0: it was promised an append like any other), any other appended
+// to.
+inline constexpr const char* kEmptyFileNote =
+    "Empty file - it will be written as a new dataset.";
+inline constexpr const char* kAppendNote =
+    "Existing file - snippets will be appended.";
 
 // One raster's part in an export (Python's ExportImage).
 //
@@ -170,8 +183,11 @@ struct Estimate {
     std::int64_t bytes = 0;
 };
 
-// Python's estimate_export. An image whose size is unknown (0) or smaller
-// than a snippet counts one crop per label and no negatives. nullopt
+// Python's estimate_export. An image whose size is unknown (0) counts one
+// crop per label - the least its labels write - and no negatives; one
+// known to be smaller than a snippet counts nothing, as the export writes
+// nothing from it. A crop counts under the class of the label it is
+// framed on (Crop::owner). nullopt
 // where Python raises (a label position that is not a number): the
 // dialog then shows no estimate.
 std::optional<Estimate> estimate_export(
