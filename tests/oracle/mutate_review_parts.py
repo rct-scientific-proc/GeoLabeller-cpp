@@ -48,6 +48,8 @@ M = [
      "const double x = g->left + col * g->scale;"),
     ("D07 mark right edge out", DETAIL,
      "x > right ||", "x >= right ||"),
+    # Equivalent since 3.0.0: a widget of no size has no geometry, so the
+    # rectangle a mark is drawn in always has some.
     ("D08 mark empty rect holds", DETAIL,
      "    if (g->left == right || g->top == bottom) return false;\n", ""),
     ("D09 splitlines CRLF one", DETAIL,
@@ -230,10 +232,13 @@ M = [
      "    if (current) {\n        for (size_t i = 0;", "    if (false) {\n        for (size_t i = 0;"),
     ("R14 lost choice -1", REF,
      "std::max(found, 0);", "found;"),
-    ("R15 same set takes empty text", REF,
-     "if (!text.empty()) count_ = text;", "count_ = text;"),
+    ("R15 same set takes the text bare", REF,
+     "        count_ = !text.empty() ? text : (examples_.empty() ? kReferenceNoneYet : \"\");\n"
+     "        return false;",
+     "        count_ = text;\n        return false;"),
     ("R16 no none-yet text", REF,
-     "(examples_.empty() ? kReferenceNoneYet : \"\")", "\"\""),
+     "(examples_.empty() ? kReferenceNoneYet : \"\");\n    return true;",
+     "\"\";\n    return true;"),
     ("R17 dirty ignored", REF,
      "    if (!force && !dirty_) return;      // a cursor step gathers nothing\n", ""),
     ("R18 dirty not reset", REF,
