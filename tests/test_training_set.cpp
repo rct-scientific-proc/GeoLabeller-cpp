@@ -1078,17 +1078,51 @@ TEST_CASE("A linked object's views stay in one split", "[training_set][splits]")
         for (const auto& [object, held] : by_object) CHECK(held.size() == 1);
         // Where its rows already are.
         CHECK(by_object["obj0"] == std::set<int>{2});
-        // Every split used at the Python test's seed. Not at every seed:
-        // an object's split is chosen at its first view, by the rows'
-        // deficits then, and its other views follow it whatever the
-        // deficits come to - with three views an object, the Python app
-        // too puts no object in validation at seeds 6, 7, 10, 14, 17, 19.
-        if (seed == 3) {
-            std::set<int> used;
-            for (const auto& [object, held] : by_object) {
-                used.insert(*held.begin());
-            }
-            CHECK(used.size() == 3);
+        // Every split used, at every seed now that an object's views are
+        // counted together (counted one by one, seeds 6, 7, 10, 14, 17
+        // and 19 put no object in validation).
+        std::set<int> used;
+        for (const auto& [object, held] : by_object) used.insert(*held.begin());
+        CHECK(used.size() == 3);
+    }
+}
+
+TEST_CASE("Objects of several views are split near the shares",
+          "[training_set][splits]") {
+    // All of an object's views are counted when its split is chosen (they
+    // were counted as each came up: 57 / 0 / 3, and no object in
+    // validation for a quarter of the seeds).
+    const std::vector<std::string> names(60, "boat");
+    std::vector<std::string> objects;
+    for (int i = 0; i < 60; ++i) objects.push_back("obj" + std::to_string(i / 3));
+    const double want[3] = {0.7 * 60, 0.15 * 60, 0.15 * 60};
+    for (std::uint64_t seed = 0; seed < 20; ++seed) {
+        NumpyGenerator rng(seed);
+        const std::vector<int> splits =
+            ts::assign_splits(names, objects, {}, {}, {0.7, 0.15, 0.15}, rng);
+        const std::vector<std::int64_t> got = bincount(names, splits, "boat");
+        for (size_t s = 0; s < 3; ++s) {
+            INFO("seed " << seed << " split " << s << " got " << got[s]);
+            CHECK(std::abs(static_cast<double>(got[s]) - want[s]) <= 3.0);
+        }
+    }
+    // Unlinked rows among them still come out at the shares.
+    std::vector<std::string> mixed(30, "boat");
+    mixed.insert(mixed.end(), 30, "buoy");
+    std::vector<std::string> mixed_objects;
+    for (int i = 0; i < 30; ++i) {
+        mixed_objects.push_back("obj" + std::to_string(i / 3));
+    }
+    mixed_objects.insert(mixed_objects.end(), 30, "");
+    NumpyGenerator rng(4);
+    const std::vector<int> splits = ts::assign_splits(
+        mixed, mixed_objects, {}, {}, {0.7, 0.15, 0.15}, rng);
+    for (const std::string name : {"boat", "buoy"}) {
+        const std::vector<std::int64_t> got = bincount(mixed, splits, name);
+        const double each[3] = {21.0, 4.5, 4.5};
+        for (size_t s = 0; s < 3; ++s) {
+            INFO(name << " split " << s << " got " << got[s]);
+            CHECK(std::abs(static_cast<double>(got[s]) - each[s]) <= 3.0);
         }
     }
 }

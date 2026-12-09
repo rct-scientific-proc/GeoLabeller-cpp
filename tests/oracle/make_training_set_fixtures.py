@@ -41,7 +41,9 @@ cases.json holds:
                  FileNotFoundError, OSError for a file that is not HDF5)
                  and describe_file of each
   splits         assign_splits from numpy's default_rng(seed): the splits
-                 and the generator's next raw 64 bits after them
+                 and the generator's next raw 64 bits after them, for rows
+                 alone and for linked objects of several views (their
+                 views counted together since python 43e98a8)
 
 Snippets, descriptions and looks are made by formulas the C++ test repeats
 (make_images, make_features, make_looks). The ``created`` attribute of the
@@ -531,7 +533,21 @@ def splits() -> list:
              + ["boat"] * 5)
     mixed_objects = [f"o{i % 7}" if i % 3 == 0 and mixed[i] != HN else ""
                      for i in range(len(mixed))]
-    return [
+    three_views = [f"obj{i // 3}" for i in range(60)]
+    # Objects whose views are of different classes, some placed already,
+    # among unlinked rows.
+    crossed = ["boat", "buoy", "boat", "rock", "buoy", "boat", "rock"] * 6
+    crossed_objects = [f"x{(i * 5) % 9}" if i % 4 != 3 else ""
+                       for i in range(len(crossed))]
+    multi_view = [
+        split_case(["boat"] * 60, three_views, {}, {}, (0.7, 0.15, 0.15),
+                   seed) for seed in (0, 6, 7, 19)]
+    return multi_view + [
+        split_case(["boat"] * 30 + ["buoy"] * 30,
+                   [f"obj{i // 3}" for i in range(30)] + [""] * 30, {}, {},
+                   (0.7, 0.15, 0.15), 4),
+        split_case(crossed, crossed_objects, {"boat": [2, 1, 0]},
+                   {"x2": 1, "x7": 2}, (0.6, 0.2, 0.2), 8),
         split_case(["boat"] * 7 + ["buoy"] * 3, [""] * 10, {}, {},
                    (0.7, 0.15, 0.15), 0),
         split_case(["boat"] * 10, [""] * 10, {"boat": [10, 0, 0]}, {},

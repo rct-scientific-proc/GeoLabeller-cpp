@@ -1320,14 +1320,23 @@ std::vector<int> assign_splits(const std::vector<std::string>& new_classes,
             static_cast<double>(extra == totals.end() ? 0 : extra->second);
     }
     ObjectSplits objects = object_splits;
+    // A new object's views, so all of them are counted when its split is
+    // chosen (counted a view at a time, twenty 3-view objects of a class
+    // went 57 / 0 / 3, not 42 / 9 / 9).
+    std::map<std::string, std::vector<size_t>> views;
+    for (size_t i = 0; i < new_objects.size(); ++i) {
+        if (!new_objects[i].empty()) views[new_objects[i]].push_back(i);
+    }
     std::vector<int> out(new_classes.size(), kTrain);
+    std::vector<bool> done(new_classes.size(), false);
     std::vector<std::int64_t> order(new_classes.size());
     std::iota(order.begin(), order.end(), std::int64_t{0});
     rng.shuffle(order);                    // rng.permutation(n)
     for (const std::int64_t i : order) {
+        if (done[static_cast<size_t>(i)]) continue;
         const std::string& name = new_classes[static_cast<size_t>(i)];
         const std::string& object = new_objects[static_cast<size_t>(i)];
-        std::array<double, 3>& count = counts.at(name);
+        const std::array<double, 3>& count = counts.at(name);
         int choice = 0;
         const auto known = object.empty() ? objects.end() : objects.find(object);
         if (known != objects.end()) {
@@ -1349,8 +1358,13 @@ std::vector<int> assign_splits(const std::vector<std::string>& new_classes,
             choice = best[static_cast<size_t>(integers_below(rng, best.size()))];
             if (!object.empty()) objects[object] = choice;
         }
-        count.at(static_cast<size_t>(choice)) += 1.0;
-        out[static_cast<size_t>(i)] = choice;
+        // The row, or every view of its object, each in its own class.
+        const std::vector<size_t> alone{static_cast<size_t>(i)};
+        for (const size_t k : object.empty() ? alone : views.at(object)) {
+            counts.at(new_classes[k]).at(static_cast<size_t>(choice)) += 1.0;
+            out[k] = choice;
+            done[k] = true;
+        }
     }
     return out;
 }

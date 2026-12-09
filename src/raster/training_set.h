@@ -298,9 +298,12 @@ using ObjectSplits = std::map<std::string, int>;
 // random order, each to the split furthest below its share of the class
 // (a tie drawn at random). A row of a linked object goes where the
 // object's other views are (``object_splits``; "" is no object), so no
-// object is in two. ``existing_counts``: the rows already there (removed
-// ones left out). Draws from ``rng`` as numpy's Generator does
-// (permutation, then choice), so a seed gives the Python app's splits.
+// object is in two. A new object's split is chosen when the first of its
+// views comes up, and all its views are counted then, so the choices after
+// see them. ``existing_counts``: the rows already there (removed ones left
+// out). Draws from ``rng`` as numpy's Generator does (permutation, then a
+// choice for each row or new object), so a seed gives the Python app's
+// splits.
 std::vector<int> assign_splits(const std::vector<std::string>& new_classes,
                                const std::vector<std::string>& new_objects,
                                const SplitCounts& existing_counts,
