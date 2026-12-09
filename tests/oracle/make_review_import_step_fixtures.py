@@ -19,8 +19,10 @@ write that file. Each case holds the chips (every field), the policy,
 the distance, the answers given to the duplicate window (a keep per pair,
 in turn) or false, the stamp ("Tester" at a fixed time, or none), what
 the step recorded, the pairs asked, apply_verdicts' result, the labels
-removed as duplicates and the clause, the status bar's message, and the
-project after as its file holds it.
+removed as duplicates and the clause, the notes as the import leaves them
+("noted": a chip whose new label went as a duplicate names the label kept,
+3.0.0), the status bar's message, and the project after as its file holds
+it.
 """
 import json
 import os
@@ -142,6 +144,7 @@ def run_case(index):
     def apply(project_, chips_, source_):
         result = importer.apply_verdicts(project_, chips_, source_)
         seen["result"] = R.result_out(result)
+        seen["made"] = result
         return result
 
     window._recorded = recorded
@@ -157,6 +160,7 @@ def run_case(index):
         "recorded": seen["recorded"], "asked": seen["asked"],
         "result": seen["result"], "removed": seen["removed"],
         "clause": seen["clause"],
+        "noted": R.result_out(seen["made"])["outcomes"],
         "message": window.statusBar.showMessage.call_args[0][0],
         "after": json.loads(saved.read_text(encoding="utf-8"))}
 
@@ -173,6 +177,11 @@ def main():
     assert any(c["result"]["as_new_ids"] for c in cases)
     assert any(c["result"]["changed_ids"] for c in cases)
     assert any(c["result"]["removed_ids"] for c in cases)
+    # A note renamed to the label kept, by a standing answer and by the
+    # window's (3.0.0).
+    renamed = [c for c in cases if c["noted"] != c["result"]["outcomes"]]
+    assert any(c["policy"] == duplicates.KEEP_OLD for c in renamed)
+    assert any(c["answers"] for c in renamed)
     out = R.OUT / "step.json"
     out.write_text(json.dumps({"source": SOURCE, "project": "survey.geolabel",
                                "cases": cases}, separators=(",", ":")),

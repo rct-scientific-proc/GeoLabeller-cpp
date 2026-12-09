@@ -1,6 +1,8 @@
 #include "core/review_import.h"
 
 #include <algorithm>
+#include <set>
+#include <unordered_map>
 
 #include "core/python_text.h"
 
@@ -292,6 +294,27 @@ VerdictImport apply_verdicts(Project& project, const std::vector<Chip>& chips,
                     outcome_for(chip, label_id, stamp, verdict));
     }
     return result;
+}
+
+std::int64_t name_kept_labels(VerdictImport& result, const Project& project,
+                              const std::vector<Overlap>& overlaps,
+                              const std::vector<LabelId>& removed_new) {
+    const std::set<LabelId> removed(removed_new.begin(), removed_new.end());
+    std::unordered_map<LabelId, LabelId> kept;
+    for (const Overlap& overlap : overlaps) {
+        if (removed.contains(overlap.new_id)) kept[overlap.new_id] = overlap.old_id;
+    }
+    std::int64_t changed = 0;
+    for (auto& [key, note] : result.outcomes) {
+        if (!note.label_id) continue;
+        const auto found = kept.find(*note.label_id);
+        if (found == kept.end() || project.image_of_label(found->second) == nullptr) {
+            continue;
+        }
+        note.label_id = found->second;
+        ++changed;
+    }
+    return changed;
 }
 
 }  // namespace geolabeller

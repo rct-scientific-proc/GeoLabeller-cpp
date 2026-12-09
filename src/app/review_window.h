@@ -45,6 +45,7 @@
 #include "core/display_settings.h"
 #include "core/review_import.h"
 #include "core/review_outcomes.h"
+#include "core/review_rules.h"
 #include "core/review_source.h"
 #include "core/settings.h"
 #include "app/learn_results_window.h"
@@ -178,7 +179,7 @@ private:
     // -- the file ----------------------------------------------------------------------
     void read_file(const std::string& path);
     bool write_notes(ReviewNotes& notes, bool quiet);
-    void note_places(const std::vector<std::pair<std::int64_t, Verdict>>& moved,
+    void note_places(const MigratedMemory& migrated,
                      const std::unordered_map<std::int64_t,
                                               std::pair<std::optional<double>,
                                                         std::optional<double>>>& places);

@@ -1,9 +1,10 @@
 // The old Model Review memory a project of formats 5.0 to 5.2 brings
 // (Project::model_review), against the Python app's app/labels.py and
 // app/reseat.py (tests/oracle/make_review_memory_fixtures.py made the
-// fixtures): read as Python reads it and never written; renamed by Rename
-// Class; both projects' kept by Combine Projects; moved by a re-seat; and
-// put back by undo.
+// fixtures): read as Python reads it and written back until Model Review
+// moves it (3.0.0); renamed by Rename Class; both projects' kept by Combine
+// Projects; moved by a re-seat; and put back by undo.
+#include <filesystem>
 #include <optional>
 #include <string>
 #include <vector>
@@ -17,9 +18,13 @@
 #include "core/project_io.h"
 #include "core/python_json.h"
 #include "core/reseat.h"
+#include "core/review_rules.h"
+#include "core/settings.h"
 #include "fixture_values.h"
 #include "json_compare.h"
 #include "review_values.h"
+#include "scratch.h"
+#include "view/session.h"
 
 using namespace geolabeller;
 using namespace geolabeller::testing;
@@ -95,11 +100,77 @@ TEST_CASE("The old review memory is read as the Python app reads it", "[review]"
     CHECK_THROWS_AS(loaded(file), ProjectFileError);
 }
 
-TEST_CASE("The old review memory is never written", "[review]") {
+std::vector<std::string> keys_of(const Json& data) {
+    std::vector<std::string> keys;
+    for (const auto& [key, value] : data.items()) keys.push_back(key);
+    return keys;
+}
+
+TEST_CASE("The old review memory is written back until it is moved", "[review]") {
+    // Ryan, 2026-12-08: "Keep them until moved". Until 3.0.0 it was never
+    // written, and a project saved before its review file was opened lost
+    // it. The format stays 5.3: the entry is where 5.2 wrote it.
+    const Json& load = fixture()["load"];
     Project project = loaded("memory.geolabel");
-    REQUIRE_FALSE(project.model_review.empty());
-    const Json data = project_to_json(project);
-    CHECK_FALSE(data.contains("model_review"));
+    REQUIRE(project.model_review.size() == 10);
+    Json data = project_to_json(project);
+    CHECK(keys_of(data) == load["kept"]["keys"].get<std::vector<std::string>>());
+    CHECK(data["version"] == load["kept"]["version"]);
+    const std::string kept = load["kept"]["file"].get<std::string>();
+    std::vector<std::string> differences;
+    compare(data, read_json(kFixtures + kept), CompareOptions{}, differences);
+    INFO(joined(differences));
+    CHECK(differences.empty());
+    check_memory(loaded(kept).model_review, load["kept"]["memory"]);
+
+    // Through a save of its own, and a second.
+    const std::filesystem::path folder = scratch_root() / "review_memory_kept";
+    std::filesystem::create_directories(folder);
+    const std::filesystem::path file = folder / "kept.geolabel";
+    (void)save_project(project, file);
+    Project again = load_project(file);
+    CHECK(again.model_review == project.model_review);
+    (void)save_project(again, file);
+    CHECK(load_project(file).model_review == project.model_review);
+
+    // All of it moved: no entry at all.
+    project.model_review.clear();
+    CHECK(keys_of(project_to_json(project)) ==
+          load["emptied"]["keys"].get<std::vector<std::string>>());
+}
+
+TEST_CASE("Moving the old memory out is a change to the project", "[review][session]") {
+    // What the review window does once the file holds the notes
+    // (Session::drop_review_memory): the title says so, and closing asks.
+    Settings settings;
+    view::Session session(settings, [](const std::string&) {
+        return std::optional<FileHeader>();
+    });
+    std::string error;
+    REQUIRE(session.open_project(std::filesystem::path(kFixtures) / "memory.geolabel", &error));
+    session.end_turn();
+    REQUIRE_FALSE(session.has_unsaved_changes());
+    const std::vector<Verdict> before = session.project().model_review;
+    REQUIRE(before.size() == 10);
+
+    // Nothing the file holds: nothing goes, nothing changed.
+    MigratedMemory nothing;
+    nothing.moving = {{3, 1}};
+    CHECK(session.drop_review_memory(nothing, false) == 0);
+    CHECK_FALSE(session.has_unsaved_changes());
+
+    // Held already, and moved and written: those go.
+    MigratedMemory migrated;
+    migrated.held = {4};
+    migrated.moving = {{7, 0}, {2, 2}};
+    CHECK(session.drop_review_memory(migrated, true) == 3);
+    const std::vector<Verdict>& after = session.project().model_review;
+    REQUIRE(after.size() == 7);
+    CHECK(after[0] == before[1]);
+    CHECK(after[1] == before[3]);
+    CHECK(after[2] == before[5]);
+    CHECK(session.has_unsaved_changes());
+    CHECK(session.title().ends_with("*"));
 }
 
 TEST_CASE("Rename Class renames what the memory's chips became", "[review]") {

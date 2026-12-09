@@ -2759,6 +2759,58 @@
     "OverflowError",
     "cannot convert float infinity to integer"
    ]
+  },
+  {
+   "record": "{\"image\": \"scene_01.tif\", \"x\": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, \"y\": 64.25, \"predicted\": \"vessel\", \"score\": 0.875, \"became\": \"vessel\", \"source\": \"round3.json\", \"label_id\": 12, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"group\": \"north\"}",
+   "value": null
+  },
+  {
+   "record": "{\"image\": \"scene_01.tif\", \"x\": -10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, \"y\": 64.25, \"predicted\": \"vessel\", \"score\": 0.875, \"became\": \"vessel\", \"source\": \"round3.json\", \"label_id\": 12, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"group\": \"north\"}",
+   "value": null
+  },
+  {
+   "record": "{\"image\": \"scene_01.tif\", \"x\": 120.5, \"y\": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, \"predicted\": \"vessel\", \"score\": 0.875, \"became\": \"vessel\", \"source\": \"round3.json\", \"label_id\": 12, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"group\": \"north\"}",
+   "value": null
+  },
+  {
+   "record": "{\"image\": \"scene_01.tif\", \"x\": 120.5, \"y\": -10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, \"predicted\": \"vessel\", \"score\": 0.875, \"became\": \"vessel\", \"source\": \"round3.json\", \"label_id\": 12, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"group\": \"north\"}",
+   "value": null
+  },
+  {
+   "record": "{\"image\": \"scene_01.tif\", \"x\": 120.5, \"y\": 64.25, \"predicted\": \"vessel\", \"score\": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, \"became\": \"vessel\", \"source\": \"round3.json\", \"label_id\": 12, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"group\": \"north\"}",
+   "value": {
+    "image": "scene_01.tif",
+    "pixel_x": 120.5,
+    "pixel_y": 64.25,
+    "predicted": "vessel",
+    "score": 0.0,
+    "became": "vessel",
+    "source": "round3.json",
+    "label_id": 12,
+    "by": "Ryan",
+    "at": "2026-10-27T10:00:00Z",
+    "group": "north",
+    "label_x": null,
+    "label_y": null
+   }
+  },
+  {
+   "record": "{\"image\": \"scene_01.tif\", \"x\": 120.5, \"y\": 64.25, \"predicted\": \"vessel\", \"score\": -10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, \"became\": \"vessel\", \"source\": \"round3.json\", \"label_id\": 12, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"group\": \"north\"}",
+   "value": {
+    "image": "scene_01.tif",
+    "pixel_x": 120.5,
+    "pixel_y": 64.25,
+    "predicted": "vessel",
+    "score": 0.0,
+    "became": "vessel",
+    "source": "round3.json",
+    "label_id": 12,
+    "by": "Ryan",
+    "at": "2026-10-27T10:00:00Z",
+    "group": "north",
+    "label_x": null,
+    "label_y": null
+   }
   }
  ],
  "outcome_from_record": [
@@ -2769,6 +2821,7 @@
     "label_id": 7,
     "by": "Ryan",
     "at": "2026-10-27T10:00:00Z",
+    "source": "",
     "label_x": 10.5,
     "label_y": 20.25
    }
@@ -2780,6 +2833,7 @@
     "label_id": 7,
     "by": "Ryan",
     "at": "2026-10-27T10:00:00Z",
+    "source": "",
     "label_x": 10.5,
     "label_y": 20.25
    }
@@ -2802,7 +2856,8 @@
     "became": "vessel",
     "label_id": 7,
     "by": "Ryan",
-    "at": "2026-10-27T10:00:00Z"
+    "at": "2026-10-27T10:00:00Z",
+    "source": ""
    }
   },
   {
@@ -2811,7 +2866,8 @@
     "became": "vessel",
     "label_id": 7,
     "by": "Ryan",
-    "at": "2026-10-27T10:00:00Z"
+    "at": "2026-10-27T10:00:00Z",
+    "source": ""
    }
   },
   {
@@ -2821,6 +2877,7 @@
     "label_id": 7,
     "by": "Ryan",
     "at": "2026-10-27T10:00:00Z",
+    "source": "",
     "label_x": 1.5,
     "label_y": 20.25
    }
@@ -2832,6 +2889,7 @@
     "label_id": 7,
     "by": "Ryan",
     "at": "2026-10-27T10:00:00Z",
+    "source": "",
     "label_x": 1.0,
     "label_y": 20.25
    }
@@ -2842,7 +2900,8 @@
     "became": "vessel",
     "label_id": 7,
     "by": "Ryan",
-    "at": "2026-10-27T10:00:00Z"
+    "at": "2026-10-27T10:00:00Z",
+    "source": ""
    }
   },
   {
@@ -2851,7 +2910,8 @@
     "became": "vessel",
     "label_id": 7,
     "by": "Ryan",
-    "at": "2026-10-27T10:00:00Z"
+    "at": "2026-10-27T10:00:00Z",
+    "source": ""
    }
   },
   {
@@ -2860,7 +2920,8 @@
     "became": "vessel",
     "label_id": 7,
     "by": "Ryan",
-    "at": "2026-10-27T10:00:00Z"
+    "at": "2026-10-27T10:00:00Z",
+    "source": ""
    }
   },
   {
@@ -2869,7 +2930,8 @@
     "became": "vessel",
     "label_id": 7,
     "by": "Ryan",
-    "at": "2026-10-27T10:00:00Z"
+    "at": "2026-10-27T10:00:00Z",
+    "source": ""
    }
   },
   {
@@ -2878,7 +2940,8 @@
     "became": "vessel",
     "label_id": 7,
     "by": "Ryan",
-    "at": "2026-10-27T10:00:00Z"
+    "at": "2026-10-27T10:00:00Z",
+    "source": ""
    }
   },
   {
@@ -2888,6 +2951,7 @@
     "label_id": 7,
     "by": "",
     "at": "",
+    "source": "",
     "label_x": 10.5,
     "label_y": 20.25
    }
@@ -2899,6 +2963,7 @@
     "label_id": 7,
     "by": "5",
     "at": "[2]",
+    "source": "",
     "label_x": 10.5,
     "label_y": 20.25
    }
@@ -2909,7 +2974,8 @@
     "became": "ignore",
     "label_id": null,
     "by": "",
-    "at": ""
+    "at": "",
+    "source": ""
    }
   },
   {
@@ -2919,8 +2985,111 @@
     "label_id": 7,
     "by": "Ryan",
     "at": "2026-10-27T10:00:00Z",
+    "source": "",
     "label_x": 10.5,
     "label_y": 20.25
+   }
+  },
+  {
+   "record": "{\"review\": {\"became\": \"vessel\", \"label_id\": 7, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"label_x\": 10.5, \"label_y\": 20.25, \"source\": \"round0.json\"}}",
+   "value": {
+    "became": "vessel",
+    "label_id": 7,
+    "by": "Ryan",
+    "at": "2026-10-27T10:00:00Z",
+    "source": "round0.json",
+    "label_x": 10.5,
+    "label_y": 20.25
+   }
+  },
+  {
+   "record": "{\"review\": {\"became\": \"vessel\", \"label_id\": 7, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"label_x\": 10.5, \"label_y\": 20.25, \"source\": 5}}",
+   "value": {
+    "became": "vessel",
+    "label_id": 7,
+    "by": "Ryan",
+    "at": "2026-10-27T10:00:00Z",
+    "source": "5",
+    "label_x": 10.5,
+    "label_y": 20.25
+   }
+  },
+  {
+   "record": "{\"review\": {\"became\": \"vessel\", \"label_id\": 7, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"label_x\": 10.5, \"label_y\": 20.25, \"source\": null}}",
+   "value": {
+    "became": "vessel",
+    "label_id": 7,
+    "by": "Ryan",
+    "at": "2026-10-27T10:00:00Z",
+    "source": "",
+    "label_x": 10.5,
+    "label_y": 20.25
+   }
+  },
+  {
+   "record": "{\"review\": {\"became\": \"vessel\", \"label_id\": 7, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"label_x\": 10.5, \"label_y\": 20.25, \"source\": \"\"}}",
+   "value": {
+    "became": "vessel",
+    "label_id": 7,
+    "by": "Ryan",
+    "at": "2026-10-27T10:00:00Z",
+    "source": "",
+    "label_x": 10.5,
+    "label_y": 20.25
+   }
+  },
+  {
+   "record": "{\"review\": {\"became\": \"vessel\", \"label_id\": 7, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"label_x\": 10.5, \"label_y\": 20.25, \"source\": [1]}}",
+   "value": {
+    "became": "vessel",
+    "label_id": 7,
+    "by": "Ryan",
+    "at": "2026-10-27T10:00:00Z",
+    "source": "[1]",
+    "label_x": 10.5,
+    "label_y": 20.25
+   }
+  },
+  {
+   "record": "{\"review\": {\"became\": \"vessel\", \"label_id\": 7, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"label_x\": 10.5, \"label_y\": 20.25, \"source\": \"  \"}}",
+   "value": {
+    "became": "vessel",
+    "label_id": 7,
+    "by": "Ryan",
+    "at": "2026-10-27T10:00:00Z",
+    "source": "  ",
+    "label_x": 10.5,
+    "label_y": 20.25
+   }
+  },
+  {
+   "record": "{\"review\": {\"became\": \"ignore\", \"source\": \"r\u00e9.json\"}}",
+   "value": {
+    "became": "ignore",
+    "label_id": null,
+    "by": "",
+    "at": "",
+    "source": "r\u00e9.json"
+   }
+  },
+  {
+   "record": "{\"review\": {\"became\": \"vessel\", \"label_id\": 7, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"label_x\": 10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000, \"label_y\": 20.25}}",
+   "value": {
+    "became": "vessel",
+    "label_id": 7,
+    "by": "Ryan",
+    "at": "2026-10-27T10:00:00Z",
+    "source": ""
+   }
+  },
+  {
+   "record": "{\"review\": {\"became\": \"vessel\", \"label_id\": 7, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"label_x\": 10.5, \"label_y\": -10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000}}",
+   "value": {
+    "became": "vessel",
+    "label_id": 7,
+    "by": "Ryan",
+    "at": "2026-10-27T10:00:00Z",
+    "source": ""
    }
   },
   {
@@ -2930,6 +3099,7 @@
     "label_id": 12,
     "by": "Ryan",
     "at": "2026-10-27T10:00:00Z",
+    "source": "",
     "label_x": 10.5,
     "label_y": 20.25
    }
@@ -2941,6 +3111,7 @@
     "label_id": 12,
     "by": "Ryan",
     "at": "2026-10-27T10:00:00Z",
+    "source": "",
     "label_x": 10.5,
     "label_y": 20.25
    }
@@ -2952,6 +3123,7 @@
     "label_id": 12,
     "by": "Ryan",
     "at": "2026-10-27T10:00:00Z",
+    "source": "",
     "label_x": 10.5,
     "label_y": 20.25
    }
@@ -2963,6 +3135,7 @@
     "label_id": null,
     "by": "Ryan",
     "at": "2026-10-27T10:00:00Z",
+    "source": "",
     "label_x": 10.5,
     "label_y": 20.25
    }
@@ -2974,6 +3147,7 @@
     "label_id": null,
     "by": "Ryan",
     "at": "2026-10-27T10:00:00Z",
+    "source": "",
     "label_x": 10.5,
     "label_y": 20.25
    }
@@ -2985,6 +3159,7 @@
     "label_id": 1,
     "by": "Ryan",
     "at": "2026-10-27T10:00:00Z",
+    "source": "",
     "label_x": 10.5,
     "label_y": 20.25
    }
@@ -2996,6 +3171,7 @@
     "label_id": "big",
     "by": "Ryan",
     "at": "2026-10-27T10:00:00Z",
+    "source": "",
     "label_x": 10.5,
     "label_y": 20.25
    }
@@ -3007,6 +3183,7 @@
     "label_id": null,
     "by": "Ryan",
     "at": "2026-10-27T10:00:00Z",
+    "source": "",
     "label_x": 10.5,
     "label_y": 20.25
    }
@@ -3018,6 +3195,7 @@
     "label_id": null,
     "by": "Ryan",
     "at": "2026-10-27T10:00:00Z",
+    "source": "",
     "label_x": 10.5,
     "label_y": 20.25
    }
@@ -3029,6 +3207,7 @@
     "label_id": "big",
     "by": "Ryan",
     "at": "2026-10-27T10:00:00Z",
+    "source": "",
     "label_x": 10.5,
     "label_y": 20.25
    }
@@ -3040,6 +3219,7 @@
     "label_id": 3,
     "by": "Ryan",
     "at": "2026-10-27T10:00:00Z",
+    "source": "",
     "label_x": 10.5,
     "label_y": 20.25
    }
@@ -3104,7 +3284,7 @@
     "label_x": 10.5,
     "label_y": 20.25
    },
-   "note": "{\"became\": \"vessel\", \"label_id\": 12, \"label_x\": 10.5, \"label_y\": 20.25, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\"}",
+   "note": "{\"became\": \"vessel\", \"label_id\": 12, \"label_x\": 10.5, \"label_y\": 20.25, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"source\": \"round3.json\"}",
    "entry": "{\"image\": \"scene_01.tif\", \"x\": 120.5, \"y\": 64.25, \"predicted\": \"vessel\", \"score\": 0.875, \"became\": \"vessel\", \"source\": \"round3.json\", \"label_id\": 12, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"group\": \"north\"}"
   },
   {
@@ -3123,7 +3303,7 @@
     "label_x": 10.5,
     "label_y": 20.25
    },
-   "note": "{\"became\": \"vessel\", \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\"}",
+   "note": "{\"became\": \"vessel\", \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"source\": \"round3.json\"}",
    "entry": "{\"image\": \"scene_01.tif\", \"x\": 120.5, \"y\": 64.25, \"predicted\": \"vessel\", \"score\": 0.875, \"became\": \"vessel\", \"source\": \"round3.json\", \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"group\": \"north\"}"
   },
   {
@@ -3142,7 +3322,7 @@
     "label_x": 10.5,
     "label_y": 20.25
    },
-   "note": "{\"became\": \"vessel\", \"label_id\": 12, \"label_x\": 10.5, \"label_y\": 20.25}",
+   "note": "{\"became\": \"vessel\", \"label_id\": 12, \"label_x\": 10.5, \"label_y\": 20.25, \"source\": \"round3.json\"}",
    "entry": "{\"image\": \"scene_01.tif\", \"x\": 120.5, \"y\": 64.25, \"predicted\": \"vessel\", \"score\": 0.875, \"became\": \"vessel\", \"source\": \"round3.json\", \"label_id\": 12, \"group\": \"north\"}"
   },
   {
@@ -3161,7 +3341,7 @@
     "label_x": 10.5,
     "label_y": 20.25
    },
-   "note": "{\"became\": \"vessel\", \"label_id\": 12, \"label_x\": 10.5, \"label_y\": 20.25, \"by\": \"Ryan\"}",
+   "note": "{\"became\": \"vessel\", \"label_id\": 12, \"label_x\": 10.5, \"label_y\": 20.25, \"by\": \"Ryan\", \"source\": \"round3.json\"}",
    "entry": "{\"image\": \"scene_01.tif\", \"x\": 120.5, \"y\": 64.25, \"predicted\": \"vessel\", \"score\": 0.875, \"became\": \"vessel\", \"source\": \"round3.json\", \"label_id\": 12, \"by\": \"Ryan\", \"group\": \"north\"}"
   },
   {
@@ -3180,7 +3360,7 @@
     "label_x": 10.5,
     "label_y": 20.25
    },
-   "note": "{\"became\": \"vessel\", \"label_id\": 12, \"label_x\": 10.5, \"label_y\": 20.25}",
+   "note": "{\"became\": \"vessel\", \"label_id\": 12, \"label_x\": 10.5, \"label_y\": 20.25, \"source\": \"round3.json\"}",
    "entry": "{\"image\": \"scene_01.tif\", \"x\": 120.5, \"y\": 64.25, \"predicted\": \"vessel\", \"score\": 0.875, \"became\": \"vessel\", \"source\": \"round3.json\", \"label_id\": 12, \"group\": \"north\"}"
   },
   {
@@ -3199,7 +3379,7 @@
     "label_x": null,
     "label_y": 20.25
    },
-   "note": "{\"became\": \"vessel\", \"label_id\": 12, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\"}",
+   "note": "{\"became\": \"vessel\", \"label_id\": 12, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"source\": \"round3.json\"}",
    "entry": "{\"image\": \"scene_01.tif\", \"x\": 120.5, \"y\": 64.25, \"predicted\": \"vessel\", \"score\": 0.875, \"became\": \"vessel\", \"source\": \"round3.json\", \"label_id\": 12, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"group\": \"north\"}"
   },
   {
@@ -3218,7 +3398,7 @@
     "label_x": 10.5,
     "label_y": null
    },
-   "note": "{\"became\": \"vessel\", \"label_id\": 12, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\"}",
+   "note": "{\"became\": \"vessel\", \"label_id\": 12, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"source\": \"round3.json\"}",
    "entry": "{\"image\": \"scene_01.tif\", \"x\": 120.5, \"y\": 64.25, \"predicted\": \"vessel\", \"score\": 0.875, \"became\": \"vessel\", \"source\": \"round3.json\", \"label_id\": 12, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"group\": \"north\"}"
   },
   {
@@ -3237,7 +3417,7 @@
     "label_x": 3.5,
     "label_y": -0.0
    },
-   "note": "{\"became\": \"vessel\", \"label_id\": 12, \"label_x\": 3.5, \"label_y\": -0.0, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\"}",
+   "note": "{\"became\": \"vessel\", \"label_id\": 12, \"label_x\": 3.5, \"label_y\": -0.0, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"source\": \"round3.json\"}",
    "entry": "{\"image\": \"scene_01.tif\", \"x\": 120.5, \"y\": 64.25, \"predicted\": \"vessel\", \"score\": 0.875, \"became\": \"vessel\", \"source\": \"round3.json\", \"label_id\": 12, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"group\": \"north\"}"
   },
   {
@@ -3275,7 +3455,7 @@
     "label_x": 10.5,
     "label_y": 20.25
    },
-   "note": "{\"became\": \"vessel\", \"label_id\": 12, \"label_x\": 10.5, \"label_y\": 20.25, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\"}",
+   "note": "{\"became\": \"vessel\", \"label_id\": 12, \"label_x\": 10.5, \"label_y\": 20.25, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"source\": \"round3.json\"}",
    "entry": "{\"image\": \"scene_01.tif\", \"x\": 120.5, \"y\": 64.25, \"predicted\": \"vessel\", \"score\": 0.875, \"became\": \"vessel\", \"source\": \"round3.json\", \"label_id\": 12, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\"}"
   },
   {
@@ -3294,7 +3474,7 @@
     "label_x": 0.0,
     "label_y": 1e-07
    },
-   "note": "{\"became\": \"vessel\", \"label_id\": 0, \"label_x\": 0.0, \"label_y\": 1e-07, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\"}",
+   "note": "{\"became\": \"vessel\", \"label_id\": 0, \"label_x\": 0.0, \"label_y\": 1e-07, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"source\": \"round3.json\"}",
    "entry": "{\"image\": \"scene_01.tif\", \"x\": 120.5, \"y\": 64.25, \"predicted\": \"vessel\", \"score\": 0.875, \"became\": \"vessel\", \"source\": \"round3.json\", \"label_id\": 0, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"group\": \"north\"}"
   },
   {
@@ -3313,7 +3493,7 @@
     "label_x": 10.5,
     "label_y": 20.25
    },
-   "note": "{\"became\": \"vessel\", \"label_id\": 12, \"label_x\": 10.5, \"label_y\": 20.25, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\"}",
+   "note": "{\"became\": \"vessel\", \"label_id\": 12, \"label_x\": 10.5, \"label_y\": 20.25, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"source\": \"round3.json\"}",
    "entry": "{\"image\": \"scene_01.tif\", \"x\": 1e+16, \"y\": -0.0, \"predicted\": \"vessel\", \"score\": 1e-05, \"became\": \"vessel\", \"source\": \"round3.json\", \"label_id\": 12, \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"group\": \"north\"}"
   },
   {
@@ -3332,7 +3512,7 @@
     "label_x": 10.5,
     "label_y": 20.25
    },
-   "note": "{\"became\": \"ignore\", \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\"}",
+   "note": "{\"became\": \"ignore\", \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"source\": \"round3.json\"}",
    "entry": "{\"image\": \"scene_01.tif\", \"x\": 120.5, \"y\": 64.25, \"predicted\": \"vessel\", \"score\": 0.875, \"became\": \"ignore\", \"source\": \"round3.json\", \"by\": \"Ryan\", \"at\": \"2026-10-27T10:00:00Z\", \"group\": \"north\"}"
   },
   {
@@ -3351,8 +3531,46 @@
     "label_x": 10.5,
     "label_y": 20.25
    },
-   "note": "{\"became\": \"vessel\", \"label_id\": 12, \"label_x\": 10.5, \"label_y\": 20.25, \"by\": \"Zo\\u00eb\", \"at\": \"2026-10-27T10:00:00Z\"}",
+   "note": "{\"became\": \"vessel\", \"label_id\": 12, \"label_x\": 10.5, \"label_y\": 20.25, \"by\": \"Zo\\u00eb\", \"at\": \"2026-10-27T10:00:00Z\", \"source\": \"round3.json\"}",
    "entry": "{\"image\": \"\\u00c9t\\u00e9.tif\", \"x\": 120.5, \"y\": 64.25, \"predicted\": \"vessel\", \"score\": 0.875, \"became\": \"vessel\", \"source\": \"round3.json\", \"label_id\": 12, \"by\": \"Zo\\u00eb\", \"at\": \"2026-10-27T10:00:00Z\", \"group\": \"north\"}"
+  },
+  {
+   "verdict": {
+    "image": "scene_01.tif",
+    "pixel_x": 120.5,
+    "pixel_y": 64.25,
+    "predicted": "vessel",
+    "score": 0.875,
+    "became": "vessel",
+    "source": "r\u00e9.json",
+    "label_id": 12,
+    "by": "",
+    "at": "2026-10-27T10:00:00Z",
+    "group": "north",
+    "label_x": 10.5,
+    "label_y": 20.25
+   },
+   "note": "{\"became\": \"vessel\", \"label_id\": 12, \"label_x\": 10.5, \"label_y\": 20.25, \"source\": \"r\\u00e9.json\"}",
+   "entry": "{\"image\": \"scene_01.tif\", \"x\": 120.5, \"y\": 64.25, \"predicted\": \"vessel\", \"score\": 0.875, \"became\": \"vessel\", \"source\": \"r\\u00e9.json\", \"label_id\": 12, \"group\": \"north\"}"
+  },
+  {
+   "verdict": {
+    "image": "scene_01.tif",
+    "pixel_x": 120.5,
+    "pixel_y": 64.25,
+    "predicted": "vessel",
+    "score": 0.875,
+    "became": "vessel",
+    "source": "",
+    "label_id": 12,
+    "by": "Ann",
+    "at": "2026-10-27T10:00:00Z",
+    "group": "north",
+    "label_x": 10.5,
+    "label_y": 20.25
+   },
+   "note": "{\"became\": \"vessel\", \"label_id\": 12, \"label_x\": 10.5, \"label_y\": 20.25, \"by\": \"Ann\", \"at\": \"2026-10-27T10:00:00Z\"}",
+   "entry": "{\"image\": \"scene_01.tif\", \"x\": 120.5, \"y\": 64.25, \"predicted\": \"vessel\", \"score\": 0.875, \"became\": \"vessel\", \"label_id\": 12, \"by\": \"Ann\", \"at\": \"2026-10-27T10:00:00Z\", \"group\": \"north\"}"
   }
  ],
  "image_key": [

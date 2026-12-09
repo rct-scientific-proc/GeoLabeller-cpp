@@ -571,6 +571,18 @@ Json project_to_json(const Project& project) {
         }
         d["display_settings"] = std::move(settings);
     }
+    // Model Review verdicts of 5.0 to 5.2 not yet moved into their review
+    // file: written back until they are (Python 3.0.0; 2.9.4 to 2.11.7
+    // dropped them at the first save). Where 5.2 wrote them, so the format
+    // stays 5.3: a reader of 5.0 and later knows the key, and 2.9.4 and
+    // later read it to move it.
+    if (!project.model_review.empty()) {
+        Json memory = Json::array();
+        for (const Verdict& verdict : project.model_review) {
+            memory.push_back(verdict.to_dict());
+        }
+        d["model_review"] = std::move(memory);
+    }
     return d;
 }
 
@@ -616,10 +628,10 @@ Project project_from_json(const Json& data) {
     project.display_settings =
         display_settings_from_json(get(data, "display_settings"));
     // Model Review's memory, formats 5.0 to 5.2: read to be moved into the
-    // review file it belongs to (Python 2.9.4), never written again. Records
-    // that cannot be read are left out; what gets past that - a label id
-    // that is an infinite number - is a value of the wrong kind, as Python's
-    // load says it.
+    // review file it belongs to (Python 2.9.4), and written back until it
+    // is (3.0.0). Records that cannot be read are left out; what gets past
+    // that - a label id that is an infinite number - is a value of the
+    // wrong kind, as Python's load says it.
     try {
         project.model_review =
             verdicts_from_project_data(get(data, "model_review"));

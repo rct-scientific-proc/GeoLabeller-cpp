@@ -32,6 +32,7 @@
 #include <utility>
 #include <vector>
 
+#include "core/duplicates.h"
 #include "core/json.h"
 #include "core/project.h"
 #include "core/review_ledger.h"
@@ -102,6 +103,20 @@ Label& label_for(Project& project, ImageEntry& image, const Chip& chip,
 // to.
 VerdictImport apply_verdicts(Project& project, const std::vector<Chip>& chips,
                             const std::string& source, const Json& stamp);
+
+// name_kept_labels: after the duplicates are settled (core/duplicates.h), a
+// chip whose new label went as a duplicate of one already here - the
+// setting, or the user in its window, keeping the label already here - is
+// noted as having that label, the one kept (3.0.0: its note named the label
+// removed). ``overlaps`` are the pairs the settling found (find_overlaps of
+// the new labels, before it ran, or the window's answers), ``removed_new``
+// the new labels it removed. A kept label gone too - another new label kept
+// over it - leaves the note as it was. The note still says the chip's
+// verdict: where the label kept is of another class, the note does not stand
+// and the chip is labelled already by that label. How many notes changed.
+std::int64_t name_kept_labels(VerdictImport& result, const Project& project,
+                              const std::vector<Overlap>& overlaps,
+                              const std::vector<LabelId>& removed_new);
 
 // The undo step of Model Review's Import.
 inline constexpr const char* kReviewImportStepName = "Model review import";

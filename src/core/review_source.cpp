@@ -434,6 +434,7 @@ MatchedChips match_candidates(const std::vector<Candidate>& candidates,
             earlier.group = chip.group;
             earlier.label_x = note.label_x;
             earlier.label_y = note.label_y;
+            earlier.source = note.source;
             chip.earlier = std::move(earlier);
         }
         out.chips.push_back(std::move(chip));

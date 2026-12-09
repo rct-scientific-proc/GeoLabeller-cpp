@@ -100,9 +100,9 @@ struct Session {
     }
 
     // _write_outcomes: each chip's record as it was opened, the labels'
-    // places, and the file written.
-    void write(ReviewNotes& notes) {
-        if (notes.empty()) return;
+    // places, and the file written; whether there was any to write.
+    bool write(ReviewNotes& notes) {
+        if (notes.empty()) return false;
         std::unordered_map<std::int64_t, RecordAnchor> anchors;
         for (const auto& [key, verdict] : notes) {
             if (const Chip* c = chip(key)) {
@@ -113,6 +113,7 @@ struct Session {
         std::vector<std::int64_t> misplaced;
         (void)write_outcomes(path, notes, &misplaced, anchors);
         CHECK(misplaced.empty());
+        return true;
     }
 
     EarlierRefresh refresh() {
@@ -210,12 +211,22 @@ TEST_CASE("The project's old memory answers for chips as Python pairs them", "[r
         for (const Json& v : one["memory"]) memory.push_back(verdict_from(v));
         std::vector<Chip> chips;
         for (const Json& c : one["chips"]) chips.push_back(chip_from(c));
-        const auto moved = migrate_memory(chips, memory, one["tolerance"].get<double>());
+        const MigratedMemory migrated =
+            migrate_memory(chips, memory, one["tolerance"].get<double>());
+        const auto& moved = migrated.moved;
         REQUIRE(moved.size() == one["moved"].size());
         for (size_t i = 0; i < moved.size(); ++i) {
             CHECK(moved[i].first == one["moved"][i][0].get<std::int64_t>());
             check_verdict(moved[i].second, one["moved"][i][1]);
         }
+        // Which entry each came from, and the entries the file's notes hold
+        // already (3.0.0): what goes from the project once the file has them.
+        REQUIRE(migrated.moving.size() == one["moving"].size());
+        for (size_t i = 0; i < migrated.moving.size(); ++i) {
+            CHECK(migrated.moving[i].first == one["moving"][i][0].get<std::int64_t>());
+            CHECK(migrated.moving[i].second == one["moving"][i][1].get<size_t>());
+        }
+        CHECK(migrated.held == one["held"].get<std::vector<size_t>>());
         REQUIRE(chips.size() == one["after"].size());
         for (size_t i = 0; i < chips.size(); ++i) check_chip_state(chips[i], one["after"][i]);
     }
@@ -258,7 +269,9 @@ TEST_CASE("A review session runs as the Python window runs it", "[review]") {
                 [](const std::string&) { return std::optional<std::pair<int, int>>(); });
             CHECK(matched.report.summary() == all["report"].get<std::string>());
             s.chips = std::move(matched.chips);
-            const auto moved = migrate_memory(s.chips, s.project.model_review, s.tolerance);
+            const MigratedMemory migrated =
+                migrate_memory(s.chips, s.project.model_review, s.tolerance);
+            const auto& moved = migrated.moved;
             std::vector<std::int64_t> moved_keys;
             for (const auto& [key, note] : moved) moved_keys.push_back(key);
             std::vector<std::int64_t> want_keys;
@@ -277,7 +290,15 @@ TEST_CASE("A review session runs as the Python window runs it", "[review]") {
             }
             refreshed = s.refresh();
             ReviewNotes notes = notes_to_place(s.chips, moved, places);
-            s.write(notes);
+            const bool written = s.write(notes);
+            // The entries the file now holds go from the project (3.0.0);
+            // the rest stay, to be written back at every save.
+            CHECK((drop_moved_memory(s.project.model_review, migrated, written) > 0) ==
+                  step["memory_moved"].get<bool>());
+            REQUIRE(s.project.model_review.size() == step["memory_after"].size());
+            for (size_t i = 0; i < s.project.model_review.size(); ++i) {
+                check_verdict(s.project.model_review[i], step["memory_after"][i]);
+            }
             // The moved notes as they stand now: the chips' own.
             for (const Json& one : step["moved"]) {
                 const Chip* c = s.chip(one[0].get<std::int64_t>());

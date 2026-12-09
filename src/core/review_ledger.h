@@ -8,7 +8,8 @@
 // labelled (review_labelled.h). Until then it was kept in the project file
 // (formats 5.0 to 5.2, top-level "model_review"), one record per verdict
 // given in the Model Review window and imported. That list is still read,
-// once, to move its notes into a review file as it is opened.
+// and written back, until its notes are moved into their review file as it
+// is opened (3.0.0: "Keep them until moved").
 //
 // A chip is named by its image's FILE NAME, not its path: that is how the
 // team's file names it, and it is what survives a project whose imagery
@@ -39,8 +40,8 @@ inline constexpr double kDefaultTolerancePx = 8.0;
 inline constexpr const char* kOutcomeKey = "review";
 // Every key outcome_to_dict may write: a note's other keys are another
 // tool's, and a write keeps them (note_into).
-inline constexpr std::array<const char*, 6> kNoteKeys = {
-    "became", "label_id", "label_x", "label_y", "by", "at"};
+inline constexpr std::array<const char*, 7> kNoteKeys = {
+    "became", "label_id", "label_x", "label_y", "by", "at", "source"};
 
 // A file's note on a chip, as outcome_from_record reads it.
 struct ReviewNote {
@@ -52,6 +53,9 @@ struct ReviewNote {
     // resolution: both or neither.
     std::optional<double> label_x;
     std::optional<double> label_y;
+    // For a note moved in from a project's old memory, the name of the
+    // review file the verdict was given in, as that memory had it (3.0.0).
+    std::string source;
 
     bool operator==(const ReviewNote&) const = default;
 };
@@ -97,7 +101,9 @@ struct Verdict {
 std::optional<ReviewNote> outcome_from_record(const Json& record);
 
 // outcome_to_dict: the note as written - what the chip became, the label
-// it made or took over and where that label was, who and when.
+// it made or took over and where that label was, who and when; and, for a
+// note moved in from a project's old memory, the name of the review file
+// the verdict was given in (3.0.0).
 Json outcome_to_dict(const Verdict& verdict);
 
 // image_key: a file name as it is compared - the last path part,

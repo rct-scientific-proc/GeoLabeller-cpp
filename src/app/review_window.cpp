@@ -947,7 +947,7 @@ void ReviewWindow::read_file(const std::string& path) {
     misplaced_said_ = false;
     // A project of before 2.9.4 holds its own memory: its notes on this
     // file's chips go into the file, once, and count from now.
-    const std::vector<std::pair<std::int64_t, Verdict>> moved =
+    const MigratedMemory migrated =
         migrate_memory(matched.chips, session_.project().model_review, tolerance_);
     // Where the file says each note's label is, before any is seated.
     std::unordered_map<std::int64_t, std::pair<std::optional<double>, std::optional<double>>>
@@ -966,21 +966,29 @@ void ReviewWindow::read_file(const std::string& path) {
     stop_work();
     learn_report_.reset();
     model_->open(std::move(matched.chips), name, true);     // which fills the grid
-    note_places(moved, places);
+    note_places(migrated, places);
 }
 
 void ReviewWindow::note_places(
-    const std::vector<std::pair<std::int64_t, Verdict>>& moved,
+    const MigratedMemory& migrated,
     const std::unordered_map<std::int64_t,
                              std::pair<std::optional<double>, std::optional<double>>>& places) {
     // The one write an open makes, once its chips are seated: the notes
     // moved in from the project's old memory, and every note the file
     // stores no place for whose chip took a label.
+    const std::vector<std::pair<std::int64_t, Verdict>>& moved = migrated.moved;
     ReviewNotes notes = notes_to_place(model_->chips(), moved, places);
-    if (notes.empty()) return;
-    quiet_write_ = moved.empty();
-    const bool written = model_->write_open_notes(notes);
-    quiet_write_ = false;
+    bool written = false;
+    if (!notes.empty()) {
+        quiet_write_ = moved.empty();
+        written = model_->write_open_notes(notes);
+        quiet_write_ = false;
+    }
+    // The old memory's entries the file holds now go from the project -
+    // those moved in, once written; those it held already - and the rest
+    // stay, written back at every save, until their own file is opened
+    // (3.0.0: all went at the next save). The project has changed.
+    session_.drop_review_memory(migrated, written);
     if (!moved.empty()) {
         model_->note(plural(static_cast<std::int64_t>(moved.size()), "note") +
                      " moved from the project's memory into " + model_->source() +

@@ -216,5 +216,38 @@
   ],
   "waypoints": [],
   "_next_id": 12,
-  "_next_waypoint_id": 1
+  "_next_waypoint_id": 1,
+  "model_review": [
+    {
+      "image": "plain.tif",
+      "x": 200.0,
+      "y": 100.0,
+      "predicted": "vessel",
+      "score": 0.5,
+      "became": "ship",
+      "source": "old.json",
+      "label_id": 5,
+      "by": "Ann",
+      "at": "2026-09-01T00:00:00Z",
+      "group": "north"
+    },
+    {
+      "image": "geo.tif",
+      "x": 100.0,
+      "y": 100.0,
+      "predicted": "vessel",
+      "score": 0.5,
+      "became": "buoy",
+      "label_id": 2,
+      "group": "north"
+    },
+    {
+      "image": "nowhere.tif",
+      "x": 1.0,
+      "y": 1.0,
+      "predicted": "vessel",
+      "score": 0.5,
+      "became": "ship"
+    }
+  ]
 }

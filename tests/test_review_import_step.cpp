@@ -1,9 +1,10 @@
 // Model Review's Import as one undo step (Session::import_model_review)
 // against the Python app's MainWindow._import_model_review: the labels,
-// the pairs asked about, the duplicates removed, the status message and
-// the project after, then one Undo back to the project before and one
-// Redo on to the project after (tests/oracle/
-// make_review_import_step_fixtures.py made the fixture).
+// the pairs asked about, the duplicates removed, the notes as the import
+// leaves them (a chip whose new label went as a duplicate names the label
+// kept, 3.0.0), the status message and the project after, then one Undo
+// back to the project before and one Redo on to the project after
+// (tests/oracle/make_review_import_step_fixtures.py made the fixture).
 #include <filesystem>
 #include <optional>
 #include <string>
@@ -68,6 +69,17 @@ std::vector<LabelId> ids(const Json& list) {
     return list.get<std::vector<LabelId>>();
 }
 
+void check_outcomes(const VerdictImport& result, const Json& want) {
+    REQUIRE(result.outcomes.size() == want.size());
+    for (size_t i = 0; i < result.outcomes.size(); ++i) {
+        INFO("note " << i);
+        CHECK(result.outcomes[i].first == want[i][0].get<std::int64_t>());
+        CHECK(result.outcomes[i].second.became == want[i][1]["became"].get<std::string>());
+        check_id(result.outcomes[i].second.label_id, want[i][1]["label_id"]);
+        CHECK(result.outcomes[i].second.by == want[i][1]["by"].get<std::string>());
+    }
+}
+
 }  // namespace
 
 TEST_CASE("Model Review's import is Python's and one undo step",
@@ -108,15 +120,6 @@ TEST_CASE("Model Review's import is Python's and one undo step",
         CHECK(done.result.removed_ids == ids(result["removed_ids"]));
         CHECK(done.result.as_new_ids == ids(result["as_new_ids"]));
         CHECK(done.result.summary(source) == result["summary"].get<std::string>());
-        REQUIRE(done.result.outcomes.size() == result["outcomes"].size());
-        for (size_t i = 0; i < done.result.outcomes.size(); ++i) {
-            const Json& want = result["outcomes"][i];
-            CHECK(done.result.outcomes[i].first == want[0].get<std::int64_t>());
-            CHECK(done.result.outcomes[i].second.became ==
-                  want[1]["became"].get<std::string>());
-            check_id(done.result.outcomes[i].second.label_id, want[1]["label_id"]);
-            CHECK(done.result.outcomes[i].second.by == want[1]["by"].get<std::string>());
-        }
 
         // The pairs a window was asked about; both of each kept meanwhile.
         if (one["asked"].is_null()) {
@@ -132,11 +135,14 @@ TEST_CASE("Model Review's import is Python's and one undo step",
             }
         }
         SettledDuplicates settled = done.settled;
+        VerdictImport noted = done.result;
         if (!done.asked.empty() && one["answers"].is_array()) {
-            // The answers come turns later, from the window.
+            // The answers come turns later, from the window: until then
+            // the notes are apply_verdicts' own.
             ++answered;
             CHECK(settled.removed_old.empty());
             CHECK(settled.removed_new.empty());
+            check_outcomes(noted, result["outcomes"]);
             std::vector<Overlap> answers = done.asked;
             const Json& keeps = one["answers"];
             for (size_t i = 0; i < answers.size(); ++i) {
@@ -144,8 +150,12 @@ TEST_CASE("Model Review's import is Python's and one undo step",
             }
             settled = session.settle_imported(answers, done.step,
                                               kReviewImportStepName);
+            // ...and then name the labels kept, as Ui::import_model_review.
+            name_kept_labels(noted, session.project(), answers, settled.removed_new);
             session.end_turn();
         }
+        // A standing answer: named in the step itself.
+        check_outcomes(noted, one["noted"]);
         CHECK(settled.removed_old == ids(one["removed"][0]));
         CHECK(settled.removed_new == ids(one["removed"][1]));
         CHECK(settled.clause == one["clause"].get<std::string>());
