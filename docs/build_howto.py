@@ -444,6 +444,41 @@ def box_around(item: Shot, crop) -> tuple[int, int, int, int]:
             min(item.size[1], max(b[3] for b in boxes) + margin))
 
 
+# Where the Snippet Editor's parts below were measured: the window at
+# (120, 75) - (1480, 925), as it opened in a 1600 x 1000 picture until it
+# was made taller (3.0.0).
+EDITOR_MEASURED = (120, 75, 1480, 925)
+
+
+def in_editor(left: int, top: int, right: int, bottom: int,
+              top_from: str = "top", bottom_from: str = "bottom"):
+    """A part of the Snippet Editor, given as it was measured in
+    EDITOR_MEASURED, that follows the window as it is in the picture: each
+    edge keeps its distance from the window edge named - "top" for what is
+    laid out from the top (the rows of buttons, the head of the sections),
+    "bottom" for what is laid out from the bottom (the linked row, the end
+    of the list, the canvas, which takes the height left)."""
+    return ("editor", (left, top, right, bottom), top_from, bottom_from)
+
+
+def box_in_editor(item: Shot, crop) -> tuple[int, int, int, int]:
+    """``in_editor(...)`` as (left, top, right, bottom) in ``item``'s
+    picture."""
+    _kind, (left, top, right, bottom), top_from, bottom_from = crop
+    win_left, win_top, _win_right, win_bottom = box_around(
+        item, around("Snippet Editor", margin=0))
+    was_left, was_top, _was_right, was_bottom = EDITOR_MEASURED
+
+    def y(value: int, edge: str) -> int:
+        if edge == "top":
+            return win_top + (value - was_top)
+        return win_bottom - (was_bottom - value)
+
+    shift = win_left - was_left
+    return (left + shift, y(top, top_from), right + shift,
+            y(bottom, bottom_from))
+
+
 def part(title: str):
     """The chapters that follow belong together under this heading."""
     CONTENT.append(("part", title))
@@ -517,6 +552,8 @@ class Page:
         crop = item.crop if crop is None else crop
         if isinstance(crop, tuple) and crop and crop[0] == "around":
             crop = box_around(item, crop)
+        elif isinstance(crop, tuple) and crop and crop[0] == "editor":
+            crop = box_in_editor(item, crop)
         return item.path, crop
 
     def figure(self, name: str, caption: str, crop=None, width=None):
@@ -1751,17 +1788,18 @@ def _waypoints(g):
 part("The Snippet Editor")
 # -----------------------------------------------------------------------------
 
-# The editor's window in the pictures' window, in its pixels: the list on the
-# left, the Single view's tools and snippet, the column on the right.
-ED_LIST = (120, 100, 840, 862)
-ED_TOOLS_AND_SNIPPET = (390, 130, 1208, 632)
-ED_VIEW_ROW_AND_SNIPPET = (390, 185, 1208, 632)
-ED_MIDDLE_AND_COLUMN = (390, 130, 1478, 862)
-ED_COLUMN = (1205, 130, 1478, 862)
-ED_COLUMN_TOP = (1205, 130, 1478, 545)
-ED_LINKED_ROW = (390, 630, 1208, 860)
-ED_GRID = (120, 130, 1210, 865)
-ED_TOP_AND_GRID = (120, 100, 1210, 865)
+# Parts of the editor's window (in_editor: they follow the window's size):
+# the list on the left, the Single view's tools and snippet, the column on
+# the right.
+ED_LIST = in_editor(120, 100, 840, 862)
+ED_TOOLS_AND_SNIPPET = in_editor(390, 130, 1208, 632)
+ED_VIEW_ROW_AND_SNIPPET = in_editor(390, 185, 1208, 632)
+ED_MIDDLE_AND_COLUMN = in_editor(390, 130, 1478, 862)
+ED_COLUMN = in_editor(1205, 130, 1478, 862)
+ED_COLUMN_TOP = in_editor(1205, 130, 1478, 545, bottom_from="top")
+ED_LINKED_ROW = in_editor(390, 630, 1208, 860, top_from="bottom")
+ED_GRID = in_editor(120, 130, 1210, 865)
+ED_TOP_AND_GRID = in_editor(120, 100, 1210, 865)
 
 shot("ed_window", ED + "; editor:select:6", size=EDITOR,
      crop=around("Snippet Editor", margin=0), **EDITED)

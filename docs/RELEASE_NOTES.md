@@ -1,6 +1,88 @@
-# GeoLabeller (C++) release notes
+# GeoLabeller Slim release notes
 
-Newest first.
+Newest first. Before 3.0.0 this program was the C++ draft of GeoLabeller.
+
+## 3.0.0 (2026-12-08) - GeoLabeller Slim, released beside GeoLabeller
+
+The C++ GeoLabeller is released as GeoLabeller Slim, beside GeoLabeller
+(the Python app), under one version number: from this release on, both
+installers are on every release page. It now does everything the Python
+app does, reading imagery from GeoTIFF files only. It reads and writes the
+same project files (format 5.3), so a project can go back and forth
+between the two.
+
+- **Labels > Snippet Editor...**, in a window of its own: the list with its
+  Class and Show boxes, One per object and Classes differ; the Single view
+  with zoom, Context, brightness and contrast, the label point and Move
+  label; masks (Paint, Polygon, Wand, Grow, Shrink, Remove Specks, Fill
+  Enclosed, Allow overlap, H to look under them); the heading, the size,
+  the confidence rating, the review marks, the notes and the class of the
+  whole object; the Grid view with its Orient and Review modes; the linked
+  row with Unlink this view and All as. Every edit is one step of the main
+  window's undo.
+- **View > Snippet Panel** (Ctrl+B): every label's snippet, in a panel
+  beside the map.
+- **Labels > Suggest Confidence Ratings...**: a model learned from the
+  ratings given suggests ratings for the rest; nothing goes into the
+  project until accepted.
+- **Labels > Model Review...**: a file of a model's confident mistakes, a
+  chip at a time, with Details, Measure, the reference strip, Show on
+  image and the chips' descriptions; Train on verdicts sorts what is left;
+  Import to project makes the labels in one undo step and keeps each
+  chip's note in the file.
+- **Export > HDF5 Dataset...**, and **Export Object Snippets...** on a
+  label's menu and an object's row: the training dataset, written or added
+  to as the Python app does.
+- Learning needs nothing installed. The model, ResNet18, comes with the
+  program and runs on the processor; there is no choice of model.
+- Help > Keyboard Shortcuts (F1) lists the Snippet Editor's and Model
+  Review's keys, in up to four columns on a wide screen.
+- The How-To guide has chapters for all of the above.
+- On its first start it brings over what the Python app knows of you -
+  your user name, the projects you opened lately, each dialog's folder,
+  Import Options, the HDF5 export's last options, the Snippet Editor's
+  sections and tools, the switches under View. From then on each keeps its
+  own settings.
+- It installs as "GeoLabeller Slim", in a folder of that name, beside the
+  Python app: neither replaces the other. An installed C++ draft is
+  upgraded in place. The installer asks for its licence to be accepted.
+
+Fixed in both programs in 3.0.0 (found by comparing them step by step):
+
+- Masks: the background's spread in a mask's statistics is right on an
+  even background (it came out as rounding noise); Add Mask with the name
+  of a mask that cannot be read picks that mask up; the statistics are
+  brought up to date after Add Mask; choosing Orient or Measure in the
+  middle of a paint stroke ends the stroke there and keeps it.
+- HDF5 export: appending keeps another program's columns as they were; a
+  refused append leaves the file as it was; a file holding other data and
+  no snippet dataset, or a folder, is refused at once; an image that fails
+  partway leaves nothing of itself in the file; the estimate counts
+  nothing for an image smaller than a snippet; the negative split ratio is
+  recorded only when negatives were split; the mask table made on an
+  append takes the file's compression; an empty file is written as new;
+  the last options are remembered after a restart; the finished message
+  ends "...and N more" after five problems of a kind; an unreadable mask
+  on a label that is only kept out of the negatives is left out and
+  listed instead of failing the image.
+- Model Review: the older Model Review memory a project may carry (from
+  before 2.9.4) is kept when the project is saved, until Model Review has
+  moved it into the review file; it used to be lost by a save made first.
+  A note moved from it keeps the name of the file it came from, which
+  Details shows. After an import where the label already there was kept,
+  the chip's note names that label, not the one dropped. Add class refuses
+  the name hard_negative, which the HDF5 export keeps for itself. Details
+  shows names with <, > or & in them as they are, and lets go of the last
+  chip's marks when a picture cannot be read.
+- Suggest Confidence Ratings: the Class and Show boxes hold their choices
+  before the first Train; "You rated 1 snippet here that is not in the
+  project yet". The status line says "1 label rated" and "Confidence
+  cleared for 1 label".
+- The Snippet Panel's tooltip no longer says its tiles are raw source
+  pixels: they are drawn with Display Settings.
+- The Snippet Editor opens taller, so a linked label's snippet has room
+  above the linked row.
+- Import Options names Model Review's import among those it governs.
 
 ## 2.11.7 (2026-12-08) - The draft takes the Python app's version number and its 2.11.7 fixes
 
