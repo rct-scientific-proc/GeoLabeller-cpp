@@ -80,6 +80,21 @@ public:
         }
     }
 
+    // random_bounded_uint64(0, max) without the mask: a whole number in
+    // [0, max] by Lemire's multiply-and-reject - on 32 bits (next_u32)
+    // up to 0xffffffff, on 64 above - and no draw at all for 0. What
+    // integers() and choice() draw with.
+    std::uint64_t bounded(std::uint64_t max);
+
+    // choice(n, size, replace=False): ``size`` different positions of
+    // 0..n-1, in the order numpy gives them. Its two ways: for n over
+    // 10,000 and size over n // 50, the last ``size`` of 0..n-1 shuffled
+    // from the end down to n - size; else Floyd's algorithm, then the
+    // picks shuffled. std::invalid_argument for a size above n or below
+    // zero, as numpy raises ValueError.
+    std::vector<std::int64_t> choice_without_replacement(std::int64_t n,
+                                                         std::int64_t size);
+
 private:
     void step();
 

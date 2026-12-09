@@ -1,0 +1,2862 @@
+{
+ "python_full.h5": {
+  "model": {
+   "classes": [
+    "vessel",
+    "na\u00efve wharf \u2603",
+    "\u6c7d\u8f66"
+   ],
+   "metres": 24.5,
+   "pixels": 64,
+   "report": "{\"epochs\": 12, \"best_epoch\": 9, \"validation_loss\": 0.01234, \"labels\": 40, \"hard_negatives\": 400, \"mined\": [17, 0], \"split\": {\"train\": {\"labels\": 28, \"hard_negatives\": 280}}}",
+   "settings": "{\"metres\": 24.5, \"pixels\": 64, \"left_out\": [\"\\u00e9t\\u00e9\"], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 3}",
+   "signature": "a1b2c3",
+   "check": "null",
+   "counts": "{\"labels\": 40, \"hard_negatives\": 400, \"images\": 7, \"split\": {\"train\": {\"labels\": 28}}}",
+   "trained_at": "2026-12-09T14:41:00Z",
+   "scores": "{\"detector\": {\"threshold\": 0.5, \"labels\": 23, \"hard_negatives\": 7, \"recall\": 0.6522, \"precision\": 0.6818, \"false_alarms\": 1.0, \"class_right\": 0.4667, \"average_precision\": 0.7768, \"classes\": {\"vessel\": {\"labels\": 7, \"recall\": 0.2857, \"precision\": 0.2857}, \"na\\u00efve wharf \\u2603\": {\"labels\": 10, \"recall\": 0.2, \"precision\": 0.4}, \"\\u6c7d\\u8f66\": {\"labels\": 6, \"recall\": 0.5, \"precision\": 0.3}}}, \"namer\": null}",
+   "training_set": "C:\\p\\survey.training-24.5m-64px.h5",
+   "detector": {
+    "layer1_weight": {
+     "shape": [
+      256,
+      8
+     ],
+     "sha256": "9774a4db137ff20fc6fa8f7dba8cded38d7cd3223dcd67d3f45b7fdf92d29e84"
+    },
+    "layer1_bias": {
+     "shape": [
+      256
+     ],
+     "sha256": "e5df0d901e53ababfbfba7850daac462a61bacc77f18dfa818f3534dc9ce5108"
+    },
+    "layer2_weight": {
+     "shape": [
+      4,
+      256
+     ],
+     "sha256": "86eeb74d455445417676740659f9beefec2e76aeed2ceb64b92a2dec6bccd6f9"
+    },
+    "layer2_bias": {
+     "shape": [
+      4
+     ],
+     "sha256": "effdbb5d802bd9b6b7026090ce144820c41968b968b39113f20ff40a8d9ec506"
+    },
+    "mean": {
+     "shape": [
+      8
+     ],
+     "sha256": "c20058aae7d9e9ff304ebb581b9b852e145c279f809be36f75d66ba74df81747"
+    },
+    "std": {
+     "shape": [
+      8
+     ],
+     "sha256": "57840c1133663fda976ba93c38935b6c7827db1de431211dbd3afe0ff1f559e1"
+    }
+   },
+   "X": [
+    -1.231665015220642,
+    0.2671189606189728,
+    -0.006926123518496752,
+    0.5015352964401245,
+    -1.326728343963623,
+    1.107768177986145,
+    0.09375488013029099,
+    -1.1708180904388428,
+    -1.3582403659820557,
+    -1.3065639734268188,
+    -0.7176153063774109,
+    1.1856213808059692,
+    0.8945337533950806,
+    -0.5440478324890137,
+    -0.5465879440307617,
+    1.929587721824646,
+    0.9027885794639587,
+    -0.8033905625343323,
+    -0.1497119665145874,
+    -0.4302915930747986,
+    0.15154145658016205,
+    0.879149854183197,
+    -0.2748914659023285,
+    0.36928102374076843,
+    0.568265438079834,
+    0.7835076451301575,
+    -0.6304340958595276,
+    -0.221796452999115,
+    1.972353458404541,
+    -0.1859680563211441,
+    0.029913093894720078,
+    0.4409482479095459,
+    -0.5772605538368225,
+    -0.38974758982658386,
+    1.6782280206680298,
+    1.296455979347229,
+    -1.1034374237060547,
+    0.06516579538583755,
+    -1.2894296646118164,
+    -1.531747579574585
+   ],
+   "rows": 5,
+   "probabilities": [
+    0.1129850521683693,
+    0.39705801010131836,
+    0.22839686274528503,
+    0.2615600824356079,
+    0.17524120211601257,
+    0.3891053795814514,
+    0.24714569747447968,
+    0.18850769102573395,
+    0.18761123716831207,
+    0.3643989562988281,
+    0.1953059583902359,
+    0.2526837885379791,
+    0.2682959735393524,
+    0.34174805879592896,
+    0.15182960033416748,
+    0.23812633752822876,
+    0.10969194024801254,
+    0.43318840861320496,
+    0.20402254164218903,
+    0.2530970871448517
+   ],
+   "namer": {
+    "classes": [
+     "vessel",
+     "na\u00efve wharf \u2603",
+     "\ud83d\udea2 ship"
+    ],
+    "views": 8,
+    "net_px": 224,
+    "head": {
+     "layer1_weight": {
+      "shape": [
+       256,
+       8
+      ],
+      "sha256": "c645e99ed9d2129b7ed40430bd80ebdacd20116330b98ac47a3cc673ae88d66f"
+     },
+     "layer1_bias": {
+      "shape": [
+       256
+      ],
+      "sha256": "543d38f6ddbf1f12f6533db509209cf9801dadf3077e1aafed9f89cbbf48b3a7"
+     },
+     "layer2_weight": {
+      "shape": [
+       3,
+       256
+      ],
+      "sha256": "9a55a12d276b0889887a4fd643948b56bbf9dd1540c3700e7127e5b1039d2eeb"
+     },
+     "layer2_bias": {
+      "shape": [
+       3
+      ],
+      "sha256": "a0a5edf3b371f05be8e0a67f8289f5f1e1a45f9a7a8cad16a6953bf77b823892"
+     },
+     "mean": {
+      "shape": [
+       8
+      ],
+      "sha256": "2795a407088525041e75f8c6db9127c8de5edf35781e2aa9602c6da073dd58fe"
+     },
+     "std": {
+      "shape": [
+       8
+      ],
+      "sha256": "7bb265bdde4a3b97d07e03b073c9e5d740bc96a841248eccadd0d7dd895e4041"
+     }
+    },
+    "probabilities": [
+     0.3631267547607422,
+     0.3904663622379303,
+     0.2464069426059723,
+     0.32331231236457825,
+     0.3352225720882416,
+     0.34146514534950256,
+     0.25870615243911743,
+     0.3305853009223938,
+     0.41070860624313354,
+     0.27611586451530457,
+     0.36259475350379944,
+     0.3612893521785736,
+     0.5672968029975891,
+     0.25112640857696533,
+     0.18157680332660675
+    ]
+   }
+  }
+ },
+ "python_plain.h5": {
+  "model": {
+   "classes": [
+    "only"
+   ],
+   "metres": 24.5,
+   "pixels": 64,
+   "report": "{}",
+   "settings": "{}",
+   "signature": "a1b2c3",
+   "check": "null",
+   "counts": "{}",
+   "trained_at": "2026-12-09T14:41:00Z",
+   "scores": "null",
+   "training_set": "",
+   "detector": {
+    "layer1_weight": {
+     "shape": [
+      256,
+      6
+     ],
+     "sha256": "35c755ce7f25205ba14c4771635640bbaf0523dae19453c28b86cba43c9365a2"
+    },
+    "layer1_bias": {
+     "shape": [
+      256
+     ],
+     "sha256": "b355077f706760a044b348ea048b7ea8c70321aba853644e1f73532410e0edeb"
+    },
+    "layer2_weight": {
+     "shape": [
+      2,
+      256
+     ],
+     "sha256": "7b7ce687471ee5de3f511563aec38f4bc0dd8540ca90895fa63b667ae112bde2"
+    },
+    "layer2_bias": {
+     "shape": [
+      2
+     ],
+     "sha256": "6dea2c0fa9ea13803a50072fde6173ce3a621593af2cbcf1af2030ee4cd1dc60"
+    },
+    "mean": {
+     "shape": [
+      6
+     ],
+     "sha256": "3198cf49855de5b313f1cf8f8281c2892d0cd37895e88b53f7089109ddcc0d27"
+    },
+    "std": {
+     "shape": [
+      6
+     ],
+     "sha256": "18be8ca8ee38819fd927af9abb298417324d8b817c36afeb83bb57c5d55a05ae"
+    }
+   },
+   "X": [
+    0.002736472524702549,
+    1.5245542526245117,
+    -0.08182613551616669,
+    1.470201015472412,
+    -1.0568504333496094,
+    0.13626828789710999,
+    0.0809459462761879,
+    0.08619596809148788,
+    0.9934000968933105,
+    0.5733787417411804,
+    -0.5490205883979797,
+    -1.3512771129608154,
+    -0.5538102984428406,
+    -0.02058545872569084,
+    -0.5506706833839417,
+    -1.5250804424285889,
+    -1.7636319398880005,
+    0.8112818002700806,
+    0.2564311623573303,
+    -0.5855581164360046,
+    0.44081568717956543,
+    0.49441832304000854,
+    -0.21350893378257751,
+    -0.42714518308639526,
+    1.1488161087036133,
+    0.8532398343086243,
+    1.4325295686721802,
+    1.0122079849243164,
+    0.2584077715873718,
+    -0.4491339921951294
+   ],
+   "rows": 5,
+   "probabilities": [
+    0.40077173709869385,
+    0.5992282032966614,
+    0.40058594942092896,
+    0.5994139909744263,
+    0.2962248623371124,
+    0.7037751078605652,
+    0.3830442726612091,
+    0.6169557571411133,
+    0.41318100690841675,
+    0.5868189930915833
+   ]
+  }
+ },
+ "format1": {
+  "model": {
+   "classes": [
+    "vessel",
+    "na\u00efve wharf \u2603",
+    "\u6c7d\u8f66"
+   ],
+   "metres": 24.5,
+   "pixels": 64,
+   "report": "{\"epochs\": 12, \"best_epoch\": 9, \"validation_loss\": 0.01234, \"labels\": 40, \"hard_negatives\": 400, \"mined\": [17, 0], \"split\": {\"train\": {\"labels\": 28, \"hard_negatives\": 280}}}",
+   "settings": "{\"metres\": 24.5, \"pixels\": 64, \"left_out\": [\"\\u00e9t\\u00e9\"], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 3}",
+   "signature": "a1b2c3",
+   "check": "null",
+   "counts": "{\"labels\": 40, \"hard_negatives\": 400, \"images\": 7, \"split\": {\"train\": {\"labels\": 28}}}",
+   "trained_at": "2026-12-09T14:41:00Z",
+   "scores": "{\"detector\": {\"threshold\": 0.5, \"labels\": 23, \"hard_negatives\": 7, \"recall\": 0.6522, \"precision\": 0.6818, \"false_alarms\": 1.0, \"class_right\": 0.4667, \"average_precision\": 0.7768, \"classes\": {\"vessel\": {\"labels\": 7, \"recall\": 0.2857, \"precision\": 0.2857}, \"na\\u00efve wharf \\u2603\": {\"labels\": 10, \"recall\": 0.2, \"precision\": 0.4}, \"\\u6c7d\\u8f66\": {\"labels\": 6, \"recall\": 0.5, \"precision\": 0.3}}}, \"namer\": null}",
+   "training_set": "C:\\p\\survey.training-24.5m-64px.h5",
+   "detector": {
+    "layer1_weight": {
+     "shape": [
+      256,
+      8
+     ],
+     "sha256": "9774a4db137ff20fc6fa8f7dba8cded38d7cd3223dcd67d3f45b7fdf92d29e84"
+    },
+    "layer1_bias": {
+     "shape": [
+      256
+     ],
+     "sha256": "e5df0d901e53ababfbfba7850daac462a61bacc77f18dfa818f3534dc9ce5108"
+    },
+    "layer2_weight": {
+     "shape": [
+      4,
+      256
+     ],
+     "sha256": "86eeb74d455445417676740659f9beefec2e76aeed2ceb64b92a2dec6bccd6f9"
+    },
+    "layer2_bias": {
+     "shape": [
+      4
+     ],
+     "sha256": "effdbb5d802bd9b6b7026090ce144820c41968b968b39113f20ff40a8d9ec506"
+    },
+    "mean": {
+     "shape": [
+      8
+     ],
+     "sha256": "c20058aae7d9e9ff304ebb581b9b852e145c279f809be36f75d66ba74df81747"
+    },
+    "std": {
+     "shape": [
+      8
+     ],
+     "sha256": "57840c1133663fda976ba93c38935b6c7827db1de431211dbd3afe0ff1f559e1"
+    }
+   },
+   "X": [
+    -0.342641144990921,
+    -0.5945685505867004,
+    0.06525478512048721,
+    0.2091742902994156,
+    1.1665877103805542,
+    1.3475943803787231,
+    -0.018009493127465248,
+    0.38995879888534546,
+    -1.1755001544952393,
+    -0.6776876449584961,
+    -1.0862568616867065,
+    0.12670397758483887,
+    -0.5381069183349609,
+    -0.7740989327430725,
+    -0.02922406792640686,
+    -1.8748778104782104,
+    -0.09780754894018173,
+    0.4532788097858429,
+    1.23257577419281,
+    -1.1779193878173828,
+    -0.436354398727417,
+    -2.0592474937438965,
+    1.3180829286575317,
+    -0.21181365847587585,
+    0.21356536448001862,
+    -1.539515495300293,
+    -0.27373242378234863,
+    -0.6360392570495605,
+    -1.2428117990493774,
+    -1.2089320421218872,
+    -0.9871983528137207,
+    -0.9083639979362488,
+    -1.7987728118896484,
+    1.272772192955017,
+    -0.0793139785528183,
+    0.060225922614336014,
+    0.044567592442035675,
+    -0.3296782970428467,
+    -0.18658225238323212,
+    0.4264450967311859
+   ],
+   "rows": 5,
+   "probabilities": [
+    0.18994392454624176,
+    0.41987013816833496,
+    0.1809406727552414,
+    0.2092452198266983,
+    0.09848907589912415,
+    0.4919281005859375,
+    0.1594458669424057,
+    0.2501369118690491,
+    0.1502627730369568,
+    0.3580971658229828,
+    0.19363971054553986,
+    0.29800036549568176,
+    0.13238582015037537,
+    0.41940179467201233,
+    0.15432575345039368,
+    0.2938866913318634,
+    0.20907539129257202,
+    0.35496366024017334,
+    0.22714123129844666,
+    0.20881974697113037
+   ],
+   "namer": {
+    "classes": [
+     "vessel",
+     "na\u00efve wharf \u2603",
+     "\ud83d\udea2 ship"
+    ],
+    "views": 8,
+    "net_px": 224,
+    "head": {
+     "layer1_weight": {
+      "shape": [
+       256,
+       8
+      ],
+      "sha256": "c645e99ed9d2129b7ed40430bd80ebdacd20116330b98ac47a3cc673ae88d66f"
+     },
+     "layer1_bias": {
+      "shape": [
+       256
+      ],
+      "sha256": "543d38f6ddbf1f12f6533db509209cf9801dadf3077e1aafed9f89cbbf48b3a7"
+     },
+     "layer2_weight": {
+      "shape": [
+       3,
+       256
+      ],
+      "sha256": "9a55a12d276b0889887a4fd643948b56bbf9dd1540c3700e7127e5b1039d2eeb"
+     },
+     "layer2_bias": {
+      "shape": [
+       3
+      ],
+      "sha256": "a0a5edf3b371f05be8e0a67f8289f5f1e1a45f9a7a8cad16a6953bf77b823892"
+     },
+     "mean": {
+      "shape": [
+       8
+      ],
+      "sha256": "2795a407088525041e75f8c6db9127c8de5edf35781e2aa9602c6da073dd58fe"
+     },
+     "std": {
+      "shape": [
+       8
+      ],
+      "sha256": "7bb265bdde4a3b97d07e03b073c9e5d740bc96a841248eccadd0d7dd895e4041"
+     }
+    },
+    "probabilities": [
+     0.3078846037387848,
+     0.3843037784099579,
+     0.3078116476535797,
+     0.42657947540283203,
+     0.345480352640152,
+     0.22794018685817719,
+     0.44986629486083984,
+     0.307179719209671,
+     0.24295403063297272,
+     0.42304912209510803,
+     0.3005792200565338,
+     0.27637162804603577,
+     0.4441646933555603,
+     0.3342505395412445,
+     0.221584752202034
+    ]
+   }
+  }
+ },
+ "format4": {
+  "error": "ValueError",
+  "text": "not a detector file this version can read"
+ },
+ "format_text": {
+  "model": {
+   "classes": [
+    "vessel",
+    "na\u00efve wharf \u2603",
+    "\u6c7d\u8f66"
+   ],
+   "metres": 24.5,
+   "pixels": 64,
+   "report": "{\"epochs\": 12, \"best_epoch\": 9, \"validation_loss\": 0.01234, \"labels\": 40, \"hard_negatives\": 400, \"mined\": [17, 0], \"split\": {\"train\": {\"labels\": 28, \"hard_negatives\": 280}}}",
+   "settings": "{\"metres\": 24.5, \"pixels\": 64, \"left_out\": [\"\\u00e9t\\u00e9\"], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 3}",
+   "signature": "a1b2c3",
+   "check": "null",
+   "counts": "{\"labels\": 40, \"hard_negatives\": 400, \"images\": 7, \"split\": {\"train\": {\"labels\": 28}}}",
+   "trained_at": "2026-12-09T14:41:00Z",
+   "scores": "{\"detector\": {\"threshold\": 0.5, \"labels\": 23, \"hard_negatives\": 7, \"recall\": 0.6522, \"precision\": 0.6818, \"false_alarms\": 1.0, \"class_right\": 0.4667, \"average_precision\": 0.7768, \"classes\": {\"vessel\": {\"labels\": 7, \"recall\": 0.2857, \"precision\": 0.2857}, \"na\\u00efve wharf \\u2603\": {\"labels\": 10, \"recall\": 0.2, \"precision\": 0.4}, \"\\u6c7d\\u8f66\": {\"labels\": 6, \"recall\": 0.5, \"precision\": 0.3}}}, \"namer\": null}",
+   "training_set": "C:\\p\\survey.training-24.5m-64px.h5",
+   "detector": {
+    "layer1_weight": {
+     "shape": [
+      256,
+      8
+     ],
+     "sha256": "9774a4db137ff20fc6fa8f7dba8cded38d7cd3223dcd67d3f45b7fdf92d29e84"
+    },
+    "layer1_bias": {
+     "shape": [
+      256
+     ],
+     "sha256": "e5df0d901e53ababfbfba7850daac462a61bacc77f18dfa818f3534dc9ce5108"
+    },
+    "layer2_weight": {
+     "shape": [
+      4,
+      256
+     ],
+     "sha256": "86eeb74d455445417676740659f9beefec2e76aeed2ceb64b92a2dec6bccd6f9"
+    },
+    "layer2_bias": {
+     "shape": [
+      4
+     ],
+     "sha256": "effdbb5d802bd9b6b7026090ce144820c41968b968b39113f20ff40a8d9ec506"
+    },
+    "mean": {
+     "shape": [
+      8
+     ],
+     "sha256": "c20058aae7d9e9ff304ebb581b9b852e145c279f809be36f75d66ba74df81747"
+    },
+    "std": {
+     "shape": [
+      8
+     ],
+     "sha256": "57840c1133663fda976ba93c38935b6c7827db1de431211dbd3afe0ff1f559e1"
+    }
+   },
+   "X": [
+    -0.3936433792114258,
+    1.1390490531921387,
+    -0.3440118730068207,
+    1.020664930343628,
+    -1.0355762243270874,
+    0.15507908165454865,
+    0.5550908446311951,
+    1.180607557296753,
+    1.2072468996047974,
+    -1.0895689725875854,
+    -0.7675547003746033,
+    1.4228184223175049,
+    -0.4935930371284485,
+    -1.621298909187317,
+    0.9784850478172302,
+    0.4722200632095337,
+    -1.30815589427948,
+    -0.7023630142211914,
+    1.1429699659347534,
+    -0.5613574385643005,
+    -0.6684896349906921,
+    -0.526546835899353,
+    1.1640942096710205,
+    -1.7585563659667969,
+    0.19440534710884094,
+    -0.07624801248311996,
+    0.25920358300209045,
+    0.5132573246955872,
+    -0.1721293181180954,
+    0.36764371395111084,
+    0.2298281192779541,
+    1.189131259918213,
+    -2.4045605659484863,
+    -0.3134860396385193,
+    -0.07221069931983948,
+    -1.4599545001983643,
+    1.2167854309082031,
+    0.3932887017726898,
+    -1.7590194940567017,
+    -0.35882997512817383
+   ],
+   "rows": 5,
+   "probabilities": [
+    0.17023946344852448,
+    0.28259938955307007,
+    0.23826299607753754,
+    0.30889809131622314,
+    0.15784138441085815,
+    0.31397420167922974,
+    0.23169486224651337,
+    0.2964896261692047,
+    0.10352442413568497,
+    0.49318891763687134,
+    0.1877833902835846,
+    0.2155032604932785,
+    0.19785264134407043,
+    0.3262723386287689,
+    0.21466873586177826,
+    0.2612062990665436,
+    0.12657317519187927,
+    0.5148192644119263,
+    0.15227386355400085,
+    0.20633380115032196
+   ],
+   "namer": {
+    "classes": [
+     "vessel",
+     "na\u00efve wharf \u2603",
+     "\ud83d\udea2 ship"
+    ],
+    "views": 8,
+    "net_px": 224,
+    "head": {
+     "layer1_weight": {
+      "shape": [
+       256,
+       8
+      ],
+      "sha256": "c645e99ed9d2129b7ed40430bd80ebdacd20116330b98ac47a3cc673ae88d66f"
+     },
+     "layer1_bias": {
+      "shape": [
+       256
+      ],
+      "sha256": "543d38f6ddbf1f12f6533db509209cf9801dadf3077e1aafed9f89cbbf48b3a7"
+     },
+     "layer2_weight": {
+      "shape": [
+       3,
+       256
+      ],
+      "sha256": "9a55a12d276b0889887a4fd643948b56bbf9dd1540c3700e7127e5b1039d2eeb"
+     },
+     "layer2_bias": {
+      "shape": [
+       3
+      ],
+      "sha256": "a0a5edf3b371f05be8e0a67f8289f5f1e1a45f9a7a8cad16a6953bf77b823892"
+     },
+     "mean": {
+      "shape": [
+       8
+      ],
+      "sha256": "2795a407088525041e75f8c6db9127c8de5edf35781e2aa9602c6da073dd58fe"
+     },
+     "std": {
+      "shape": [
+       8
+      ],
+      "sha256": "7bb265bdde4a3b97d07e03b073c9e5d740bc96a841248eccadd0d7dd895e4041"
+     }
+    },
+    "probabilities": [
+     0.2795831561088562,
+     0.329436331987381,
+     0.3909805417060852,
+     0.32894542813301086,
+     0.29296645522117615,
+     0.378088116645813,
+     0.4937784671783447,
+     0.3159363269805908,
+     0.19028522074222565,
+     0.2694721817970276,
+     0.34158197045326233,
+     0.38894590735435486,
+     0.4477100968360901,
+     0.3620920479297638,
+     0.19019785523414612
+    ]
+   }
+  }
+ },
+ "format_nan": {
+  "error": "ValueError",
+  "text": "cannot convert float NaN to integer"
+ },
+ "no_mark": {
+  "error": "ValueError",
+  "text": "not a detector file"
+ },
+ "other_mark": {
+  "error": "ValueError",
+  "text": "not a detector file"
+ },
+ "fixed_text": {
+  "model": {
+   "classes": [
+    "vessel",
+    "na\u00efve wharf \u2603",
+    "\u6c7d\u8f66"
+   ],
+   "metres": 24.5,
+   "pixels": 64,
+   "report": "{\"epochs\": 12, \"best_epoch\": 9, \"validation_loss\": 0.01234, \"labels\": 40, \"hard_negatives\": 400, \"mined\": [17, 0], \"split\": {\"train\": {\"labels\": 28, \"hard_negatives\": 280}}}",
+   "settings": "{\"metres\": 24.5, \"pixels\": 64, \"left_out\": [\"\\u00e9t\\u00e9\"], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 3}",
+   "signature": "fixed",
+   "check": "null",
+   "counts": "{\"labels\": 40, \"hard_negatives\": 400, \"images\": 7, \"split\": {\"train\": {\"labels\": 28}}}",
+   "trained_at": "2026-12-09T14:41:00Z",
+   "scores": "{\"detector\": {\"threshold\": 0.5, \"labels\": 23, \"hard_negatives\": 7, \"recall\": 0.6522, \"precision\": 0.6818, \"false_alarms\": 1.0, \"class_right\": 0.4667, \"average_precision\": 0.7768, \"classes\": {\"vessel\": {\"labels\": 7, \"recall\": 0.2857, \"precision\": 0.2857}, \"na\\u00efve wharf \\u2603\": {\"labels\": 10, \"recall\": 0.2, \"precision\": 0.4}, \"\\u6c7d\\u8f66\": {\"labels\": 6, \"recall\": 0.5, \"precision\": 0.3}}}, \"namer\": null}",
+   "training_set": "C:\\p\\survey.training-24.5m-64px.h5",
+   "detector": {
+    "layer1_weight": {
+     "shape": [
+      256,
+      8
+     ],
+     "sha256": "9774a4db137ff20fc6fa8f7dba8cded38d7cd3223dcd67d3f45b7fdf92d29e84"
+    },
+    "layer1_bias": {
+     "shape": [
+      256
+     ],
+     "sha256": "e5df0d901e53ababfbfba7850daac462a61bacc77f18dfa818f3534dc9ce5108"
+    },
+    "layer2_weight": {
+     "shape": [
+      4,
+      256
+     ],
+     "sha256": "86eeb74d455445417676740659f9beefec2e76aeed2ceb64b92a2dec6bccd6f9"
+    },
+    "layer2_bias": {
+     "shape": [
+      4
+     ],
+     "sha256": "effdbb5d802bd9b6b7026090ce144820c41968b968b39113f20ff40a8d9ec506"
+    },
+    "mean": {
+     "shape": [
+      8
+     ],
+     "sha256": "c20058aae7d9e9ff304ebb581b9b852e145c279f809be36f75d66ba74df81747"
+    },
+    "std": {
+     "shape": [
+      8
+     ],
+     "sha256": "57840c1133663fda976ba93c38935b6c7827db1de431211dbd3afe0ff1f559e1"
+    }
+   },
+   "X": [
+    0.5960685014724731,
+    0.025773322209715843,
+    -0.7931777238845825,
+    0.5250595808029175,
+    0.2500934302806854,
+    -0.9445063471794128,
+    -0.26594141125679016,
+    1.2275904417037964,
+    1.119468092918396,
+    -0.9631155729293823,
+    -0.6444364190101624,
+    1.3431423902511597,
+    0.5524418354034424,
+    0.029327161610126495,
+    -0.32119131088256836,
+    0.17749160528182983,
+    0.8866062164306641,
+    -2.288200855255127,
+    0.829703152179718,
+    -0.8995903730392456,
+    -1.2850415706634521,
+    -0.6508762240409851,
+    -1.0716497898101807,
+    -0.9911635518074036,
+    0.038889165967702866,
+    -0.42375022172927856,
+    0.957984447479248,
+    -1.5076820850372314,
+    0.7718095779418945,
+    -1.1784183979034424,
+    0.1596258580684662,
+    -0.32315003871917725,
+    0.9225702881813049,
+    -1.2341771125793457,
+    0.08295951783657074,
+    1.5358880758285522,
+    1.2605599164962769,
+    -0.2439141571521759,
+    0.770711362361908,
+    1.0872801542282104
+   ],
+   "rows": 5,
+   "probabilities": [
+    0.2516153156757355,
+    0.30410411953926086,
+    0.1985197812318802,
+    0.24576084315776825,
+    0.20232312381267548,
+    0.37467408180236816,
+    0.17747287452220917,
+    0.24553000926971436,
+    0.13332563638687134,
+    0.418140172958374,
+    0.17389090359210968,
+    0.2746432423591614,
+    0.1538916677236557,
+    0.42561042308807373,
+    0.18115460872650146,
+    0.23934325575828552,
+    0.18288296461105347,
+    0.36770933866500854,
+    0.23744823038578033,
+    0.21195951104164124
+   ],
+   "namer": {
+    "classes": [
+     "vessel",
+     "na\u00efve wharf \u2603",
+     "\ud83d\udea2 ship"
+    ],
+    "views": 8,
+    "net_px": 224,
+    "head": {
+     "layer1_weight": {
+      "shape": [
+       256,
+       8
+      ],
+      "sha256": "c645e99ed9d2129b7ed40430bd80ebdacd20116330b98ac47a3cc673ae88d66f"
+     },
+     "layer1_bias": {
+      "shape": [
+       256
+      ],
+      "sha256": "543d38f6ddbf1f12f6533db509209cf9801dadf3077e1aafed9f89cbbf48b3a7"
+     },
+     "layer2_weight": {
+      "shape": [
+       3,
+       256
+      ],
+      "sha256": "9a55a12d276b0889887a4fd643948b56bbf9dd1540c3700e7127e5b1039d2eeb"
+     },
+     "layer2_bias": {
+      "shape": [
+       3
+      ],
+      "sha256": "a0a5edf3b371f05be8e0a67f8289f5f1e1a45f9a7a8cad16a6953bf77b823892"
+     },
+     "mean": {
+      "shape": [
+       8
+      ],
+      "sha256": "2795a407088525041e75f8c6db9127c8de5edf35781e2aa9602c6da073dd58fe"
+     },
+     "std": {
+      "shape": [
+       8
+      ],
+      "sha256": "7bb265bdde4a3b97d07e03b073c9e5d740bc96a841248eccadd0d7dd895e4041"
+     }
+    },
+    "probabilities": [
+     0.26716816425323486,
+     0.3029904365539551,
+     0.42984136939048767,
+     0.32147032022476196,
+     0.29942184686660767,
+     0.37910783290863037,
+     0.440156489610672,
+     0.2831856906414032,
+     0.2766578495502472,
+     0.42221617698669434,
+     0.3166629374027252,
+     0.26112091541290283,
+     0.3016984164714813,
+     0.297268807888031,
+     0.40103277564048767
+    ]
+   }
+  }
+ },
+ "number_texts": {
+  "model": {
+   "classes": [
+    "vessel",
+    "na\u00efve wharf \u2603",
+    "\u6c7d\u8f66"
+   ],
+   "metres": 30.0,
+   "pixels": 64,
+   "report": "{\"epochs\": 12, \"best_epoch\": 9, \"validation_loss\": 0.01234, \"labels\": 40, \"hard_negatives\": 400, \"mined\": [17, 0], \"split\": {\"train\": {\"labels\": 28, \"hard_negatives\": 280}}}",
+   "settings": "{\"metres\": 24.5, \"pixels\": 64, \"left_out\": [\"\\u00e9t\\u00e9\"], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 3}",
+   "signature": "12",
+   "check": "null",
+   "counts": "{\"labels\": 40, \"hard_negatives\": 400, \"images\": 7, \"split\": {\"train\": {\"labels\": 28}}}",
+   "trained_at": "2.5",
+   "scores": "{\"detector\": {\"threshold\": 0.5, \"labels\": 23, \"hard_negatives\": 7, \"recall\": 0.6522, \"precision\": 0.6818, \"false_alarms\": 1.0, \"class_right\": 0.4667, \"average_precision\": 0.7768, \"classes\": {\"vessel\": {\"labels\": 7, \"recall\": 0.2857, \"precision\": 0.2857}, \"na\\u00efve wharf \\u2603\": {\"labels\": 10, \"recall\": 0.2, \"precision\": 0.4}, \"\\u6c7d\\u8f66\": {\"labels\": 6, \"recall\": 0.5, \"precision\": 0.3}}}, \"namer\": null}",
+   "training_set": "C:\\p\\survey.training-24.5m-64px.h5",
+   "detector": {
+    "layer1_weight": {
+     "shape": [
+      256,
+      8
+     ],
+     "sha256": "9774a4db137ff20fc6fa8f7dba8cded38d7cd3223dcd67d3f45b7fdf92d29e84"
+    },
+    "layer1_bias": {
+     "shape": [
+      256
+     ],
+     "sha256": "e5df0d901e53ababfbfba7850daac462a61bacc77f18dfa818f3534dc9ce5108"
+    },
+    "layer2_weight": {
+     "shape": [
+      4,
+      256
+     ],
+     "sha256": "86eeb74d455445417676740659f9beefec2e76aeed2ceb64b92a2dec6bccd6f9"
+    },
+    "layer2_bias": {
+     "shape": [
+      4
+     ],
+     "sha256": "effdbb5d802bd9b6b7026090ce144820c41968b968b39113f20ff40a8d9ec506"
+    },
+    "mean": {
+     "shape": [
+      8
+     ],
+     "sha256": "c20058aae7d9e9ff304ebb581b9b852e145c279f809be36f75d66ba74df81747"
+    },
+    "std": {
+     "shape": [
+      8
+     ],
+     "sha256": "57840c1133663fda976ba93c38935b6c7827db1de431211dbd3afe0ff1f559e1"
+    }
+   },
+   "X": [
+    0.5351113677024841,
+    1.2129619121551514,
+    1.0185121297836304,
+    -2.1618597507476807,
+    0.6773707866668701,
+    3.5597283840179443,
+    -0.31077268719673157,
+    -0.24353623390197754,
+    0.10438201576471329,
+    -0.7267517447471619,
+    -0.26457422971725464,
+    -0.04359615966677666,
+    2.0314807891845703,
+    -0.18332357704639435,
+    0.6167254447937012,
+    -0.1390594244003296,
+    -0.8664671778678894,
+    -0.6007385849952698,
+    -1.056006669998169,
+    1.4052516222000122,
+    -0.19162526726722717,
+    -1.38845694065094,
+    0.03138507530093193,
+    2.082955837249756,
+    0.3078670799732208,
+    0.008673423901200294,
+    0.32595303654670715,
+    -0.34332075715065,
+    -0.9822558760643005,
+    1.3391870260238647,
+    -3.2547059059143066,
+    -0.4892156422138214,
+    -0.8556835055351257,
+    -0.17551381886005402,
+    -0.7015539407730103,
+    1.157409906387329,
+    1.5896323919296265,
+    0.18425005674362183,
+    -1.2253994941711426,
+    -0.7015854716300964
+   ],
+   "rows": 5,
+   "probabilities": [
+    0.1715819090604782,
+    0.41772350668907166,
+    0.19853733479976654,
+    0.2121572643518448,
+    0.1849772036075592,
+    0.43652084469795227,
+    0.17793478071689606,
+    0.20056720077991486,
+    0.20205894112586975,
+    0.30320146679878235,
+    0.27153319120407104,
+    0.22320646047592163,
+    0.13385073840618134,
+    0.4104439616203308,
+    0.18002544343471527,
+    0.27567988634109497,
+    0.18262997269630432,
+    0.48693108558654785,
+    0.1351557970046997,
+    0.1952831894159317
+   ],
+   "namer": {
+    "classes": [
+     "vessel",
+     "na\u00efve wharf \u2603",
+     "\ud83d\udea2 ship"
+    ],
+    "views": 8,
+    "net_px": 224,
+    "head": {
+     "layer1_weight": {
+      "shape": [
+       256,
+       8
+      ],
+      "sha256": "c645e99ed9d2129b7ed40430bd80ebdacd20116330b98ac47a3cc673ae88d66f"
+     },
+     "layer1_bias": {
+      "shape": [
+       256
+      ],
+      "sha256": "543d38f6ddbf1f12f6533db509209cf9801dadf3077e1aafed9f89cbbf48b3a7"
+     },
+     "layer2_weight": {
+      "shape": [
+       3,
+       256
+      ],
+      "sha256": "9a55a12d276b0889887a4fd643948b56bbf9dd1540c3700e7127e5b1039d2eeb"
+     },
+     "layer2_bias": {
+      "shape": [
+       3
+      ],
+      "sha256": "a0a5edf3b371f05be8e0a67f8289f5f1e1a45f9a7a8cad16a6953bf77b823892"
+     },
+     "mean": {
+      "shape": [
+       8
+      ],
+      "sha256": "2795a407088525041e75f8c6db9127c8de5edf35781e2aa9602c6da073dd58fe"
+     },
+     "std": {
+      "shape": [
+       8
+      ],
+      "sha256": "7bb265bdde4a3b97d07e03b073c9e5d740bc96a841248eccadd0d7dd895e4041"
+     }
+    },
+    "probabilities": [
+     0.13672003149986267,
+     0.46112358570098877,
+     0.40215638279914856,
+     0.34298065304756165,
+     0.36123067140579224,
+     0.2957886755466461,
+     0.27593302726745605,
+     0.3284159004688263,
+     0.39565110206604004,
+     0.2882344126701355,
+     0.3343600630760193,
+     0.37740546464920044,
+     0.39285022020339966,
+     0.35218292474746704,
+     0.2549668550491333
+    ]
+   }
+  }
+ },
+ "no_classes": {
+  "error": "ValueError",
+  "text": "a damaged detector file (KeyError: \"Unable to synchronously open attribute (can't locate attribute: 'classes')\")"
+ },
+ "bad_json": {
+  "error": "ValueError",
+  "text": "a damaged detector file (JSONDecodeError: Expecting value: line 1 column 2 (char 1))"
+ },
+ "int_classes": {
+  "error": "ValueError",
+  "text": "a damaged detector file (TypeError: 'int' object is not iterable)"
+ },
+ "text_classes": {
+  "model": {
+   "classes": [
+    "a",
+    "b",
+    "c"
+   ],
+   "metres": 24.5,
+   "pixels": 64,
+   "report": "{\"epochs\": 12, \"best_epoch\": 9, \"validation_loss\": 0.01234, \"labels\": 40, \"hard_negatives\": 400, \"mined\": [17, 0], \"split\": {\"train\": {\"labels\": 28, \"hard_negatives\": 280}}}",
+   "settings": "{\"metres\": 24.5, \"pixels\": 64, \"left_out\": [\"\\u00e9t\\u00e9\"], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 3}",
+   "signature": "a1b2c3",
+   "check": "null",
+   "counts": "{\"labels\": 40, \"hard_negatives\": 400, \"images\": 7, \"split\": {\"train\": {\"labels\": 28}}}",
+   "trained_at": "2026-12-09T14:41:00Z",
+   "scores": "{\"detector\": {\"threshold\": 0.5, \"labels\": 23, \"hard_negatives\": 7, \"recall\": 0.6522, \"precision\": 0.6818, \"false_alarms\": 1.0, \"class_right\": 0.4667, \"average_precision\": 0.7768, \"classes\": {\"vessel\": {\"labels\": 7, \"recall\": 0.2857, \"precision\": 0.2857}, \"na\\u00efve wharf \\u2603\": {\"labels\": 10, \"recall\": 0.2, \"precision\": 0.4}, \"\\u6c7d\\u8f66\": {\"labels\": 6, \"recall\": 0.5, \"precision\": 0.3}}}, \"namer\": null}",
+   "training_set": "C:\\p\\survey.training-24.5m-64px.h5",
+   "detector": {
+    "layer1_weight": {
+     "shape": [
+      256,
+      8
+     ],
+     "sha256": "9774a4db137ff20fc6fa8f7dba8cded38d7cd3223dcd67d3f45b7fdf92d29e84"
+    },
+    "layer1_bias": {
+     "shape": [
+      256
+     ],
+     "sha256": "e5df0d901e53ababfbfba7850daac462a61bacc77f18dfa818f3534dc9ce5108"
+    },
+    "layer2_weight": {
+     "shape": [
+      4,
+      256
+     ],
+     "sha256": "86eeb74d455445417676740659f9beefec2e76aeed2ceb64b92a2dec6bccd6f9"
+    },
+    "layer2_bias": {
+     "shape": [
+      4
+     ],
+     "sha256": "effdbb5d802bd9b6b7026090ce144820c41968b968b39113f20ff40a8d9ec506"
+    },
+    "mean": {
+     "shape": [
+      8
+     ],
+     "sha256": "c20058aae7d9e9ff304ebb581b9b852e145c279f809be36f75d66ba74df81747"
+    },
+    "std": {
+     "shape": [
+      8
+     ],
+     "sha256": "57840c1133663fda976ba93c38935b6c7827db1de431211dbd3afe0ff1f559e1"
+    }
+   },
+   "X": [
+    -0.32697615027427673,
+    -0.8646931052207947,
+    -1.2076977491378784,
+    1.7627272605895996,
+    0.9617324471473694,
+    -0.9412595629692078,
+    -0.851597249507904,
+    0.08525010943412781,
+    -0.6428089737892151,
+    0.593061625957489,
+    0.8079827427864075,
+    0.06297189742326736,
+    -0.9002277255058289,
+    -0.29209840297698975,
+    -1.6145751476287842,
+    -0.3478091061115265,
+    1.8098320960998535,
+    -0.5386336445808411,
+    0.6886866092681885,
+    1.2130156755447388,
+    1.6145192384719849,
+    -1.3120112419128418,
+    -0.1924862414598465,
+    -0.5493267774581909,
+    1.3663653135299683,
+    1.0959259271621704,
+    -1.0438508987426758,
+    -0.5422149300575256,
+    0.366072416305542,
+    2.058976173400879,
+    -0.35550379753112793,
+    1.2292213439941406,
+    -0.8260408639907837,
+    -1.2130968570709229,
+    0.8253031969070435,
+    -0.7692468166351318,
+    -1.5506521463394165,
+    1.2537946701049805,
+    0.6117683053016663,
+    -1.2745925188064575
+   ],
+   "rows": 5,
+   "probabilities": [
+    0.18222185969352722,
+    0.43419212102890015,
+    0.17572054266929626,
+    0.20786552131175995,
+    0.15241561830043793,
+    0.3733058571815491,
+    0.21700721979141235,
+    0.25727128982543945,
+    0.18008200824260712,
+    0.4197791516780853,
+    0.1773802638053894,
+    0.22275859117507935,
+    0.23207657039165497,
+    0.305907279253006,
+    0.17233391106128693,
+    0.2896822988986969,
+    0.11377973854541779,
+    0.426352322101593,
+    0.2150021493434906,
+    0.24486581981182098
+   ],
+   "namer": {
+    "classes": [
+     "vessel",
+     "na\u00efve wharf \u2603",
+     "\ud83d\udea2 ship"
+    ],
+    "views": 8,
+    "net_px": 224,
+    "head": {
+     "layer1_weight": {
+      "shape": [
+       256,
+       8
+      ],
+      "sha256": "c645e99ed9d2129b7ed40430bd80ebdacd20116330b98ac47a3cc673ae88d66f"
+     },
+     "layer1_bias": {
+      "shape": [
+       256
+      ],
+      "sha256": "543d38f6ddbf1f12f6533db509209cf9801dadf3077e1aafed9f89cbbf48b3a7"
+     },
+     "layer2_weight": {
+      "shape": [
+       3,
+       256
+      ],
+      "sha256": "9a55a12d276b0889887a4fd643948b56bbf9dd1540c3700e7127e5b1039d2eeb"
+     },
+     "layer2_bias": {
+      "shape": [
+       3
+      ],
+      "sha256": "a0a5edf3b371f05be8e0a67f8289f5f1e1a45f9a7a8cad16a6953bf77b823892"
+     },
+     "mean": {
+      "shape": [
+       8
+      ],
+      "sha256": "2795a407088525041e75f8c6db9127c8de5edf35781e2aa9602c6da073dd58fe"
+     },
+     "std": {
+      "shape": [
+       8
+      ],
+      "sha256": "7bb265bdde4a3b97d07e03b073c9e5d740bc96a841248eccadd0d7dd895e4041"
+     }
+    },
+    "probabilities": [
+     0.3744758367538452,
+     0.28518643975257874,
+     0.34033769369125366,
+     0.44436967372894287,
+     0.31260234117507935,
+     0.24302801489830017,
+     0.40385520458221436,
+     0.2631664276123047,
+     0.33297836780548096,
+     0.12381120771169662,
+     0.32906562089920044,
+     0.5471231937408447,
+     0.36064499616622925,
+     0.37768083810806274,
+     0.26167410612106323
+    ]
+   }
+  }
+ },
+ "metres0": {
+  "error": "ValueError",
+  "text": "a damaged detector file (ValueError: a snippet needs a positive size in metres and in pixels)"
+ },
+ "pixels_text": {
+  "error": "ValueError",
+  "text": "a damaged detector file (ValueError: invalid literal for int() with base 10: '6x')"
+ },
+ "pixels_nan": {
+  "error": "ValueError",
+  "text": "a damaged detector file (ValueError: cannot convert float NaN to integer)"
+ },
+ "wrong_outputs": {
+  "error": "ValueError",
+  "text": "a damaged detector file (ValueError: /detector: 4 outputs for 3 classes)"
+ },
+ "no_detector": {
+  "error": "ValueError",
+  "text": "a damaged detector file (KeyError: \"Unable to synchronously open object (object 'detector' doesn't exist)\")"
+ },
+ "no_bias": {
+  "error": "ValueError",
+  "text": "a damaged detector file (KeyError: \"Unable to synchronously open object (object 'layer1_bias' doesn't exist)\")"
+ },
+ "no_std": {
+  "error": "ValueError",
+  "text": "a damaged detector file (KeyError: \"Unable to synchronously open object (object 'std' doesn't exist)\")"
+ },
+ "bias5": {
+  "error": "ValueError",
+  "text": "a damaged detector file (RuntimeError: Error(s) in loading state_dict for Sequential:\n\tsize mismatch for 0.bias: copying a param with shape torch.Size([5]) from checkpoint, the shape in current model is torch.Size([256]).)"
+ },
+ "two_mismatches": {
+  "error": "ValueError",
+  "text": "a damaged detector file (RuntimeError: Error(s) in loading state_dict for Sequential:\n\tsize mismatch for 0.bias: copying a param with shape torch.Size([5]) from checkpoint, the shape in current model is torch.Size([256]).\n\tsize mismatch for 3.bias: copying a param with shape torch.Size([4, 1]) from checkpoint, the shape in current model is torch.Size([4]).)"
+ },
+ "flat_weight": {
+  "error": "IndexError",
+  "text": "tuple index out of range"
+ },
+ "float64_weights": {
+  "model": {
+   "classes": [
+    "vessel",
+    "na\u00efve wharf \u2603",
+    "\u6c7d\u8f66"
+   ],
+   "metres": 24.5,
+   "pixels": 64,
+   "report": "{\"epochs\": 12, \"best_epoch\": 9, \"validation_loss\": 0.01234, \"labels\": 40, \"hard_negatives\": 400, \"mined\": [17, 0], \"split\": {\"train\": {\"labels\": 28, \"hard_negatives\": 280}}}",
+   "settings": "{\"metres\": 24.5, \"pixels\": 64, \"left_out\": [\"\\u00e9t\\u00e9\"], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 3}",
+   "signature": "a1b2c3",
+   "check": "null",
+   "counts": "{\"labels\": 40, \"hard_negatives\": 400, \"images\": 7, \"split\": {\"train\": {\"labels\": 28}}}",
+   "trained_at": "2026-12-09T14:41:00Z",
+   "scores": "{\"detector\": {\"threshold\": 0.5, \"labels\": 23, \"hard_negatives\": 7, \"recall\": 0.6522, \"precision\": 0.6818, \"false_alarms\": 1.0, \"class_right\": 0.4667, \"average_precision\": 0.7768, \"classes\": {\"vessel\": {\"labels\": 7, \"recall\": 0.2857, \"precision\": 0.2857}, \"na\\u00efve wharf \\u2603\": {\"labels\": 10, \"recall\": 0.2, \"precision\": 0.4}, \"\\u6c7d\\u8f66\": {\"labels\": 6, \"recall\": 0.5, \"precision\": 0.3}}}, \"namer\": null}",
+   "training_set": "C:\\p\\survey.training-24.5m-64px.h5",
+   "detector": {
+    "layer1_weight": {
+     "shape": [
+      256,
+      8
+     ],
+     "sha256": "9774a4db137ff20fc6fa8f7dba8cded38d7cd3223dcd67d3f45b7fdf92d29e84"
+    },
+    "layer1_bias": {
+     "shape": [
+      256
+     ],
+     "sha256": "e5df0d901e53ababfbfba7850daac462a61bacc77f18dfa818f3534dc9ce5108"
+    },
+    "layer2_weight": {
+     "shape": [
+      4,
+      256
+     ],
+     "sha256": "86eeb74d455445417676740659f9beefec2e76aeed2ceb64b92a2dec6bccd6f9"
+    },
+    "layer2_bias": {
+     "shape": [
+      4
+     ],
+     "sha256": "effdbb5d802bd9b6b7026090ce144820c41968b968b39113f20ff40a8d9ec506"
+    },
+    "mean": {
+     "shape": [
+      8
+     ],
+     "sha256": "c20058aae7d9e9ff304ebb581b9b852e145c279f809be36f75d66ba74df81747"
+    },
+    "std": {
+     "shape": [
+      8
+     ],
+     "sha256": "57840c1133663fda976ba93c38935b6c7827db1de431211dbd3afe0ff1f559e1"
+    }
+   },
+   "X": [
+    0.857964277267456,
+    0.4337024390697479,
+    0.5588881373405457,
+    -1.060407042503357,
+    -0.41429799795150757,
+    -2.1277596950531006,
+    -2.129279851913452,
+    0.8037746548652649,
+    -0.46875032782554626,
+    0.20520815253257751,
+    -0.2271338701248169,
+    -0.530676007270813,
+    -0.5164893269538879,
+    0.4858003556728363,
+    -0.24624468386173248,
+    -1.5440070629119873,
+    1.1161552667617798,
+    1.3851897716522217,
+    0.7613213062286377,
+    1.476744532585144,
+    0.18322238326072693,
+    0.022499946877360344,
+    1.1285054683685303,
+    0.5375382304191589,
+    -1.1878360509872437,
+    -0.1755090206861496,
+    0.08813906461000443,
+    2.184619903564453,
+    0.04455455765128136,
+    -0.7684325575828552,
+    -1.0834417343139648,
+    -0.1652008444070816,
+    -0.6478673815727234,
+    -0.12506245076656342,
+    -1.014116883277893,
+    -1.6235766410827637,
+    -0.2932146489620209,
+    0.33261555433273315,
+    0.1041238084435463,
+    -1.536759376525879
+   ],
+   "rows": 5,
+   "probabilities": [
+    0.21531669795513153,
+    0.2839152216911316,
+    0.17344550788402557,
+    0.3273225426673889,
+    0.13481318950653076,
+    0.42664721608161926,
+    0.19783397018909454,
+    0.24070562422275543,
+    0.17357942461967468,
+    0.33273231983184814,
+    0.19898921251296997,
+    0.294699102640152,
+    0.16346654295921326,
+    0.38611677289009094,
+    0.21700994670391083,
+    0.233406662940979,
+    0.14191192388534546,
+    0.40604546666145325,
+    0.18154700100421906,
+    0.27049556374549866
+   ],
+   "namer": {
+    "classes": [
+     "vessel",
+     "na\u00efve wharf \u2603",
+     "\ud83d\udea2 ship"
+    ],
+    "views": 8,
+    "net_px": 224,
+    "head": {
+     "layer1_weight": {
+      "shape": [
+       256,
+       8
+      ],
+      "sha256": "c645e99ed9d2129b7ed40430bd80ebdacd20116330b98ac47a3cc673ae88d66f"
+     },
+     "layer1_bias": {
+      "shape": [
+       256
+      ],
+      "sha256": "543d38f6ddbf1f12f6533db509209cf9801dadf3077e1aafed9f89cbbf48b3a7"
+     },
+     "layer2_weight": {
+      "shape": [
+       3,
+       256
+      ],
+      "sha256": "9a55a12d276b0889887a4fd643948b56bbf9dd1540c3700e7127e5b1039d2eeb"
+     },
+     "layer2_bias": {
+      "shape": [
+       3
+      ],
+      "sha256": "a0a5edf3b371f05be8e0a67f8289f5f1e1a45f9a7a8cad16a6953bf77b823892"
+     },
+     "mean": {
+      "shape": [
+       8
+      ],
+      "sha256": "2795a407088525041e75f8c6db9127c8de5edf35781e2aa9602c6da073dd58fe"
+     },
+     "std": {
+      "shape": [
+       8
+      ],
+      "sha256": "7bb265bdde4a3b97d07e03b073c9e5d740bc96a841248eccadd0d7dd895e4041"
+     }
+    },
+    "probabilities": [
+     0.32822608947753906,
+     0.3070043921470642,
+     0.3647695481777191,
+     0.3488962650299072,
+     0.3997982144355774,
+     0.2513055205345154,
+     0.2887682318687439,
+     0.3365490436553955,
+     0.374682754278183,
+     0.4821866452693939,
+     0.2699486017227173,
+     0.2478647083044052,
+     0.28747838735580444,
+     0.4602576494216919,
+     0.2522639334201813
+    ]
+   }
+  }
+ },
+ "no_report": {
+  "error": "ValueError",
+  "text": "a damaged detector file (KeyError: \"Unable to synchronously open attribute (can't locate attribute: 'report')\")"
+ },
+ "report_list": {
+  "model": {
+   "classes": [
+    "vessel",
+    "na\u00efve wharf \u2603",
+    "\u6c7d\u8f66"
+   ],
+   "metres": 24.5,
+   "pixels": 64,
+   "report": "{\"a\": 1, \"b\": [2]}",
+   "settings": "{\"metres\": 24.5, \"pixels\": 64, \"left_out\": [\"\\u00e9t\\u00e9\"], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 3}",
+   "signature": "a1b2c3",
+   "check": "null",
+   "counts": "{\"labels\": 40, \"hard_negatives\": 400, \"images\": 7, \"split\": {\"train\": {\"labels\": 28}}}",
+   "trained_at": "2026-12-09T14:41:00Z",
+   "scores": "{\"detector\": {\"threshold\": 0.5, \"labels\": 23, \"hard_negatives\": 7, \"recall\": 0.6522, \"precision\": 0.6818, \"false_alarms\": 1.0, \"class_right\": 0.4667, \"average_precision\": 0.7768, \"classes\": {\"vessel\": {\"labels\": 7, \"recall\": 0.2857, \"precision\": 0.2857}, \"na\\u00efve wharf \\u2603\": {\"labels\": 10, \"recall\": 0.2, \"precision\": 0.4}, \"\\u6c7d\\u8f66\": {\"labels\": 6, \"recall\": 0.5, \"precision\": 0.3}}}, \"namer\": null}",
+   "training_set": "C:\\p\\survey.training-24.5m-64px.h5",
+   "detector": {
+    "layer1_weight": {
+     "shape": [
+      256,
+      8
+     ],
+     "sha256": "9774a4db137ff20fc6fa8f7dba8cded38d7cd3223dcd67d3f45b7fdf92d29e84"
+    },
+    "layer1_bias": {
+     "shape": [
+      256
+     ],
+     "sha256": "e5df0d901e53ababfbfba7850daac462a61bacc77f18dfa818f3534dc9ce5108"
+    },
+    "layer2_weight": {
+     "shape": [
+      4,
+      256
+     ],
+     "sha256": "86eeb74d455445417676740659f9beefec2e76aeed2ceb64b92a2dec6bccd6f9"
+    },
+    "layer2_bias": {
+     "shape": [
+      4
+     ],
+     "sha256": "effdbb5d802bd9b6b7026090ce144820c41968b968b39113f20ff40a8d9ec506"
+    },
+    "mean": {
+     "shape": [
+      8
+     ],
+     "sha256": "c20058aae7d9e9ff304ebb581b9b852e145c279f809be36f75d66ba74df81747"
+    },
+    "std": {
+     "shape": [
+      8
+     ],
+     "sha256": "57840c1133663fda976ba93c38935b6c7827db1de431211dbd3afe0ff1f559e1"
+    }
+   },
+   "X": [
+    -0.318141907453537,
+    0.7739880084991455,
+    0.2690930962562561,
+    -0.656875491142273,
+    -0.4777217507362366,
+    -0.47695234417915344,
+    0.18829451501369476,
+    -0.39333564043045044,
+    0.42789047956466675,
+    0.14740756154060364,
+    0.1303260326385498,
+    0.760811984539032,
+    0.8184022903442383,
+    -0.41750234365463257,
+    -0.31030595302581787,
+    0.8960642218589783,
+    -0.3192208707332611,
+    -1.2501672506332397,
+    -0.5973032116889954,
+    -1.0774143934249878,
+    -0.05341658741235733,
+    0.07965216785669327,
+    1.3070718050003052,
+    0.401521235704422,
+    0.5813412666320801,
+    1.4593138694763184,
+    0.7279235124588013,
+    -0.8917006850242615,
+    -0.09770470857620239,
+    -0.671313464641571,
+    -0.21694064140319824,
+    1.1539034843444824,
+    2.8165431022644043,
+    0.7882928252220154,
+    0.22549296915531158,
+    -0.7381506562232971,
+    0.24933147430419922,
+    1.527621865272522,
+    -0.7919186353683472,
+    0.4065745174884796
+   ],
+   "rows": 5,
+   "probabilities": [
+    0.1781941056251526,
+    0.36248716711997986,
+    0.20881208777427673,
+    0.25050652027130127,
+    0.23828540742397308,
+    0.34274065494537354,
+    0.20174682140350342,
+    0.217227041721344,
+    0.16375431418418884,
+    0.3500172793865204,
+    0.22395117580890656,
+    0.26227718591690063,
+    0.2232002317905426,
+    0.30330002307891846,
+    0.20538222789764404,
+    0.2681175470352173,
+    0.20447903871536255,
+    0.33527249097824097,
+    0.17162437736988068,
+    0.2886241376399994
+   ],
+   "namer": {
+    "classes": [
+     "vessel",
+     "na\u00efve wharf \u2603",
+     "\ud83d\udea2 ship"
+    ],
+    "views": 8,
+    "net_px": 224,
+    "head": {
+     "layer1_weight": {
+      "shape": [
+       256,
+       8
+      ],
+      "sha256": "c645e99ed9d2129b7ed40430bd80ebdacd20116330b98ac47a3cc673ae88d66f"
+     },
+     "layer1_bias": {
+      "shape": [
+       256
+      ],
+      "sha256": "543d38f6ddbf1f12f6533db509209cf9801dadf3077e1aafed9f89cbbf48b3a7"
+     },
+     "layer2_weight": {
+      "shape": [
+       3,
+       256
+      ],
+      "sha256": "9a55a12d276b0889887a4fd643948b56bbf9dd1540c3700e7127e5b1039d2eeb"
+     },
+     "layer2_bias": {
+      "shape": [
+       3
+      ],
+      "sha256": "a0a5edf3b371f05be8e0a67f8289f5f1e1a45f9a7a8cad16a6953bf77b823892"
+     },
+     "mean": {
+      "shape": [
+       8
+      ],
+      "sha256": "2795a407088525041e75f8c6db9127c8de5edf35781e2aa9602c6da073dd58fe"
+     },
+     "std": {
+      "shape": [
+       8
+      ],
+      "sha256": "7bb265bdde4a3b97d07e03b073c9e5d740bc96a841248eccadd0d7dd895e4041"
+     }
+    },
+    "probabilities": [
+     0.369173139333725,
+     0.3507924973964691,
+     0.2800344228744507,
+     0.3284321129322052,
+     0.30720171332359314,
+     0.36436617374420166,
+     0.27447935938835144,
+     0.413720041513443,
+     0.31180062890052795,
+     0.26948535442352295,
+     0.3322034478187561,
+     0.39831122756004333,
+     0.15618567168712616,
+     0.30170851945877075,
+     0.5421058535575867
+    ]
+   }
+  }
+ },
+ "report_text": {
+  "error": "ValueError",
+  "text": "a damaged detector file (ValueError: dictionary update sequence element #0 has length 1; 2 is required)"
+ },
+ "report_pairs": {
+  "error": "ValueError",
+  "text": "a damaged detector file (ValueError: dictionary update sequence element #0 has length 3; 2 is required)"
+ },
+ "scores_list": {
+  "model": {
+   "classes": [
+    "vessel",
+    "na\u00efve wharf \u2603",
+    "\u6c7d\u8f66"
+   ],
+   "metres": 24.5,
+   "pixels": 64,
+   "report": "{\"epochs\": 12, \"best_epoch\": 9, \"validation_loss\": 0.01234, \"labels\": 40, \"hard_negatives\": 400, \"mined\": [17, 0], \"split\": {\"train\": {\"labels\": 28, \"hard_negatives\": 280}}}",
+   "settings": "{\"metres\": 24.5, \"pixels\": 64, \"left_out\": [\"\\u00e9t\\u00e9\"], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 3}",
+   "signature": "a1b2c3",
+   "check": "null",
+   "counts": "{\"labels\": 40, \"hard_negatives\": 400, \"images\": 7, \"split\": {\"train\": {\"labels\": 28}}}",
+   "trained_at": "2026-12-09T14:41:00Z",
+   "scores": "null",
+   "training_set": "C:\\p\\survey.training-24.5m-64px.h5",
+   "detector": {
+    "layer1_weight": {
+     "shape": [
+      256,
+      8
+     ],
+     "sha256": "9774a4db137ff20fc6fa8f7dba8cded38d7cd3223dcd67d3f45b7fdf92d29e84"
+    },
+    "layer1_bias": {
+     "shape": [
+      256
+     ],
+     "sha256": "e5df0d901e53ababfbfba7850daac462a61bacc77f18dfa818f3534dc9ce5108"
+    },
+    "layer2_weight": {
+     "shape": [
+      4,
+      256
+     ],
+     "sha256": "86eeb74d455445417676740659f9beefec2e76aeed2ceb64b92a2dec6bccd6f9"
+    },
+    "layer2_bias": {
+     "shape": [
+      4
+     ],
+     "sha256": "effdbb5d802bd9b6b7026090ce144820c41968b968b39113f20ff40a8d9ec506"
+    },
+    "mean": {
+     "shape": [
+      8
+     ],
+     "sha256": "c20058aae7d9e9ff304ebb581b9b852e145c279f809be36f75d66ba74df81747"
+    },
+    "std": {
+     "shape": [
+      8
+     ],
+     "sha256": "57840c1133663fda976ba93c38935b6c7827db1de431211dbd3afe0ff1f559e1"
+    }
+   },
+   "X": [
+    0.8057714104652405,
+    0.9353095889091492,
+    2.3535754680633545,
+    0.0011273984564468265,
+    0.2394411414861679,
+    -1.0382267236709595,
+    -0.4736107289791107,
+    -0.9314520955085754,
+    0.08250977843999863,
+    0.4278387129306793,
+    0.6690530180931091,
+    0.7707390785217285,
+    -0.511815071105957,
+    -1.0085352659225464,
+    -1.0098390579223633,
+    -0.2984476089477539,
+    -0.45233121514320374,
+    -1.1882069110870361,
+    0.3851269483566284,
+    -1.104894995689392,
+    -0.1368810385465622,
+    -0.6051692962646484,
+    0.32264477014541626,
+    0.47580310702323914,
+    -0.9136974215507507,
+    0.40290042757987976,
+    1.9751986265182495,
+    0.44679248332977295,
+    -1.071823239326477,
+    2.171954870223999,
+    -0.9415614604949951,
+    0.7091088891029358,
+    -1.0639488697052002,
+    0.7279537916183472,
+    -0.15171284973621368,
+    0.5139342546463013,
+    0.22257617115974426,
+    -1.4824752807617188,
+    -1.5991263389587402,
+    -0.8412506580352783
+   ],
+   "rows": 5,
+   "probabilities": [
+    0.15453876554965973,
+    0.3641895651817322,
+    0.20325210690498352,
+    0.278019517660141,
+    0.17176192998886108,
+    0.3586580753326416,
+    0.20974093675613403,
+    0.2598389983177185,
+    0.16996784508228302,
+    0.38558390736579895,
+    0.22314773499965668,
+    0.22130043804645538,
+    0.13942788541316986,
+    0.39371734857559204,
+    0.25624266266822815,
+    0.21061205863952637,
+    0.17720091342926025,
+    0.41685059666633606,
+    0.1600305587053299,
+    0.2459179162979126
+   ],
+   "namer": {
+    "classes": [
+     "vessel",
+     "na\u00efve wharf \u2603",
+     "\ud83d\udea2 ship"
+    ],
+    "views": 8,
+    "net_px": 224,
+    "head": {
+     "layer1_weight": {
+      "shape": [
+       256,
+       8
+      ],
+      "sha256": "c645e99ed9d2129b7ed40430bd80ebdacd20116330b98ac47a3cc673ae88d66f"
+     },
+     "layer1_bias": {
+      "shape": [
+       256
+      ],
+      "sha256": "543d38f6ddbf1f12f6533db509209cf9801dadf3077e1aafed9f89cbbf48b3a7"
+     },
+     "layer2_weight": {
+      "shape": [
+       3,
+       256
+      ],
+      "sha256": "9a55a12d276b0889887a4fd643948b56bbf9dd1540c3700e7127e5b1039d2eeb"
+     },
+     "layer2_bias": {
+      "shape": [
+       3
+      ],
+      "sha256": "a0a5edf3b371f05be8e0a67f8289f5f1e1a45f9a7a8cad16a6953bf77b823892"
+     },
+     "mean": {
+      "shape": [
+       8
+      ],
+      "sha256": "2795a407088525041e75f8c6db9127c8de5edf35781e2aa9602c6da073dd58fe"
+     },
+     "std": {
+      "shape": [
+       8
+      ],
+      "sha256": "7bb265bdde4a3b97d07e03b073c9e5d740bc96a841248eccadd0d7dd895e4041"
+     }
+    },
+    "probabilities": [
+     0.4970410168170929,
+     0.2722990810871124,
+     0.2306598722934723,
+     0.4446760416030884,
+     0.282691091299057,
+     0.2726329565048218,
+     0.34085118770599365,
+     0.3554067611694336,
+     0.30374205112457275,
+     0.31957799196243286,
+     0.3564635217189789,
+     0.32395848631858826,
+     0.5002616047859192,
+     0.28428107500076294,
+     0.21545733511447906
+    ]
+   }
+  }
+ },
+ "check_given": {
+  "model": {
+   "classes": [
+    "vessel",
+    "na\u00efve wharf \u2603",
+    "\u6c7d\u8f66"
+   ],
+   "metres": 24.5,
+   "pixels": 64,
+   "report": "{\"epochs\": 12, \"best_epoch\": 9, \"validation_loss\": 0.01234, \"labels\": 40, \"hard_negatives\": 400, \"mined\": [17, 0], \"split\": {\"train\": {\"labels\": 28, \"hard_negatives\": 280}}}",
+   "settings": "{\"metres\": 24.5, \"pixels\": 64, \"left_out\": [\"\\u00e9t\\u00e9\"], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 3}",
+   "signature": "a1b2c3",
+   "check": "{\"recall\": 0.5}",
+   "counts": "{\"labels\": 40, \"hard_negatives\": 400, \"images\": 7, \"split\": {\"train\": {\"labels\": 28}}}",
+   "trained_at": "2026-12-09T14:41:00Z",
+   "scores": "{\"detector\": {\"threshold\": 0.5, \"labels\": 23, \"hard_negatives\": 7, \"recall\": 0.6522, \"precision\": 0.6818, \"false_alarms\": 1.0, \"class_right\": 0.4667, \"average_precision\": 0.7768, \"classes\": {\"vessel\": {\"labels\": 7, \"recall\": 0.2857, \"precision\": 0.2857}, \"na\\u00efve wharf \\u2603\": {\"labels\": 10, \"recall\": 0.2, \"precision\": 0.4}, \"\\u6c7d\\u8f66\": {\"labels\": 6, \"recall\": 0.5, \"precision\": 0.3}}}, \"namer\": null}",
+   "training_set": "C:\\p\\survey.training-24.5m-64px.h5",
+   "detector": {
+    "layer1_weight": {
+     "shape": [
+      256,
+      8
+     ],
+     "sha256": "9774a4db137ff20fc6fa8f7dba8cded38d7cd3223dcd67d3f45b7fdf92d29e84"
+    },
+    "layer1_bias": {
+     "shape": [
+      256
+     ],
+     "sha256": "e5df0d901e53ababfbfba7850daac462a61bacc77f18dfa818f3534dc9ce5108"
+    },
+    "layer2_weight": {
+     "shape": [
+      4,
+      256
+     ],
+     "sha256": "86eeb74d455445417676740659f9beefec2e76aeed2ceb64b92a2dec6bccd6f9"
+    },
+    "layer2_bias": {
+     "shape": [
+      4
+     ],
+     "sha256": "effdbb5d802bd9b6b7026090ce144820c41968b968b39113f20ff40a8d9ec506"
+    },
+    "mean": {
+     "shape": [
+      8
+     ],
+     "sha256": "c20058aae7d9e9ff304ebb581b9b852e145c279f809be36f75d66ba74df81747"
+    },
+    "std": {
+     "shape": [
+      8
+     ],
+     "sha256": "57840c1133663fda976ba93c38935b6c7827db1de431211dbd3afe0ff1f559e1"
+    }
+   },
+   "X": [
+    0.8653973340988159,
+    0.311890184879303,
+    1.1964235305786133,
+    1.208795189857483,
+    1.694093942642212,
+    -0.9437826871871948,
+    -1.1534873247146606,
+    -1.1008813381195068,
+    1.3384267091751099,
+    -0.4076651334762573,
+    0.3021187484264374,
+    1.9075424671173096,
+    -0.38002482056617737,
+    -0.6118348836898804,
+    -0.9361985325813293,
+    0.9660681486129761,
+    1.0271005630493164,
+    0.10220704227685928,
+    -0.3633004128932953,
+    -0.10827392339706421,
+    0.3854491412639618,
+    1.0662951469421387,
+    -0.9776581525802612,
+    -0.7572444081306458,
+    0.8888245820999146,
+    0.8397271633148193,
+    0.046126838773489,
+    -0.135152667760849,
+    0.9932818412780762,
+    0.13732866942882538,
+    -1.700393557548523,
+    -1.0488319396972656,
+    0.7121216654777527,
+    -0.16205856204032898,
+    0.4195471704006195,
+    -1.7103497982025146,
+    1.1321625709533691,
+    0.24740475416183472,
+    -0.19701114296913147,
+    0.07815790176391602
+   ],
+   "rows": 5,
+   "probabilities": [
+    0.19572216272354126,
+    0.40462610125541687,
+    0.1669299155473709,
+    0.23272182047367096,
+    0.19302603602409363,
+    0.3028327524662018,
+    0.209950789809227,
+    0.29419034719467163,
+    0.17542022466659546,
+    0.40969929099082947,
+    0.16155321896076202,
+    0.2533271908760071,
+    0.1905614733695984,
+    0.409570574760437,
+    0.14364224672317505,
+    0.25622567534446716,
+    0.1978585124015808,
+    0.372830867767334,
+    0.1867634803056717,
+    0.24254725873470306
+   ],
+   "namer": {
+    "classes": [
+     "vessel",
+     "na\u00efve wharf \u2603",
+     "\ud83d\udea2 ship"
+    ],
+    "views": 8,
+    "net_px": 224,
+    "head": {
+     "layer1_weight": {
+      "shape": [
+       256,
+       8
+      ],
+      "sha256": "c645e99ed9d2129b7ed40430bd80ebdacd20116330b98ac47a3cc673ae88d66f"
+     },
+     "layer1_bias": {
+      "shape": [
+       256
+      ],
+      "sha256": "543d38f6ddbf1f12f6533db509209cf9801dadf3077e1aafed9f89cbbf48b3a7"
+     },
+     "layer2_weight": {
+      "shape": [
+       3,
+       256
+      ],
+      "sha256": "9a55a12d276b0889887a4fd643948b56bbf9dd1540c3700e7127e5b1039d2eeb"
+     },
+     "layer2_bias": {
+      "shape": [
+       3
+      ],
+      "sha256": "a0a5edf3b371f05be8e0a67f8289f5f1e1a45f9a7a8cad16a6953bf77b823892"
+     },
+     "mean": {
+      "shape": [
+       8
+      ],
+      "sha256": "2795a407088525041e75f8c6db9127c8de5edf35781e2aa9602c6da073dd58fe"
+     },
+     "std": {
+      "shape": [
+       8
+      ],
+      "sha256": "7bb265bdde4a3b97d07e03b073c9e5d740bc96a841248eccadd0d7dd895e4041"
+     }
+    },
+    "probabilities": [
+     0.45671820640563965,
+     0.2745629549026489,
+     0.2687188982963562,
+     0.3195083439350128,
+     0.2623865306377411,
+     0.41810518503189087,
+     0.26748016476631165,
+     0.35498639941215515,
+     0.3775334656238556,
+     0.3092246353626251,
+     0.3562721312046051,
+     0.33450329303741455,
+     0.2791922092437744,
+     0.37374335527420044,
+     0.3470644950866699
+    ]
+   }
+  }
+ },
+ "settings_false": {
+  "model": {
+   "classes": [
+    "vessel",
+    "na\u00efve wharf \u2603",
+    "\u6c7d\u8f66"
+   ],
+   "metres": 24.5,
+   "pixels": 64,
+   "report": "{\"epochs\": 12, \"best_epoch\": 9, \"validation_loss\": 0.01234, \"labels\": 40, \"hard_negatives\": 400, \"mined\": [17, 0], \"split\": {\"train\": {\"labels\": 28, \"hard_negatives\": 280}}}",
+   "settings": "{}",
+   "signature": "a1b2c3",
+   "check": "null",
+   "counts": "{\"labels\": 40, \"hard_negatives\": 400, \"images\": 7, \"split\": {\"train\": {\"labels\": 28}}}",
+   "trained_at": "2026-12-09T14:41:00Z",
+   "scores": "{\"detector\": {\"threshold\": 0.5, \"labels\": 23, \"hard_negatives\": 7, \"recall\": 0.6522, \"precision\": 0.6818, \"false_alarms\": 1.0, \"class_right\": 0.4667, \"average_precision\": 0.7768, \"classes\": {\"vessel\": {\"labels\": 7, \"recall\": 0.2857, \"precision\": 0.2857}, \"na\\u00efve wharf \\u2603\": {\"labels\": 10, \"recall\": 0.2, \"precision\": 0.4}, \"\\u6c7d\\u8f66\": {\"labels\": 6, \"recall\": 0.5, \"precision\": 0.3}}}, \"namer\": null}",
+   "training_set": "C:\\p\\survey.training-24.5m-64px.h5",
+   "detector": {
+    "layer1_weight": {
+     "shape": [
+      256,
+      8
+     ],
+     "sha256": "9774a4db137ff20fc6fa8f7dba8cded38d7cd3223dcd67d3f45b7fdf92d29e84"
+    },
+    "layer1_bias": {
+     "shape": [
+      256
+     ],
+     "sha256": "e5df0d901e53ababfbfba7850daac462a61bacc77f18dfa818f3534dc9ce5108"
+    },
+    "layer2_weight": {
+     "shape": [
+      4,
+      256
+     ],
+     "sha256": "86eeb74d455445417676740659f9beefec2e76aeed2ceb64b92a2dec6bccd6f9"
+    },
+    "layer2_bias": {
+     "shape": [
+      4
+     ],
+     "sha256": "effdbb5d802bd9b6b7026090ce144820c41968b968b39113f20ff40a8d9ec506"
+    },
+    "mean": {
+     "shape": [
+      8
+     ],
+     "sha256": "c20058aae7d9e9ff304ebb581b9b852e145c279f809be36f75d66ba74df81747"
+    },
+    "std": {
+     "shape": [
+      8
+     ],
+     "sha256": "57840c1133663fda976ba93c38935b6c7827db1de431211dbd3afe0ff1f559e1"
+    }
+   },
+   "X": [
+    -0.32034990191459656,
+    -0.22788113355636597,
+    -2.263148307800293,
+    -1.0202842950820923,
+    1.0695221424102783,
+    -0.21817955374717712,
+    -0.8919280171394348,
+    0.4798694849014282,
+    1.4781935214996338,
+    -0.027863672003149986,
+    0.818722665309906,
+    -0.6407896280288696,
+    -1.7858518362045288,
+    1.5478484630584717,
+    -0.7351582050323486,
+    0.7994324564933777,
+    1.0412834882736206,
+    1.6675444841384888,
+    -0.5209419131278992,
+    1.1061100959777832,
+    -0.9250873327255249,
+    -1.423510193824768,
+    -1.600173830986023,
+    0.22704410552978516,
+    -1.4539506435394287,
+    2.6615073680877686,
+    1.095529317855835,
+    1.0720417499542236,
+    0.3822516202926636,
+    0.9474648833274841,
+    -0.41369321942329407,
+    -1.0259732007980347,
+    -0.8081739544868469,
+    0.6282041668891907,
+    0.10495582967996597,
+    0.42119520902633667,
+    -1.3187862634658813,
+    0.8374298810958862,
+    1.2858341932296753,
+    0.413628488779068
+   ],
+   "rows": 5,
+   "probabilities": [
+    0.2081354558467865,
+    0.34890714287757874,
+    0.1356452852487564,
+    0.30731210112571716,
+    0.14557552337646484,
+    0.30275723338127136,
+    0.24358166754245758,
+    0.3080855906009674,
+    0.18751977384090424,
+    0.2894154489040375,
+    0.16489943861961365,
+    0.35816532373428345,
+    0.14642885327339172,
+    0.41989701986312866,
+    0.21171444654464722,
+    0.2219596803188324,
+    0.14771099388599396,
+    0.31394416093826294,
+    0.2450079470872879,
+    0.2933368682861328
+   ],
+   "namer": {
+    "classes": [
+     "vessel",
+     "na\u00efve wharf \u2603",
+     "\ud83d\udea2 ship"
+    ],
+    "views": 8,
+    "net_px": 224,
+    "head": {
+     "layer1_weight": {
+      "shape": [
+       256,
+       8
+      ],
+      "sha256": "c645e99ed9d2129b7ed40430bd80ebdacd20116330b98ac47a3cc673ae88d66f"
+     },
+     "layer1_bias": {
+      "shape": [
+       256
+      ],
+      "sha256": "543d38f6ddbf1f12f6533db509209cf9801dadf3077e1aafed9f89cbbf48b3a7"
+     },
+     "layer2_weight": {
+      "shape": [
+       3,
+       256
+      ],
+      "sha256": "9a55a12d276b0889887a4fd643948b56bbf9dd1540c3700e7127e5b1039d2eeb"
+     },
+     "layer2_bias": {
+      "shape": [
+       3
+      ],
+      "sha256": "a0a5edf3b371f05be8e0a67f8289f5f1e1a45f9a7a8cad16a6953bf77b823892"
+     },
+     "mean": {
+      "shape": [
+       8
+      ],
+      "sha256": "2795a407088525041e75f8c6db9127c8de5edf35781e2aa9602c6da073dd58fe"
+     },
+     "std": {
+      "shape": [
+       8
+      ],
+      "sha256": "7bb265bdde4a3b97d07e03b073c9e5d740bc96a841248eccadd0d7dd895e4041"
+     }
+    },
+    "probabilities": [
+     0.2616238594055176,
+     0.3894796073436737,
+     0.3488965630531311,
+     0.18702615797519684,
+     0.3070048391819,
+     0.5059689879417419,
+     0.32437974214553833,
+     0.284556120634079,
+     0.3910641372203827,
+     0.44694918394088745,
+     0.3825387954711914,
+     0.17051194608211517,
+     0.28906697034835815,
+     0.37691715359687805,
+     0.3340159058570862
+    ]
+   }
+  }
+ },
+ "no_views": {
+  "error": "ValueError",
+  "text": "a damaged detector file (KeyError: \"Unable to synchronously open attribute (can't locate attribute: 'views')\")"
+ },
+ "namer_outputs": {
+  "error": "ValueError",
+  "text": "a damaged detector file (ValueError: /namer: 3 outputs for 1 classes)"
+ },
+ "no_training_set": {
+  "error": "ValueError",
+  "text": "a damaged detector file (KeyError: \"Unable to synchronously open attribute (can't locate attribute: 'training_set')\")"
+ },
+ "no_creator": {
+  "model": {
+   "classes": [
+    "vessel",
+    "na\u00efve wharf \u2603",
+    "\u6c7d\u8f66"
+   ],
+   "metres": 24.5,
+   "pixels": 64,
+   "report": "{\"epochs\": 12, \"best_epoch\": 9, \"validation_loss\": 0.01234, \"labels\": 40, \"hard_negatives\": 400, \"mined\": [17, 0], \"split\": {\"train\": {\"labels\": 28, \"hard_negatives\": 280}}}",
+   "settings": "{\"metres\": 24.5, \"pixels\": 64, \"left_out\": [\"\\u00e9t\\u00e9\"], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 3}",
+   "signature": "a1b2c3",
+   "check": "null",
+   "counts": "{\"labels\": 40, \"hard_negatives\": 400, \"images\": 7, \"split\": {\"train\": {\"labels\": 28}}}",
+   "trained_at": "2026-12-09T14:41:00Z",
+   "scores": "{\"detector\": {\"threshold\": 0.5, \"labels\": 23, \"hard_negatives\": 7, \"recall\": 0.6522, \"precision\": 0.6818, \"false_alarms\": 1.0, \"class_right\": 0.4667, \"average_precision\": 0.7768, \"classes\": {\"vessel\": {\"labels\": 7, \"recall\": 0.2857, \"precision\": 0.2857}, \"na\\u00efve wharf \\u2603\": {\"labels\": 10, \"recall\": 0.2, \"precision\": 0.4}, \"\\u6c7d\\u8f66\": {\"labels\": 6, \"recall\": 0.5, \"precision\": 0.3}}}, \"namer\": null}",
+   "training_set": "C:\\p\\survey.training-24.5m-64px.h5",
+   "detector": {
+    "layer1_weight": {
+     "shape": [
+      256,
+      8
+     ],
+     "sha256": "9774a4db137ff20fc6fa8f7dba8cded38d7cd3223dcd67d3f45b7fdf92d29e84"
+    },
+    "layer1_bias": {
+     "shape": [
+      256
+     ],
+     "sha256": "e5df0d901e53ababfbfba7850daac462a61bacc77f18dfa818f3534dc9ce5108"
+    },
+    "layer2_weight": {
+     "shape": [
+      4,
+      256
+     ],
+     "sha256": "86eeb74d455445417676740659f9beefec2e76aeed2ceb64b92a2dec6bccd6f9"
+    },
+    "layer2_bias": {
+     "shape": [
+      4
+     ],
+     "sha256": "effdbb5d802bd9b6b7026090ce144820c41968b968b39113f20ff40a8d9ec506"
+    },
+    "mean": {
+     "shape": [
+      8
+     ],
+     "sha256": "c20058aae7d9e9ff304ebb581b9b852e145c279f809be36f75d66ba74df81747"
+    },
+    "std": {
+     "shape": [
+      8
+     ],
+     "sha256": "57840c1133663fda976ba93c38935b6c7827db1de431211dbd3afe0ff1f559e1"
+    }
+   },
+   "X": [
+    -2.2528350353240967,
+    -0.5347747802734375,
+    -0.002246672986075282,
+    1.0999835729599,
+    0.21350252628326416,
+    0.8156073689460754,
+    -0.9464479684829712,
+    -0.6721612811088562,
+    -0.672268271446228,
+    1.3775789737701416,
+    -1.7446649074554443,
+    -0.40269455313682556,
+    -1.820515513420105,
+    1.6473369598388672,
+    0.7517916560173035,
+    -0.7952132225036621,
+    0.7332628965377808,
+    0.7240670919418335,
+    -0.23329947888851166,
+    0.33332401514053345,
+    -0.19824635982513428,
+    -0.19442948698997498,
+    -1.723152995109558,
+    -0.9345338940620422,
+    0.7066067457199097,
+    0.16122467815876007,
+    2.172189712524414,
+    1.2989989519119263,
+    0.4529370665550232,
+    -1.9742639064788818,
+    -0.6613357663154602,
+    0.17515631020069122,
+    1.938994288444519,
+    0.44815751910209656,
+    -1.4917690753936768,
+    0.8592001795768738,
+    1.0423330068588257,
+    1.2574796676635742,
+    1.4672811031341553,
+    -0.8816974759101868
+   ],
+   "rows": 5,
+   "probabilities": [
+    0.12752695381641388,
+    0.48931267857551575,
+    0.17840424180030823,
+    0.20475612580776215,
+    0.0988503098487854,
+    0.2783152461051941,
+    0.26130592823028564,
+    0.36152854561805725,
+    0.16544269025325775,
+    0.3781643211841583,
+    0.1601991206407547,
+    0.2961938679218292,
+    0.17094874382019043,
+    0.33405643701553345,
+    0.2558223009109497,
+    0.23917248845100403,
+    0.18008670210838318,
+    0.3642904460430145,
+    0.136151522397995,
+    0.31947124004364014
+   ],
+   "namer": {
+    "classes": [
+     "vessel",
+     "na\u00efve wharf \u2603",
+     "\ud83d\udea2 ship"
+    ],
+    "views": 8,
+    "net_px": 224,
+    "head": {
+     "layer1_weight": {
+      "shape": [
+       256,
+       8
+      ],
+      "sha256": "c645e99ed9d2129b7ed40430bd80ebdacd20116330b98ac47a3cc673ae88d66f"
+     },
+     "layer1_bias": {
+      "shape": [
+       256
+      ],
+      "sha256": "543d38f6ddbf1f12f6533db509209cf9801dadf3077e1aafed9f89cbbf48b3a7"
+     },
+     "layer2_weight": {
+      "shape": [
+       3,
+       256
+      ],
+      "sha256": "9a55a12d276b0889887a4fd643948b56bbf9dd1540c3700e7127e5b1039d2eeb"
+     },
+     "layer2_bias": {
+      "shape": [
+       3
+      ],
+      "sha256": "a0a5edf3b371f05be8e0a67f8289f5f1e1a45f9a7a8cad16a6953bf77b823892"
+     },
+     "mean": {
+      "shape": [
+       8
+      ],
+      "sha256": "2795a407088525041e75f8c6db9127c8de5edf35781e2aa9602c6da073dd58fe"
+     },
+     "std": {
+      "shape": [
+       8
+      ],
+      "sha256": "7bb265bdde4a3b97d07e03b073c9e5d740bc96a841248eccadd0d7dd895e4041"
+     }
+    },
+    "probabilities": [
+     0.45384132862091064,
+     0.34947285056114197,
+     0.1966858059167862,
+     0.20113877952098846,
+     0.4372592866420746,
+     0.36160194873809814,
+     0.332696795463562,
+     0.3230970799922943,
+     0.34420621395111084,
+     0.5066729187965393,
+     0.2274003028869629,
+     0.2659267485141754,
+     0.2066313475370407,
+     0.427756130695343,
+     0.36561259627342224
+    ]
+   }
+  }
+ },
+ "no_namer": {
+  "model": {
+   "classes": [
+    "vessel",
+    "na\u00efve wharf \u2603",
+    "\u6c7d\u8f66"
+   ],
+   "metres": 24.5,
+   "pixels": 64,
+   "report": "{\"epochs\": 12, \"best_epoch\": 9, \"validation_loss\": 0.01234, \"labels\": 40, \"hard_negatives\": 400, \"mined\": [17, 0], \"split\": {\"train\": {\"labels\": 28, \"hard_negatives\": 280}}}",
+   "settings": "{\"metres\": 24.5, \"pixels\": 64, \"left_out\": [\"\\u00e9t\\u00e9\"], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 3}",
+   "signature": "a1b2c3",
+   "check": "null",
+   "counts": "{\"labels\": 40, \"hard_negatives\": 400, \"images\": 7, \"split\": {\"train\": {\"labels\": 28}}}",
+   "trained_at": "2026-12-09T14:41:00Z",
+   "scores": "{\"detector\": {\"threshold\": 0.5, \"labels\": 23, \"hard_negatives\": 7, \"recall\": 0.6522, \"precision\": 0.6818, \"false_alarms\": 1.0, \"class_right\": 0.4667, \"average_precision\": 0.7768, \"classes\": {\"vessel\": {\"labels\": 7, \"recall\": 0.2857, \"precision\": 0.2857}, \"na\\u00efve wharf \\u2603\": {\"labels\": 10, \"recall\": 0.2, \"precision\": 0.4}, \"\\u6c7d\\u8f66\": {\"labels\": 6, \"recall\": 0.5, \"precision\": 0.3}}}, \"namer\": null}",
+   "training_set": "C:\\p\\survey.training-24.5m-64px.h5",
+   "detector": {
+    "layer1_weight": {
+     "shape": [
+      256,
+      8
+     ],
+     "sha256": "9774a4db137ff20fc6fa8f7dba8cded38d7cd3223dcd67d3f45b7fdf92d29e84"
+    },
+    "layer1_bias": {
+     "shape": [
+      256
+     ],
+     "sha256": "e5df0d901e53ababfbfba7850daac462a61bacc77f18dfa818f3534dc9ce5108"
+    },
+    "layer2_weight": {
+     "shape": [
+      4,
+      256
+     ],
+     "sha256": "86eeb74d455445417676740659f9beefec2e76aeed2ceb64b92a2dec6bccd6f9"
+    },
+    "layer2_bias": {
+     "shape": [
+      4
+     ],
+     "sha256": "effdbb5d802bd9b6b7026090ce144820c41968b968b39113f20ff40a8d9ec506"
+    },
+    "mean": {
+     "shape": [
+      8
+     ],
+     "sha256": "c20058aae7d9e9ff304ebb581b9b852e145c279f809be36f75d66ba74df81747"
+    },
+    "std": {
+     "shape": [
+      8
+     ],
+     "sha256": "57840c1133663fda976ba93c38935b6c7827db1de431211dbd3afe0ff1f559e1"
+    }
+   },
+   "X": [
+    -0.03152452036738396,
+    0.5040087699890137,
+    0.9133619666099548,
+    -0.6061651110649109,
+    0.9991356134414673,
+    0.8631970882415771,
+    -2.2675278186798096,
+    0.6602867245674133,
+    0.27918583154678345,
+    -0.6040013432502747,
+    -0.4314268231391907,
+    0.4883516728878021,
+    1.7087360620498657,
+    0.5461517572402954,
+    -1.5430269241333008,
+    -0.42990151047706604,
+    0.04754157364368439,
+    -2.4676594734191895,
+    0.007749617099761963,
+    -0.709570050239563,
+    -0.4830385744571686,
+    -1.228315830230713,
+    0.3249797523021698,
+    -1.1249394416809082,
+    -1.1646445989608765,
+    0.04355262964963913,
+    0.7784701585769653,
+    -0.6167070269584656,
+    -0.408651202917099,
+    0.7196590900421143,
+    0.40929803252220154,
+    0.04180089011788368,
+    1.053951382637024,
+    0.7956236600875854,
+    -1.0852587223052979,
+    -1.140965461730957,
+    1.7550159692764282,
+    -0.83924800157547,
+    -1.9810153245925903,
+    -0.44241058826446533
+   ],
+   "rows": 5,
+   "probabilities": [
+    0.19981013238430023,
+    0.38092443346977234,
+    0.1887671798467636,
+    0.23049820959568024,
+    0.2050253003835678,
+    0.46713945269584656,
+    0.13207240402698517,
+    0.19576296210289001,
+    0.11166951805353165,
+    0.4990730285644531,
+    0.15294471383094788,
+    0.23631271719932556,
+    0.1708882600069046,
+    0.39406540989875793,
+    0.22371827065944672,
+    0.21132804453372955,
+    0.21364343166351318,
+    0.37467822432518005,
+    0.11289206147193909,
+    0.29878631234169006
+   ]
+  }
+ },
+ "empty.h5": {
+  "error": "EOFError",
+  "text": ""
+ },
+ "text.h5": {
+  "error": "ValueError",
+  "text": "not a detector file (KeyError: 101)"
+ },
+ "training_set.h5": {
+  "error": "ValueError",
+  "text": "not a detector file"
+ },
+ "old_format1.detector.pt": {
+  "model": {
+   "classes": [
+    "car"
+   ],
+   "metres": 30.0,
+   "pixels": 100,
+   "report": "{}",
+   "settings": "{}",
+   "signature": "s",
+   "check": "null",
+   "counts": "{}",
+   "trained_at": "2026-12-01T00:00:00Z",
+   "scores": "null",
+   "training_set": "",
+   "detector": {
+    "layer1_weight": {
+     "shape": [
+      256,
+      4
+     ],
+     "sha256": "e36d01ab5b967bc2d78a2c1eb13e5200855544c983d02b824ec7b890b774c2ef"
+    },
+    "layer1_bias": {
+     "shape": [
+      256
+     ],
+     "sha256": "ca6bea03f0571ee2351bf7e7db589c13634924ddab09e9e3ca027b75f6171efb"
+    },
+    "layer2_weight": {
+     "shape": [
+      2,
+      256
+     ],
+     "sha256": "dbeeb3ef8469aafd51961dce41c67c53b9467b5b6c78de337e36219569159127"
+    },
+    "layer2_bias": {
+     "shape": [
+      2
+     ],
+     "sha256": "8dcf16c493c4db9a8d389a391ab8d1dd89058e30d34dfd976e25076fb1778f89"
+    },
+    "mean": {
+     "shape": [
+      4
+     ],
+     "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+    },
+    "std": {
+     "shape": [
+      4
+     ],
+     "sha256": "f6bb1294da2f78cd935b01c7656280df5eaa0439e9d97bc03775825a41a508e4"
+    }
+   },
+   "X": [
+    0.02689039707183838,
+    0.7859211564064026,
+    1.8421152830123901,
+    -0.12441020458936691,
+    -2.1090991497039795,
+    -0.7442079186439514,
+    0.5186458826065063,
+    1.3943296670913696,
+    -0.3075172007083893,
+    -0.9455418586730957,
+    -0.4960661232471466,
+    -1.5161741971969604,
+    -1.1952643394470215,
+    2.2466249465942383,
+    1.6047972440719604,
+    -0.6717226505279541,
+    -1.291373610496521,
+    0.792788565158844,
+    0.6519691348075867,
+    0.4639962315559387
+   ],
+   "rows": 5,
+   "probabilities": [
+    0.5319099426269531,
+    0.46809008717536926,
+    0.4128642976284027,
+    0.5871357321739197,
+    0.5006275177001953,
+    0.4993724226951599,
+    0.6395209431648254,
+    0.3604790270328522,
+    0.49011924862861633,
+    0.5098807215690613
+   ]
+  }
+ },
+ "old_format2.detector.pt": {
+  "model": {
+   "classes": [
+    "car"
+   ],
+   "metres": 30.0,
+   "pixels": 100,
+   "report": "{}",
+   "settings": "{}",
+   "signature": "s",
+   "check": "null",
+   "counts": "{}",
+   "trained_at": "2026-12-01T00:00:00Z",
+   "scores": "null",
+   "training_set": "",
+   "detector": {
+    "layer1_weight": {
+     "shape": [
+      256,
+      4
+     ],
+     "sha256": "e36d01ab5b967bc2d78a2c1eb13e5200855544c983d02b824ec7b890b774c2ef"
+    },
+    "layer1_bias": {
+     "shape": [
+      256
+     ],
+     "sha256": "ca6bea03f0571ee2351bf7e7db589c13634924ddab09e9e3ca027b75f6171efb"
+    },
+    "layer2_weight": {
+     "shape": [
+      2,
+      256
+     ],
+     "sha256": "dbeeb3ef8469aafd51961dce41c67c53b9467b5b6c78de337e36219569159127"
+    },
+    "layer2_bias": {
+     "shape": [
+      2
+     ],
+     "sha256": "8dcf16c493c4db9a8d389a391ab8d1dd89058e30d34dfd976e25076fb1778f89"
+    },
+    "mean": {
+     "shape": [
+      4
+     ],
+     "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+    },
+    "std": {
+     "shape": [
+      4
+     ],
+     "sha256": "f6bb1294da2f78cd935b01c7656280df5eaa0439e9d97bc03775825a41a508e4"
+    }
+   },
+   "X": [
+    -1.9764232635498047,
+    -0.1417907327413559,
+    -0.9012150168418884,
+    1.0648075342178345,
+    -2.704108953475952,
+    0.7642418742179871,
+    -0.6752407550811768,
+    0.8838750123977661,
+    -0.5501189827919006,
+    1.1547924280166626,
+    -0.3567085862159729,
+    -0.6903970837593079,
+    -0.5640931129455566,
+    1.400327444076538,
+    -0.8451505899429321,
+    0.2742101550102234,
+    0.8283810019493103,
+    -1.1285778284072876,
+    0.04336247220635414,
+    -0.285535603761673
+   ],
+   "rows": 5,
+   "probabilities": [
+    0.43555474281311035,
+    0.5644452571868896,
+    0.5237987041473389,
+    0.4762013256549835,
+    0.5693130493164062,
+    0.43068695068359375,
+    0.49288347363471985,
+    0.5071166157722473,
+    0.526846706867218,
+    0.473153293132782
+   ],
+   "namer": {
+    "classes": [
+     "car"
+    ],
+    "views": 8,
+    "net_px": 224,
+    "head": {
+     "layer1_weight": {
+      "shape": [
+       256,
+       4
+      ],
+      "sha256": "ca4803d2a9bb1e541fd60a3bec6362fb7a544effa20e4f9f708ccf0c9bd323a2"
+     },
+     "layer1_bias": {
+      "shape": [
+       256
+      ],
+      "sha256": "72a0a0047935f4ce65bcb28aff9fd7b0d70908d38ce261cbe5201d0113249e68"
+     },
+     "layer2_weight": {
+      "shape": [
+       1,
+       256
+      ],
+      "sha256": "68307f0eeb36030c6e4e1c505870d7820adf2a4340790bd0e5348b7716a30553"
+     },
+     "layer2_bias": {
+      "shape": [
+       1
+      ],
+      "sha256": "fdcdce9c32f06b8926dd268531e69f728ab052c737560b025eb4fa82c1e7efa0"
+     },
+     "mean": {
+      "shape": [
+       4
+      ],
+      "sha256": "374708fff7719dd5979ec875d56cd2286f6d3cf7ec317a3b25632aab28ec37bb"
+     },
+     "std": {
+      "shape": [
+       4
+      ],
+      "sha256": "f6bb1294da2f78cd935b01c7656280df5eaa0439e9d97bc03775825a41a508e4"
+     }
+    },
+    "probabilities": [
+     1.0,
+     1.0,
+     1.0,
+     1.0,
+     1.0
+    ]
+   }
+  }
+ },
+ "list.pt": {
+  "error": "ValueError",
+  "text": "not a detector file this version can read"
+ },
+ "format7.pt": {
+  "error": "ValueError",
+  "text": "not a detector file this version can read"
+ },
+ "missing.h5": {
+  "error": "FileNotFoundError",
+  "text": "no file C:\\Users\\ryant\\Desktop\\code\\GeoLabeller_global\\cpp\\.worktrees\\phase25-detector-head\\tests\\fixtures\\detection\\files\\missing.h5"
+ }
+}

@@ -1,0 +1,822 @@
+[
+ {
+  "seed": 0,
+  "steps": [
+   {
+    "op": "bounded",
+    "max": "0",
+    "value": "0"
+   },
+   {
+    "op": "bounded",
+    "max": "1",
+    "value": "1"
+   },
+   {
+    "op": "bounded",
+    "max": "6",
+    "value": "4"
+   },
+   {
+    "op": "choice",
+    "n": 10,
+    "size": 3,
+    "count": 3,
+    "sha256": "d3404059a01f4426ac8962d8a2d07f4b82824293477b5c929e4303678cbf0359",
+    "picks": [
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "op": "random",
+    "value": 0.8132702392002724
+   },
+   {
+    "op": "bounded",
+    "max": "4294967295",
+    "value": "70985654"
+   },
+   {
+    "op": "choice",
+    "n": 10,
+    "size": 0,
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "picks": []
+   },
+   {
+    "op": "choice",
+    "n": 1,
+    "size": 1,
+    "count": 1,
+    "sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+    "picks": [
+     0
+    ]
+   },
+   {
+    "op": "bounded",
+    "max": "4294967296",
+    "value": "3920255354"
+   },
+   {
+    "op": "choice",
+    "n": 100,
+    "size": 37,
+    "count": 37,
+    "sha256": "64c4cf9c4a0d84ee36c06f3a6867cb15534ebaa43b5ec3d72c18d2a70182aeea",
+    "picks": [
+     81,
+     48,
+     49,
+     39,
+     29,
+     66,
+     7,
+     43,
+     11,
+     32,
+     59,
+     47,
+     87,
+     37,
+     42,
+     69,
+     25,
+     65,
+     51,
+     92,
+     64,
+     91,
+     19,
+     61,
+     98,
+     73,
+     80,
+     89,
+     14,
+     0,
+     93,
+     26,
+     95,
+     2,
+     76,
+     38,
+     1
+    ]
+   },
+   {
+    "op": "bounded",
+    "max": "1099511640121",
+    "value": "371537325772"
+   },
+   {
+    "op": "choice",
+    "n": 5,
+    "size": 5,
+    "count": 5,
+    "sha256": "611bdedee7e75102460905cc1c6dc5b976ca2dd9513fa63f77563cdef33de609",
+    "picks": [
+     2,
+     3,
+     0,
+     1,
+     4
+    ]
+   },
+   {
+    "op": "random",
+    "value": 0.08401534358238483
+   },
+   {
+    "op": "choice",
+    "n": 20000,
+    "size": 401,
+    "count": 401,
+    "sha256": "b26fe2b59f84cc4fcbd118f760778cc9dbb180eb1eef2909942c07c9a6effa05"
+   },
+   {
+    "op": "choice",
+    "n": 20000,
+    "size": 400,
+    "count": 400,
+    "sha256": "f868e8e80c4eb19827e8df0bc1888e451f095a3527242672513fd1dcb72f3ebb"
+   },
+   {
+    "op": "choice",
+    "n": 10001,
+    "size": 9000,
+    "count": 9000,
+    "sha256": "7c6da600342e767b4554927c3e2c77eebca46e9b0785d99f87231faca1e70ea7"
+   },
+   {
+    "op": "choice",
+    "n": 10000,
+    "size": 9000,
+    "count": 9000,
+    "sha256": "cf3b6cbf891889ff7bc177ce98e941d2fe416225588b33a4414c5ce8e9cad56e"
+   },
+   {
+    "op": "bounded",
+    "max": "1000",
+    "value": "169"
+   },
+   {
+    "op": "choice",
+    "n": 3,
+    "size": 1,
+    "count": 1,
+    "sha256": "080a9ed428559ef602668b4c00f114f1a11c3f6b02a435f0bdc154578e4d7f22",
+    "picks": [
+     1
+    ]
+   },
+   {
+    "op": "choice",
+    "n": 25000,
+    "size": 24999,
+    "count": 24999,
+    "sha256": "298e05739adfa45be1b7550beae3cb2718ee0bb67a77a25c1cfdca1acc5dfd31"
+   },
+   {
+    "op": "bounded",
+    "max": "9223372036854775813",
+    "value": "1086123774162634151"
+   },
+   {
+    "op": "bounded",
+    "max": "18446744073709551615",
+    "value": "3716772476593928360"
+   },
+   {
+    "op": "bounded",
+    "max": "4294967294",
+    "value": "440371107"
+   },
+   {
+    "op": "choice",
+    "n": 12000,
+    "size": 12000,
+    "count": 12000,
+    "sha256": "af120523cb79f4ecd29910e158c5c8821b3cfbbd3840744688bce85c3c4cbd4c"
+   }
+  ]
+ },
+ {
+  "seed": 1,
+  "steps": [
+   {
+    "op": "bounded",
+    "max": "0",
+    "value": "0"
+   },
+   {
+    "op": "bounded",
+    "max": "1",
+    "value": "0"
+   },
+   {
+    "op": "bounded",
+    "max": "6",
+    "value": "3"
+   },
+   {
+    "op": "choice",
+    "n": 10,
+    "size": 3,
+    "count": 3,
+    "sha256": "d3c3109dbab28f53c78fedbbbd5258891d25cc72835b7e310159cc51c60fa83d",
+    "picks": [
+     0,
+     8,
+     6
+    ]
+   },
+   {
+    "op": "random",
+    "value": 0.31183145201048545
+   },
+   {
+    "op": "bounded",
+    "max": "4294967295",
+    "value": "4074418350"
+   },
+   {
+    "op": "choice",
+    "n": 10,
+    "size": 0,
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "picks": []
+   },
+   {
+    "op": "choice",
+    "n": 1,
+    "size": 1,
+    "count": 1,
+    "sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+    "picks": [
+     0
+    ]
+   },
+   {
+    "op": "bounded",
+    "max": "4294967296",
+    "value": "1818173254"
+   },
+   {
+    "op": "choice",
+    "n": 100,
+    "size": 37,
+    "count": 37,
+    "sha256": "a2e24aee2fb64ac9b826d22d1d146d86435e1f6398e4123fca7b5561a03e661d",
+    "picks": [
+     53,
+     47,
+     9,
+     82,
+     74,
+     86,
+     78,
+     32,
+     91,
+     40,
+     10,
+     5,
+     17,
+     37,
+     83,
+     79,
+     97,
+     6,
+     35,
+     26,
+     25,
+     23,
+     16,
+     1,
+     75,
+     73,
+     45,
+     96,
+     43,
+     11,
+     62,
+     69,
+     24,
+     55,
+     18,
+     27,
+     98
+    ]
+   },
+   {
+    "op": "bounded",
+    "max": "1099511640121",
+    "value": "285980171353"
+   },
+   {
+    "op": "choice",
+    "n": 5,
+    "size": 5,
+    "count": 5,
+    "sha256": "380582950c6275ca76c6fd9a652eecf2300a74c0758d6f740c0f4fe2a5e3fb54",
+    "picks": [
+     0,
+     3,
+     1,
+     4,
+     2
+    ]
+   },
+   {
+    "op": "random",
+    "value": 0.14792203578495655
+   },
+   {
+    "op": "choice",
+    "n": 20000,
+    "size": 401,
+    "count": 401,
+    "sha256": "6bd3fdeb3c2de287dc91935c21875c796224287fb4deb607444e328ddc6c92f3"
+   },
+   {
+    "op": "choice",
+    "n": 20000,
+    "size": 400,
+    "count": 400,
+    "sha256": "46bcc23ed95c76dec647654683954560088cc2aa13fd673f5ba1fa6853602d41"
+   },
+   {
+    "op": "choice",
+    "n": 10001,
+    "size": 9000,
+    "count": 9000,
+    "sha256": "d3b6841ba6cd6073ddb7155e8785757883218297fc128cfd14e1c318d38f7382"
+   },
+   {
+    "op": "choice",
+    "n": 10000,
+    "size": 9000,
+    "count": 9000,
+    "sha256": "db68138fd2372d24aa84d3db7ec1b655b656a0bdc962c657c029873e81a1576e"
+   },
+   {
+    "op": "bounded",
+    "max": "1000",
+    "value": "722"
+   },
+   {
+    "op": "choice",
+    "n": 3,
+    "size": 1,
+    "count": 1,
+    "sha256": "038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
+    "picks": [
+     2
+    ]
+   },
+   {
+    "op": "choice",
+    "n": 25000,
+    "size": 24999,
+    "count": 24999,
+    "sha256": "961f594bb603fbf0d53b63903a84ee3e7fec32b836269e7e548f3ac536e56fea"
+   },
+   {
+    "op": "bounded",
+    "max": "9223372036854775813",
+    "value": "8991657186651543998"
+   },
+   {
+    "op": "bounded",
+    "max": "18446744073709551615",
+    "value": "3686433344858259398"
+   },
+   {
+    "op": "bounded",
+    "max": "4294967294",
+    "value": "3442798762"
+   },
+   {
+    "op": "choice",
+    "n": 12000,
+    "size": 12000,
+    "count": 12000,
+    "sha256": "a76723d78b5b6cd3d4833a3e2275dfb8eec19b9cf99e8361bb9e316304aeefbf"
+   }
+  ]
+ },
+ {
+  "seed": 7,
+  "steps": [
+   {
+    "op": "bounded",
+    "max": "0",
+    "value": "0"
+   },
+   {
+    "op": "bounded",
+    "max": "1",
+    "value": "1"
+   },
+   {
+    "op": "bounded",
+    "max": "6",
+    "value": "4"
+   },
+   {
+    "op": "choice",
+    "n": 10,
+    "size": 3,
+    "count": 3,
+    "sha256": "847424488c54bd021de08eaea07e7f41b5922d2320f345ee24ff39b9253fe41d",
+    "picks": [
+     5,
+     8,
+     9
+    ]
+   },
+   {
+    "op": "random",
+    "value": 0.30016628491122543
+   },
+   {
+    "op": "bounded",
+    "max": "4294967295",
+    "value": "967257515"
+   },
+   {
+    "op": "choice",
+    "n": 10,
+    "size": 0,
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "picks": []
+   },
+   {
+    "op": "choice",
+    "n": 1,
+    "size": 1,
+    "count": 1,
+    "sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+    "picks": [
+     0
+    ]
+   },
+   {
+    "op": "bounded",
+    "max": "4294967296",
+    "value": "3751883480"
+   },
+   {
+    "op": "choice",
+    "n": 100,
+    "size": 37,
+    "count": 37,
+    "sha256": "a5cae71d28109883d4c2d7f0e095be577e3443a25be4ac59cc5d0cec91e973b0",
+    "picks": [
+     92,
+     30,
+     32,
+     71,
+     68,
+     59,
+     45,
+     38,
+     33,
+     15,
+     42,
+     85,
+     8,
+     25,
+     79,
+     77,
+     20,
+     40,
+     55,
+     44,
+     58,
+     84,
+     4,
+     22,
+     89,
+     69,
+     19,
+     75,
+     11,
+     61,
+     91,
+     88,
+     35,
+     82,
+     47,
+     54,
+     0
+    ]
+   },
+   {
+    "op": "bounded",
+    "max": "1099511640121",
+    "value": "931451556811"
+   },
+   {
+    "op": "choice",
+    "n": 5,
+    "size": 5,
+    "count": 5,
+    "sha256": "a792017d7455e6b1ff602290c8c25a381f30225f6cbff09553aa9d33b236f20d",
+    "picks": [
+     4,
+     2,
+     0,
+     1,
+     3
+    ]
+   },
+   {
+    "op": "random",
+    "value": 0.50777223630035
+   },
+   {
+    "op": "choice",
+    "n": 20000,
+    "size": 401,
+    "count": 401,
+    "sha256": "8c583de3cd5b2ba696c9cbba00323a8ae1f729033fac6fe1e6c293b90f52352e"
+   },
+   {
+    "op": "choice",
+    "n": 20000,
+    "size": 400,
+    "count": 400,
+    "sha256": "7053347bf1760a9505df0ca530cfe376bd30a20635527c967cbc6569d4d2a7f1"
+   },
+   {
+    "op": "choice",
+    "n": 10001,
+    "size": 9000,
+    "count": 9000,
+    "sha256": "ea9fba6c1113b262c92a5c20280e5776dd7047b636343f2f7f5c4b04e11e1d6d"
+   },
+   {
+    "op": "choice",
+    "n": 10000,
+    "size": 9000,
+    "count": 9000,
+    "sha256": "f5231008d29f998c68a9cba74a149d6d75c7814b1e8236d8a9421c2bd4144a7e"
+   },
+   {
+    "op": "bounded",
+    "max": "1000",
+    "value": "22"
+   },
+   {
+    "op": "choice",
+    "n": 3,
+    "size": 1,
+    "count": 1,
+    "sha256": "038966de9f6b9a901b20b4c6ca8b2a46009feebe031babc842d43690c0bc222b",
+    "picks": [
+     2
+    ]
+   },
+   {
+    "op": "choice",
+    "n": 25000,
+    "size": 24999,
+    "count": 24999,
+    "sha256": "3b8a5e4a6ac8eacc4dc1d5c973dc1332c414830604269b958a8aa63681fe2f47"
+   },
+   {
+    "op": "bounded",
+    "max": "9223372036854775813",
+    "value": "1447484581752363464"
+   },
+   {
+    "op": "bounded",
+    "max": "18446744073709551615",
+    "value": "4972547662662676323"
+   },
+   {
+    "op": "bounded",
+    "max": "4294967294",
+    "value": "3205920331"
+   },
+   {
+    "op": "choice",
+    "n": 12000,
+    "size": 12000,
+    "count": 12000,
+    "sha256": "bbf20514a09c4184c17037ab72a0ffb9d2764d327329d1f432322ce3972a67cb"
+   }
+  ]
+ },
+ {
+  "seed": 20261209,
+  "steps": [
+   {
+    "op": "bounded",
+    "max": "0",
+    "value": "0"
+   },
+   {
+    "op": "bounded",
+    "max": "1",
+    "value": "0"
+   },
+   {
+    "op": "bounded",
+    "max": "6",
+    "value": "5"
+   },
+   {
+    "op": "choice",
+    "n": 10,
+    "size": 3,
+    "count": 3,
+    "sha256": "c5eae742713f6d6b50a5afbf4d8636ec13ec62fee64907db79272923d4dbb3ab",
+    "picks": [
+     1,
+     7,
+     2
+    ]
+   },
+   {
+    "op": "random",
+    "value": 0.3506209612483333
+   },
+   {
+    "op": "bounded",
+    "max": "4294967295",
+    "value": "820162240"
+   },
+   {
+    "op": "choice",
+    "n": 10,
+    "size": 0,
+    "count": 0,
+    "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "picks": []
+   },
+   {
+    "op": "choice",
+    "n": 1,
+    "size": 1,
+    "count": 1,
+    "sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+    "picks": [
+     0
+    ]
+   },
+   {
+    "op": "bounded",
+    "max": "4294967296",
+    "value": "111092124"
+   },
+   {
+    "op": "choice",
+    "n": 100,
+    "size": 37,
+    "count": 37,
+    "sha256": "e4fe29bdc3320ea886d45e3a2983590a8bab3de9ac260bbf556159cfa7112537",
+    "picks": [
+     77,
+     64,
+     69,
+     1,
+     70,
+     92,
+     51,
+     60,
+     79,
+     44,
+     56,
+     19,
+     50,
+     23,
+     78,
+     8,
+     72,
+     15,
+     62,
+     53,
+     46,
+     40,
+     80,
+     61,
+     26,
+     90,
+     13,
+     47,
+     94,
+     2,
+     43,
+     88,
+     5,
+     68,
+     45,
+     27,
+     65
+    ]
+   },
+   {
+    "op": "bounded",
+    "max": "1099511640121",
+    "value": "78260439151"
+   },
+   {
+    "op": "choice",
+    "n": 5,
+    "size": 5,
+    "count": 5,
+    "sha256": "1b9da491f85bad134c4b42c93e1d445c23ee65c6572e3d5fee190b1ce3a1d398",
+    "picks": [
+     1,
+     2,
+     0,
+     4,
+     3
+    ]
+   },
+   {
+    "op": "random",
+    "value": 0.4481034139159056
+   },
+   {
+    "op": "choice",
+    "n": 20000,
+    "size": 401,
+    "count": 401,
+    "sha256": "eedcdacd31dbae3394871df63d6d6b7d98e82d185a4eeac6d482385369bfeb7a"
+   },
+   {
+    "op": "choice",
+    "n": 20000,
+    "size": 400,
+    "count": 400,
+    "sha256": "bab39fa62fdef72c7584040c6a52535fc08e9e55bed65a785e4ad7894156820c"
+   },
+   {
+    "op": "choice",
+    "n": 10001,
+    "size": 9000,
+    "count": 9000,
+    "sha256": "96e1e0f38335a8064f381721ddeb3f937894b977a76ad0d1c94ff0617bf57951"
+   },
+   {
+    "op": "choice",
+    "n": 10000,
+    "size": 9000,
+    "count": 9000,
+    "sha256": "e6fbe46415b0223215a20ae4cefcf0585186b395364c8777ae92f8686c9834d7"
+   },
+   {
+    "op": "bounded",
+    "max": "1000",
+    "value": "156"
+   },
+   {
+    "op": "choice",
+    "n": 3,
+    "size": 1,
+    "count": 1,
+    "sha256": "d0bca111f8628137adc4c16f123496dcdd1d590d06cb5d9acd68b39fe656fb97",
+    "picks": [
+     0
+    ]
+   },
+   {
+    "op": "choice",
+    "n": 25000,
+    "size": 24999,
+    "count": 24999,
+    "sha256": "afa481ccaa0a9534c736e2d914344c30a7ee4f572d3f5e16c8b7733beccd099a"
+   },
+   {
+    "op": "bounded",
+    "max": "9223372036854775813",
+    "value": "2178178750420020071"
+   },
+   {
+    "op": "bounded",
+    "max": "18446744073709551615",
+    "value": "9154171316240259244"
+   },
+   {
+    "op": "bounded",
+    "max": "4294967294",
+    "value": "3889739573"
+   },
+   {
+    "op": "choice",
+    "n": 12000,
+    "size": 12000,
+    "count": 12000,
+    "sha256": "6c04409cb0931168672121da45ea8626275d5a19773bf0afe5c52162ac9428c3"
+   }
+  ]
+ }
+]

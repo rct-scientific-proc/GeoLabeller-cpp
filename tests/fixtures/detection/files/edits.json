@@ -1,0 +1,307 @@
+{
+ "format1": [
+  [
+   "set",
+   "/",
+   "format",
+   1
+  ]
+ ],
+ "format4": [
+  [
+   "set",
+   "/",
+   "format",
+   4
+  ]
+ ],
+ "format_text": [
+  [
+   "set",
+   "/",
+   "format",
+   "3"
+  ]
+ ],
+ "format_nan": [
+  [
+   "set",
+   "/",
+   "format",
+   NaN
+  ]
+ ],
+ "no_mark": [
+  [
+   "del_attr",
+   "/",
+   "mark"
+  ]
+ ],
+ "other_mark": [
+  [
+   "set",
+   "/",
+   "mark",
+   "MIC"
+  ]
+ ],
+ "fixed_text": [
+  [
+   "set_bytes",
+   "/",
+   "mark",
+   "GeoLabeller detector"
+  ],
+  [
+   "set_bytes",
+   "/",
+   "signature",
+   "fixed"
+  ]
+ ],
+ "number_texts": [
+  [
+   "set",
+   "/",
+   "signature",
+   12
+  ],
+  [
+   "set",
+   "/",
+   "trained_at",
+   2.5
+  ],
+  [
+   "set",
+   "/",
+   "metres",
+   "30"
+  ],
+  [
+   "set",
+   "/",
+   "pixels",
+   64.9
+  ]
+ ],
+ "no_classes": [
+  [
+   "del_attr",
+   "/",
+   "classes"
+  ]
+ ],
+ "bad_json": [
+  [
+   "set",
+   "/",
+   "classes",
+   "[oops"
+  ]
+ ],
+ "int_classes": [
+  [
+   "set",
+   "/",
+   "classes",
+   "5"
+  ]
+ ],
+ "text_classes": [
+  [
+   "set",
+   "/",
+   "classes",
+   "\"abc\""
+  ]
+ ],
+ "metres0": [
+  [
+   "set",
+   "/",
+   "metres",
+   0.0
+  ]
+ ],
+ "pixels_text": [
+  [
+   "set",
+   "/",
+   "pixels",
+   "6x"
+  ]
+ ],
+ "pixels_nan": [
+  [
+   "set",
+   "/",
+   "pixels",
+   NaN
+  ]
+ ],
+ "wrong_outputs": [
+  [
+   "set",
+   "/",
+   "classes",
+   "[\"a\", \"b\"]"
+  ]
+ ],
+ "no_detector": [
+  [
+   "del",
+   "/detector"
+  ]
+ ],
+ "no_bias": [
+  [
+   "del",
+   "/detector/layer1_bias"
+  ]
+ ],
+ "no_std": [
+  [
+   "del",
+   "/detector/std"
+  ]
+ ],
+ "bias5": [
+  [
+   "zeros",
+   "/detector/layer1_bias",
+   [
+    5
+   ]
+  ]
+ ],
+ "two_mismatches": [
+  [
+   "zeros",
+   "/detector/layer1_bias",
+   [
+    5
+   ]
+  ],
+  [
+   "zeros",
+   "/detector/layer2_bias",
+   [
+    4,
+    1
+   ]
+  ]
+ ],
+ "flat_weight": [
+  [
+   "zeros",
+   "/detector/layer1_weight",
+   [
+    256
+   ]
+  ]
+ ],
+ "float64_weights": [
+  [
+   "float64",
+   "/detector/layer2_bias",
+   1e-09
+  ]
+ ],
+ "no_report": [
+  [
+   "del_attr",
+   "/",
+   "report"
+  ]
+ ],
+ "report_list": [
+  [
+   "set",
+   "/",
+   "report",
+   "[[\"a\", 1], [\"b\", [2]]]"
+  ]
+ ],
+ "report_text": [
+  [
+   "set",
+   "/",
+   "report",
+   "\"text\""
+  ]
+ ],
+ "report_pairs": [
+  [
+   "set",
+   "/",
+   "report",
+   "[[\"a\", 1, 2]]"
+  ]
+ ],
+ "scores_list": [
+  [
+   "set",
+   "/",
+   "scores",
+   "[1]"
+  ]
+ ],
+ "check_given": [
+  [
+   "set",
+   "/",
+   "check",
+   "{\"recall\": 0.5}"
+  ]
+ ],
+ "settings_false": [
+  [
+   "set",
+   "/",
+   "settings",
+   "0"
+  ]
+ ],
+ "no_views": [
+  [
+   "del_attr",
+   "/namer",
+   "views"
+  ]
+ ],
+ "namer_outputs": [
+  [
+   "set",
+   "/namer",
+   "classes",
+   "[\"a\"]"
+  ]
+ ],
+ "no_training_set": [
+  [
+   "del_attr",
+   "/",
+   "training_set"
+  ]
+ ],
+ "no_creator": [
+  [
+   "del_attr",
+   "/",
+   "creator"
+  ],
+  [
+   "del_attr",
+   "/",
+   "network"
+  ]
+ ],
+ "no_namer": [
+  [
+   "del",
+   "/namer"
+  ]
+ ]
+}

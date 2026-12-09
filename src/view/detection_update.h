@@ -167,7 +167,7 @@ struct Facts {
 // with no class, or of the reserved class hard_negative is one of the
 // image's others: kept away from, not learnt.
 Facts project_facts(const Project& project, const SnippetSpec& spec,
-                    const DetectionNotes& notes);
+                    const geolabeller::detection::Notes& notes);
 
 // A fingerprint of what a training learns from: each image's labels
 // (places, classes), ignored places, whether it is fully labelled and how

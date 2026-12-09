@@ -170,7 +170,7 @@ std::vector<std::pair<std::string, std::int64_t>> Facts::label_counts() const {
 }
 
 Facts project_facts(const Project& project, const SnippetSpec& spec,
-                    const DetectionNotes& notes) {
+                    const geolabeller::detection::Notes& notes) {
     Facts out;
     for (const auto& entry : project.images()) {
         const ImageEntry& image = *entry;

@@ -171,6 +171,17 @@ public:
         const std::optional<std::string>& predicted = std::nullopt,
         const std::optional<std::string>& group = std::nullopt) const;
 
+    // within(): every entry within ``radius`` of this place on this image
+    // - any radius, not only the tolerance (a negative one or NaN is 0) -
+    // leaving out entries of another group when ``group`` is given. For a
+    // detector run's carrying of notes (carry_over). As indices into the
+    // verdicts, in the order Python meets them: buckets column by column,
+    // left to right, down each column, a bucket's entries in the order
+    // given.
+    std::vector<size_t> within(
+        std::string_view image, double pixel_x, double pixel_y, double radius,
+        const std::optional<std::string>& group = std::nullopt) const;
+
 private:
     struct Bucket {
         std::string image;

@@ -403,7 +403,7 @@ TEST_CASE("The facts of a project are the Python app's", "[detection_update]") {
     const Json& c = cases()["facts"];
     const Project project =
         load_project(from_utf8(dir() + c["project"].get<std::string>()));
-    DetectionNotes notes;
+    geolabeller::detection::Notes notes;
     for (const Json& id : c["notes"]["imported"]) notes.imported.insert(id.get<LabelId>());
     for (const auto& [path, places] : c["notes"]["ignored"].items()) {
         for (const Json& p : places) {
