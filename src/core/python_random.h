@@ -7,10 +7,12 @@
 //   random.seed(int) seeds it, and the sample() that gather_examples
 //   draws the project's labels with;
 // - NumpyGenerator: numpy's default_rng(seed), PCG64 seeded through
-//   SeedSequence, and the shuffle() the learner's hold-out is made with.
+//   SeedSequence, the shuffle() the learner's hold-out is made with, and
+//   the uniform() Find Objects draws its background places with.
 //
 // Checked against Python and numpy by tests/oracle/
-// make_learn_rules_fixtures.py (random.json).
+// make_learn_rules_fixtures.py (random.json), and uniform() by
+// make_detection_update_fixtures.py.
 
 #include <array>
 #include <cstddef>
@@ -61,6 +63,11 @@ public:
     std::uint32_t next_u32();
     // random(): a double in [0, 1).
     double next_double();
+    // uniform(low, high): low + (high - low) * random(), one draw even when
+    // high equals low. An array's uniform(low, high, n) is n of these in
+    // turn. (numpy raises OverflowError for an infinite range; this does
+    // not look.)
+    double uniform(double low, double high);
     // random_interval: a whole number in [0, max], by masked rejection.
     std::uint64_t interval(std::uint64_t max);
 

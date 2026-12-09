@@ -291,6 +291,12 @@ double NumpyGenerator::next_double() {
            (1.0 / 9007199254740992.0);
 }
 
+double NumpyGenerator::uniform(double low, double high) {
+    // random_uniform(lower, range): range worked out first, as numpy does.
+    const double range = high - low;
+    return low + range * next_double();
+}
+
 std::uint64_t NumpyGenerator::interval(std::uint64_t max) {
     if (max == 0) return 0;
     std::uint64_t mask = max;

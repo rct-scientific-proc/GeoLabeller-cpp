@@ -202,4 +202,9 @@ std::vector<RgbImage> Resampled::chips(const std::vector<double>& xs,
     return out;
 }
 
+std::vector<std::uint8_t> ResampledReader::read(int x0, int y0, int width,
+                                                int height) {
+    return resampled_.read(x0, y0, width, height).rgb;
+}
+
 }  // namespace geolabeller::raster
