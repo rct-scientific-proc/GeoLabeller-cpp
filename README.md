@@ -82,8 +82,8 @@ Everything lands in `out/build/bin/RelWithDebInfo/`:
   the Python app (the project file it describes is the same for both)
 - `licenses/`: the notices of the libraries linked in (About > Third-Party
   Notices shows them), and of the network's weights
-- `models/resnet18_features.onnx`: the network Model Review learns on
-  (see Layout)
+- `models/resnet18_trunk.onnx`: the network Model Review and Find Objects
+  work on (see Layout)
 
 `cmake --build --preset release` builds the optimised one.
 
@@ -191,9 +191,9 @@ GeoLabeller-cpp/
     app/                        the window (Dear ImGui)
   tests/                        Catch2; tests/oracle makes fixtures from the Python app
                                 (run with ..\python\.venv\Scripts\python.exe)
-  models/                       resnet18_features.onnx, the network Model Review learns
-                                on, and make_resnet18_features.py, which made it from
-                                the Python app's own network (weights at half precision)
+  models/                       resnet18_trunk.onnx, the network Model Review and Find
+                                Objects work on, and make_resnet18_trunk.py, which made
+                                it from the Python app's own (weights at half precision)
   docs/                         the release notes, sign-off list and How-To
     build_howto.py              makes the How-To from pictures of the running program
   packaging/                    the installer

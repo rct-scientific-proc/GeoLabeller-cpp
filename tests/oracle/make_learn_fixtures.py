@@ -8,14 +8,14 @@ It writes tests/fixtures/learn/: chips.bin (the chips, 64 x 64 pixels of
 red, green, blue bytes, rows top to bottom, one after another),
 features_rounded.bin and features_app.bin (512 little-endian 32-bit floats
 a chip) and cases.json (what they hold). Run it again when
-models/resnet18_features.onnx is made again: cases.json names the model's
+models/resnet18_trunk.onnx is made again: cases.json names the model's
 SHA-256, and the C++ test refuses a model it was not written for.
 
 Both sets of features come from the Python app's own path,
 Learner._features, on its own network (learner._resnet18):
 
 - features_rounded: with every weight rounded to half precision, as
-  models/make_resnet18_features.py stores them. The C++ learner must give
+  models/make_resnet18_trunk.py stores them. The C++ learner must give
   these closely: the same network, the same weights.
 - features_app: the network as the Python app runs it. The C++ learner
   differs from these by what storing the weights at half precision costs;
@@ -40,7 +40,7 @@ import numpy as np                                          # noqa: E402
 import torch                                                # noqa: E402
 
 OUT = CPP / "tests" / "fixtures" / "learn"
-MODEL = CPP / "models" / "resnet18_features.onnx"
+MODEL = CPP / "models" / "resnet18_trunk.onnx"
 PX = L.INPUT_PX
 
 

@@ -1,6 +1,6 @@
 #pragma once
 
-// The network the learning windows train on - models/resnet18_features.onnx
+// The network the learning windows train on - models/resnet18_trunk.onnx
 // beside the program - loaded once, on a thread of its own, the first time
 // a window asks for it, and kept for the rest of the run. The C++
 // counterpart of the Python app's learner.checked() / available(), which

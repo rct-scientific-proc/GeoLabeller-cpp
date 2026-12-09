@@ -49,9 +49,10 @@ else()
 endif()
 find_path(PICOSHA2_INCLUDE_DIR "picosha2.h" REQUIRED)
 
-# The network Model Review learns on (models/make_resnet18_features.py
-# made it), read from <exe folder>/models by learn::default_model_path().
-set(GEOLABELLER_MODELS "${CMAKE_SOURCE_DIR}/models/resnet18_features.onnx")
+# The network Model Review and Find Objects work on (models/
+# make_resnet18_trunk.py made it), read from <exe folder>/models by
+# learn::default_model_path().
+set(GEOLABELLER_MODELS "${CMAKE_SOURCE_DIR}/models/resnet18_trunk.onnx")
 
 # PROJ needs proj.db and GDAL its data files at run time. They are copied
 # to <exe folder>/share, where raster::init_beside_executable() looks.

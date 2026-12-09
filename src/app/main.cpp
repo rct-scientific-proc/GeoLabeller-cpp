@@ -121,7 +121,7 @@ int resave(const std::string& from, const std::string& to) {
     return 0;
 }
 
-// Loads models/resnet18_features.onnx beside the executable and runs it on
+// Loads models/resnet18_trunk.onnx beside the executable and runs it on
 // a batch of made-up chips: that an installed copy can learn, and how fast.
 int learn_check() {
     namespace learn = geolabeller::learn;

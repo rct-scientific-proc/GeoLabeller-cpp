@@ -4,11 +4,11 @@
 // last layer, frozen, turning a chip into 512 numbers. A small layer
 // trained on those numbers is what learns; this part never changes.
 //
-// The network runs in ONNX Runtime, from models/resnet18_features.onnx
-// beside the executable. models/make_resnet18_features.py made that file
-// from the Python app's own network (app/model_review/learner.py,
-// _resnet18), with its weights stored at half precision; ONNX Runtime
-// widens them when it loads the file and runs the network in 32 bits.
+// It is the trunk (trunk.h, models/resnet18_trunk.onnx) with the 2 x 2
+// cells of a 64 px chip averaged, which is what the Python app's network
+// (app/model_review/learner.py, _resnet18) does with its global pooling.
+// Its weights are stored at half precision; ONNX Runtime widens them when
+// it loads the file and runs the network in 32 bits.
 //
 // This library is the only code that touches ONNX Runtime, as raster is
 // the only code that touches GDAL.
@@ -23,6 +23,8 @@
 #include <string>
 #include <vector>
 
+#include "learn/trunk.h"
+
 namespace geolabeller::learn {
 
 // A chip is seen at this size, as in the Python app (snippet_store.INPUT_PX).
@@ -34,12 +36,6 @@ inline constexpr int kFeatureCount = 512;
 // Chips through the network at a time (learner.FEATURE_BATCH): between
 // two batches, a stop is heard.
 inline constexpr size_t kFeatureBatch = 64;
-
-// <exe folder>/models/resnet18_features.onnx.
-std::filesystem::path default_model_path();
-
-// ONNX Runtime's version, "1.32.0".
-std::string runtime_version();
 
 // A chip as the network takes it, from its bytes: three planes (red, green,
 // blue), each value (byte / 255 - mean) / std with ImageNet's mean and std,
@@ -63,9 +59,11 @@ public:
 class Backbone : public FeatureNet {
 public:
     // Null, and why in ``error``, when the file cannot be loaded or is not
-    // a network that takes chips and gives kFeatureCount numbers.
+    // the trunk (Trunk::load).
     static std::unique_ptr<Backbone> load(const std::filesystem::path& model,
                                           std::string* error = nullptr);
+    // On a trunk already loaded (Find Objects shares it).
+    explicit Backbone(std::shared_ptr<const Trunk> trunk);
     ~Backbone() override;
     Backbone(const Backbone&) = delete;
     Backbone& operator=(const Backbone&) = delete;
@@ -78,10 +76,10 @@ public:
         std::span<const std::uint8_t> chips,
         const std::function<bool()>& stop = {}) const override;
 
+    const std::shared_ptr<const Trunk>& trunk() const { return trunk_; }
+
 private:
-    struct Impl;
-    explicit Backbone(std::unique_ptr<Impl> impl);
-    std::unique_ptr<Impl> impl_;
+    std::shared_ptr<const Trunk> trunk_;
 };
 
 }  // namespace geolabeller::learn

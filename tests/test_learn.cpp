@@ -1,7 +1,8 @@
 // ResNet18's features, run by ONNX Runtime from the model file beside the
 // executable, against the Python app's own (tests/oracle/
 // make_learn_fixtures.py made the fixture, models/
-// make_resnet18_features.py the model).
+// make_resnet18_trunk.py the model; a chip's features are the mean of
+// its trunk's 2 x 2 cells).
 //
 // Two references, both from the Python app's Learner._features:
 // - with the weights rounded to half precision, as the model file stores

@@ -1,9 +1,9 @@
-ResNet18 model weights (torchvision 0.29.2), in models/resnet18_features.onnx
+ResNet18 model weights (torchvision 0.29.2), in models/resnet18_trunk.onnx
 https://github.com/pytorch/vision
 
-The network Model Review learns on is torchvision's ResNet18 with its ImageNet
-weights (ResNet18_Weights.IMAGENET1K_V1), its last layer taken off and its
-weights stored at half precision. torchvision is distributed under the
+The network Model Review and Find Objects work on is torchvision's ResNet18
+with its ImageNet weights (ResNet18_Weights.IMAGENET1K_V1), its pooling and
+last layer taken off and its weights stored at half precision. torchvision is distributed under the
 licence below. Its documentation notes that pre-trained weights may carry
 terms of the dataset they were trained on (ImageNet).
 

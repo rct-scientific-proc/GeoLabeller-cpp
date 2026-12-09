@@ -1,4 +1,4 @@
-"""The ResNet18 model file Model Review learns on: models/resnet18_features.onnx.
+"""The ResNet18 model file GeoLabeller Slim runs: models/resnet18_trunk.onnx.
 
 Run from the repository root with the Python app's environment, which has
 torch and torchvision, and the onnx package on the path:
@@ -8,21 +8,27 @@ torch and torchvision, and the onnx package on the path:
 
 (--no-deps: the folder comes before the environment on the path, and a
 numpy of its own there would be used in place of the app's.)
-    ../python/.venv/Scripts/python.exe models/make_resnet18_features.py
+    ../python/.venv/Scripts/python.exe models/make_resnet18_trunk.py
 
-The network is the Python app's own (app.model_review.learner._resnet18):
-torchvision's ResNet18 with its ImageNet weights, the last layer taken
-off, so a 64 x 64 chip gives 512 features. Every weight is rounded to half
-precision and stored so; the graph widens each back to 32 bits (a Cast
-straight after it), and ONNX Runtime folds those casts away when it loads
-the file, so the network runs in 32 bits. Batch normalisation is kept as
-its own nodes, not folded into the convolutions here, so that the file
-holds exactly the rounded weights: tests/oracle/make_learn_fixtures.py
-rounds the Python app's network the same way and gets the same features.
+The network is torchvision's ResNet18 with its ImageNet weights, without
+its pooling and its last layer: a picture of any size (a multiple of 32
+px each way) gives 512 numbers for each 32 x 32 cell of it. It is the
+Python app's Find Objects trunk (app.detection.features.load_trunk), and
+Model Review's network is it with the cells of a 64 px chip averaged
+(app.model_review.learner._resnet18's global pooling): one file serves
+both (PLAN-FIND-OBJECTS.md, decision 1).
+
+Every weight is rounded to half precision and stored so; the graph widens
+each back to 32 bits (a Cast straight after it), and ONNX Runtime folds
+those casts away when it loads the file, so the network runs in 32 bits.
+The Python app's Find Objects rounds its weights the same way
+(features.NETWORK, "resnet18-imagenet-fp16"), so the two apps describe a
+place alike. Batch normalisation is kept as its own nodes, not folded into
+the convolutions here, so that the file holds exactly the rounded weights.
 
 The file is committed (about 22 MB). Make it again only to change the
-network; then make the learn fixtures again too, since they name the
-file's SHA-256.
+network; then make the fixtures that name its SHA-256 again too
+(tests/oracle/make_learn_fixtures.py, make_trunk_fixtures.py).
 """
 import hashlib
 import os
@@ -35,36 +41,40 @@ CPP = Path(__file__).resolve().parents[1]     # this repository
 ROOT = CPP.parent / "python"                  # the Python app, beside it
 sys.path.insert(0, str(ROOT))
 
-from app.model_review import learner as L                   # noqa: E402
-
 import numpy as np                                          # noqa: E402
 import onnx                                                 # noqa: E402
 import torch                                                # noqa: E402
 from onnx import TensorProto, helper, numpy_helper          # noqa: E402
 
-OUT = CPP / "models" / "resnet18_features.onnx"
+from app.detection import features as F                     # noqa: E402
+
+OUT = CPP / "models" / "resnet18_trunk.onnx"
 OPSET = 17
-INPUT = "chips"            # (N, 3, 64, 64), ImageNet-normalised
-OUTPUT = "features"        # (N, 512)
+INPUT = "pictures"         # (N, 3, H, W), ImageNet-normalised
+OUTPUT = "cells"           # (N, 512, H / 32, W / 32)
 
 
-def rounded_network():
-    """The app's network with every floating-point weight and buffer
-    rounded to half precision (and kept in 32 bits)."""
-    net = L._resnet18(torch)
-    state = {name: (value.half().float() if value.is_floating_point() else value)
-             for name, value in net.state_dict().items()}
-    net.load_state_dict(state)
-    net.eval()
-    return net
+def rounded_trunk():
+    """The Python app's Find Objects trunk: its weights are rounded to
+    half precision already (features.load_trunk)."""
+    if F.NETWORK != "resnet18-imagenet-fp16":
+        raise SystemExit(f"the Python app's network is {F.NETWORK}")
+    trunk = F.load_trunk(torch)
+    for name, value in trunk.state_dict().items():
+        if value.is_floating_point() and not torch.equal(
+                value, value.half().float()):
+            raise SystemExit(f"{name} is not rounded to half precision")
+    return trunk
 
 
 def export(net, path):
-    chips = torch.zeros(2, 3, L.INPUT_PX, L.INPUT_PX)
+    pictures = torch.zeros(1, 3, 96, 128)
     torch.onnx.export(
-        net, (chips,), str(path), input_names=[INPUT], output_names=[OUTPUT],
-        dynamic_axes={INPUT: {0: "n"}, OUTPUT: {0: "n"}}, opset_version=OPSET,
-        dynamo=False, do_constant_folding=False,
+        net, (pictures,), str(path), input_names=[INPUT],
+        output_names=[OUTPUT],
+        dynamic_axes={INPUT: {0: "n", 2: "height", 3: "width"},
+                      OUTPUT: {0: "n", 2: "rows", 3: "columns"}},
+        opset_version=OPSET, dynamo=False, do_constant_folding=False,
         training=torch.onnx.TrainingMode.PRESERVE)
 
 
@@ -96,7 +106,7 @@ def halve_initializers(model):
 
 
 def main():
-    net = rounded_network()
+    net = rounded_trunk()
     with tempfile.TemporaryDirectory() as folder:
         plain = Path(folder) / "plain.onnx"
         export(net, plain)
@@ -105,8 +115,10 @@ def main():
     if "BatchNormalization" not in kinds:
         raise SystemExit("batch normalisation was folded into the "
                          "convolutions: the weights would not be the rounded ones")
+    if "GlobalAveragePool" in kinds or "Gemm" in kinds:
+        raise SystemExit("the pooling or the last layer is still in it")
     model = halve_initializers(model)
-    model.producer_name = "GeoLabeller models/make_resnet18_features.py"
+    model.producer_name = "GeoLabeller models/make_resnet18_trunk.py"
     onnx.checker.check_model(model)
     OUT.parent.mkdir(parents=True, exist_ok=True)
     onnx.save(model, str(OUT))
