@@ -38,8 +38,13 @@ cases.json holds:
                  ``created`` attribute's value is "<created>" (the time)
   refusals       what opening says of each file it will not open
                  (NotATrainingSet, OtherSize with the size it holds,
-                 FileNotFoundError, OSError for a file that is not HDF5)
-                 and describe_file of each
+                 FileNotFoundError, OSError for a file that is not HDF5,
+                 ValueError for a new file without its size; damaged
+                 files: classes not ending with hard_negative once, an
+                 attribute or dataset missing, a dataset short of its
+                 count) and describe_file of each
+  append_refusals  rows append refuses before writing anything, in
+                 Python's words, and the file unchanged after
   splits         assign_splits from numpy's default_rng(seed): the splits
                  and the generator's next raw 64 bits after them, for rows
                  alone and for linked objects of several views (their
@@ -422,6 +427,29 @@ def write_seeds():
         pass
     with h5py.File(SEEDS / "newer.h5", "a") as f:
         f.attrs[ts.MARK] = ts.FORMAT + 1
+    # Damaged ones (2026-12-09, found porting): refused, and described as
+    # None, by both apps.
+    for name, change in DAMAGED:
+        with fixed_time(), ts.TrainingSet(SEEDS / name, 24.0, 16):
+            pass
+        with h5py.File(SEEDS / name, "a") as f:
+            change(f)
+
+
+def _classes(f, names):
+    del f["classes"]
+    f.create_dataset("classes", data=np.array(names, dtype=ts._TEXT))
+
+
+DAMAGED = (
+    ("no_hn.h5", lambda f: _classes(f, ["boat"])),
+    ("hn_first.h5", lambda f: _classes(f, [HN, "boat"])),
+    ("two_hn.h5", lambda f: _classes(f, [HN, "boat", HN])),
+    ("no_metres.h5", lambda f: f.attrs.__delitem__("metres")),
+    ("no_features.h5", lambda f: f.__delitem__("features")),
+    ("short.h5", lambda f: f.attrs.__setitem__("rows", 2)),
+    ("short_looks.h5", lambda f: f.attrs.__setitem__("looks", 1)),
+)
 
 
 NOT_HDF5 = b"\x00\x01GeoLabeller: not an HDF5 file\x00\xff"
@@ -437,6 +465,8 @@ def outcome(path, metres, pixels, create=True) -> dict:
                 "metres": exc.metres, "pixels": exc.pixels}
     except ts.NotATrainingSet as exc:
         return {"error": "NotATrainingSet", "text": str(exc)}
+    except ValueError as exc:
+        return {"error": "ValueError", "text": str(exc)}
     except FileNotFoundError as exc:
         return {"error": "FileNotFoundError", "text": str(exc)}
     except OSError as exc:
@@ -492,12 +522,16 @@ def refusals(work) -> dict:
     case("not HDF5", "junk.h5", data=NOT_HDF5)
     case("missing, not made", "sub/absent.h5", create=False)
     case("empty, not made", "empty.h5", data=b"", create=False)
+    case("new, without its size", "sizeless.h5", metres=None)
+    for name, _change in DAMAGED:
+        case(f"damaged: {name}", name, source=f"seeds/{name}")
     # A folder: whatever ``create`` says.
     (work / "refusals" / "folder.h5").mkdir(parents=True, exist_ok=True)
-    out = outcome(work / "refusals" / "folder.h5", 24.0, 16, True)
-    cases.append({"name": "a folder", "file": "folder.h5", "folder": True,
-                  "metres": 24.0, "pixels": 16, "create": True,
-                  "outcome": out})
+    for create in (True, False):
+        out = outcome(work / "refusals" / "folder.h5", 24.0, 16, create)
+        cases.append({"name": f"a folder (create {create})",
+                      "file": "folder.h5", "folder": True, "metres": 24.0,
+                      "pixels": 16, "create": create, "outcome": out})
 
     described = {}
     for name, path in (("export", SEEDS / "export.h5"),
@@ -506,6 +540,9 @@ def refusals(work) -> dict:
                        ("folder", work / "refusals" / "folder.h5"),
                        ("missing", work / "refusals" / "nothing.h5")):
         described[name] = info_json(ts.describe_file(path))
+    for name, _change in DAMAGED:
+        described[f"damaged: {name}"] = info_json(
+            ts.describe_file(SEEDS / name))
     junk = work / "refusals" / "junk2.h5"
     junk.write_bytes(NOT_HDF5)
     described["not HDF5"] = info_json(ts.describe_file(junk))
@@ -596,6 +633,35 @@ def constants() -> dict:
             "network": detection_features.NETWORK}
 
 
+def append_refusals(work) -> list:
+    """Rows append refuses before writing anything (2026-12-09): each case
+    one row of (class, kind, split), and Python's words."""
+    out = []
+    path = work / "append_refusals.h5"
+    for name, kind, split in (("", ts.LABEL, ts.TRAIN),
+                              (HN, ts.LABEL, ts.TRAIN),
+                              ("seal", ts.BACKGROUND, ts.TRAIN),
+                              ("seal", ts.MISTAKE, ts.VALIDATE),
+                              ("café 'x'", ts.IGNORED, ts.TEST),
+                              (HN, 7, ts.TRAIN),
+                              ("seal", ts.LABEL, 3)):
+        path.unlink(missing_ok=True)
+        with ts.TrainingSet(path, 24.0, 16) as tset:
+            row = ts.NewRow("new.tif", 1.0, 2.0, name, kind, split=split)
+            images = np.zeros((1, 16, 16, 3), np.uint8)
+            features = np.zeros((1, ts.FEATURES), np.float32)
+            try:
+                tset.append([row], images, features, {})
+                text = None
+            except ValueError as exc:
+                text = str(exc)
+            out.append({"class": name, "kind": kind, "split": split,
+                        "text": text, "rows": len(tset),
+                        "classes": tset.classes,
+                        "sources": tset.table().source_paths})
+    return out
+
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     work = Path(tempfile.mkdtemp(prefix="geolabeller_training_set_oracle_"))
@@ -608,6 +674,7 @@ def main():
                  "cpp_append": cpp_append(work),
                  "cpp_new": cpp_new(work),
                  "refusals": refusals(work),
+                 "append_refusals": append_refusals(work),
                  "splits": splits()}
     finally:
         shutil.rmtree(work, ignore_errors=True)

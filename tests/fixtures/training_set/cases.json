@@ -4655,12 +4655,128 @@
     }
    },
    {
-    "name": "a folder",
+    "name": "new, without its size",
+    "file": "sizeless.h5",
+    "source": null,
+    "data": null,
+    "metres": null,
+    "pixels": 16,
+    "create": true,
+    "outcome": {
+     "error": "ValueError",
+     "text": "a new training set needs its square and its snippet size"
+    }
+   },
+   {
+    "name": "damaged: no_hn.h5",
+    "file": "no_hn.h5",
+    "source": "seeds/no_hn.h5",
+    "data": null,
+    "metres": 24.0,
+    "pixels": 16,
+    "create": true,
+    "outcome": {
+     "error": "NotATrainingSet",
+     "text": "its classes do not end with hard_negative, as MIC's must"
+    }
+   },
+   {
+    "name": "damaged: hn_first.h5",
+    "file": "hn_first.h5",
+    "source": "seeds/hn_first.h5",
+    "data": null,
+    "metres": 24.0,
+    "pixels": 16,
+    "create": true,
+    "outcome": {
+     "error": "NotATrainingSet",
+     "text": "its classes do not end with hard_negative, as MIC's must"
+    }
+   },
+   {
+    "name": "damaged: two_hn.h5",
+    "file": "two_hn.h5",
+    "source": "seeds/two_hn.h5",
+    "data": null,
+    "metres": 24.0,
+    "pixels": 16,
+    "create": true,
+    "outcome": {
+     "error": "NotATrainingSet",
+     "text": "its classes do not end with hard_negative, as MIC's must"
+    }
+   },
+   {
+    "name": "damaged: no_metres.h5",
+    "file": "no_metres.h5",
+    "source": "seeds/no_metres.h5",
+    "data": null,
+    "metres": 24.0,
+    "pixels": 16,
+    "create": true,
+    "outcome": {
+     "error": "NotATrainingSet",
+     "text": "it is damaged (it has no metres)"
+    }
+   },
+   {
+    "name": "damaged: no_features.h5",
+    "file": "no_features.h5",
+    "source": "seeds/no_features.h5",
+    "data": null,
+    "metres": 24.0,
+    "pixels": 16,
+    "create": true,
+    "outcome": {
+     "error": "NotATrainingSet",
+     "text": "it is damaged (it has no features)"
+    }
+   },
+   {
+    "name": "damaged: short.h5",
+    "file": "short.h5",
+    "source": "seeds/short.h5",
+    "data": null,
+    "metres": 24.0,
+    "pixels": 16,
+    "create": true,
+    "outcome": {
+     "error": "NotATrainingSet",
+     "text": "it is damaged (rows missing from images, object_ids, features, labels, gt, split, removed, label_ids, kinds, sources, xs, ys)"
+    }
+   },
+   {
+    "name": "damaged: short_looks.h5",
+    "file": "short_looks.h5",
+    "source": "seeds/short_looks.h5",
+    "data": null,
+    "metres": 24.0,
+    "pixels": 16,
+    "create": true,
+    "outcome": {
+     "error": "NotATrainingSet",
+     "text": "it is damaged (rows missing from look_rows, look_features)"
+    }
+   },
+   {
+    "name": "a folder (create True)",
     "file": "folder.h5",
     "folder": true,
     "metres": 24.0,
     "pixels": 16,
     "create": true,
+    "outcome": {
+     "error": "NotATrainingSet",
+     "text": "it is a folder"
+    }
+   },
+   {
+    "name": "a folder (create False)",
+    "file": "folder.h5",
+    "folder": true,
+    "metres": 24.0,
+    "pixels": 16,
+    "create": false,
     "outcome": {
      "error": "NotATrainingSet",
      "text": "it is a folder"
@@ -4688,6 +4804,13 @@
    },
    "folder": null,
    "missing": null,
+   "damaged: no_hn.h5": null,
+   "damaged: hn_first.h5": null,
+   "damaged: two_hn.h5": null,
+   "damaged: no_metres.h5": null,
+   "damaged: no_features.h5": null,
+   "damaged: short.h5": null,
+   "damaged: short_looks.h5": null,
    "not HDF5": null,
    "empty": null
   },
@@ -4727,6 +4850,85 @@
    255
   ]
  },
+ "append_refusals": [
+  {
+   "class": "",
+   "kind": 0,
+   "split": 0,
+   "text": "a row without a class",
+   "rows": 0,
+   "classes": [
+    "hard_negative"
+   ],
+   "sources": []
+  },
+  {
+   "class": "hard_negative",
+   "kind": 0,
+   "split": 0,
+   "text": "'hard_negative' is not a class for label rows: labels have their own classes, every other row is a hard_negative",
+   "rows": 0,
+   "classes": [
+    "hard_negative"
+   ],
+   "sources": []
+  },
+  {
+   "class": "seal",
+   "kind": 1,
+   "split": 0,
+   "text": "'seal' is not a class for background rows: labels have their own classes, every other row is a hard_negative",
+   "rows": 0,
+   "classes": [
+    "hard_negative"
+   ],
+   "sources": []
+  },
+  {
+   "class": "seal",
+   "kind": 3,
+   "split": 1,
+   "text": "'seal' is not a class for mistake rows: labels have their own classes, every other row is a hard_negative",
+   "rows": 0,
+   "classes": [
+    "hard_negative"
+   ],
+   "sources": []
+  },
+  {
+   "class": "café 'x'",
+   "kind": 2,
+   "split": 2,
+   "text": "\"café 'x'\" is not a class for ignored rows: labels have their own classes, every other row is a hard_negative",
+   "rows": 0,
+   "classes": [
+    "hard_negative"
+   ],
+   "sources": []
+  },
+  {
+   "class": "hard_negative",
+   "kind": 7,
+   "split": 0,
+   "text": "a row of no known kind (7)",
+   "rows": 0,
+   "classes": [
+    "hard_negative"
+   ],
+   "sources": []
+  },
+  {
+   "class": "seal",
+   "kind": 0,
+   "split": 3,
+   "text": "a row of no known split (3)",
+   "rows": 0,
+   "classes": [
+    "hard_negative"
+   ],
+   "sources": []
+  }
+ ],
  "splits": [
   {
    "classes": [

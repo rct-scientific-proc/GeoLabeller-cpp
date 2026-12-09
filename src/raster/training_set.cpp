@@ -549,6 +549,66 @@ std::uint64_t integers_below(NumpyGenerator& rng, std::uint64_t n) {
     return m >> 32;
 }
 
+// What makes a file marked as a training set unusable, in the Python app's
+// words (trainingset._damage), or nothing: an attribute or dataset
+// missing; a dataset short of the rows its count says are in (more is an
+// update cut short); classes not ending with hard_negative, once (MIC's
+// rule, which ensure_classes and the hard negatives' index rely on).
+std::optional<std::string> damage(hid_t h) {
+    const std::array<const char*, 5> attributes = {
+        "metres", "pixels", "rows", "looks", "sources_count"};
+    struct Counted {
+        const char* count;
+        std::vector<std::string> names;
+    };
+    std::vector<Counted> counted = {
+        {"rows", {"images", "object_ids", "features"}},
+        {"looks", {"look_rows", "look_features"}},
+        {"sources_count", {"source_paths", "source_marks"}}};
+    for (const Column& column : kRowColumns) {
+        counted[0].names.push_back(column.name);
+    }
+    std::vector<std::string> missing;
+    for (const char* name : attributes) {
+        if (!has_attribute(h, name)) missing.push_back(name);
+    }
+    if (!exists(h, "classes")) missing.push_back("classes");
+    for (const Counted& group : counted) {
+        for (const std::string& name : group.names) {
+            if (!exists(h, name)) missing.push_back(name);
+        }
+    }
+    const auto listed = [](const std::vector<std::string>& names) {
+        std::string out;
+        for (const std::string& name : names) {
+            out += (out.empty() ? "" : ", ") + name;
+        }
+        return out;
+    };
+    if (!missing.empty()) {
+        return "it is damaged (it has no " + listed(missing) + ")";
+    }
+    std::vector<std::string> short_of;
+    for (const Counted& group : counted) {
+        const std::int64_t count = int_attribute(h, group.count);
+        for (const std::string& name : group.names) {
+            Id dataset = open_dataset(h, name);
+            if (rows_of(dataset.get()) < count) short_of.push_back(name);
+        }
+    }
+    if (!short_of.empty()) {
+        return "it is damaged (rows missing from " + listed(short_of) + ")";
+    }
+    const std::vector<std::string> classes = read_text(h, "classes");
+    if (classes.empty() || classes.back() != kHardNegative ||
+        std::count(classes.begin(), classes.end(),
+                   std::string(kHardNegative)) != 1) {
+        return std::string("its classes do not end with ") + kHardNegative +
+               ", as MIC's must";
+    }
+    return std::nullopt;
+}
+
 }  // namespace
 
 // -- names ---------------------------------------------------------------------------
@@ -687,6 +747,9 @@ void TrainingSet::Impl::check_file(std::optional<double> square, int size) {
     if (int_attribute(h, kMark) > kFormat) {
         throw NotATrainingSet("a newer GeoLabeller wrote it");
     }
+    if (const std::optional<std::string> damaged = damage(h)) {
+        throw NotATrainingSet(*damaged);
+    }
     const double held_metres = float_attribute(h, "metres");
     const std::int64_t held_pixels = int_attribute(h, "pixels");
     if (square && (std::abs(held_metres - *square) > 1e-6 ||
@@ -781,7 +844,7 @@ TrainingSet::TrainingSet(const std::string& path, std::optional<double> metres,
     if (!there && !create) throw TrainingSetMissing(python_path_text(path));
     if (!there && !metres) {
         throw std::invalid_argument(
-            "a new training set needs its square in metres");
+            "a new training set needs its square and its snippet size");
     }
     Lock lock;
     try {
@@ -805,8 +868,13 @@ TrainingSet::TrainingSet(const std::string& path, std::optional<double> metres,
         impl_->metres = float_attribute(impl_->f(), "metres");
         impl_->pixels = static_cast<int>(int_attribute(impl_->f(), "pixels"));
     } catch (...) {
-        // Closed under the lock, before it goes.
+        // Closed under the lock, before it goes; a file being made is not
+        // left half made.
         impl_->file.reset();
+        if (!there) {
+            std::error_code ignored;
+            std::filesystem::remove(native, ignored);
+        }
         throw;
     }
 }
@@ -1043,6 +1111,28 @@ RowRange TrainingSet::append(const std::vector<NewRow>& rows,
         const std::int64_t n = self.rows();
         return {n, n};
     }
+    // Rows that do not fit are refused before anything is written, in the
+    // Python app's words (trainingset._refuse).
+    for (const NewRow& row : rows) {
+        const std::string kind = kind_name(row.kind);
+        if (kind.empty()) {
+            throw std::invalid_argument("a row of no known kind (" +
+                                        std::to_string(row.kind) + ")");
+        }
+        if (row.split < kTrain || row.split > kTest) {
+            throw std::invalid_argument("a row of no known split (" +
+                                        std::to_string(row.split) + ")");
+        }
+        if (row.class_name.empty()) {
+            throw std::invalid_argument("a row without a class");
+        }
+        if ((row.kind == kLabel) == (row.class_name == kHardNegative)) {
+            throw std::invalid_argument(
+                python_repr(row.class_name) + " is not a class for " + kind +
+                " rows: labels have their own classes, every other row is "
+                "a " + kHardNegative);
+        }
+    }
     const size_t k = rows.size();
     const auto p = static_cast<size_t>(self.pixels);
     if (images.size() != k * p * p * 3) {
@@ -1237,7 +1327,7 @@ std::optional<FileInfo> describe_file(const std::string& path) {
         }
         try {
             const hid_t h = file.get();
-            if (!has_attribute(h, kMark)) return std::nullopt;
+            if (!has_attribute(h, kMark) || damage(h)) return std::nullopt;
             info.rows = int_attribute(h, "rows");
             info.metres = float_attribute(h, "metres");
             info.pixels = int_attribute(h, "pixels");
@@ -1253,18 +1343,9 @@ std::optional<FileInfo> describe_file(const std::string& path) {
             return std::nullopt;
         }
     }
+    // damage() saw every column hold its rows and hard_negative last.
     const size_t n = labels.size();
-    if (removed.size() != n || kinds.size() != n || split.size() != n) {
-        throw TrainingSetError(
-            "operands could not be broadcast together: the columns of " +
-            python_path_text(path) + " are not of one length");
-    }
-    const auto hn_at = std::find(classes.begin(), classes.end(),
-                                 std::string(kHardNegative));
-    if (hn_at == classes.end()) {
-        throw TrainingSetError("'hard_negative' is not in list");
-    }
-    const auto hn = static_cast<size_t>(hn_at - classes.begin());
+    const size_t hn = classes.size() - 1;
     for (size_t c = 0; c < classes.size(); ++c) {
         if (c == hn) continue;
         std::int64_t count = 0;

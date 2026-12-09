@@ -720,6 +720,11 @@ TEST_CASE("A file that is not a training set of the size asked is refused in "
         } catch (const ts::TrainingSetFileError& e) {
             CHECK(want["error"] == "OSError");
             CHECK(std::string(e.what()) == expected_text);
+        } catch (const std::invalid_argument& e) {
+            CHECK(want["error"] == "ValueError");
+            CHECK(std::string(e.what()) == expected_text);
+            // Nothing half made.
+            CHECK_FALSE(std::filesystem::exists(target));
         }
         // A file refused is left as it was.
         if (want.contains("error") && c["source"].is_string()) {
@@ -743,6 +748,53 @@ TEST_CASE("A file that is not a training set of the size asked is refused in "
                       described["not HDF5"]) == "");
     CHECK(differences(info_json(ts::describe_file(to_utf8(dir / "refusals" / "empty.h5")), true),
                       described["empty"]) == "");
+    int damaged = 0;
+    for (const auto& [name, want] : described.items()) {
+        if (name.rfind("damaged: ", 0) != 0) continue;
+        INFO(name);
+        ++damaged;
+        CHECK(differences(info_json(ts::describe_file(
+                                        fixtures() + "/seeds/" + name.substr(9)),
+                                    true),
+                          want) == "");
+    }
+    CHECK(damaged == 7);
+}
+
+TEST_CASE("Rows that do not fit are refused before anything is written, in "
+          "the Python app's words",
+          "[training_set]") {
+    std::filesystem::path dir = work_dir("append_refusals");
+    int refused = 0;
+    for (const Json& c : cases()["append_refusals"]) {
+        const std::string name = c["class"].get<std::string>();
+        INFO(name << " kind " << c["kind"] << " split " << c["split"]);
+        const std::string path = to_utf8(dir / "refused.h5");
+        std::error_code ignored;
+        std::filesystem::remove(from_utf8(path), ignored);
+        ts::TrainingSet set(path, 24.0, 16);
+        ts::NewRow row;
+        row.path = "new.tif";
+        row.x = 1.0;
+        row.y = 2.0;
+        row.class_name = name;
+        row.kind = c["kind"].get<int>();
+        row.split = c["split"].get<int>();
+        std::string text;
+        try {
+            set.append({row}, std::vector<std::uint8_t>(16 * 16 * 3),
+                       std::vector<float>(ts::kFeatures), {});
+        } catch (const std::invalid_argument& e) {
+            text = e.what();
+            ++refused;
+        }
+        CHECK(text == c["text"].get<std::string>());
+        CHECK(set.size() == c["rows"].get<std::int64_t>());
+        CHECK(set.classes() == c["classes"].get<std::vector<std::string>>());
+        CHECK(set.table().source_paths ==
+              c["sources"].get<std::vector<std::string>>());
+    }
+    CHECK(refused == 7);
 }
 
 // -- the Python app's own tests of the module, ported ----------------------------
