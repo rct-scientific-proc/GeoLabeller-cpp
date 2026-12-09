@@ -423,11 +423,8 @@ void Ui::housekeeping() {
         session_.autosave();
     }
 
-    // The draft puts the project first; released, it is the Python app's
-    // "GeoLabeller v2.11.7 - project.geolabel".
-    const std::string title = geolabeller::is_release_build()
-                                  ? geolabeller::app_title() + " - " + session_.title()
-                                  : session_.title() + " - " + geolabeller::app_title();
+    // As the Python app's "GeoLabeller v3.0.0 - project.geolabel".
+    const std::string title = geolabeller::app_title() + " - " + session_.title();
     if (title != shown_title_) {
         glfwSetWindowTitle(window_, title.c_str());
         shown_title_ = title;

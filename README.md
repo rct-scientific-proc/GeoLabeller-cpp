@@ -1,4 +1,4 @@
-# GeoLabeller, C++ draft
+# GeoLabeller Slim, the C++ GeoLabeller
 
 **Private.** This repository is private (`rct-scientific-proc/GeoLabeller-cpp`
 on GitHub). The Python app is a separate, public repository: never copy
@@ -16,16 +16,20 @@ GeoLabeller_global/
 Until 2026-12-08 this code lived in a `cpp/` folder on a local branch
 (`cpp-port`) of the Python repository; its history came across whole.
 
-The plan is in [PLAN.md](PLAN.md), and what the draft does and does not do
-is in [docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md) (the app shows it under
-Help > Release Notes). The list for running it beside the Python app is
-[docs/SIGNOFF.md](docs/SIGNOFF.md). In short: the labelling side - projects, the map and
-layer tree, labelling, the cycle modes, the project tools and the exchange
-formats - reading and writing the same project files as the Python app
-(format 5.3). The Snippet Editor is coming across (Labels > Snippet
-Editor...: the list, the Single and Grid views, the linked row; its
-sections are next). Model Review and the HDF5 export stay in the Python
-app, which is still the released one.
+It is released as **GeoLabeller Slim**, beside the Python app
+("GeoLabeller"): both installers go on every release page of the public
+repository, under one version number (Ryan, 2026-12-08). It reads and
+writes the same project files as the Python app (format 5.3) and is
+installed as a program of its own, so the two can be used side by side.
+
+The plans are in [PLAN.md](PLAN.md) and
+[PLAN-SNIPPETS-AND-REVIEW.md](PLAN-SNIPPETS-AND-REVIEW.md); what it does and
+does not do is in [docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md) (the app
+shows it under Help > Release Notes). The list for running it beside the
+Python app is [docs/SIGNOFF.md](docs/SIGNOFF.md). In short: projects, the
+map and layer tree, labelling, the cycle modes, the project tools and the
+exchange formats; the Snippet Editor, the Snippet Panel and Suggest
+Confidence Ratings; Model Review with its learning; and the HDF5 export.
 
 ## What you need
 
@@ -74,7 +78,7 @@ Everything lands in `out/build/bin/RelWithDebInfo/`:
   time, beside the executable. (This PROJ also carries its database inside
   the library, so a copy without the folder still finds it; the folder is
   the place the app points both libraries at.)
-- `docs/`: the release notes and the How-To of the draft, and the ICD of
+- `docs/`: its release notes and How-To, and the ICD of
   the Python app (the project file it describes is the same for both)
 - `licenses/`: the notices of the libraries linked in (About > Third-Party
   Notices shows them), and of the network's weights
@@ -138,7 +142,7 @@ to keep it somewhere else. The Python app's settings are never touched.
 ## The installer
 
 ```powershell
-packaging\build_msi.ps1         # out\package\GeoLabeller-Cpp-<version>-win64.msi
+packaging\build_msi.ps1         # out\package\GeoLabeller-Slim-<version>-win64.msi
 ```
 
 It builds Release, lays the application out in `out\package\stage` as an
@@ -146,12 +150,14 @@ install has it (`cmake --install`), and packages that folder with WiX 5
 from [packaging/GeoLabeller.wxs](packaging/GeoLabeller.wxs). It installs
 nothing and runs nothing. What it makes:
 
-- **A product of its own**, "GeoLabeller (C++ draft)": its own upgrade
-  code, folder (`GeoLabeller-Cpp`), registry key and shortcuts, so it
-  installs beside the Python app and neither replaces the other.
-- **The same pages as the Python app's installer** (welcome, who it is
-  for, where, shortcuts), without a licence page: `-LicenseRtf <file>`
-  adds one.
+- **A product of its own**, "GeoLabeller Slim": its own upgrade code,
+  folder (`GeoLabeller Slim`), registry key and shortcuts, so it installs
+  beside the Python app and neither replaces the other. The upgrade code
+  is the drafts' own, so an installed draft is upgraded in place. The
+  name is also in `src/core/version.h` and `src/app/GeoLabeller.rc.in`.
+- **The same pages as the Python app's installer** (welcome, licence,
+  who it is for, where, shortcuts). The licence is `LICENSE.txt`, made
+  into RTF; `-LicenseRtf <file>` gives another.
 - **The Visual C++ runtime beside the executable** (`msvcp140*.dll`,
   `vcruntime140*.dll`), so the machine need not have Microsoft's
   redistributable, and an install for one user needs no administrator.
@@ -160,10 +166,14 @@ nothing and runs nothing. What it makes:
   A new dependency is picked up by itself.
 
 The version is the one in `project(GeoLabeller VERSION ...)`, and it is the
-Python app's: the draft is numbered as the Python release it matches
+Python app's: it is numbered as the Python release it matches
 (`..\python\VERSION`), so the two installers carry one number. CMake warns
 when they differ, and `build_msi.ps1` stops (`-AllowVersionMismatch`
-packages a draft that has not caught up yet, saying so).
+packages a build that has not caught up yet, saying so).
+
+The release workflow ([.github/workflows/release.yml](.github/workflows/release.yml),
+run by hand) builds the same installer on GitHub and, with `publish`,
+attaches it to the public repository's release of that version.
 
 ## Layout
 
@@ -184,7 +194,7 @@ GeoLabeller-cpp/
   models/                       resnet18_features.onnx, the network Model Review learns
                                 on, and make_resnet18_features.py, which made it from
                                 the Python app's own network (weights at half precision)
-  docs/                         the draft's release notes, sign-off list and How-To
+  docs/                         the release notes, sign-off list and How-To
     build_howto.py              makes the How-To from pictures of the running program
   packaging/                    the installer
 ```

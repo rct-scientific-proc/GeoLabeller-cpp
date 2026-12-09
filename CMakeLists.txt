@@ -4,16 +4,10 @@ cmake_minimum_required(VERSION 3.26)
 # so there is no Debug configuration: RelWithDebInfo is the one to develop in.
 set(CMAKE_CONFIGURATION_TYPES "RelWithDebInfo;Release" CACHE STRING "" FORCE)
 
-# The version is the Python app's release this draft matches (its VERSION
-# file, checked below): the two installers carry one number.
-# packaging/build_msi.ps1 will not package a draft whose number differs.
+# The version is the Python app's release this one matches (its VERSION
+# file): the two installers carry one number. packaging/build_msi.ps1 will
+# not package a build whose number differs.
 project(GeoLabeller VERSION 2.11.7 LANGUAGES C CXX)
-
-# The released app, in the Python app's place, or the draft beside it: the
-# name it gives itself (core/version.h). packaging/build_msi.ps1 sets it on
-# every build, with -TakeOver or without, so a cache never keeps the other.
-option(GEOLABELLER_RELEASE
-       "Build the released GeoLabeller (no 'C++ draft' in its name)" OFF)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

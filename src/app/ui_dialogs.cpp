@@ -950,9 +950,6 @@ void Ui::draw_about() {
     const std::string title = geolabeller::app_title();
     const std::vector<std::string> lines = about_lines();
     ImGui::TextUnformatted(title.c_str());
-    if (!geolabeller::is_release_build()) {
-        ImGui::TextDisabled("A first draft. The released app is the Python one.");
-    }
     ImGui::TextUnformatted(kCopyright);
     ImGui::Separator();
     // Not wrapped text: a window that sizes itself to its content has no

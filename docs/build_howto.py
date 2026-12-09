@@ -1,4 +1,4 @@
-"""Builds the How-To guide of the C++ draft: docs/GeoLabeller-HowTo.pdf.
+"""Builds the How-To guide of GeoLabeller Slim: docs/GeoLabeller-HowTo.pdf.
 
 From this repository's root, with the Python app's environment (its
 repository sits beside this one):
@@ -573,37 +573,38 @@ RATINGS = dict(start="ratings.geolabel")
 ED = ALEX + "; editor:open"
 EDITOR = (1600, 1000)
 
-# What the Python app has that this draft does not have yet, each with what
-# it is for. "What this draft is" lists them, and "Every menu" points there
-# for their items: take one out when its chapter is written.
+# What the Python app has that this one does not have yet, each with what
+# it is for. "What GeoLabeller Slim is" lists them, and "Every menu" points
+# there for their items: take one out when its chapter is written.
 NOT_YET: dict[str, str] = {}
 
 
 def not_yet(name: str) -> str:
     """A menu table's text for an item this guide does not describe yet."""
-    return f"Not described in this guide yet ({ref('draft')})."
+    return f"Not described in this guide yet ({ref('slim')})."
 
 
 # -----------------------------------------------------------------------------
 part("Getting started")
 # -----------------------------------------------------------------------------
 
-@chapter("draft", "What this draft is")
-def _draft(g):
-    g.body(f"""This is the guide to the C++ draft of GeoLabeller. The draft is
-        a second program beside the released GeoLabeller, which is written in
-        Python. It does the labelling side of the work: imagery on a map,
-        labels placed on it, the labels of one object linked across images,
-        and ways of working through a group of images one at a time. It has
-        the Snippet Editor, where masks, headings, sizes, ratings and review
+@chapter("slim", "What GeoLabeller Slim is")
+def _slim(g):
+    g.body(f"""This is the guide to GeoLabeller Slim, GeoLabeller written in
+        C++. It is released beside GeoLabeller, the Python app, with the same
+        version number, and it does the same work: imagery on a map, labels
+        placed on it, the labels of one object linked across images, and
+        ways of working through a group of images one at a time. It has the
+        Snippet Editor, where masks, headings, sizes, ratings and review
         marks are given one label at a time ({ref("editor")}), Suggest
         Confidence Ratings ({ref("suggest")}), Model Review, which turns a
         model's mistakes into labels ({ref("review")}), and the files that
-        go to and
-        from other people, the HDF5 training dataset among them
+        go to and from other people, the HDF5 training dataset among them
         ({ref("exporting")}).""")
-    g.body("""It reads and writes the same project files (.geolabel) as the
-        Python app, so a project can go back and forth between the two.""")
+    g.body("""Slim is for its size: it needs no Python, and its installer is
+        a little over half the size of the Python app's. It reads and writes
+        the same project files (.geolabel) as the Python app, so a project
+        can go back and forth between the two.""")
     if NOT_YET:
         g.h2("What is not in it yet")
         g.bullets([f"{name}: {what}." for name, what in NOT_YET.items()])
@@ -615,11 +616,11 @@ def _draft(g):
         """It reads project files of format 5.3 only. An older project is
         opened and saved once in the Python app first.""",
         "Imagery is read from GeoTIFF files (.tif, .tiff).",
-        """It installs as a program of its own, GeoLabeller (C++ draft),
-        beside the Python app, and neither replaces the other. Each keeps its
-        own settings. The first time the draft starts, it takes what the
-        Python app knows - the user name, the recent projects, the folders,
-        the switches in the menus - and from then on each keeps its own.""",
+        """It installs as a program of its own, GeoLabeller Slim, beside the
+        Python app, and neither replaces the other. The first time it starts,
+        it takes what the Python app knows - the user name, the recent
+        projects, the folders, the switches in the menus - and from then on
+        each keeps its own settings.""",
     ])
     g.h2("About this guide")
     g.body("""Every picture was taken from the running program by the script
@@ -3252,9 +3253,9 @@ def write_pdf() -> tuple[int, int]:
 
 def lay_out(layout, version: str, pictures, icon, contents_pages: int):
     """The guide, laid out and not yet written to its file."""
-    guide = layout.Guide(version, pictures, "GeoLabeller (C++ draft) - How-To",
+    guide = layout.Guide(version, pictures, "GeoLabeller Slim - How-To",
                          contents_pages)
-    guide.title_page(icon, "How-To for the C++ draft", [
+    guide.title_page(icon, "How-To for GeoLabeller Slim", [
         """Adding imagery, labelling it, linking the labels of one object
         across images, working through a group of images, and sending the
         work to other people.""",

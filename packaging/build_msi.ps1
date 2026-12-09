@@ -1,6 +1,7 @@
 <#
 .SYNOPSIS
-    Builds the installer of the C++ draft: out\package\GeoLabeller-Cpp-<version>-win64.msi
+    Builds the installer of GeoLabeller Slim, the C++ GeoLabeller:
+    out\package\GeoLabeller-Slim-<version>-win64.msi
 
 .DESCRIPTION
     Three steps, each of which can be looked at by itself:
@@ -25,28 +26,22 @@
 
 .PARAMETER LicenseRtf
     A licence, as RTF, for the installer to ask to be accepted. Left out,
-    the installer has no licence page.
+    ..\LICENSE.txt is made into one.
 
 .PARAMETER SkipBuild
     Package what out\build already holds.
 
 .PARAMETER PythonDir
-    The Python app's repository, whose VERSION the draft's version must
+    The Python app's repository, whose VERSION this build's version must
     equal: the two installers carry one number. ..\python by default.
 
 .PARAMETER AllowVersionMismatch
-    Package a draft whose version is not the Python app's (one that has
+    Package a build whose version is not the Python app's (one that has
     not caught up with a newer Python release yet), saying so.
 
-.PARAMETER TakeOver
-    Build the release that takes the Python app's place (decision 7): the
-    app calls itself "GeoLabeller vX.Y.Z" (CMake's GEOLABELLER_RELEASE), and
-    the installer is the Python app's product - its name, UpgradeCode,
-    folder and registry key - so installing it replaces the Python app.
-    It shows the licence (LICENSE.txt, unless -LicenseRtf gives another),
-    and is named GeoLabeller-<version>-win64.msi as the Python one is.
-    Without it: the draft, installed beside the Python app. Never install
-    a -TakeOver build on a machine whose Python app is still wanted.
+    It is a product of its own, installed beside the Python app: both
+    installers go on every release page (Ryan, 2026-12-08). The name is
+    also in src\core\version.h and packaging\GeoLabeller.wxs.
 #>
 param(
     [string]$Manufacturer = "RCT Scientific Processing",
@@ -54,9 +49,11 @@ param(
     [string]$LicenseRtf = "",
     [switch]$SkipBuild,
     [string]$PythonDir = "",
-    [switch]$AllowVersionMismatch,
-    [switch]$TakeOver
+    [switch]$AllowVersionMismatch
 )
+
+$ProductName = "GeoLabeller Slim"
+$ProductFile = "GeoLabeller-Slim"       # the MSI's name: <this>-<version>-win64.msi
 
 $ErrorActionPreference = "Stop"
 $Packaging = $PSScriptRoot
@@ -75,17 +72,17 @@ if ($cmakeLists -notmatch 'project\(\s*GeoLabeller\s+VERSION\s+(\d+\.\d+\.\d+)')
     throw "Could not read the version from CMakeLists.txt."
 }
 $Version = $Matches[1]
-Write-Host "GeoLabeller (C++ draft) $Version" -ForegroundColor Cyan
+Write-Host "$ProductName $Version" -ForegroundColor Cyan
 
-# The draft is numbered as the Python release it matches, so the two
-# installers carry one number. The Python app's VERSION file says which.
+# It is numbered as the Python release it matches, so the two installers
+# carry one number. The Python app's VERSION file says which.
 if (-not $PythonDir) { $PythonDir = Join-Path (Split-Path -Parent $Root) "python" }
 $pythonVersionFile = Join-Path $PythonDir "VERSION"
 if (Test-Path $pythonVersionFile) {
     $pythonVersion = (Get-Content $pythonVersionFile -Raw).Trim() -replace '^v', ''
     if ($pythonVersion -ne $Version) {
-        $said = "The draft is $Version but the Python app is $pythonVersion " +
-                "($pythonVersionFile). Bring the draft up to that release and " +
+        $said = "This is $Version but the Python app is $pythonVersion " +
+                "($pythonVersionFile). Bring this up to that release and " +
                 "set project(GeoLabeller VERSION ...) in CMakeLists.txt to match."
         if (-not $AllowVersionMismatch) {
             throw "$said Or pass -AllowVersionMismatch to package it as it is."
@@ -159,29 +156,13 @@ function New-LicenseRtf([string]$SourcePath, [string]$OutPath) {
 
 Push-Location $Root
 try {
-    if ($TakeOver) {
-        Write-Host "  The release build: it takes the Python app's place (-TakeOver)." -ForegroundColor Cyan
-    }
-    # Set on every build, either way, so a cache never keeps the other one.
-    $release = if ($TakeOver) { "ON" } else { "OFF" }
     if (-not $SkipBuild) {
         if (-not $env:VCPKG_ROOT) { throw "VCPKG_ROOT is not set (see README.md)." }
         Write-Host "Building (Release)..." -ForegroundColor Yellow
-        & cmake --preset windows "-DGEOLABELLER_RELEASE=$release" | Out-Host
+        & cmake --preset windows | Out-Host
         Assert-LastExit "cmake configure failed"
         & cmake --build --preset release --target geolabeller | Out-Host
         Assert-LastExit "the build failed"
-    }
-
-    # What is packaged must be the build asked for: a draft's executable in
-    # the released product, or the other way round, says the wrong name.
-    $cache = Join-Path $BuildDir "CMakeCache.txt"
-    $built = if ((Test-Path $cache) -and
-                 ((Get-Content $cache -Raw) -match 'GEOLABELLER_RELEASE:BOOL=(ON|TRUE|1)\b')) {
-        "ON" } else { "OFF" }
-    if ($built -ne $release) {
-        throw "out\build was configured with GEOLABELLER_RELEASE=$built, but this " +
-              "package wants $release. Build again without -SkipBuild."
     }
 
     Write-Host "Laying the application out..." -ForegroundColor Yellow
@@ -201,8 +182,7 @@ try {
 
     Write-Host "Building the MSI..." -ForegroundColor Yellow
     $wixExe = Initialize-WixToolset
-    $msiName = if ($TakeOver) { "GeoLabeller-$Version-win64.msi" } else { "GeoLabeller-Cpp-$Version-win64.msi" }
-    $msi = Join-Path $PackageDir $msiName
+    $msi = Join-Path $PackageDir "$ProductFile-$Version-win64.msi"
     # Each -d is quoted whole: the publisher's name has spaces in it.
     $defines = @(
         "-d", "Version=$Version",
@@ -210,12 +190,11 @@ try {
         "-d", "Manufacturer=$Manufacturer",
         "-d", "IconFile=$(Join-Path $Packaging 'geolabel_icon.ico')"
     )
-    if ($TakeOver) { $defines += @("-d", "TakeOver=1") }
     if ($AboutUrl) { $defines += @("-d", "AboutUrl=$AboutUrl") }
     if ($LicenseRtf) {
         $defines += @("-d", "LicenseRtf=$((Resolve-Path $LicenseRtf).Path)")
-    } elseif ($TakeOver) {
-        # The release asks for its licence to be accepted.
+    } else {
+        # Its licence is asked to be accepted: LICENSE.txt, as RTF.
         $rtf = New-LicenseRtf (Join-Path $Root "LICENSE.txt") (Join-Path $PackageDir "License.rtf")
         $defines += @("-d", "LicenseRtf=$rtf")
     }
@@ -233,11 +212,5 @@ try {
     $size = [math]::Round((Get-Item $msi).Length / 1MB, 1)
     Write-Host "Built $msi ($size MB, $files files)" -ForegroundColor Green
 } finally {
-    if ($TakeOver -and -not $SkipBuild) {
-        # out\build is the development build's too: back to the draft, so
-        # the next build there does not call itself the release (one file
-        # is built again: the switch is on core\version.cpp alone).
-        & cmake --preset windows "-DGEOLABELLER_RELEASE=OFF" | Out-Null
-    }
     Pop-Location
 }

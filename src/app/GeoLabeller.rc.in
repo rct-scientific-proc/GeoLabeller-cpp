@@ -19,11 +19,11 @@ BEGIN
     BEGIN
         BLOCK "040904B0"
         BEGIN
-            VALUE "FileDescription", "GeoLabeller"
+            VALUE "FileDescription", "GeoLabeller Slim"
             VALUE "FileVersion", "@PROJECT_VERSION@"
             VALUE "InternalName", "GeoLabeller"
             VALUE "OriginalFilename", "GeoLabeller.exe"
-            VALUE "ProductName", "GeoLabeller"
+            VALUE "ProductName", "GeoLabeller Slim"
             VALUE "ProductVersion", "@PROJECT_VERSION@"
         END
     END

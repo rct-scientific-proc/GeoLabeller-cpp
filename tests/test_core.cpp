@@ -65,4 +65,6 @@ TEST_CASE("The version is the project's", "[core]") {
     const std::string version = geolabeller::version();
     CHECK_FALSE(version.empty());
     CHECK(version.find('.') != std::string::npos);
+    // Its own name, beside the Python app's "GeoLabeller v3.0.0".
+    CHECK(geolabeller::app_title() == "GeoLabeller Slim v" + version);
 }

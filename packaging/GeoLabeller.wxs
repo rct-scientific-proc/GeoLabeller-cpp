@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Installer authoring for the C++ draft of GeoLabeller.
+  Installer authoring for GeoLabeller Slim, the C++ GeoLabeller.
 
   Built by packaging/build_msi.ps1, which lays the application out in a
   folder (cmake -install: the executable, share/, docs/, licenses/) and
@@ -8,28 +8,23 @@
   variables:
 
       wix build -arch x64 -ext WixToolset.UI.wixext ^
-        -d Version=2.11.7 -d PayloadDir=out\package\stage ^
+        -d Version=3.0.0 -d PayloadDir=out\package\stage ^
         -d Manufacturer="RCT Scientific Processing" ^
         -d IconFile=packaging\geolabel_icon.ico ^
-        -o GeoLabeller-Cpp-2.11.7-win64.msi GeoLabeller.wxs
+        -d LicenseRtf=out\package\License.rtf ^
+        -o GeoLabeller-Slim-3.0.0-win64.msi GeoLabeller.wxs
 
-  Two more are optional: AboutUrl (the link Add/Remove Programs shows) and
-  LicenseRtf (the licence the installer asks to be accepted; without it
-  the flow has no licence page).
+  AboutUrl (the link Add/Remove Programs shows) is optional, and so is
+  LicenseRtf to WiX (without it the flow has no licence page), though
+  build_msi.ps1 always passes one.
 
-  Which product it is depends on one switch. Without it, the draft: its
-  own product, beside the Python app and not instead of it - its own name,
-  UpgradeCode, folder and registry key - so the two can be installed and
-  compared side by side on the same project files.
-
-  With -d TakeOver=1 (build_msi.ps1 -TakeOver, for the release that swaps
-  the C++ app in: Ryan, 2026-12-08, decision 7) it is the Python app's
-  product: the name "GeoLabeller", the Python installer's UpgradeCode
-  (build/wix/GeoLabeller.wxs in the Python repository), its folder name and
-  its registry key. Installing it then replaces the Python app as a newer
-  version of the Python app would - same scope, same folder (the folder the
-  Python install was put in is read from that key), and a downgrade is
-  refused.
+  It is a product of its own, installed beside the Python app and not
+  instead of it - its own name, UpgradeCode, folder and registry key - so
+  the two can be installed together and used on the same project files.
+  Both installers go on every release page (Ryan, 2026-12-08, which
+  replaced the earlier plan of this one taking the Python app's place).
+  The UpgradeCode is the one every draft of it had, so an install of a
+  draft is upgraded in place.
 
   The dialog flow is the Python app's installer's (build/wix/
   GeoLabeller.wxs, where the reasons for each choice are written down):
@@ -47,19 +42,13 @@
 -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
 
-  <?ifdef TakeOver ?>
-  <?define ProductName = "GeoLabeller" ?>
-  <?define RegistryKey = "Software\$(var.Manufacturer)\GeoLabeller" ?>
-  <?define FolderName = "GeoLabeller" ?>
-  <?define ProductUpgradeCode = "A1B2C3D4-E5F6-7890-ABCD-EF1234567890" ?>
-  <?define ProductDescription = "GeoLabeller - geospatial image labeling" ?>
-  <?else?>
-  <?define ProductName = "GeoLabeller (C++ draft)" ?>
-  <?define RegistryKey = "Software\$(var.Manufacturer)\GeoLabellerCpp" ?>
-  <?define FolderName = "GeoLabeller-Cpp" ?>
+  <!-- The name is also in src/core/version.h (kProductName); the Python
+       app's product is "GeoLabeller", in the folder "GeoLabeller". -->
+  <?define ProductName = "GeoLabeller Slim" ?>
+  <?define RegistryKey = "Software\$(var.Manufacturer)\GeoLabellerSlim" ?>
+  <?define FolderName = "GeoLabeller Slim" ?>
   <?define ProductUpgradeCode = "E2671D65-9C40-47D6-9911-D70C1CE9761E" ?>
-  <?define ProductDescription = "GeoLabeller - geospatial image labeling (C++ draft)" ?>
-  <?endif?>
+  <?define ProductDescription = "GeoLabeller Slim - geospatial image labeling" ?>
 
   <Package
       Name="$(var.ProductName)"
@@ -72,9 +61,9 @@
 
     <!--
       This GUID is what lets Windows Installer recognise an existing install
-      of this product and replace it. The draft's is its own; the released
-      one's is the Python app's, carried over verbatim (see the switch
-      above). Changing either strands every existing install of it.
+      of this product and replace it. It is this product's own, never the
+      Python app's (that would replace the Python install). Changing it
+      strands every existing install.
     -->
 
     <SummaryInformation Description="$(var.ProductDescription)" />
@@ -110,7 +99,7 @@
     <Property Id="REINSTALLMODE" Value="amus" />
 
     <Feature Id="MainApplication"
-             Title="GeoLabeller"
+             Title="$(var.ProductName)"
              Description="The application and everything it needs to run."
              Level="1"
              AllowAbsent="no"

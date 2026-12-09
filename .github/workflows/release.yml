@@ -1,6 +1,7 @@
-# Build the C++ GeoLabeller's installer and, only when asked, attach it to
-# the public repository's release (PLAN-SNIPPETS-AND-REVIEW.md, section 8
-# item 5; decision 8).
+# Build the installer of GeoLabeller Slim, the C++ GeoLabeller, and, only
+# when asked, attach it to the public repository's release beside the
+# Python app's (PLAN-SNIPPETS-AND-REVIEW.md, section 8 item 5; decision 8;
+# Ryan, 2026-12-08: both installers on every release page).
 #
 # This repository is private. The public one (rct-scientific-proc/
 # GeoLabeller) cannot see the C++ code, so the installer is built here and
@@ -10,19 +11,16 @@
 # same (CMake warns and packaging/build_msi.ps1 refuses otherwise), and
 # docs/RELEASE_NOTES.md must have its heading.
 #
-# Run by hand only (Actions > Release > Run workflow). By default it builds
-# the draft and keeps the MSI as a build artifact for 30 days: nothing
-# is published. Two switches change that:
+# Run by hand only (Actions > Release > Run workflow). By default it keeps
+# the MSI as a build artifact for 30 days: nothing is published. A switch
+# changes that:
 #
-#   take_over  builds the release that takes the Python app's place
-#              (build_msi.ps1 -TakeOver: the name "GeoLabeller", the Python
-#              MSI's UpgradeCode, folder and registry key, the licence page).
-#   publish    attaches the MSI and its .sha256 to the public repository's
-#              release of python_ref, which must be a vX.Y.Z tag whose
-#              release already exists (the Python repository's own
-#              workflow makes it when the tag is pushed). An asset of the
-#              same name there - the Python MSI is GeoLabeller-X.Y.Z-
-#              win64.msi too - stops it, unless replace is set as well.
+#   publish    attaches GeoLabeller-Slim-X.Y.Z-win64.msi and its .sha256 to
+#              the public repository's release of python_ref, which must
+#              be a vX.Y.Z tag whose release already exists (the Python
+#              repository's own workflow makes it when the tag is pushed).
+#              An asset of the same name there (an earlier upload of this
+#              one) stops it, unless replace is set as well.
 #
 # The upload needs a secret of this repository, PUBLIC_RELEASE_TOKEN: a
 # fine-grained token for rct-scientific-proc/GeoLabeller alone, with
@@ -42,16 +40,12 @@ on:
       python_ref:
         description: "The Python app's tag (or branch, when not publishing) to build beside, e.g. v2.11.7"
         required: true
-      take_over:
-        description: "Build the release that takes the Python app's place (-TakeOver). Off: the draft, installed beside it."
-        type: boolean
-        default: false
       publish:
         description: "Attach the MSI to the public release of python_ref. Off: a build artifact only."
         type: boolean
         default: false
       replace:
-        description: "With publish: replace an asset of the same name (the Python MSI) on that release."
+        description: "With publish: replace an earlier upload of this MSI on that release."
         type: boolean
         default: false
 
@@ -64,7 +58,7 @@ concurrency:
 
 env:
   PUBLIC_REPOSITORY: rct-scientific-proc/GeoLabeller
-  # vcpkg.json's builtin-baseline: the ports the draft is built and tested with.
+  # vcpkg.json's builtin-baseline: the ports it is built and tested with.
   VCPKG_COMMIT: a06f181f28277b10436c3d239af078d6d0c1bc32
 
 jobs:
@@ -115,7 +109,7 @@ jobs:
                    "v$version (got '${{ inputs.python_ref }}').")
           }
           "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
-          Write-Host "GeoLabeller $version (take_over: ${{ inputs.take_over }})"
+          Write-Host "GeoLabeller Slim $version"
 
       # vcpkg at the manifest's baseline, in full: a baseline is looked up
       # in its git history.
@@ -147,8 +141,7 @@ jobs:
         working-directory: cpp
         shell: pwsh
         run: |
-          $release = if ('${{ inputs.take_over }}' -eq 'true') { 'ON' } else { 'OFF' }
-          cmake --preset windows "-DGEOLABELLER_RELEASE=$release"
+          cmake --preset windows
           if ($LASTEXITCODE -ne 0) { throw "cmake configure failed" }
 
       - name: Keep the built libraries
@@ -174,9 +167,7 @@ jobs:
         shell: pwsh
         run: |
           Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
-          $take = @()
-          if ('${{ inputs.take_over }}' -eq 'true') { $take = @('-TakeOver') }
-          ./packaging/build_msi.ps1 @take -AboutUrl "https://github.com/$env:PUBLIC_REPOSITORY"
+          ./packaging/build_msi.ps1 -AboutUrl "https://github.com/$env:PUBLIC_REPOSITORY"
           if (-not $?) { throw "build_msi.ps1 failed" }
           # The checksum beside it, as the Python build writes its own.
           $msi = @(Get-ChildItem out/package/*.msi)
@@ -190,7 +181,7 @@ jobs:
       - name: Keep the installer as a build artifact
         uses: actions/upload-artifact@v4
         with:
-          name: GeoLabeller-cpp-${{ steps.version.outputs.version }}-${{ inputs.take_over && 'release' || 'draft' }}-msi
+          name: GeoLabeller-Slim-${{ steps.version.outputs.version }}-msi
           path: |
             cpp/out/package/*.msi
             cpp/out/package/*.msi.sha256
