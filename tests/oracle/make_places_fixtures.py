@@ -132,9 +132,9 @@ def main():
                            "size": 100, "tiles": tiles}
 
     rxs = np.array([100.0, 130.5, 420.0, 470.0, 260.0, 980.0, 700.0, 30.0,
-                    499.0, 251.0])
+                    499.0, 251.0, 333.7, 181.5])
     rys = np.array([100.0, 90.25, 300.0, 310.0, 550.0, 20.0, 300.0, 590.0,
-                    10.0, 549.0])
+                    10.0, 549.0, 200.75, 361.5])
     chips, described, read = F.read_places(torch, trunk, reader, rxs, rys, 100)
     cases["read_places"] = {
         "xs": rxs.tolist(), "ys": rys.tolist(), "size": 100,
