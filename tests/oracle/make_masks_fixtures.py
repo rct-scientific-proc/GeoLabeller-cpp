@@ -933,6 +933,8 @@ add_polygon("a y of no number", [(0, 0), (3, float("nan")), (0, 10)], 5, 5)
 add_polygon("a y at infinity", [(0, 0), (3, float("inf")), (0, 10)], 5, 5)
 add_polygon("a level edge at infinity",
             [(0, float("inf")), (3, float("inf")), (3, 3)], 5, 5)
+add_polygon("a band down to infinity, its crossings all finite",
+            [(1, 0), (1, float("inf")), (3, float("inf")), (3, 0)], 5, 5)
 add_polygon("whole numbers as ints", [(1, 1), (7, 2), (4, 7)], 8, 8)
 add_polygon("finite corners whose crossing overflows",
             [(-1.7e308, -1.7e308), (1.7e308, 1.7e308), (0, 4)], 5, 5)
