@@ -1,0 +1,472 @@
+{
+ "project": {
+  "classes": [
+   "tree",
+   "car",
+   "boat"
+  ],
+  "images": [
+   {
+    "path": "C:/data/img_a.tif",
+    "hard_negative_source": false,
+    "labels": [
+     [
+      1,
+      "car",
+      ""
+     ],
+     [
+      2,
+      "car",
+      ""
+     ],
+     [
+      3,
+      "car",
+      ""
+     ],
+     [
+      4,
+      "car",
+      ""
+     ],
+     [
+      5,
+      "car",
+      ""
+     ],
+     [
+      6,
+      "car",
+      ""
+     ],
+     [
+      7,
+      "car",
+      ""
+     ],
+     [
+      8,
+      "car",
+      ""
+     ],
+     [
+      9,
+      "car",
+      ""
+     ],
+     [
+      10,
+      "car",
+      ""
+     ],
+     [
+      11,
+      "car",
+      ""
+     ],
+     [
+      12,
+      "car",
+      ""
+     ],
+     [
+      13,
+      "boat",
+      "rejected"
+     ],
+     [
+      14,
+      "boat",
+      "rejected"
+     ],
+     [
+      15,
+      "boat",
+      "rejected"
+     ],
+     [
+      16,
+      "tree",
+      "accepted"
+     ],
+     [
+      17,
+      "tree",
+      "accepted"
+     ]
+    ]
+   },
+   {
+    "path": "C:/data/img_b.tif",
+    "hard_negative_source": false,
+    "labels": [
+     [
+      18,
+      "car",
+      "recheck"
+     ],
+     [
+      19,
+      "car",
+      "recheck"
+     ],
+     [
+      20,
+      "car",
+      "recheck"
+     ],
+     [
+      21,
+      "car",
+      "recheck"
+     ],
+     [
+      22,
+      "\u8239",
+      ""
+     ],
+     [
+      23,
+      "\u8239",
+      ""
+     ],
+     [
+      24,
+      "\u8239",
+      ""
+     ],
+     [
+      25,
+      "\u8239",
+      ""
+     ],
+     [
+      26,
+      "\u8239",
+      ""
+     ],
+     [
+      27,
+      "\u8239",
+      ""
+     ],
+     [
+      28,
+      "\u8239",
+      ""
+     ],
+     [
+      29,
+      "\u8239",
+      ""
+     ],
+     [
+      30,
+      "\u8239",
+      ""
+     ],
+     [
+      31,
+      "\u8239",
+      ""
+     ],
+     [
+      32,
+      "\u8239",
+      ""
+     ]
+    ]
+   },
+   {
+    "path": "C:/data/img_c.tif",
+    "hard_negative_source": true,
+    "labels": []
+   },
+   {
+    "path": "C:/data/img_d.tif",
+    "hard_negative_source": false,
+    "labels": []
+   },
+   {
+    "path": "C:/data/img_e.tif",
+    "hard_negative_source": true,
+    "labels": [
+     [
+      33,
+      "boat",
+      ""
+     ],
+     [
+      34,
+      "boat",
+      ""
+     ],
+     [
+      35,
+      "boat",
+      ""
+     ],
+     [
+      36,
+      "boat",
+      ""
+     ],
+     [
+      37,
+      "boat",
+      ""
+     ],
+     [
+      38,
+      "boat",
+      ""
+     ],
+     [
+      39,
+      "boat",
+      ""
+     ],
+     [
+      40,
+      "boat",
+      ""
+     ],
+     [
+      41,
+      "boat",
+      ""
+     ]
+    ]
+   },
+   {
+    "path": "C:/data/img_f.tif",
+    "hard_negative_source": false,
+    "labels": [
+     [
+      42,
+      "zebra",
+      ""
+     ],
+     [
+      43,
+      "zebra",
+      ""
+     ],
+     [
+      44,
+      "zebra",
+      ""
+     ],
+     [
+      45,
+      "zebra",
+      ""
+     ],
+     [
+      46,
+      "zebra",
+      ""
+     ],
+     [
+      47,
+      "zebra",
+      ""
+     ],
+     [
+      48,
+      "zebra",
+      ""
+     ],
+     [
+      49,
+      "zebra",
+      ""
+     ],
+     [
+      50,
+      "zebra",
+      ""
+     ],
+     [
+      51,
+      "zebra",
+      ""
+     ],
+     [
+      52,
+      "apple",
+      ""
+     ],
+     [
+      53,
+      "apple",
+      ""
+     ],
+     [
+      54,
+      "apple",
+      ""
+     ]
+    ]
+   },
+   {
+    "path": "C:/data/img_g.tif",
+    "hard_negative_source": false,
+    "labels": [
+     [
+      55,
+      "car",
+      ""
+     ],
+     [
+      56,
+      "car",
+      ""
+     ]
+    ]
+   }
+  ]
+ },
+ "imported": [
+  18,
+  55,
+  56
+ ],
+ "class_counts": {
+  "car": 18,
+  "tree": 2,
+  "\u8239": 11,
+  "boat": 9,
+  "zebra": 10,
+  "apple": 3
+ },
+ "class_order": [
+  "tree",
+  "car",
+  "boat",
+  "apple",
+  "zebra",
+  "\u8239"
+ ],
+ "taught": [
+  {
+   "left_out": [],
+   "taught": [
+    "car",
+    "zebra",
+    "\u8239"
+   ]
+  },
+  {
+   "left_out": [
+    "car"
+   ],
+   "taught": [
+    "zebra",
+    "\u8239"
+   ]
+  },
+  {
+   "left_out": [
+    "zebra",
+    "\u8239",
+    "nobody"
+   ],
+   "taught": [
+    "car"
+   ]
+  }
+ ],
+ "images": [
+  {
+   "path": "C:/data/img_a.tif",
+   "complete": true,
+   "complete_without_notes": true,
+   "needs_scan": false
+  },
+  {
+   "path": "C:/data/img_b.tif",
+   "complete": true,
+   "complete_without_notes": true,
+   "needs_scan": false
+  },
+  {
+   "path": "C:/data/img_c.tif",
+   "complete": true,
+   "complete_without_notes": true,
+   "needs_scan": false
+  },
+  {
+   "path": "C:/data/img_d.tif",
+   "complete": false,
+   "complete_without_notes": false,
+   "needs_scan": true
+  },
+  {
+   "path": "C:/data/img_e.tif",
+   "complete": true,
+   "complete_without_notes": true,
+   "needs_scan": false
+  },
+  {
+   "path": "C:/data/img_f.tif",
+   "complete": true,
+   "complete_without_notes": true,
+   "needs_scan": false
+  },
+  {
+   "path": "C:/data/img_g.tif",
+   "complete": false,
+   "complete_without_notes": true,
+   "needs_scan": true
+  }
+ ],
+ "square_px": [
+  {
+   "scale": [
+    0.5,
+    0.25
+   ],
+   "metres": 30.0,
+   "pixels": 100,
+   "value": 200.0
+  },
+  {
+   "scale": [
+    3.0,
+    3.0
+   ],
+   "metres": 12.5,
+   "pixels": 64,
+   "value": 21.333333333333332
+  },
+  {
+   "scale": [
+    0.0,
+    1.0
+   ],
+   "metres": 30.0,
+   "pixels": 100,
+   "value": 100000000000.0
+  },
+  {
+   "scale": [
+    -2.0,
+    1.0
+   ],
+   "metres": 30.0,
+   "pixels": 100,
+   "value": 100000000000.0
+  },
+  {
+   "scale": [
+    1e-12,
+    1.0
+   ],
+   "metres": 10.0,
+   "pixels": 7,
+   "value": 7000000000.0
+  }
+ ]
+}

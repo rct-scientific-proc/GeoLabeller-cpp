@@ -1,0 +1,775 @@
+{
+ "paths": [
+  {
+   "project": "C:/p/survey.geolabel",
+   "proposals": "C:\\p\\survey.detections.json",
+   "detector": "C:\\p\\survey.detector.h5"
+  },
+  {
+   "project": "C:\\p\\a.b.geolabel",
+   "proposals": "C:\\p\\a.b.detections.json",
+   "detector": "C:\\p\\a.b.detector.h5"
+  },
+  {
+   "project": "D:/x/no_suffix",
+   "proposals": "D:\\x\\no_suffix.detections.json",
+   "detector": "D:\\x\\no_suffix.detector.h5"
+  },
+  {
+   "project": "C:/p/.hidden",
+   "proposals": "C:\\p\\.hidden.detections.json",
+   "detector": "C:\\p\\.hidden.detector.h5"
+  },
+  {
+   "project": "relative/one.geolabel",
+   "proposals": "relative\\one.detections.json",
+   "detector": "relative\\one.detector.h5"
+  },
+  {
+   "project": "C:/\u00e9t\u00e9/\u6c7d.geolabel",
+   "proposals": "C:\\\u00e9t\u00e9\\\u6c7d.detections.json",
+   "detector": "C:\\\u00e9t\u00e9\\\u6c7d.detector.h5"
+  }
+ ],
+ "kept": [
+  {
+   "case": 0,
+   "h5": true,
+   "pt": false,
+   "found": "survey.detector.h5"
+  },
+  {
+   "case": 1,
+   "h5": false,
+   "pt": true,
+   "found": "survey.detector.pt"
+  },
+  {
+   "case": 2,
+   "h5": true,
+   "pt": true,
+   "found": "survey.detector.h5"
+  },
+  {
+   "case": 3,
+   "h5": false,
+   "pt": false,
+   "found": null
+  }
+ ],
+ "records": {
+  "inputs": [
+   [
+    "C:/data/scene_01.tif",
+    8192,
+    6144,
+    1812.4049,
+    640.915,
+    "vessel",
+    0.97314,
+    0.88125,
+    75.0
+   ],
+   [
+    "C:/data/scene_01.tif",
+    8192,
+    6144,
+    0.005,
+    2.675,
+    "vessel",
+    0.125,
+    0.135,
+    33.3
+   ],
+   [
+    "C:/data/\u573a\u666f.tif",
+    100,
+    50,
+    12.345,
+    99.995,
+    "\u6c7d\u8f66",
+    0.5,
+    0.995,
+    1.25
+   ],
+   [
+    "C:/data/scene_02.tif",
+    640,
+    480,
+    300.0,
+    200.0,
+    "na\u00efve",
+    0.00049999,
+    1.0,
+    101.0
+   ]
+  ],
+  "json": [
+   "{\"image\": \"C:/data/scene_01.tif\", \"image_width\": 8192, \"image_height\": 6144, \"x\": 1812.4, \"y\": 640.91, \"class\": \"vessel\", \"score\": 0.9731, \"class_score\": 0.8812, \"size_px\": 37.5, \"description\": \"Detector: 97% sure something is here, 88% that it is a vessel\"}",
+   "{\"image\": \"C:/data/scene_01.tif\", \"image_width\": 8192, \"image_height\": 6144, \"x\": 0.01, \"y\": 2.67, \"class\": \"vessel\", \"score\": 0.125, \"class_score\": 0.135, \"size_px\": 16.6, \"description\": \"Detector: 12% sure something is here, 14% that it is a vessel\"}",
+   "{\"image\": \"C:/data/\\u573a\\u666f.tif\", \"image_width\": 100, \"image_height\": 50, \"x\": 12.35, \"y\": 100.0, \"class\": \"\\u6c7d\\u8f66\", \"score\": 0.5, \"class_score\": 0.995, \"size_px\": 0.6, \"description\": \"Detector: 50% sure something is here, 100% that it is a \\u6c7d\\u8f66\"}",
+   "{\"image\": \"C:/data/scene_02.tif\", \"image_width\": 640, \"image_height\": 480, \"x\": 300.0, \"y\": 200.0, \"class\": \"na\\u00efve\", \"score\": 0.0005, \"class_score\": 1.0, \"size_px\": 50.5, \"description\": \"Detector: 0% sure something is here, 100% that it is a na\\u00efve\"}"
+  ]
+ },
+ "writes": [
+  {
+   "name": "fresh",
+   "earlier": null,
+   "earlier_bytes": true,
+   "proposals": [
+    [
+     "C:/data/scene_01.tif",
+     1000,
+     800,
+     100.0,
+     100.0,
+     "car",
+     0.9,
+     0.8,
+     40.0
+    ],
+    [
+     "C:/data/scene_01.tif",
+     1000,
+     800,
+     500.0,
+     300.0,
+     "boat",
+     0.6,
+     0.7,
+     40.0
+    ],
+    [
+     "C:/data/scene_02.tif",
+     900,
+     700,
+     50.0,
+     60.0,
+     "car",
+     0.7,
+     0.9,
+     40.0
+    ],
+    [
+     "C:/data/scene_03.tif",
+     900,
+     700,
+     10.0,
+     10.0,
+     "car",
+     0.55,
+     0.5,
+     40.0
+    ]
+   ],
+   "covered": [
+    "C:/data/scene_01.tif",
+    "C:/data/scene_02.tif",
+    "C:/data/scene_03.tif"
+   ],
+   "images": [
+    "C:/data/scene_01.tif",
+    "C:/data/scene_02.tif",
+    "C:/data/scene_03.tif"
+   ],
+   "meta": null,
+   "tolerance": 8.0,
+   "after": "{\r\n \"created\": \"2026-12-09T14:41:00Z\",\r\n \"creator\": \"GeoLabeller 3.0.0\",\r\n \"chips\": [\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 100.0,\r\n   \"y\": 100.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.9,\r\n   \"class_score\": 0.8,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 90% sure something is here, 80% that it is a car\"\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 500.0,\r\n   \"y\": 300.0,\r\n   \"class\": \"boat\",\r\n   \"score\": 0.6,\r\n   \"class_score\": 0.7,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 60% sure something is here, 70% that it is a boat\"\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_02.tif\",\r\n   \"image_width\": 900,\r\n   \"image_height\": 700,\r\n   \"x\": 50.0,\r\n   \"y\": 60.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.7,\r\n   \"class_score\": 0.9,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 70% sure something is here, 90% that it is a car\"\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_03.tif\",\r\n   \"image_width\": 900,\r\n   \"image_height\": 700,\r\n   \"x\": 10.0,\r\n   \"y\": 10.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.55,\r\n   \"class_score\": 0.5,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 55% sure something is here, 50% that it is a car\"\r\n  }\r\n ]\r\n}",
+   "written": [
+    4,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "again on A and B",
+   "earlier": "{\n \"created\": \"2026-12-01T00:00:00Z\",\n \"creator\": \"GeoLabeller 3.0.0\",\n \"chips\": [\n  {\n   \"image\": \"C:/data/scene_01.tif\",\n   \"image_width\": 1000,\n   \"image_height\": 800,\n   \"x\": 100.0,\n   \"y\": 100.0,\n   \"class\": \"car\",\n   \"score\": 0.9,\n   \"class_score\": 0.8,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 90% sure something is here, 80% that it is a car\",\n   \"review\": {\n    \"became\": \"ignore\",\n    \"by\": \"R\",\n    \"at\": \"t1\"\n   }\n  },\n  {\n   \"image\": \"C:/data/scene_01.tif\",\n   \"image_width\": 1000,\n   \"image_height\": 800,\n   \"x\": 500.0,\n   \"y\": 300.0,\n   \"class\": \"boat\",\n   \"score\": 0.6,\n   \"class_score\": 0.7,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 60% sure something is here, 70% that it is a boat\",\n   \"review\": {\n    \"became\": \"boat\",\n    \"label_id\": 12,\n    \"label_x\": 501.0,\n    \"label_y\": 299.0,\n    \"by\": \"R\",\n    \"at\": \"t2\",\n    \"extra\": [\n     1\n    ]\n   }\n  },\n  {\n   \"image\": \"C:/data/scene_02.tif\",\n   \"image_width\": 900,\n   \"image_height\": 700,\n   \"x\": 50.0,\n   \"y\": 60.0,\n   \"class\": \"car\",\n   \"score\": 0.7,\n   \"class_score\": 0.9,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 70% sure something is here, 90% that it is a car\"\n  },\n  {\n   \"image\": \"C:/data/scene_03.tif\",\n   \"image_width\": 900,\n   \"image_height\": 700,\n   \"x\": 10.0,\n   \"y\": 10.0,\n   \"class\": \"car\",\n   \"score\": 0.55,\n   \"class_score\": 0.5,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 55% sure something is here, 50% that it is a car\",\n   \"review\": {\n    \"became\": \"car\",\n    \"label_id\": 30,\n    \"by\": \"S\",\n    \"at\": \"t3\"\n   }\n  },\n  {\n   \"image\": \"C:/data/scene_01.tif\",\n   \"image_width\": 1000,\n   \"image_height\": 800,\n   \"x\": 700.0,\n   \"y\": 700.0,\n   \"class\": \"car\",\n   \"score\": 0.5,\n   \"class_score\": 0.5,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 50% sure something is here, 50% that it is a car\",\n   \"review\": {\n    \"became\": \"ignore\",\n    \"by\": \"R\",\n    \"at\": \"t4\"\n   }\n  },\n  {\n   \"image\": \"C:/elsewhere/scene_09.tif\",\n   \"image_width\": 10,\n   \"image_height\": 10,\n   \"x\": 1.0,\n   \"y\": 1.0,\n   \"class\": \"car\",\n   \"score\": 0.5,\n   \"class_score\": 0.5,\n   \"size_px\": 2.0,\n   \"description\": \"Detector: 50% sure something is here, 50% that it is a car\"\n  }\n ],\n \"x_tool\": {\n  \"kept\": true\n }\n}",
+   "earlier_bytes": false,
+   "proposals": [
+    [
+     "C:/data/scene_01.tif",
+     1000,
+     800,
+     104.0,
+     98.0,
+     "car",
+     0.92,
+     0.8,
+     40.0
+    ],
+    [
+     "C:/data/scene_01.tif",
+     1000,
+     800,
+     519.0,
+     300.0,
+     "boat",
+     0.61,
+     0.7,
+     40.0
+    ],
+    [
+     "C:/data/scene_01.tif",
+     1000,
+     800,
+     50.0,
+     50.0,
+     "car",
+     0.51,
+     0.7,
+     40.0
+    ],
+    [
+     "C:/data/scene_02.tif",
+     900,
+     700,
+     52.0,
+     61.0,
+     "car",
+     0.71,
+     0.9,
+     40.0
+    ]
+   ],
+   "covered": [
+    "C:/data/scene_01.tif",
+    "C:/data/scene_02.tif"
+   ],
+   "images": [
+    "C:/data/scene_01.tif",
+    "C:/data/scene_02.tif",
+    "C:/data/scene_03.tif"
+   ],
+   "meta": null,
+   "tolerance": 8.0,
+   "after": "{\r\n \"created\": \"2026-12-09T14:41:00Z\",\r\n \"creator\": \"GeoLabeller 3.0.0\",\r\n \"chips\": [\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 104.0,\r\n   \"y\": 98.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.92,\r\n   \"class_score\": 0.8,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 92% sure something is here, 80% that it is a car\",\r\n   \"review\": {\r\n    \"became\": \"ignore\",\r\n    \"by\": \"R\",\r\n    \"at\": \"t1\"\r\n   }\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 519.0,\r\n   \"y\": 300.0,\r\n   \"class\": \"boat\",\r\n   \"score\": 0.61,\r\n   \"class_score\": 0.7,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 61% sure something is here, 70% that it is a boat\"\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 50.0,\r\n   \"y\": 50.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.51,\r\n   \"class_score\": 0.7,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 51% sure something is here, 70% that it is a car\"\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_02.tif\",\r\n   \"image_width\": 900,\r\n   \"image_height\": 700,\r\n   \"x\": 52.0,\r\n   \"y\": 61.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.71,\r\n   \"class_score\": 0.9,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 71% sure something is here, 90% that it is a car\"\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 500.0,\r\n   \"y\": 300.0,\r\n   \"class\": \"boat\",\r\n   \"score\": 0.6,\r\n   \"class_score\": 0.7,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 60% sure something is here, 70% that it is a boat\",\r\n   \"review\": {\r\n    \"became\": \"boat\",\r\n    \"label_id\": 12,\r\n    \"label_x\": 501.0,\r\n    \"label_y\": 299.0,\r\n    \"by\": \"R\",\r\n    \"at\": \"t2\",\r\n    \"extra\": [\r\n     1\r\n    ]\r\n   }\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_03.tif\",\r\n   \"image_width\": 900,\r\n   \"image_height\": 700,\r\n   \"x\": 10.0,\r\n   \"y\": 10.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.55,\r\n   \"class_score\": 0.5,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 55% sure something is here, 50% that it is a car\",\r\n   \"review\": {\r\n    \"became\": \"car\",\r\n    \"label_id\": 30,\r\n    \"by\": \"S\",\r\n    \"at\": \"t3\"\r\n   }\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 700.0,\r\n   \"y\": 700.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.5,\r\n   \"class_score\": 0.5,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 50% sure something is here, 50% that it is a car\",\r\n   \"review\": {\r\n    \"became\": \"ignore\",\r\n    \"by\": \"R\",\r\n    \"at\": \"t4\"\r\n   }\r\n  },\r\n  {\r\n   \"image\": \"C:/elsewhere/scene_09.tif\",\r\n   \"image_width\": 10,\r\n   \"image_height\": 10,\r\n   \"x\": 1.0,\r\n   \"y\": 1.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.5,\r\n   \"class_score\": 0.5,\r\n   \"size_px\": 2.0,\r\n   \"description\": \"Detector: 50% sure something is here, 50% that it is a car\"\r\n  }\r\n ]\r\n}",
+   "written": [
+    8,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "again, tolerance 2",
+   "earlier": "{\n \"created\": \"2026-12-01T00:00:00Z\",\n \"creator\": \"GeoLabeller 3.0.0\",\n \"chips\": [\n  {\n   \"image\": \"C:/data/scene_01.tif\",\n   \"image_width\": 1000,\n   \"image_height\": 800,\n   \"x\": 100.0,\n   \"y\": 100.0,\n   \"class\": \"car\",\n   \"score\": 0.9,\n   \"class_score\": 0.8,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 90% sure something is here, 80% that it is a car\",\n   \"review\": {\n    \"became\": \"ignore\",\n    \"by\": \"R\",\n    \"at\": \"t1\"\n   }\n  },\n  {\n   \"image\": \"C:/data/scene_01.tif\",\n   \"image_width\": 1000,\n   \"image_height\": 800,\n   \"x\": 500.0,\n   \"y\": 300.0,\n   \"class\": \"boat\",\n   \"score\": 0.6,\n   \"class_score\": 0.7,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 60% sure something is here, 70% that it is a boat\",\n   \"review\": {\n    \"became\": \"boat\",\n    \"label_id\": 12,\n    \"label_x\": 501.0,\n    \"label_y\": 299.0,\n    \"by\": \"R\",\n    \"at\": \"t2\",\n    \"extra\": [\n     1\n    ]\n   }\n  },\n  {\n   \"image\": \"C:/data/scene_02.tif\",\n   \"image_width\": 900,\n   \"image_height\": 700,\n   \"x\": 50.0,\n   \"y\": 60.0,\n   \"class\": \"car\",\n   \"score\": 0.7,\n   \"class_score\": 0.9,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 70% sure something is here, 90% that it is a car\"\n  },\n  {\n   \"image\": \"C:/data/scene_03.tif\",\n   \"image_width\": 900,\n   \"image_height\": 700,\n   \"x\": 10.0,\n   \"y\": 10.0,\n   \"class\": \"car\",\n   \"score\": 0.55,\n   \"class_score\": 0.5,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 55% sure something is here, 50% that it is a car\",\n   \"review\": {\n    \"became\": \"car\",\n    \"label_id\": 30,\n    \"by\": \"S\",\n    \"at\": \"t3\"\n   }\n  },\n  {\n   \"image\": \"C:/data/scene_01.tif\",\n   \"image_width\": 1000,\n   \"image_height\": 800,\n   \"x\": 700.0,\n   \"y\": 700.0,\n   \"class\": \"car\",\n   \"score\": 0.5,\n   \"class_score\": 0.5,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 50% sure something is here, 50% that it is a car\",\n   \"review\": {\n    \"became\": \"ignore\",\n    \"by\": \"R\",\n    \"at\": \"t4\"\n   }\n  },\n  {\n   \"image\": \"C:/elsewhere/scene_09.tif\",\n   \"image_width\": 10,\n   \"image_height\": 10,\n   \"x\": 1.0,\n   \"y\": 1.0,\n   \"class\": \"car\",\n   \"score\": 0.5,\n   \"class_score\": 0.5,\n   \"size_px\": 2.0,\n   \"description\": \"Detector: 50% sure something is here, 50% that it is a car\"\n  }\n ],\n \"x_tool\": {\n  \"kept\": true\n }\n}",
+   "earlier_bytes": false,
+   "proposals": [
+    [
+     "C:/data/scene_01.tif",
+     1000,
+     800,
+     104.0,
+     98.0,
+     "car",
+     0.92,
+     0.8,
+     40.0
+    ],
+    [
+     "C:/data/scene_01.tif",
+     1000,
+     800,
+     519.0,
+     300.0,
+     "boat",
+     0.61,
+     0.7,
+     40.0
+    ],
+    [
+     "C:/data/scene_01.tif",
+     1000,
+     800,
+     50.0,
+     50.0,
+     "car",
+     0.51,
+     0.7,
+     40.0
+    ],
+    [
+     "C:/data/scene_02.tif",
+     900,
+     700,
+     52.0,
+     61.0,
+     "car",
+     0.71,
+     0.9,
+     40.0
+    ]
+   ],
+   "covered": [
+    "C:/data/scene_01.tif",
+    "C:/data/scene_02.tif"
+   ],
+   "images": [
+    "C:/data/scene_01.tif",
+    "C:/data/scene_02.tif",
+    "C:/data/scene_03.tif"
+   ],
+   "meta": null,
+   "tolerance": 2.0,
+   "after": "{\r\n \"created\": \"2026-12-09T14:41:00Z\",\r\n \"creator\": \"GeoLabeller 3.0.0\",\r\n \"chips\": [\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 104.0,\r\n   \"y\": 98.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.92,\r\n   \"class_score\": 0.8,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 92% sure something is here, 80% that it is a car\",\r\n   \"review\": {\r\n    \"became\": \"ignore\",\r\n    \"by\": \"R\",\r\n    \"at\": \"t1\"\r\n   }\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 519.0,\r\n   \"y\": 300.0,\r\n   \"class\": \"boat\",\r\n   \"score\": 0.61,\r\n   \"class_score\": 0.7,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 61% sure something is here, 70% that it is a boat\"\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 50.0,\r\n   \"y\": 50.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.51,\r\n   \"class_score\": 0.7,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 51% sure something is here, 70% that it is a car\"\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_02.tif\",\r\n   \"image_width\": 900,\r\n   \"image_height\": 700,\r\n   \"x\": 52.0,\r\n   \"y\": 61.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.71,\r\n   \"class_score\": 0.9,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 71% sure something is here, 90% that it is a car\"\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 500.0,\r\n   \"y\": 300.0,\r\n   \"class\": \"boat\",\r\n   \"score\": 0.6,\r\n   \"class_score\": 0.7,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 60% sure something is here, 70% that it is a boat\",\r\n   \"review\": {\r\n    \"became\": \"boat\",\r\n    \"label_id\": 12,\r\n    \"label_x\": 501.0,\r\n    \"label_y\": 299.0,\r\n    \"by\": \"R\",\r\n    \"at\": \"t2\",\r\n    \"extra\": [\r\n     1\r\n    ]\r\n   }\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_03.tif\",\r\n   \"image_width\": 900,\r\n   \"image_height\": 700,\r\n   \"x\": 10.0,\r\n   \"y\": 10.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.55,\r\n   \"class_score\": 0.5,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 55% sure something is here, 50% that it is a car\",\r\n   \"review\": {\r\n    \"became\": \"car\",\r\n    \"label_id\": 30,\r\n    \"by\": \"S\",\r\n    \"at\": \"t3\"\r\n   }\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 700.0,\r\n   \"y\": 700.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.5,\r\n   \"class_score\": 0.5,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 50% sure something is here, 50% that it is a car\",\r\n   \"review\": {\r\n    \"became\": \"ignore\",\r\n    \"by\": \"R\",\r\n    \"at\": \"t4\"\r\n   }\r\n  },\r\n  {\r\n   \"image\": \"C:/elsewhere/scene_09.tif\",\r\n   \"image_width\": 10,\r\n   \"image_height\": 10,\r\n   \"x\": 1.0,\r\n   \"y\": 1.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.5,\r\n   \"class_score\": 0.5,\r\n   \"size_px\": 2.0,\r\n   \"description\": \"Detector: 50% sure something is here, 50% that it is a car\"\r\n  }\r\n ]\r\n}",
+   "written": [
+    8,
+    2,
+    2
+   ]
+  },
+  {
+   "name": "no proposals",
+   "earlier": "{\n \"created\": \"2026-12-01T00:00:00Z\",\n \"creator\": \"GeoLabeller 3.0.0\",\n \"chips\": [\n  {\n   \"image\": \"C:/data/scene_01.tif\",\n   \"image_width\": 1000,\n   \"image_height\": 800,\n   \"x\": 100.0,\n   \"y\": 100.0,\n   \"class\": \"car\",\n   \"score\": 0.9,\n   \"class_score\": 0.8,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 90% sure something is here, 80% that it is a car\",\n   \"review\": {\n    \"became\": \"ignore\",\n    \"by\": \"R\",\n    \"at\": \"t1\"\n   }\n  },\n  {\n   \"image\": \"C:/data/scene_01.tif\",\n   \"image_width\": 1000,\n   \"image_height\": 800,\n   \"x\": 500.0,\n   \"y\": 300.0,\n   \"class\": \"boat\",\n   \"score\": 0.6,\n   \"class_score\": 0.7,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 60% sure something is here, 70% that it is a boat\",\n   \"review\": {\n    \"became\": \"boat\",\n    \"label_id\": 12,\n    \"label_x\": 501.0,\n    \"label_y\": 299.0,\n    \"by\": \"R\",\n    \"at\": \"t2\",\n    \"extra\": [\n     1\n    ]\n   }\n  },\n  {\n   \"image\": \"C:/data/scene_02.tif\",\n   \"image_width\": 900,\n   \"image_height\": 700,\n   \"x\": 50.0,\n   \"y\": 60.0,\n   \"class\": \"car\",\n   \"score\": 0.7,\n   \"class_score\": 0.9,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 70% sure something is here, 90% that it is a car\"\n  },\n  {\n   \"image\": \"C:/data/scene_03.tif\",\n   \"image_width\": 900,\n   \"image_height\": 700,\n   \"x\": 10.0,\n   \"y\": 10.0,\n   \"class\": \"car\",\n   \"score\": 0.55,\n   \"class_score\": 0.5,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 55% sure something is here, 50% that it is a car\",\n   \"review\": {\n    \"became\": \"car\",\n    \"label_id\": 30,\n    \"by\": \"S\",\n    \"at\": \"t3\"\n   }\n  },\n  {\n   \"image\": \"C:/data/scene_01.tif\",\n   \"image_width\": 1000,\n   \"image_height\": 800,\n   \"x\": 700.0,\n   \"y\": 700.0,\n   \"class\": \"car\",\n   \"score\": 0.5,\n   \"class_score\": 0.5,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 50% sure something is here, 50% that it is a car\",\n   \"review\": {\n    \"became\": \"ignore\",\n    \"by\": \"R\",\n    \"at\": \"t4\"\n   }\n  },\n  {\n   \"image\": \"C:/elsewhere/scene_09.tif\",\n   \"image_width\": 10,\n   \"image_height\": 10,\n   \"x\": 1.0,\n   \"y\": 1.0,\n   \"class\": \"car\",\n   \"score\": 0.5,\n   \"class_score\": 0.5,\n   \"size_px\": 2.0,\n   \"description\": \"Detector: 50% sure something is here, 50% that it is a car\"\n  }\n ],\n \"x_tool\": {\n  \"kept\": true\n }\n}",
+   "earlier_bytes": false,
+   "proposals": [],
+   "covered": [
+    "C:/data/scene_01.tif",
+    "C:/data/scene_02.tif",
+    "C:/data/scene_03.tif"
+   ],
+   "images": [
+    "C:/data/scene_01.tif",
+    "C:/data/scene_02.tif",
+    "C:/data/scene_03.tif"
+   ],
+   "meta": {
+    "model": "detector",
+    "created": "kept"
+   },
+   "tolerance": 8.0,
+   "after": "{\r\n \"created\": \"kept\",\r\n \"creator\": \"GeoLabeller 3.0.0\",\r\n \"model\": \"detector\",\r\n \"chips\": [\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 100.0,\r\n   \"y\": 100.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.9,\r\n   \"class_score\": 0.8,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 90% sure something is here, 80% that it is a car\",\r\n   \"review\": {\r\n    \"became\": \"ignore\",\r\n    \"by\": \"R\",\r\n    \"at\": \"t1\"\r\n   }\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 500.0,\r\n   \"y\": 300.0,\r\n   \"class\": \"boat\",\r\n   \"score\": 0.6,\r\n   \"class_score\": 0.7,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 60% sure something is here, 70% that it is a boat\",\r\n   \"review\": {\r\n    \"became\": \"boat\",\r\n    \"label_id\": 12,\r\n    \"label_x\": 501.0,\r\n    \"label_y\": 299.0,\r\n    \"by\": \"R\",\r\n    \"at\": \"t2\",\r\n    \"extra\": [\r\n     1\r\n    ]\r\n   }\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_03.tif\",\r\n   \"image_width\": 900,\r\n   \"image_height\": 700,\r\n   \"x\": 10.0,\r\n   \"y\": 10.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.55,\r\n   \"class_score\": 0.5,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 55% sure something is here, 50% that it is a car\",\r\n   \"review\": {\r\n    \"became\": \"car\",\r\n    \"label_id\": 30,\r\n    \"by\": \"S\",\r\n    \"at\": \"t3\"\r\n   }\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 700.0,\r\n   \"y\": 700.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.5,\r\n   \"class_score\": 0.5,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 50% sure something is here, 50% that it is a car\",\r\n   \"review\": {\r\n    \"became\": \"ignore\",\r\n    \"by\": \"R\",\r\n    \"at\": \"t4\"\r\n   }\r\n  },\r\n  {\r\n   \"image\": \"C:/elsewhere/scene_09.tif\",\r\n   \"image_width\": 10,\r\n   \"image_height\": 10,\r\n   \"x\": 1.0,\r\n   \"y\": 1.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.5,\r\n   \"class_score\": 0.5,\r\n   \"size_px\": 2.0,\r\n   \"description\": \"Detector: 50% sure something is here, 50% that it is a car\"\r\n  }\r\n ]\r\n}",
+   "written": [
+    5,
+    4,
+    1
+   ]
+  },
+  {
+   "name": "images none: the covered",
+   "earlier": "{\n \"created\": \"2026-12-01T00:00:00Z\",\n \"creator\": \"GeoLabeller 3.0.0\",\n \"chips\": [\n  {\n   \"image\": \"C:/data/scene_01.tif\",\n   \"image_width\": 1000,\n   \"image_height\": 800,\n   \"x\": 100.0,\n   \"y\": 100.0,\n   \"class\": \"car\",\n   \"score\": 0.9,\n   \"class_score\": 0.8,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 90% sure something is here, 80% that it is a car\",\n   \"review\": {\n    \"became\": \"ignore\",\n    \"by\": \"R\",\n    \"at\": \"t1\"\n   }\n  },\n  {\n   \"image\": \"C:/data/scene_01.tif\",\n   \"image_width\": 1000,\n   \"image_height\": 800,\n   \"x\": 500.0,\n   \"y\": 300.0,\n   \"class\": \"boat\",\n   \"score\": 0.6,\n   \"class_score\": 0.7,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 60% sure something is here, 70% that it is a boat\",\n   \"review\": {\n    \"became\": \"boat\",\n    \"label_id\": 12,\n    \"label_x\": 501.0,\n    \"label_y\": 299.0,\n    \"by\": \"R\",\n    \"at\": \"t2\",\n    \"extra\": [\n     1\n    ]\n   }\n  },\n  {\n   \"image\": \"C:/data/scene_02.tif\",\n   \"image_width\": 900,\n   \"image_height\": 700,\n   \"x\": 50.0,\n   \"y\": 60.0,\n   \"class\": \"car\",\n   \"score\": 0.7,\n   \"class_score\": 0.9,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 70% sure something is here, 90% that it is a car\"\n  },\n  {\n   \"image\": \"C:/data/scene_03.tif\",\n   \"image_width\": 900,\n   \"image_height\": 700,\n   \"x\": 10.0,\n   \"y\": 10.0,\n   \"class\": \"car\",\n   \"score\": 0.55,\n   \"class_score\": 0.5,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 55% sure something is here, 50% that it is a car\",\n   \"review\": {\n    \"became\": \"car\",\n    \"label_id\": 30,\n    \"by\": \"S\",\n    \"at\": \"t3\"\n   }\n  },\n  {\n   \"image\": \"C:/data/scene_01.tif\",\n   \"image_width\": 1000,\n   \"image_height\": 800,\n   \"x\": 700.0,\n   \"y\": 700.0,\n   \"class\": \"car\",\n   \"score\": 0.5,\n   \"class_score\": 0.5,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 50% sure something is here, 50% that it is a car\",\n   \"review\": {\n    \"became\": \"ignore\",\n    \"by\": \"R\",\n    \"at\": \"t4\"\n   }\n  },\n  {\n   \"image\": \"C:/elsewhere/scene_09.tif\",\n   \"image_width\": 10,\n   \"image_height\": 10,\n   \"x\": 1.0,\n   \"y\": 1.0,\n   \"class\": \"car\",\n   \"score\": 0.5,\n   \"class_score\": 0.5,\n   \"size_px\": 2.0,\n   \"description\": \"Detector: 50% sure something is here, 50% that it is a car\"\n  }\n ],\n \"x_tool\": {\n  \"kept\": true\n }\n}",
+   "earlier_bytes": false,
+   "proposals": [
+    [
+     "C:/data/scene_01.tif",
+     1000,
+     800,
+     104.0,
+     98.0,
+     "car",
+     0.92,
+     0.8,
+     40.0
+    ],
+    [
+     "C:/data/scene_01.tif",
+     1000,
+     800,
+     519.0,
+     300.0,
+     "boat",
+     0.61,
+     0.7,
+     40.0
+    ]
+   ],
+   "covered": [
+    "C:/data/scene_01.tif"
+   ],
+   "images": [],
+   "meta": null,
+   "tolerance": 8.0,
+   "after": "{\r\n \"created\": \"2026-12-09T14:41:00Z\",\r\n \"creator\": \"GeoLabeller 3.0.0\",\r\n \"chips\": [\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 104.0,\r\n   \"y\": 98.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.92,\r\n   \"class_score\": 0.8,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 92% sure something is here, 80% that it is a car\",\r\n   \"review\": {\r\n    \"became\": \"ignore\",\r\n    \"by\": \"R\",\r\n    \"at\": \"t1\"\r\n   }\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 519.0,\r\n   \"y\": 300.0,\r\n   \"class\": \"boat\",\r\n   \"score\": 0.61,\r\n   \"class_score\": 0.7,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 61% sure something is here, 70% that it is a boat\"\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 500.0,\r\n   \"y\": 300.0,\r\n   \"class\": \"boat\",\r\n   \"score\": 0.6,\r\n   \"class_score\": 0.7,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 60% sure something is here, 70% that it is a boat\",\r\n   \"review\": {\r\n    \"became\": \"boat\",\r\n    \"label_id\": 12,\r\n    \"label_x\": 501.0,\r\n    \"label_y\": 299.0,\r\n    \"by\": \"R\",\r\n    \"at\": \"t2\",\r\n    \"extra\": [\r\n     1\r\n    ]\r\n   }\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_02.tif\",\r\n   \"image_width\": 900,\r\n   \"image_height\": 700,\r\n   \"x\": 50.0,\r\n   \"y\": 60.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.7,\r\n   \"class_score\": 0.9,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 70% sure something is here, 90% that it is a car\"\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_03.tif\",\r\n   \"image_width\": 900,\r\n   \"image_height\": 700,\r\n   \"x\": 10.0,\r\n   \"y\": 10.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.55,\r\n   \"class_score\": 0.5,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 55% sure something is here, 50% that it is a car\",\r\n   \"review\": {\r\n    \"became\": \"car\",\r\n    \"label_id\": 30,\r\n    \"by\": \"S\",\r\n    \"at\": \"t3\"\r\n   }\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 700.0,\r\n   \"y\": 700.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.5,\r\n   \"class_score\": 0.5,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 50% sure something is here, 50% that it is a car\",\r\n   \"review\": {\r\n    \"became\": \"ignore\",\r\n    \"by\": \"R\",\r\n    \"at\": \"t4\"\r\n   }\r\n  },\r\n  {\r\n   \"image\": \"C:/elsewhere/scene_09.tif\",\r\n   \"image_width\": 10,\r\n   \"image_height\": 10,\r\n   \"x\": 1.0,\r\n   \"y\": 1.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.5,\r\n   \"class_score\": 0.5,\r\n   \"size_px\": 2.0,\r\n   \"description\": \"Detector: 50% sure something is here, 50% that it is a car\"\r\n  }\r\n ]\r\n}",
+   "written": [
+    7,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "not json",
+   "earlier": "{ nope",
+   "earlier_bytes": false,
+   "proposals": [
+    [
+     "C:/data/scene_01.tif",
+     1000,
+     800,
+     100.0,
+     100.0,
+     "car",
+     0.9,
+     0.8,
+     40.0
+    ],
+    [
+     "C:/data/scene_01.tif",
+     1000,
+     800,
+     500.0,
+     300.0,
+     "boat",
+     0.6,
+     0.7,
+     40.0
+    ]
+   ],
+   "covered": [
+    "C:/data/scene_01.tif"
+   ],
+   "images": [
+    "C:/data/scene_01.tif",
+    "C:/data/scene_02.tif"
+   ],
+   "meta": null,
+   "tolerance": 8.0,
+   "after": "{\r\n \"created\": \"2026-12-09T14:41:00Z\",\r\n \"creator\": \"GeoLabeller 3.0.0\",\r\n \"chips\": [\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 100.0,\r\n   \"y\": 100.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.9,\r\n   \"class_score\": 0.8,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 90% sure something is here, 80% that it is a car\"\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 500.0,\r\n   \"y\": 300.0,\r\n   \"class\": \"boat\",\r\n   \"score\": 0.6,\r\n   \"class_score\": 0.7,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 60% sure something is here, 70% that it is a boat\"\r\n  }\r\n ]\r\n}",
+   "written": [
+    2,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "not utf-8",
+   "earlier": "\u00ff\u00fe\u0000junk",
+   "earlier_bytes": true,
+   "proposals": [
+    [
+     "C:/data/scene_01.tif",
+     1000,
+     800,
+     100.0,
+     100.0,
+     "car",
+     0.9,
+     0.8,
+     40.0
+    ]
+   ],
+   "covered": [
+    "C:/data/scene_01.tif"
+   ],
+   "images": [
+    "C:/data/scene_01.tif"
+   ],
+   "meta": null,
+   "tolerance": 8.0,
+   "after": "{\r\n \"created\": \"2026-12-09T14:41:00Z\",\r\n \"creator\": \"GeoLabeller 3.0.0\",\r\n \"chips\": [\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 100.0,\r\n   \"y\": 100.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.9,\r\n   \"class_score\": 0.8,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 90% sure something is here, 80% that it is a car\"\r\n  }\r\n ]\r\n}",
+   "written": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "not chips",
+   "earlier": "{\"items\": 5}",
+   "earlier_bytes": false,
+   "proposals": [
+    [
+     "C:/data/scene_01.tif",
+     1000,
+     800,
+     100.0,
+     100.0,
+     "car",
+     0.9,
+     0.8,
+     40.0
+    ]
+   ],
+   "covered": [
+    "C:/data/scene_01.tif"
+   ],
+   "images": [
+    "C:/data/scene_01.tif"
+   ],
+   "meta": null,
+   "tolerance": 8.0,
+   "after": "{\r\n \"created\": \"2026-12-09T14:41:00Z\",\r\n \"creator\": \"GeoLabeller 3.0.0\",\r\n \"chips\": [\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 100.0,\r\n   \"y\": 100.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.9,\r\n   \"class_score\": 0.8,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 90% sure something is here, 80% that it is a car\"\r\n  }\r\n ]\r\n}",
+   "written": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "meta",
+   "earlier": null,
+   "earlier_bytes": true,
+   "proposals": [
+    [
+     "C:/data/scene_01.tif",
+     1000,
+     800,
+     100.0,
+     100.0,
+     "car",
+     0.9,
+     0.8,
+     40.0
+    ]
+   ],
+   "covered": [
+    "C:/data/scene_01.tif"
+   ],
+   "images": [
+    "C:/data/scene_01.tif"
+   ],
+   "meta": {
+    "chips": "replaced",
+    "creator": "someone",
+    "\u00e9": 1
+   },
+   "tolerance": 8.0,
+   "after": "{\r\n \"created\": \"2026-12-09T14:41:00Z\",\r\n \"creator\": \"someone\",\r\n \"chips\": [\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 100.0,\r\n   \"y\": 100.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.9,\r\n   \"class_score\": 0.8,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 90% sure something is here, 80% that it is a car\"\r\n  }\r\n ],\r\n \"\\u00e9\": 1\r\n}",
+   "written": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "name": "two of one name",
+   "earlier": "[{\"image\": \"D:/y/scene.tif\", \"image_width\": 10, \"image_height\": 10, \"x\": 5.0, \"y\": 5.0, \"class\": \"car\", \"score\": 0.5, \"class_score\": 0.5, \"size_px\": 4.0, \"description\": \"Detector: 50% sure something is here, 50% that it is a car\", \"review\": {\"became\": \"ignore\"}}, {\"image\": \"scene.tif\", \"image_width\": 10, \"image_height\": 10, \"x\": 9.0, \"y\": 9.0, \"class\": \"car\", \"score\": 0.5, \"class_score\": 0.5, \"size_px\": 4.0, \"description\": \"Detector: 50% sure something is here, 50% that it is a car\", \"review\": {\"became\": \"car\", \"label_id\": 4}}]",
+   "earlier_bytes": false,
+   "proposals": [
+    [
+     "C:/two/y/scene.tif",
+     10,
+     10,
+     5.5,
+     5.5,
+     "car",
+     0.6,
+     0.6,
+     8.0
+    ]
+   ],
+   "covered": [
+    "C:/two/y/scene.tif"
+   ],
+   "images": [
+    "C:/one/x/scene.tif",
+    "C:/two/y/scene.tif"
+   ],
+   "meta": null,
+   "tolerance": 8.0,
+   "after": "{\r\n \"created\": \"2026-12-09T14:41:00Z\",\r\n \"creator\": \"GeoLabeller 3.0.0\",\r\n \"chips\": [\r\n  {\r\n   \"image\": \"C:/two/y/scene.tif\",\r\n   \"image_width\": 10,\r\n   \"image_height\": 10,\r\n   \"x\": 5.5,\r\n   \"y\": 5.5,\r\n   \"class\": \"car\",\r\n   \"score\": 0.6,\r\n   \"class_score\": 0.6,\r\n   \"size_px\": 4.0,\r\n   \"description\": \"Detector: 60% sure something is here, 60% that it is a car\",\r\n   \"review\": {\r\n    \"became\": \"ignore\"\r\n   }\r\n  },\r\n  {\r\n   \"image\": \"scene.tif\",\r\n   \"image_width\": 10,\r\n   \"image_height\": 10,\r\n   \"x\": 9.0,\r\n   \"y\": 9.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.5,\r\n   \"class_score\": 0.5,\r\n   \"size_px\": 4.0,\r\n   \"description\": \"Detector: 50% sure something is here, 50% that it is a car\",\r\n   \"review\": {\r\n    \"became\": \"car\",\r\n    \"label_id\": 4\r\n   }\r\n  }\r\n ]\r\n}",
+   "written": [
+    2,
+    0,
+    1
+   ]
+  },
+  {
+   "name": "noted already",
+   "earlier": "{\n \"created\": \"2026-12-01T00:00:00Z\",\n \"creator\": \"GeoLabeller 3.0.0\",\n \"chips\": [\n  {\n   \"image\": \"C:/data/scene_01.tif\",\n   \"image_width\": 1000,\n   \"image_height\": 800,\n   \"x\": 100.0,\n   \"y\": 100.0,\n   \"class\": \"car\",\n   \"score\": 0.9,\n   \"class_score\": 0.8,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 90% sure something is here, 80% that it is a car\",\n   \"review\": {\n    \"became\": \"ignore\",\n    \"by\": \"R\",\n    \"at\": \"t1\"\n   }\n  },\n  {\n   \"image\": \"C:/data/scene_01.tif\",\n   \"image_width\": 1000,\n   \"image_height\": 800,\n   \"x\": 500.0,\n   \"y\": 300.0,\n   \"class\": \"boat\",\n   \"score\": 0.6,\n   \"class_score\": 0.7,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 60% sure something is here, 70% that it is a boat\",\n   \"review\": {\n    \"became\": \"boat\",\n    \"label_id\": 12,\n    \"label_x\": 501.0,\n    \"label_y\": 299.0,\n    \"by\": \"R\",\n    \"at\": \"t2\",\n    \"extra\": [\n     1\n    ]\n   }\n  },\n  {\n   \"image\": \"C:/data/scene_02.tif\",\n   \"image_width\": 900,\n   \"image_height\": 700,\n   \"x\": 50.0,\n   \"y\": 60.0,\n   \"class\": \"car\",\n   \"score\": 0.7,\n   \"class_score\": 0.9,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 70% sure something is here, 90% that it is a car\"\n  },\n  {\n   \"image\": \"C:/data/scene_03.tif\",\n   \"image_width\": 900,\n   \"image_height\": 700,\n   \"x\": 10.0,\n   \"y\": 10.0,\n   \"class\": \"car\",\n   \"score\": 0.55,\n   \"class_score\": 0.5,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 55% sure something is here, 50% that it is a car\",\n   \"review\": {\n    \"became\": \"car\",\n    \"label_id\": 30,\n    \"by\": \"S\",\n    \"at\": \"t3\"\n   }\n  },\n  {\n   \"image\": \"C:/data/scene_01.tif\",\n   \"image_width\": 1000,\n   \"image_height\": 800,\n   \"x\": 700.0,\n   \"y\": 700.0,\n   \"class\": \"car\",\n   \"score\": 0.5,\n   \"class_score\": 0.5,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 50% sure something is here, 50% that it is a car\",\n   \"review\": {\n    \"became\": \"ignore\",\n    \"by\": \"R\",\n    \"at\": \"t4\"\n   }\n  },\n  {\n   \"image\": \"C:/elsewhere/scene_09.tif\",\n   \"image_width\": 10,\n   \"image_height\": 10,\n   \"x\": 1.0,\n   \"y\": 1.0,\n   \"class\": \"car\",\n   \"score\": 0.5,\n   \"class_score\": 0.5,\n   \"size_px\": 2.0,\n   \"description\": \"Detector: 50% sure something is here, 50% that it is a car\"\n  }\n ],\n \"x_tool\": {\n  \"kept\": true\n }\n}",
+   "earlier_bytes": false,
+   "proposals": [
+    [
+     "C:/data/scene_01.tif",
+     1000,
+     800,
+     101.0,
+     101.0,
+     "car",
+     0.9,
+     0.8,
+     40.0
+    ],
+    [
+     "C:/data/scene_01.tif",
+     1000,
+     800,
+     99.0,
+     99.0,
+     "car",
+     0.9,
+     0.8,
+     40.0,
+     {
+      "became": "ignore",
+      "by": "R",
+      "at": "t1",
+      "other": 1
+     }
+    ],
+    [
+     "C:/data/scene_01.tif",
+     1000,
+     800,
+     509.0,
+     301.0,
+     "boat",
+     0.6,
+     0.7,
+     4.0
+    ]
+   ],
+   "covered": [
+    "C:/data/scene_01.tif"
+   ],
+   "images": [
+    "C:/data/scene_01.tif",
+    "C:/data/scene_02.tif",
+    "C:/data/scene_03.tif"
+   ],
+   "meta": null,
+   "tolerance": 8.0,
+   "after": "{\r\n \"created\": \"2026-12-09T14:41:00Z\",\r\n \"creator\": \"GeoLabeller 3.0.0\",\r\n \"chips\": [\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 101.0,\r\n   \"y\": 101.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.9,\r\n   \"class_score\": 0.8,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 90% sure something is here, 80% that it is a car\"\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 99.0,\r\n   \"y\": 99.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.9,\r\n   \"class_score\": 0.8,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 90% sure something is here, 80% that it is a car\",\r\n   \"review\": {\r\n    \"became\": \"ignore\",\r\n    \"by\": \"R\",\r\n    \"at\": \"t1\",\r\n    \"other\": 1\r\n   }\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 509.0,\r\n   \"y\": 301.0,\r\n   \"class\": \"boat\",\r\n   \"score\": 0.6,\r\n   \"class_score\": 0.7,\r\n   \"size_px\": 2.0,\r\n   \"description\": \"Detector: 60% sure something is here, 70% that it is a boat\"\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 500.0,\r\n   \"y\": 300.0,\r\n   \"class\": \"boat\",\r\n   \"score\": 0.6,\r\n   \"class_score\": 0.7,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 60% sure something is here, 70% that it is a boat\",\r\n   \"review\": {\r\n    \"became\": \"boat\",\r\n    \"label_id\": 12,\r\n    \"label_x\": 501.0,\r\n    \"label_y\": 299.0,\r\n    \"by\": \"R\",\r\n    \"at\": \"t2\",\r\n    \"extra\": [\r\n     1\r\n    ]\r\n   }\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_02.tif\",\r\n   \"image_width\": 900,\r\n   \"image_height\": 700,\r\n   \"x\": 50.0,\r\n   \"y\": 60.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.7,\r\n   \"class_score\": 0.9,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 70% sure something is here, 90% that it is a car\"\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_03.tif\",\r\n   \"image_width\": 900,\r\n   \"image_height\": 700,\r\n   \"x\": 10.0,\r\n   \"y\": 10.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.55,\r\n   \"class_score\": 0.5,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 55% sure something is here, 50% that it is a car\",\r\n   \"review\": {\r\n    \"became\": \"car\",\r\n    \"label_id\": 30,\r\n    \"by\": \"S\",\r\n    \"at\": \"t3\"\r\n   }\r\n  },\r\n  {\r\n   \"image\": \"C:/data/scene_01.tif\",\r\n   \"image_width\": 1000,\r\n   \"image_height\": 800,\r\n   \"x\": 700.0,\r\n   \"y\": 700.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.5,\r\n   \"class_score\": 0.5,\r\n   \"size_px\": 20.0,\r\n   \"description\": \"Detector: 50% sure something is here, 50% that it is a car\",\r\n   \"review\": {\r\n    \"became\": \"ignore\",\r\n    \"by\": \"R\",\r\n    \"at\": \"t4\"\r\n   }\r\n  },\r\n  {\r\n   \"image\": \"C:/elsewhere/scene_09.tif\",\r\n   \"image_width\": 10,\r\n   \"image_height\": 10,\r\n   \"x\": 1.0,\r\n   \"y\": 1.0,\r\n   \"class\": \"car\",\r\n   \"score\": 0.5,\r\n   \"class_score\": 0.5,\r\n   \"size_px\": 2.0,\r\n   \"description\": \"Detector: 50% sure something is here, 50% that it is a car\"\r\n  }\r\n ]\r\n}",
+   "written": [
+    8,
+    2,
+    3
+   ]
+  },
+  {
+   "name": "unicode",
+   "earlier": null,
+   "earlier_bytes": true,
+   "proposals": [
+    [
+     "C:/\u00e9t\u00e9/\u573a.tif",
+     10,
+     10,
+     1.0,
+     2.0,
+     "\u6c7d\u8f66",
+     0.3,
+     0.4,
+     2.0
+    ]
+   ],
+   "covered": [
+    "C:/\u00e9t\u00e9/\u573a.tif"
+   ],
+   "images": [],
+   "meta": null,
+   "tolerance": 8.0,
+   "after": "{\r\n \"created\": \"2026-12-09T14:41:00Z\",\r\n \"creator\": \"GeoLabeller 3.0.0\",\r\n \"chips\": [\r\n  {\r\n   \"image\": \"C:/\\u00e9t\\u00e9/\\u573a.tif\",\r\n   \"image_width\": 10,\r\n   \"image_height\": 10,\r\n   \"x\": 1.0,\r\n   \"y\": 2.0,\r\n   \"class\": \"\\u6c7d\\u8f66\",\r\n   \"score\": 0.3,\r\n   \"class_score\": 0.4,\r\n   \"size_px\": 1.0,\r\n   \"description\": \"Detector: 30% sure something is here, 40% that it is a \\u6c7d\\u8f66\"\r\n  }\r\n ]\r\n}",
+   "written": [
+    1,
+    0,
+    0
+   ]
+  }
+ ],
+ "notes": [
+  {
+   "text": "{\n \"created\": \"2026-12-01T00:00:00Z\",\n \"creator\": \"GeoLabeller 3.0.0\",\n \"chips\": [\n  {\n   \"image\": \"C:/data/scene_01.tif\",\n   \"image_width\": 1000,\n   \"image_height\": 800,\n   \"x\": 100.0,\n   \"y\": 100.0,\n   \"class\": \"car\",\n   \"score\": 0.9,\n   \"class_score\": 0.8,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 90% sure something is here, 80% that it is a car\",\n   \"review\": {\n    \"became\": \"ignore\",\n    \"by\": \"R\",\n    \"at\": \"t1\"\n   }\n  },\n  {\n   \"image\": \"C:/data/scene_01.tif\",\n   \"image_width\": 1000,\n   \"image_height\": 800,\n   \"x\": 500.0,\n   \"y\": 300.0,\n   \"class\": \"boat\",\n   \"score\": 0.6,\n   \"class_score\": 0.7,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 60% sure something is here, 70% that it is a boat\",\n   \"review\": {\n    \"became\": \"boat\",\n    \"label_id\": 12,\n    \"label_x\": 501.0,\n    \"label_y\": 299.0,\n    \"by\": \"R\",\n    \"at\": \"t2\",\n    \"extra\": [\n     1\n    ]\n   }\n  },\n  {\n   \"image\": \"C:/data/scene_02.tif\",\n   \"image_width\": 900,\n   \"image_height\": 700,\n   \"x\": 50.0,\n   \"y\": 60.0,\n   \"class\": \"car\",\n   \"score\": 0.7,\n   \"class_score\": 0.9,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 70% sure something is here, 90% that it is a car\"\n  },\n  {\n   \"image\": \"C:/data/scene_03.tif\",\n   \"image_width\": 900,\n   \"image_height\": 700,\n   \"x\": 10.0,\n   \"y\": 10.0,\n   \"class\": \"car\",\n   \"score\": 0.55,\n   \"class_score\": 0.5,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 55% sure something is here, 50% that it is a car\",\n   \"review\": {\n    \"became\": \"car\",\n    \"label_id\": 30,\n    \"by\": \"S\",\n    \"at\": \"t3\"\n   }\n  },\n  {\n   \"image\": \"C:/data/scene_01.tif\",\n   \"image_width\": 1000,\n   \"image_height\": 800,\n   \"x\": 700.0,\n   \"y\": 700.0,\n   \"class\": \"car\",\n   \"score\": 0.5,\n   \"class_score\": 0.5,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 50% sure something is here, 50% that it is a car\",\n   \"review\": {\n    \"became\": \"ignore\",\n    \"by\": \"R\",\n    \"at\": \"t4\"\n   }\n  },\n  {\n   \"image\": \"C:/elsewhere/scene_09.tif\",\n   \"image_width\": 10,\n   \"image_height\": 10,\n   \"x\": 1.0,\n   \"y\": 1.0,\n   \"class\": \"car\",\n   \"score\": 0.5,\n   \"class_score\": 0.5,\n   \"size_px\": 2.0,\n   \"description\": \"Detector: 50% sure something is here, 50% that it is a car\"\n  }\n ],\n \"x_tool\": {\n  \"kept\": true\n }\n}",
+   "images": [
+    "C:/data/scene_01.tif",
+    "C:/data/scene_02.tif",
+    "C:/data/scene_03.tif"
+   ],
+   "imported": [
+    12,
+    30
+   ],
+   "ignored": {
+    "C:/data/scene_01.tif": [
+     [
+      100.0,
+      100.0
+     ],
+     [
+      700.0,
+      700.0
+     ]
+    ]
+   },
+   "noted": 4
+  },
+  {
+   "text": "{\n \"created\": \"2026-12-01T00:00:00Z\",\n \"creator\": \"GeoLabeller 3.0.0\",\n \"chips\": [\n  {\n   \"image\": \"C:/data/scene_01.tif\",\n   \"image_width\": 1000,\n   \"image_height\": 800,\n   \"x\": 100.0,\n   \"y\": 100.0,\n   \"class\": \"car\",\n   \"score\": 0.9,\n   \"class_score\": 0.8,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 90% sure something is here, 80% that it is a car\",\n   \"review\": {\n    \"became\": \"ignore\",\n    \"by\": \"R\",\n    \"at\": \"t1\"\n   }\n  },\n  {\n   \"image\": \"C:/data/scene_01.tif\",\n   \"image_width\": 1000,\n   \"image_height\": 800,\n   \"x\": 500.0,\n   \"y\": 300.0,\n   \"class\": \"boat\",\n   \"score\": 0.6,\n   \"class_score\": 0.7,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 60% sure something is here, 70% that it is a boat\",\n   \"review\": {\n    \"became\": \"boat\",\n    \"label_id\": 12,\n    \"label_x\": 501.0,\n    \"label_y\": 299.0,\n    \"by\": \"R\",\n    \"at\": \"t2\",\n    \"extra\": [\n     1\n    ]\n   }\n  },\n  {\n   \"image\": \"C:/data/scene_02.tif\",\n   \"image_width\": 900,\n   \"image_height\": 700,\n   \"x\": 50.0,\n   \"y\": 60.0,\n   \"class\": \"car\",\n   \"score\": 0.7,\n   \"class_score\": 0.9,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 70% sure something is here, 90% that it is a car\"\n  },\n  {\n   \"image\": \"C:/data/scene_03.tif\",\n   \"image_width\": 900,\n   \"image_height\": 700,\n   \"x\": 10.0,\n   \"y\": 10.0,\n   \"class\": \"car\",\n   \"score\": 0.55,\n   \"class_score\": 0.5,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 55% sure something is here, 50% that it is a car\",\n   \"review\": {\n    \"became\": \"car\",\n    \"label_id\": 30,\n    \"by\": \"S\",\n    \"at\": \"t3\"\n   }\n  },\n  {\n   \"image\": \"C:/data/scene_01.tif\",\n   \"image_width\": 1000,\n   \"image_height\": 800,\n   \"x\": 700.0,\n   \"y\": 700.0,\n   \"class\": \"car\",\n   \"score\": 0.5,\n   \"class_score\": 0.5,\n   \"size_px\": 20.0,\n   \"description\": \"Detector: 50% sure something is here, 50% that it is a car\",\n   \"review\": {\n    \"became\": \"ignore\",\n    \"by\": \"R\",\n    \"at\": \"t4\"\n   }\n  },\n  {\n   \"image\": \"C:/elsewhere/scene_09.tif\",\n   \"image_width\": 10,\n   \"image_height\": 10,\n   \"x\": 1.0,\n   \"y\": 1.0,\n   \"class\": \"car\",\n   \"score\": 0.5,\n   \"class_score\": 0.5,\n   \"size_px\": 2.0,\n   \"description\": \"Detector: 50% sure something is here, 50% that it is a car\"\n  }\n ],\n \"x_tool\": {\n  \"kept\": true\n }\n}",
+   "images": [
+    "C:/data/scene_01.tif"
+   ],
+   "imported": [
+    12,
+    30
+   ],
+   "ignored": {
+    "C:/data/scene_01.tif": [
+     [
+      100.0,
+      100.0
+     ],
+     [
+      700.0,
+      700.0
+     ]
+    ]
+   },
+   "noted": 4
+  },
+  {
+   "text": "[{\"image\": \"D:/y/scene.tif\", \"image_width\": 10, \"image_height\": 10, \"x\": 5.0, \"y\": 5.0, \"class\": \"car\", \"score\": 0.5, \"class_score\": 0.5, \"size_px\": 4.0, \"description\": \"Detector: 50% sure something is here, 50% that it is a car\", \"review\": {\"became\": \"ignore\"}}, {\"image\": \"scene.tif\", \"image_width\": 10, \"image_height\": 10, \"x\": 9.0, \"y\": 9.0, \"class\": \"car\", \"score\": 0.5, \"class_score\": 0.5, \"size_px\": 4.0, \"description\": \"Detector: 50% sure something is here, 50% that it is a car\", \"review\": {\"became\": \"car\", \"label_id\": 4}}]",
+   "images": [
+    "C:/two/y/scene.tif",
+    "C:/one/x/scene.tif"
+   ],
+   "imported": [
+    4
+   ],
+   "ignored": {
+    "C:/two/y/scene.tif": [
+     [
+      5.0,
+      5.0
+     ]
+    ]
+   },
+   "noted": 2
+  },
+  {
+   "text": "[]",
+   "images": [
+    "C:/data/scene_01.tif"
+   ],
+   "imported": [],
+   "ignored": {},
+   "noted": 0
+  },
+  {
+   "text": "nonsense",
+   "images": [
+    "C:/data/scene_01.tif"
+   ],
+   "imported": [],
+   "ignored": {},
+   "noted": 0
+  },
+  {
+   "text": "[{\"image\": null, \"file\": \"C:/data/scene_01.tif\", \"x\": 1, \"y\": 2, \"class\": \"car\", \"review\": {\"became\": \"ignore\"}}, {\"file\": \"C:/data/scene_01.tif\", \"x\": 3, \"y\": 4, \"class\": \"car\", \"review\": {\"became\": \"ignore\"}}, {\"image\": \"C:/data/scene_01.tif\", \"x\": 5, \"y\": 6, \"class\": \"car\", \"review\": {\"became\": \"car\", \"label_id\": 7.0}}, {\"image\": \"C:/data/scene_01.tif\", \"x\": 7, \"y\": 8, \"class\": \"car\", \"review\": {\"became\": \"car\"}}]",
+   "images": [
+    "C:/data/scene_01.tif",
+    "C:/x/None"
+   ],
+   "imported": [
+    7
+   ],
+   "ignored": {
+    "C:/data/scene_01.tif": [
+     [
+      3.0,
+      4.0
+     ]
+    ]
+   },
+   "noted": 3
+  },
+  {
+   "text": null,
+   "images": [
+    "C:/data/scene_01.tif"
+   ],
+   "imported": [],
+   "ignored": {},
+   "noted": 0
+  }
+ ],
+ "creator": "GeoLabeller 3.0.0",
+ "created": "2026-12-09T14:41:00Z"
+}

@@ -1,2 +1,4 @@
 *.onnx binary
 *.bin binary
+*.h5 binary
+*.pt binary

@@ -1,9 +1,12 @@
 #include "core/python_random.h"
 
+#include <algorithm>
 #include <bit>
 #include <cmath>
 #include <stdexcept>
 #include <unordered_set>
+
+#include <intrin.h>
 
 namespace geolabeller {
 
@@ -309,6 +312,78 @@ std::uint64_t NumpyGenerator::interval(std::uint64_t max) {
         }
     }
     return value;
+}
+
+std::uint64_t NumpyGenerator::bounded(std::uint64_t max) {
+    if (max == 0) return 0;
+    if (max <= 0xffffffffULL) {
+        if (max == 0xffffffffULL) return next_u32();
+        // buffered_bounded_lemire_uint32
+        const auto excluded = static_cast<std::uint32_t>(max + 1);
+        std::uint64_t m = static_cast<std::uint64_t>(next_u32()) * excluded;
+        auto leftover = static_cast<std::uint32_t>(m);
+        if (leftover < excluded) {
+            const std::uint32_t threshold =
+                (0xffffffffU - static_cast<std::uint32_t>(max)) % excluded;
+            while (leftover < threshold) {
+                m = static_cast<std::uint64_t>(next_u32()) * excluded;
+                leftover = static_cast<std::uint32_t>(m);
+            }
+        }
+        return m >> 32;
+    }
+    if (max == 0xffffffffffffffffULL) return next_u64();
+    // bounded_lemire_uint64: the 128-bit product's high half.
+    const std::uint64_t excluded = max + 1;
+    std::uint64_t high = 0;
+    std::uint64_t leftover = _umul128(next_u64(), excluded, &high);
+    if (leftover < excluded) {
+        const std::uint64_t threshold = (0xffffffffffffffffULL - max) % excluded;
+        while (leftover < threshold) {
+            leftover = _umul128(next_u64(), excluded, &high);
+        }
+    }
+    return high;
+}
+
+std::vector<std::int64_t> NumpyGenerator::choice_without_replacement(
+    std::int64_t n, std::int64_t size) {
+    if (size > n) {
+        throw std::invalid_argument(
+            "Cannot take a larger sample than population when replace is "
+            "False");
+    }
+    if (size < 0) throw std::invalid_argument("negative dimensions are not allowed");
+    // _shuffle_int: positions n-1 down to ``first`` swapped with one at or
+    // before them.
+    const auto shuffle_from = [this](std::vector<std::int64_t>& data,
+                                     std::int64_t count, std::int64_t first) {
+        for (std::int64_t i = count - 1; i >= first; --i) {
+            const auto j = static_cast<size_t>(bounded(static_cast<std::uint64_t>(i)));
+            std::swap(data[static_cast<size_t>(i)], data[j]);
+        }
+    };
+    constexpr std::int64_t kCutoff = 50;
+    if (n > 10000 && size > n / kCutoff) {
+        std::vector<std::int64_t> all(static_cast<size_t>(n));
+        for (std::int64_t i = 0; i < n; ++i) all[static_cast<size_t>(i)] = i;
+        shuffle_from(all, n, std::max<std::int64_t>(n - size, 1));
+        return std::vector<std::int64_t>(all.end() - size, all.end());
+    }
+    // Floyd's: for j from n - size up, a number in [0, j], or j itself
+    // when that number is taken already.
+    std::vector<std::int64_t> picks(static_cast<size_t>(size));
+    std::unordered_set<std::int64_t> taken;
+    taken.reserve(static_cast<size_t>(size) * 2);
+    for (std::int64_t j = n - size; j < n; ++j) {
+        const auto value =
+            static_cast<std::int64_t>(bounded(static_cast<std::uint64_t>(j)));
+        const std::int64_t pick = taken.insert(value).second ? value : j;
+        if (pick == j) taken.insert(j);
+        picks[static_cast<size_t>(j - n + size)] = pick;
+    }
+    shuffle_from(picks, size, 1);
+    return picks;
 }
 
 }  // namespace geolabeller

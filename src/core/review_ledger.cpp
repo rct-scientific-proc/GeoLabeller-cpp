@@ -254,6 +254,67 @@ const Verdict* LedgerIndex::find(std::string_view image, double pixel_x,
     return best ? best->verdict : nullptr;
 }
 
+std::vector<size_t> LedgerIndex::within(
+    std::string_view image, double pixel_x, double pixel_y, double radius,
+    const std::optional<std::string>& group) const {
+    const std::string name = image_key(image);
+    // max(0.0, float(radius)): NaN is not above 0.0.
+    if (!(radius > 0.0)) radius = 0.0;
+    const std::int64_t column = review_square(python_floordiv(pixel_x, cell_));
+    const std::int64_t row = review_square(python_floordiv(pixel_y, cell_));
+    const std::int64_t reach =
+        review_square(python_floordiv(radius, cell_)) + 1;
+    const auto wanted = [&](const Verdict& verdict) {
+        if (group && !verdict.group.empty() && verdict.group != *group) {
+            return false;
+        }
+        return python_hypot(verdict.pixel_x - pixel_x,
+                            verdict.pixel_y - pixel_y) <= radius;
+    };
+    std::vector<size_t> found;
+    const double side = 2.0 * static_cast<double>(reach) + 1.0;
+    if (side * side <= static_cast<double>(count_) + 9.0) {
+        // Python's own way, bucket by bucket.
+        for (std::int64_t dx = -reach; dx <= reach; ++dx) {
+            for (std::int64_t dy = -reach; dy <= reach; ++dy) {
+                const auto bucket = buckets_.find({name, column + dx, row + dy});
+                if (bucket == buckets_.end()) continue;
+                for (const size_t index : bucket->second) {
+                    if (wanted((*verdicts_)[index])) found.push_back(index);
+                }
+            }
+        }
+        return found;
+    }
+    // A reach wider than there are entries: every entry looked at once, in
+    // the same order - by bucket column, then row, then as given.
+    struct Met {
+        std::int64_t column;
+        std::int64_t row;
+        size_t index;
+    };
+    std::vector<Met> met;
+    for (size_t index = 0; index < verdicts_->size(); ++index) {
+        const Verdict& verdict = (*verdicts_)[index];
+        if (image_key(verdict.image) != name) continue;
+        const std::int64_t c = review_square(python_floordiv(verdict.pixel_x, cell_));
+        const std::int64_t r = review_square(python_floordiv(verdict.pixel_y, cell_));
+        if (c < column - reach || c > column + reach || r < row - reach ||
+            r > row + reach) {
+            continue;
+        }
+        if (wanted(verdict)) met.push_back({c, r, index});
+    }
+    std::sort(met.begin(), met.end(), [](const Met& a, const Met& b) {
+        if (a.column != b.column) return a.column < b.column;
+        if (a.row != b.row) return a.row < b.row;
+        return a.index < b.index;
+    });
+    found.reserve(met.size());
+    for (const Met& m : met) found.push_back(m.index);
+    return found;
+}
+
 const Verdict* find_verdict(const std::vector<Verdict>& verdicts,
                             std::string_view image, double pixel_x,
                             double pixel_y, double tolerance,

@@ -30,6 +30,7 @@
 
 #include "core/json.h"
 #include "core/review_ledger.h"
+#include "core/review_source.h"
 
 namespace geolabeller {
 
@@ -82,5 +83,93 @@ std::int64_t write_outcomes(
 // with indent=1 and ensure_ascii=False, each "\n" written as "\r\n" (the
 // text-mode write on Windows).
 std::string outcome_file_bytes(const Json& data);
+
+// ``bytes`` as the whole of the file at ``path``, atomically: written to
+// "<name>.tmp" beside it, then put in its place (os.replace); the
+// temporary file is removed if that failed. ReviewFileError
+// ("PermissionError", "OSError") in Python's words when it cannot be.
+void write_file_whole(const std::filesystem::path& path,
+                      const std::string& bytes);
+
+// -- what a detector run keeps of the file it replaces --------------------------
+//
+// A detector's proposals file (core/detections.h) is a file of chips like
+// any other, and gets the same notes. A new run carries the old file's
+// notes onto the proposals it finds again (carry_over) and keeps the rest
+// of what the file remembers (keep_earlier): Find Candidates' rule
+// (Python 2.9.4-2.10.2), restored with the detector.
+
+// read_records: the file's records as they are, and the notes among them
+// as Verdicts at the file's own coordinates, by the record's place in the
+// list (in the file's order).
+struct FileRecords {
+    std::vector<Json> records;
+    std::vector<std::pair<std::int64_t, Verdict>> notes;
+
+    // notes.get(index): the note of the record at ``index``, or null.
+    const Verdict* note_at(std::int64_t index) const;
+};
+
+// A missing file, one that is not JSON or not UTF-8, or one that is not a
+// file of chips reads as no records and no notes; one that is there and
+// cannot be opened (a folder, no rights) throws ReviewFileError
+// ("PermissionError", "OSError"): to its writer it must not pass for
+// empty.
+FileRecords read_records(const std::filesystem::path& path);
+
+// verdict_of: the Verdict a record's note makes, placed at (pixel_x,
+// pixel_y) on ``image``. The candidate must have a note.
+Verdict verdict_of(const Candidate& candidate, double pixel_x, double pixel_y,
+                   const std::string& image, const std::string& group);
+
+// carry_over: each of ``records`` (objects with image, x, y) given the note
+// of the nearest of ``previous`` within reach on the same image - the
+// tolerance, or half the record's "size_px" if that is more - each note
+// once; how many got one. A record written with its note already takes
+// the nearest note in reach first, merged in (note_into). The indices of
+// the notes that went to a record go into ``found_again`` when given. A
+// record that is not an object is passed by; std::invalid_argument for
+// one without a number at "x" or "y".
+std::int64_t carry_over(std::vector<Json>& records,
+                        const std::vector<Verdict>& previous, double tolerance,
+                        std::vector<size_t>* found_again = nullptr);
+
+// _named_among: which of ``paths`` (the project's images) a record names
+// by what it writes - the path itself (separators and letter case aside),
+// else by file name, among several of one name by the longest shared
+// folder tail; none when that does not tell them apart. Each spelling is
+// worked out once.
+class ImageNamer {
+public:
+    explicit ImageNamer(const std::vector<std::string>& paths);
+    std::optional<std::string> operator()(const std::string& written);
+
+private:
+    std::vector<std::pair<std::string, std::string>> exact_;  // spelled, path
+    std::unordered_map<std::string, size_t> exact_at_;
+    std::unordered_map<std::string, std::vector<std::string>> by_name_;
+    std::unordered_map<std::string, std::optional<std::string>> known_;
+};
+
+// keep_earlier's answer: the earlier records to write after the run's own,
+// in the file's order; how many are answers not found again, and how many
+// lie on images the run did not look at.
+struct KeptRecords {
+    std::vector<Json> kept;
+    std::int64_t answers = 0;
+    std::int64_t elsewhere = 0;
+};
+
+// keep_earlier: what a detector run leaves of the file it replaces,
+// besides its own ``records`` (which take the notes they find again:
+// carry_over). Of the ``earlier`` records with their ``notes``
+// (read_records): on an image the run looked at (``covered``, paths), one
+// with a note stays unless a new record found the spot again, and one
+// without goes; on any other image every record stays. ``images``: the
+// project's images' paths, by which a record names its image.
+KeptRecords keep_earlier(std::vector<Json>& records, const FileRecords& earlier,
+                         const std::vector<std::string>& covered,
+                         const std::vector<std::string>& images,
+                         double tolerance);
 
 }  // namespace geolabeller

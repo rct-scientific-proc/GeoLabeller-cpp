@@ -1,0 +1,488 @@
+[
+ {
+  "input": "{}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "null",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "[1, 2]",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "\"text\"",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"metres\": 24.5, \"pixels\": 64, \"left_out\": [\"b\", \"a\"], \"split\": [60, 20, 20], \"ratio\": 5.0, \"batch\": 128, \"epochs\": 30, \"mining\": 2, \"second_look\": false, \"views\": 2, \"threshold\": 0.35, \"seed\": 42}",
+  "output": "{\"metres\": 24.5, \"pixels\": 64, \"left_out\": [\"b\", \"a\"], \"split\": [60, 20, 20], \"ratio\": 5.0, \"batch\": 128, \"epochs\": 30, \"mining\": 2, \"second_look\": false, \"views\": 2, \"threshold\": 0.35, \"seed\": 42}",
+  "shares": [
+   0.6,
+   0.2,
+   0.2
+  ]
+ },
+ {
+  "input": "{\"metres\": \"25\", \"pixels\": \"64\", \"ratio\": \"7.5\", \"seed\": \"12\"}",
+  "output": "{\"metres\": 25.0, \"pixels\": 64, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 7.5, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 12}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"metres\": 0}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"metres\": NaN}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"metres\": Infinity}",
+  "output": "{\"metres\": Infinity, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"pixels\": -3, \"batch\": 99999}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"pixels\": 0.5}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"pixels\": 12.9, \"epochs\": 0, \"batch\": 1}",
+  "output": "{\"metres\": 30.0, \"pixels\": 12, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 8, \"epochs\": 1, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"split\": [50, 20, 20]}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"split\": [0, 50, 50]}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"split\": [100, 0, 0]}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [100, 0, 0], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   1.0,
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "input": "{\"split\": [70.9, 15, 15]}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"split\": \"abc\"}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"split\": [60, 20]}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"split\": [60, 50, -10]}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"split\": {\"60\": 1, \"30\": 2, \"10\": 3}}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [60, 30, 10], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.6,
+   0.3,
+   0.1
+  ]
+ },
+ {
+  "input": "{\"split\": \"721\"}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"split\": [60, \"30\", 10]}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [60, 30, 10], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.6,
+   0.3,
+   0.1
+  ]
+ },
+ {
+  "input": "{\"split\": [60, null, 40]}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"views\": 3}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"views\": 2}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 2, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"views\": true}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 1, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"views\": \"1\"}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 1, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"mining\": 9}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 5, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"mining\": -1}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 0, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"mining\": 2.7}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 2, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"ratio\": 0.5}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 1.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"ratio\": NaN}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": NaN, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"ratio\": Infinity}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 100.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"ratio\": -Infinity}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 1.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"ratio\": 250}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 100.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"threshold\": 2}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.99, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"threshold\": null}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"threshold\": 0.01}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.05, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"threshold\": NaN}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": NaN, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"threshold\": false}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.05, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"second_look\": 0}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": false, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"second_look\": \"no\"}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"second_look\": []}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": false, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"second_look\": {\"a\": 1}}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"left_out\": [\"a\", 1, null, true, 2.5, \"\\u00e9t\\u00e9\"]}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [\"a\", \"1\", \"None\", \"True\", \"2.5\", \"\\u00e9t\\u00e9\"], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"left_out\": \"abc\"}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"left_out\": {\"a\": 1}}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"seed\": 7.9}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 7}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"seed\": \"x\"}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"seed\": -5}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": -5}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"seed\": true}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 1}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"unknown\": 5, \"spec\": 3, \"to_dict\": 1, \"shares\": [1]}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 100, \"mining\": 1, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ },
+ {
+  "input": "{\"batch\": \"64.5\", \"epochs\": \" 12 \", \"mining\": \"1_0\"}",
+  "output": "{\"metres\": 30.0, \"pixels\": 100, \"left_out\": [], \"split\": [70, 15, 15], \"ratio\": 10.0, \"batch\": 64, \"epochs\": 12, \"mining\": 5, \"second_look\": true, \"views\": 8, \"threshold\": 0.5, \"seed\": 0}",
+  "shares": [
+   0.7,
+   0.15,
+   0.15
+  ]
+ }
+]
