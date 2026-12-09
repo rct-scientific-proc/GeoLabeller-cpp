@@ -445,10 +445,12 @@ TEST_CASE("a stopped worker says so, a failing one says why, and one let go "
     std::atomic<bool> started{false};
     learn::LearnTask<int> stopped(
         [&](const LearnProgress& progress, const LearnStop& stop) -> int {
-            started = true;
             for (int i = 0;; ++i) {
                 if (stop()) throw LearnCancelled();
                 progress("Working", i, 0);
+                // Started once it has said something: a stop asked for
+                // before the first word left the text empty (a flake).
+                started = true;
                 std::this_thread::sleep_for(std::chrono::milliseconds(1));
             }
         });
