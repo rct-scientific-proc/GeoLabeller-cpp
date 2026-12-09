@@ -34,7 +34,8 @@
 // Every dataset but classes is resizable and grown as rows come, so an
 // export of any size streams to disk, and a later export appends. Any
 // other tool's one-per-row numeric column (the trainer's ``removed``) is
-// kept in step on append: grown with zeros.
+// kept in step on append: grown with zeros - one written with a limited
+// length made again unlimited, everything else of it kept.
 //
 // HDF5 here is built without its thread-safety: every call into it from
 // this file is made under one lock, so two threads may each hold a writer
@@ -90,12 +91,23 @@ struct H5Settings {
     // Why the file cannot take an append (kFixedSizeRefusal), "" when it
     // can.
     std::string refusal;
+    // False when there is no dataset at all and ``refusal`` is all there
+    // is to say (Python's {"refusal": ...} alone): a folder, or an HDF5
+    // file holding other data and no images.
+    bool dataset = true;
 };
 
 // nullopt for no path, a missing or empty file, a file that is not HDF5,
-// one without a four-dimensional images dataset, or one whose recorded
-// settings cannot be read as numbers.
+// one whose images are not a four-dimensional dataset, or one whose
+// recorded settings cannot be read as numbers. A path no export can write
+// to - a folder, or an HDF5 file of other data and no images - gives the
+// refusal alone (``dataset`` false), in the writer's words.
 std::optional<H5Settings> read_settings(const std::string& path);
+
+// What the dialog says under an output path read_settings gave nothing
+// for: kEmptyFileNote for a file of no bytes, kAppendNote for any other
+// file, "" for no file.
+std::string existing_file_note(const std::string& path);
 
 // Why the open file ``path`` cannot take an append - kFixedSizeRefusal -
 // or "": a dataset the writer grows that was written at a fixed size
@@ -125,13 +137,19 @@ public:
         std::string pixel_dtype = "uint8";
     };
 
-    // Opens ``path`` to append to, or makes it. ``classes`` is the whole
-    // ordered list, hard_negative last. Appending, the file's snippet size,
-    // channels and pixel type must be these; a class list that has gained
-    // or moved classes since is taken on, the file's labels re-indexed by
-    // name (added_classes / dropped_classes say what changed). Throws
-    // H5ExportError, with the Python app's words, when the file cannot be
-    // used; a file refused is left as it was found.
+    // Opens ``path`` to append to, or makes it (a file of no bytes is
+    // made anew). ``classes`` is the whole ordered list, hard_negative
+    // last. Appending, the file's snippet size, channels and pixel type
+    // must be these; a class list that has gained or moved classes since
+    // is taken on, the file's labels re-indexed by name (added_classes /
+    // dropped_classes say what changed), and the mask table, when it is
+    // made, takes the images' chunks and compression rather than
+    // ``storage``'s. Throws H5ExportError, with the Python app's words,
+    // when the file cannot be used - a folder, a dataset of another size
+    // or pixel type, a fixed-size or misaligned one, one holding other
+    // data and no images, one with rows of a class the list no longer has
+    // - and a file refused is left exactly as it was found: every check is
+    // made before anything is written.
     H5DatasetWriter(const std::string& path, int height, int width,
                     int channels, std::vector<std::string> classes,
                     const Storage& storage = {});
@@ -158,6 +176,25 @@ public:
     // ``sample_row``.
     void add_mask(std::int64_t sample_row, const std::string& name,
                   const Bitmap& mask);
+
+    // Where the file stands, for rollback(): the rows and mask rows added
+    // so far, buffered or written, and which of the columns made on
+    // demand exist or are owed to rows added already (a column the next
+    // write makes for rows buffered before the mark holds their values).
+    struct Mark {
+        std::int64_t rows = 0;
+        std::int64_t masks = 0;
+        std::vector<bool> texts;        // by string column
+        std::vector<bool> groups;       // by numeric group
+        bool mask_table = false;
+    };
+    Mark mark() const;
+    // Takes back every row and mask added since ``mark``: what is still
+    // buffered dropped, what was written cut off again, and a column or
+    // the mask table made since for the rows taken back deleted - the
+    // file as if they had never been offered. The export calls it for an
+    // image that fails part way (3.0.0: its rows stayed in the file).
+    void rollback(const Mark& mark);
 
     // Writes what is buffered and closes the file: the number of rows the
     // file holds. The file is closed even when the write fails.

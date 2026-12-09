@@ -26,6 +26,7 @@
 #include <vector>
 
 #include "core/project.h"
+#include "core/settings.h"
 #include "raster/h5_export.h"
 #include "raster/h5_plan.h"
 
@@ -122,10 +123,12 @@ H5Notice h5_refusal(const Project& project,
                     const std::vector<LayerInfo>& layers);
 
 // What one export leaves for the next dialog to open with (Python's
-// _h5_last_options: kept for the session, not saved). An export opened on
-// linked objects leaves the three scope settings as the last
-// whole-project export left them - unset when there was none - so the next
-// whole-project dialog does not open on "this object, no negatives".
+// _h5_last_options), kept in the settings under kH5LastOptionsKey so a
+// restart remembers it too (3.0.0; it was kept for the session only). An
+// export opened on linked objects leaves the three scope settings as the
+// last whole-project export left them - unset when there was none - so
+// the next whole-project dialog does not open on "this object, no
+// negatives".
 struct H5Remembered {
     // Every option of the export, but its examples_scope, negatives_scope
     // and split_negatives are not read: the three below stand for them.
@@ -135,6 +138,26 @@ struct H5Remembered {
     std::optional<std::string> negatives_scope;
     std::optional<bool> split_negatives;
 };
+
+// The settings key the memory is kept under: the Python app's, so the
+// settings import brings it across.
+inline constexpr const char* kH5LastOptionsKey = "h5_export/last_options";
+
+// The memory as the text kept in the settings: a JSON object in the
+// Python app's keys, spelt as its json.dumps spells it.
+std::string h5_remembered_text(const H5Remembered& remembered);
+
+// The memory a stored text holds (Python's parse_last_options): each
+// option of the type the dialog takes, anything else - text that is no
+// JSON object, a key not known, a value of the wrong type - left out, and
+// an option left out takes the dialog's own default (H5Options'). nullopt
+// when the text holds no option at all.
+std::optional<H5Remembered> h5_remembered_from_text(const std::string& text);
+
+// The memory ``settings`` keep (Python's load_last_options), and keeping
+// one there (save_last_options).
+std::optional<H5Remembered> h5_remembered_in(const Settings& settings);
+void h5_remember(Settings& settings, const H5Remembered& remembered);
 
 // The export the dialog's Export starts.
 struct H5Start {
@@ -169,10 +192,19 @@ inline constexpr const char* kH5Preparing = "Preparing HDF5 export...";
 // "Image 3/10  (1,234 snippets so far)" for image ``index`` (0-based).
 std::string h5_progress_text(int index, int total, std::int64_t samples);
 
+// (path, why) pairs as the finished message lists them: a line each for
+// the first ``limit``, then how many more there were (Python's
+// listed_problems; it used to stop at five with no word of the rest).
+inline constexpr size_t kH5ListedProblems = 5;
+std::string h5_listed_problems(
+    const std::vector<std::pair<std::string, std::string>>& problems,
+    size_t limit = kH5ListedProblems);
+
 // The message box at the end and the status bar's note ("" for none):
 // what was written, cancelled or not, the windows held back, the
 // rejected labels left out, the negatives' split, the classes the file
-// gained or dropped, and up to five image errors (a warning then).
+// gained or dropped, the unreadable masks of labels not exported that
+// were left out, and the image errors (a warning when there are either).
 struct H5Finished {
     H5Notice notice;
     std::string status;

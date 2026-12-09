@@ -23,6 +23,9 @@ namespace geolabeller::raster {
 
 namespace {
 
+// h5py's compression="gzip" with no level given.
+constexpr int kGzipLevel = 4;
+
 // -- the library ----------------------------------------------------------------
 
 // HDF5 is built without thread safety (vcpkg cannot make it so for a
@@ -299,6 +302,49 @@ std::int64_t rows_of(hid_t file, const std::string& name) {
                                : static_cast<std::int64_t>(extent.dims[0]);
 }
 
+herr_t note_name(hid_t, const char* name, const H5L_info2_t*, void* data) {
+    static_cast<std::vector<std::string>*>(data)->push_back(name);
+    return 0;
+}
+
+// The names the file's root holds, as h5py lists them (by name).
+std::vector<std::string> names_in(hid_t file) {
+    std::vector<std::string> names;
+    H5Literate2(file, H5_INDEX_NAME, H5_ITER_INC, nullptr, note_name, &names);
+    return names;
+}
+
+// Why an export cannot go into ``file``, an HDF5 file with no images that
+// holds something else - or "" when it holds nothing (or images). The
+// export used to write its datasets beside whatever was there, and every
+// later append was then refused for good: another tool's one-per-row
+// column is kept in step with the images, and a dataset of five values
+// beside 42 samples reads as one left short. Nothing can tell an unrelated
+// dataset from a curation column gone short, so the file is refused up
+// front, left as it was (3.0.0).
+std::string unrelated_refusal(hid_t file) {
+    if (exists(file, "images")) return "";
+    const std::vector<std::string> names = names_in(file);
+    if (names.empty()) return "";
+    std::string shown;
+    for (size_t i = 0; i < names.size() && i < 3; ++i) {
+        if (i) shown += ", ";
+        shown += names[i];
+    }
+    if (names.size() > 3) {
+        shown += " and " + std::to_string(names.size() - 3) + " more";
+    }
+    return "Cannot export into this file: it holds other data (" + shown +
+           ") and no snippet dataset, and a dataset written beside it could "
+           "never be appended to - export to a new file instead.";
+}
+
+bool is_folder(const std::string& path) {
+    std::error_code failed;
+    return !path.empty() &&
+           std::filesystem::is_directory(from_utf8(path), failed);
+}
+
 const std::vector<std::string>& string_columns() {
     static const std::vector<std::string> names = {"locations", "object_ids"};
     return names;
@@ -379,12 +425,12 @@ Id link_plist(const std::string& name) {
 // unlimited along the first axis when ``resizable`` (else fixed at dims),
 // chunked by ``chunks`` (empty: contiguous), compressed as asked, with
 // ``fill`` (in the dataset's type) where given, and no modification times
-// recorded (h5py's track_times=False).
+// recorded (h5py's track_times=False). gzip at ``gzip_level``.
 Id create_dataset(hid_t file, const std::string& name, hid_t type,
                   const std::vector<hsize_t>& dims, bool resizable,
                   const std::vector<hsize_t>& chunks,
                   const std::string& compression = {},
-                  const void* fill = nullptr) {
+                  const void* fill = nullptr, int gzip_level = kGzipLevel) {
     std::vector<hsize_t> maxdims = dims;
     if (resizable && !maxdims.empty()) maxdims[0] = H5S_UNLIMITED;
     Id space = checked(
@@ -399,7 +445,8 @@ Id create_dataset(hid_t file, const std::string& name, hid_t type,
               "the chunk shape could not be set");
     }
     if (compression == "gzip") {
-        check(H5Pset_deflate(dcpl.get(), 4), "gzip could not be set");
+        check(H5Pset_deflate(dcpl.get(), static_cast<unsigned>(gzip_level)),
+              "gzip could not be set");
     } else if (compression == "lzf") {
         check(H5Pset_filter(dcpl.get(), H5PY_FILTER_LZF, H5Z_FLAG_OPTIONAL, 0,
                             nullptr),
@@ -454,6 +501,115 @@ void write_text_rows(hid_t file, const std::string& name, std::int64_t start,
     Id type = text_type();
     write_rows(file, name, start, static_cast<std::int64_t>(values.size()),
                type.get(), pointers.data());
+}
+
+// Cuts (or grows) the first axis of ``name`` to ``rows``.
+void set_rows(hid_t file, const std::string& name, std::int64_t rows) {
+    Id dataset = open_dataset(file, name);
+    Extent extent = extent_of(dataset.get());
+    if (extent.dims.empty()) fail("Unable to resize " + name);
+    extent.dims[0] = static_cast<hsize_t>(rows);
+    check(H5Dset_extent(dataset.get(), extent.dims.data()),
+          ("Unable to resize " + name).c_str());
+}
+
+herr_t note_attribute(hid_t, const char* name, const H5A_info_t*, void* data) {
+    static_cast<std::vector<std::string>*>(data)->push_back(name);
+    return 0;
+}
+
+// Makes the one-dimensional dataset ``name`` of ``file`` again with no
+// limit on its length, and nothing else changed (Python's _make_growable).
+// HDF5 cannot lift a dataset's limit in place, so it is made anew: the
+// same type, values and creation properties - chunking (a contiguous one
+// is chunked by kMetaChunk, as it must be to grow), filters, fill value,
+// whether it records times and attribute order - and the same attributes,
+// each in its own type, in the order the file lists them. The new dataset
+// is complete before the old one goes, and takes the old link's name and
+// character set.
+void make_growable(hid_t file, const std::string& name) {
+    Id old = open_dataset(file, name);
+    const Extent extent = extent_of(old.get());
+    const hsize_t rows = extent.dims.empty() ? 0 : extent.dims[0];
+    Id type = checked(H5Dget_type(old.get()), H5Tclose,
+                      "the dataset's type could not be read");
+    std::vector<unsigned char> data(H5Tget_size(type.get()) *
+                                    static_cast<size_t>(rows));
+    if (rows > 0) {
+        check(H5Dread(old.get(), type.get(), H5S_ALL, H5S_ALL, H5P_DEFAULT,
+                      data.data()),
+              ("Unable to read " + name).c_str());
+    }
+    Id dcpl = checked(H5Dget_create_plist(old.get()), H5Pclose,
+                      "the dataset's properties could not be read");
+    if (H5Pget_layout(dcpl.get()) != H5D_CHUNKED) {
+        const hsize_t meta[1] = {static_cast<hsize_t>(kMetaChunk)};
+        check(H5Pset_chunk(dcpl.get(), 1, meta),
+              "the chunk shape could not be set");
+    }
+    H5O_info2_t info{};
+    check(H5Oget_info3(old.get(), &info, H5O_INFO_TIME),
+          "the dataset's times could not be read");
+    H5Pset_obj_track_times(dcpl.get(),
+                           info.ctime != 0 || info.mtime != 0 ? 1 : 0);
+    const hsize_t dims[1] = {rows};
+    const hsize_t most[1] = {H5S_UNLIMITED};
+    Id space = checked(H5Screate_simple(1, dims, most), H5Sclose,
+                       "a dataspace could not be made");
+    Id made = checked(H5Dcreate_anon(file, type.get(), space.get(), dcpl.get(),
+                                     H5P_DEFAULT),
+                      H5Dclose, ("Unable to create dataset " + name).c_str());
+    if (rows > 0) {
+        check(H5Dwrite(made.get(), type.get(), H5S_ALL, H5S_ALL, H5P_DEFAULT,
+                       data.data()),
+              ("Unable to write " + name).c_str());
+    }
+    unsigned order = 0;
+    H5Pget_attr_creation_order(dcpl.get(), &order);
+    std::vector<std::string> names;
+    check(H5Aiterate2(old.get(),
+                      (order & H5P_CRT_ORDER_TRACKED) ? H5_INDEX_CRT_ORDER
+                                                      : H5_INDEX_NAME,
+                      H5_ITER_INC, nullptr, note_attribute, &names),
+          "the attributes could not be listed");
+    for (const std::string& attribute_name : names) {
+        Id source = checked(H5Aopen(old.get(), attribute_name.c_str(),
+                                    H5P_DEFAULT),
+                            H5Aclose, "Unable to open attribute");
+        Id atype = checked(H5Aget_type(source.get()), H5Tclose,
+                           "the attribute's type could not be read");
+        Id aspace = checked(H5Aget_space(source.get()), H5Sclose,
+                            "the attribute's extent could not be read");
+        Id copy = checked(H5Acreate2(made.get(), attribute_name.c_str(),
+                                     atype.get(), aspace.get(), H5P_DEFAULT,
+                                     H5P_DEFAULT),
+                          H5Aclose, "Unable to create attribute");
+        if (H5Sget_simple_extent_type(aspace.get()) == H5S_NULL) continue;
+        const hssize_t count = H5Sget_simple_extent_npoints(aspace.get());
+        std::vector<unsigned char> values(
+            H5Tget_size(atype.get()) * static_cast<size_t>(std::max<hssize_t>(count, 0)) + 1);
+        check(H5Aread(source.get(), atype.get(), values.data()),
+              "Unable to read attribute");
+        const herr_t written = H5Awrite(copy.get(), atype.get(), values.data());
+        // Variable-length values were read into memory HDF5 owns.
+        if (H5Tis_variable_str(atype.get()) > 0 ||
+            H5Tdetect_class(atype.get(), H5T_VLEN) > 0) {
+            H5Treclaim(atype.get(), aspace.get(), H5P_DEFAULT, values.data());
+        }
+        check(written, "Unable to write attribute");
+    }
+    H5L_info2_t link{};
+    check(H5Lget_info2(file, name.c_str(), &link, H5P_DEFAULT),
+          ("Unable to read the link " + name).c_str());
+    Id lcpl = checked(H5Pcreate(H5P_LINK_CREATE), H5Pclose,
+                      "a property list could not be made");
+    H5Pset_create_intermediate_group(lcpl.get(), 1);
+    H5Pset_char_encoding(lcpl.get(), link.cset);
+    old.reset();
+    check(H5Ldelete(file, name.c_str(), H5P_DEFAULT),
+          ("Unable to delete " + name).c_str());
+    check(H5Olink(made.get(), file, name.c_str(), lcpl.get(), H5P_DEFAULT),
+          ("Unable to link " + name).c_str());
 }
 
 // -- attributes ------------------------------------------------------------------
@@ -700,6 +856,21 @@ std::string compression_of(hid_t dataset) {
     return "";
 }
 
+// The level of the deflate (gzip) filter of ``dcpl`` - h5py's
+// compression_opts - or kGzipLevel when it has none.
+int deflate_level(hid_t dcpl) {
+    unsigned flags = 0;
+    size_t count = 1;
+    unsigned values[1] = {static_cast<unsigned>(kGzipLevel)};
+    unsigned config = 0;
+    if (H5Pget_filter_by_id2(dcpl, H5Z_FILTER_DEFLATE, &flags, &count, values,
+                             0, nullptr, &config) < 0) {
+        H5Eclear2(H5E_DEFAULT);
+        return kGzipLevel;
+    }
+    return count >= 1 ? static_cast<int>(values[0]) : kGzipLevel;
+}
+
 std::optional<H5Settings> settings_of(hid_t file) {
     if (!is_dataset(file, "images")) return std::nullopt;
     Id images = open_dataset(file, "images");
@@ -764,6 +935,12 @@ bool usable_file(const std::string& path) {
 }  // namespace
 
 std::optional<H5Settings> read_settings(const std::string& path) {
+    if (is_folder(path)) {
+        H5Settings refused;
+        refused.dataset = false;
+        refused.refusal = kFolderRefusal;
+        return refused;
+    }
     if (!usable_file(path)) return std::nullopt;
     Lock lock;
     try {
@@ -773,11 +950,29 @@ std::optional<H5Settings> read_settings(const std::string& path) {
             H5Eclear2(H5E_DEFAULT);
             return std::nullopt;
         }
+        if (!exists(file.get(), "images")) {
+            const std::string refusal = unrelated_refusal(file.get());
+            if (refusal.empty()) return std::nullopt;
+            H5Settings refused;
+            refused.dataset = false;
+            refused.refusal = refusal;
+            return refused;
+        }
         return settings_of(file.get());
     } catch (const H5ExportError&) {
         // A bad or locked file just has no settings.
         return std::nullopt;
     }
+}
+
+std::string existing_file_note(const std::string& path) {
+    std::error_code failed;
+    const auto native = from_utf8(path);
+    if (path.empty() || !std::filesystem::is_regular_file(native, failed)) {
+        return "";
+    }
+    return std::filesystem::file_size(native, failed) == 0 ? kEmptyFileNote
+                                                            : kAppendNote;
 }
 
 std::string fixed_size_refusal(const std::string& path) {
@@ -806,6 +1001,7 @@ struct H5DatasetWriter::Impl {
     std::string pixel_dtype;
     int chunk = kDefaultChunk;
     std::string compression;
+    int gzip_level = kGzipLevel;
     Id file;
     std::int64_t n = 0;
     size_t sample_bytes = 0;
@@ -848,13 +1044,18 @@ struct H5DatasetWriter::Impl {
     void write_classes();
     void validate_existing();
     void validate_alignment();
-    void adopt_foreign_columns();
+    std::vector<std::string> foreign_columns();
+    void adopt_foreign_columns(const std::vector<std::string>& names);
+    void check_classes(const std::vector<std::string>& existing);
     void reconcile_classes(const std::vector<std::string>& existing);
     void flush();
     void flush_text(const std::string& name);
+    bool group_wanted(const NumericGroup& group) const;
     void flush_group(const NumericGroup& group);
     void flush_masks();
     void ensure_mask_datasets();
+    // Every one-per-row dataset the file holds now.
+    std::vector<std::string> aligned_names() const;
 };
 
 void H5DatasetWriter::Impl::open(const std::string& path) {
@@ -938,16 +1139,35 @@ void H5DatasetWriter::Impl::validate_existing() {
             " - mixing the two would give the samples two different value "
             "scales.");
     }
-    // Before the adoption and the class rewrite below: a refused file is
-    // left exactly as found.
+    // Every check first - the fixed-size and alignment ones, the other
+    // tools' columns, the classes - and only then is anything written: a
+    // refused file is left exactly as found. The foreign columns used to be
+    // made again before the class check, so an append refused for a class
+    // the project had lost had changed the file already (3.0.0).
     const std::string refusal = refusal_of(f());
     if (!refusal.empty()) throw H5ExportError(refusal);
     validate_alignment();
-    adopt_foreign_columns();
+    const std::vector<std::string> others = foreign_columns();
     const std::vector<std::string> existing =
         exists(f(), "classes") ? read_text(f(), "classes")
                                : std::vector<std::string>();
+    if (existing != classes) check_classes(existing);
+    // The append goes ahead.
+    adopt_foreign_columns(others);
     if (existing != classes) reconcile_classes(existing);
+    // The mask table, made on first use, takes the images' own storage,
+    // not this export's: the dialog locks both to the file's, but the
+    // writer made it with whatever it was handed (3.0.0).
+    Id dataset = open_dataset(f(), "images");
+    Id dcpl = checked(H5Dget_create_plist(dataset.get()), H5Pclose,
+                      "the dataset's properties could not be read");
+    if (H5Pget_layout(dcpl.get()) == H5D_CHUNKED) {
+        hsize_t chunks[4] = {};
+        H5Pget_chunk(dcpl.get(), 4, chunks);
+        chunk = static_cast<int>(chunks[0]);
+    }
+    compression = compression_of(dataset.get());
+    gzip_level = deflate_level(dcpl.get());
 }
 
 void H5DatasetWriter::Impl::validate_alignment() {
@@ -972,32 +1192,18 @@ void H5DatasetWriter::Impl::validate_alignment() {
     }
 }
 
-namespace {
-
-herr_t note_name(hid_t, const char* name, const H5L_info2_t*, void* data) {
-    static_cast<std::vector<std::string>*>(data)->push_back(name);
-    return 0;
-}
-
-std::vector<std::string> names_in(hid_t file) {
-    std::vector<std::string> names;
-    H5Literate2(file, H5_INDEX_NAME, H5_ITER_INC, nullptr, note_name, &names);
-    return names;
-}
-
-}  // namespace
-
-void H5DatasetWriter::Impl::adopt_foreign_columns() {
+std::vector<std::string> H5DatasetWriter::Impl::foreign_columns() {
     // Another tool's one-per-row columns - the trainer's ``removed`` - are
     // kept in step: grown with the images, new rows given zero. Left short,
-    // the trainer refused the whole file after the first append.
+    // the trainer refused the whole file after the first append. Checked
+    // here, nothing changed.
     const std::int64_t rows = rows_of(f(), "images");
     std::set<std::string> own = {"images",      "classes",     "labels",
                                  "gt",          "split",       "mask_pixels",
                                  "mask_sample", "mask_names"};
     for (const std::string& name : string_columns()) own.insert(name);
     for (const std::string& name : numeric_columns()) own.insert(name);
-    foreign.clear();
+    std::vector<std::string> found;
     for (const std::string& name : names_in(f())) {
         if (own.count(name) || !is_dataset(f(), name)) continue;
         Id dataset = open_dataset(f(), name);
@@ -1017,49 +1223,40 @@ void H5DatasetWriter::Impl::adopt_foreign_columns() {
                 " but " + name + " has " + std::to_string(count) +
                 "; export to a new file instead.");
         }
-        if (extent.maxdims[0] != H5S_UNLIMITED) {
-            // Written at a fixed size (another tool's plain assignment):
-            // made resizable, as this writer's own columns are - the
-            // values kept, the type kept, anything else (attributes,
-            // compression) not, as h5py's re-creation leaves it.
-            const size_t size = H5Tget_size(type.get());
-            std::vector<unsigned char> data(size * static_cast<size_t>(count));
-            if (count > 0) {
-                check(H5Dread(dataset.get(), type.get(), H5S_ALL, H5S_ALL,
-                              H5P_DEFAULT, data.data()),
-                      ("Unable to read " + name).c_str());
-            }
-            Id kept = copy_type(type.get());
-            dataset.reset();
-            check(H5Ldelete(f(), name.c_str(), H5P_DEFAULT),
-                  ("Unable to delete " + name).c_str());
-            Id made = create_dataset(f(), name, kept.get(),
-                                     {static_cast<hsize_t>(count)}, true,
-                                     {static_cast<hsize_t>(kMetaChunk)});
-            if (count > 0) {
-                check(H5Dwrite(made.get(), kept.get(), H5S_ALL, H5S_ALL,
-                               H5P_DEFAULT, data.data()),
-                      ("Unable to write " + name).c_str());
-            }
-        }
-        foreign.push_back(name);
+        found.push_back(name);
     }
+    return found;
 }
 
-void H5DatasetWriter::Impl::reconcile_classes(
+void H5DatasetWriter::Impl::adopt_foreign_columns(
+    const std::vector<std::string>& names) {
+    // One that cannot grow past its length (a plain assignment, or a
+    // limited maxshape) is made again with no limit and everything else
+    // kept (3.0.0: it came back with this writer's storage and without
+    // its attributes).
+    for (const std::string& name : names) {
+        bool limited = false;
+        {
+            Id dataset = open_dataset(f(), name);
+            const Extent extent = extent_of(dataset.get());
+            limited = extent.maxdims.empty() ||
+                      extent.maxdims[0] != H5S_UNLIMITED;
+        }
+        if (limited) make_growable(f(), name);
+    }
+    foreign = names;
+}
+
+void H5DatasetWriter::Impl::check_classes(
     const std::vector<std::string>& existing) {
-    // labels holds indices into classes, so a class added anywhere - and
-    // hard_negative is always last, so any class at all - renumbers what
-    // follows it. Rows are mapped by name instead: safe across added,
-    // inserted and reordered classes. A class gone from the project that
-    // rows still use has no answer, and is refused.
+    // A class gone from the project that rows still use has no answer:
+    // refused, before anything is written.
     const bool has_labels = is_dataset(f(), "labels");
     const std::int64_t total = has_labels ? rows_of(f(), "labels") : 0;
-    std::map<std::string, size_t> new_index;
-    for (size_t i = 0; i < classes.size(); ++i) new_index[classes[i]] = i;
+    const std::set<std::string> kept(classes.begin(), classes.end());
     std::vector<std::string> missing;
     for (const std::string& name : existing) {
-        if (!new_index.count(name)) missing.push_back(name);
+        if (!kept.count(name)) missing.push_back(name);
     }
 
     if (!missing.empty() && has_labels && total) {
@@ -1115,6 +1312,23 @@ void H5DatasetWriter::Impl::reconcile_classes(
                 ", which the project no longer has. Add the class back under "
                 "the same name, or export to a new file.");
         }
+    }
+}
+
+void H5DatasetWriter::Impl::reconcile_classes(
+    const std::vector<std::string>& existing) {
+    // labels holds indices into classes, so a class added anywhere - and
+    // hard_negative is always last, so any class at all - renumbers what
+    // follows it. Rows are mapped by name instead: safe across added,
+    // inserted and reordered classes. (A class gone that rows still use was
+    // refused by check_classes, before anything was written.)
+    const bool has_labels = is_dataset(f(), "labels");
+    const std::int64_t total = has_labels ? rows_of(f(), "labels") : 0;
+    std::map<std::string, size_t> new_index;
+    for (size_t i = 0; i < classes.size(); ++i) new_index[classes[i]] = i;
+    std::vector<std::string> missing;
+    for (const std::string& name : existing) {
+        if (!new_index.count(name)) missing.push_back(name);
     }
 
     // Classes no row uses just fall off the list.
@@ -1232,23 +1446,27 @@ void H5DatasetWriter::Impl::flush_text(const std::string& name) {
     if (has_text[name]) write_text_rows(f(), name, n, values);
 }
 
+bool H5DatasetWriter::Impl::group_wanted(const NumericGroup& group) const {
+    // Whether a buffered row has a value for the group's first column -
+    // what makes the next write create the group.
+    const std::string first = group.columns.front().name;
+    if (first == "confidence") {
+        return std::any_of(confidence.begin(), confidence.end(),
+                           [](std::uint8_t v) { return v != 0; });
+    }
+    if (first == "orientation_px_rad") {
+        return std::any_of(px_rad.begin(), px_rad.end(),
+                           [](double v) { return !std::isnan(v); });
+    }
+    return std::any_of(nodata.begin(), nodata.end(),
+                       [](std::uint32_t v) { return v != 0; });
+}
+
 void H5DatasetWriter::Impl::flush_group(const NumericGroup& group) {
     // Made the first time a row has a value for the group's first column,
     // the rows before filled with "unset".
     if (!has_group[group.name]) {
-        bool wanted = false;
-        const std::string first = group.columns.front().name;
-        if (first == "confidence") {
-            wanted = std::any_of(confidence.begin(), confidence.end(),
-                                 [](std::uint8_t v) { return v != 0; });
-        } else if (first == "orientation_px_rad") {
-            wanted = std::any_of(px_rad.begin(), px_rad.end(),
-                                 [](double v) { return !std::isnan(v); });
-        } else {
-            wanted = std::any_of(nodata.begin(), nodata.end(),
-                                 [](std::uint32_t v) { return v != 0; });
-        }
-        if (!wanted) return;
+        if (!group_wanted(group)) return;
         has_group[group.name] = true;
     }
     const auto b = static_cast<std::int64_t>(buffered);
@@ -1303,7 +1521,8 @@ void H5DatasetWriter::Impl::ensure_mask_datasets() {
     const auto h = static_cast<hsize_t>(height);
     const auto w = static_cast<hsize_t>(width);
     create_dataset(f(), "mask_pixels", H5T_NATIVE_UINT8, {0, h, w}, true,
-                   {static_cast<hsize_t>(chunk), h, w}, compression);
+                   {static_cast<hsize_t>(chunk), h, w}, compression, nullptr,
+                   gzip_level);
     const std::vector<hsize_t> meta = {static_cast<hsize_t>(kMetaChunk)};
     create_dataset(f(), "mask_sample", H5T_NATIVE_INT64, {0}, true, meta);
     Id type = text_type();
@@ -1344,6 +1563,7 @@ H5DatasetWriter::H5DatasetWriter(const std::string& path, int height,
                       pixel_itemsize(im.pixel_dtype);
     for (const std::string& name : string_columns()) im.texts[name];
 
+    if (is_folder(path)) throw H5ExportError(kFolderRefusal);
     std::error_code failed;
     const auto native = from_utf8(path);
     const bool already = std::filesystem::exists(native, failed) &&
@@ -1367,6 +1587,8 @@ void H5DatasetWriter::Impl::prepare(bool already, const Storage& storage) {
             im.mask_n = rows_of(im.f(), "mask_pixels");
         }
     } else {
+        const std::string refusal = already ? unrelated_refusal(im.f()) : "";
+        if (!refusal.empty()) throw H5ExportError(refusal);
         im.create();
     }
     for (const std::string& name : string_columns()) {
@@ -1475,6 +1697,131 @@ void H5DatasetWriter::add_mask(std::int64_t sample_row,
     if (im.mask_rows.size() >= kFlushBatch ||
         im.mask_pixels.size() >= kFlushBytes) {
         im.flush_masks();
+    }
+}
+
+std::vector<std::string> H5DatasetWriter::Impl::aligned_names() const {
+    std::vector<std::string> names = {"images", "labels", "gt", "split"};
+    for (const std::string& name : string_columns()) names.push_back(name);
+    for (const std::string& name : numeric_columns()) names.push_back(name);
+    for (const std::string& name : foreign) names.push_back(name);
+    std::vector<std::string> held;
+    for (const std::string& name : names) {
+        if (exists(f(), name)) held.push_back(name);
+    }
+    return held;
+}
+
+H5DatasetWriter::Mark H5DatasetWriter::mark() const {
+    const Impl& im = *impl_;
+    Lock lock;
+    Mark mark;
+    mark.rows = im.n + static_cast<std::int64_t>(im.buffered);
+    mark.masks = im.mask_n + static_cast<std::int64_t>(im.mask_rows.size());
+    for (const std::string& name : string_columns()) {
+        const std::vector<std::string>& values = im.texts.at(name);
+        mark.texts.push_back(
+            im.has_text.at(name) ||
+            std::any_of(values.begin(), values.end(),
+                        [](const std::string& value) { return !value.empty(); }));
+    }
+    for (const NumericGroup& group : numeric_groups()) {
+        mark.groups.push_back(im.has_group.at(group.name) ||
+                              im.group_wanted(group));
+    }
+    mark.mask_table = exists(im.f(), "mask_pixels") || !im.mask_rows.empty();
+    return mark;
+}
+
+void H5DatasetWriter::rollback(const Mark& mark) {
+    Impl& im = *impl_;
+    Lock lock;
+    if (mark.rows >= im.n) {
+        // Nothing of it written yet: the buffers cut back.
+        const auto keep = static_cast<size_t>(mark.rows - im.n);
+        if (keep < im.buffered) {
+            im.images.resize(keep * im.sample_bytes);
+            im.buffered = keep;
+            im.labels.resize(keep);
+            im.gt.resize(keep);
+            im.split.resize(keep);
+            for (auto& [name, values] : im.texts) values.resize(keep);
+            im.confidence.resize(keep);
+            im.px_rad.resize(keep);
+            im.deg.resize(keep);
+            im.derived.resize(keep);
+            im.nodata.resize(keep);
+        }
+    } else {
+        // Some of it written: the buffers emptied, and every column cut
+        // back to the rows of the mark (a resize, nothing rewritten).
+        im.images.clear();
+        im.buffered = 0;
+        im.labels.clear();
+        im.gt.clear();
+        im.split.clear();
+        for (auto& [name, values] : im.texts) values.clear();
+        im.confidence.clear();
+        im.px_rad.clear();
+        im.deg.clear();
+        im.derived.clear();
+        im.nodata.clear();
+        for (const std::string& name : im.aligned_names()) {
+            set_rows(im.f(), name, mark.rows);
+        }
+        im.n = mark.rows;
+    }
+    const size_t mask_bytes = static_cast<size_t>(im.height) *
+                              static_cast<size_t>(im.width);
+    if (mark.masks >= im.mask_n) {
+        const auto keep = static_cast<size_t>(mark.masks - im.mask_n);
+        if (keep < im.mask_rows.size()) {
+            im.mask_pixels.resize(keep * mask_bytes);
+            im.mask_rows.resize(keep);
+            im.mask_names.resize(keep);
+        }
+    } else {
+        im.mask_pixels.clear();
+        im.mask_rows.clear();
+        im.mask_names.clear();
+        for (const char* name : {"mask_pixels", "mask_sample", "mask_names"}) {
+            if (exists(im.f(), name)) set_rows(im.f(), name, mark.masks);
+        }
+        im.mask_n = mark.masks;
+    }
+    // Made since the mark for the rows taken back alone (every row kept
+    // reads as unset there): gone again, so a later row with a value makes
+    // it afresh, sized to the rows written by then.
+    const std::vector<std::string>& texts = string_columns();
+    for (size_t i = 0; i < texts.size(); ++i) {
+        if (im.has_text[texts[i]] && !mark.texts.at(i)) {
+            if (exists(im.f(), texts[i])) {
+                check(H5Ldelete(im.f(), texts[i].c_str(), H5P_DEFAULT),
+                      ("Unable to delete " + texts[i]).c_str());
+            }
+            im.has_text[texts[i]] = false;
+        }
+    }
+    const std::vector<NumericGroup>& groups = numeric_groups();
+    for (size_t i = 0; i < groups.size(); ++i) {
+        if (im.has_group[groups[i].name] && !mark.groups.at(i)) {
+            for (const NumericColumn& column : groups[i].columns) {
+                if (exists(im.f(), column.name)) {
+                    check(H5Ldelete(im.f(), column.name, H5P_DEFAULT),
+                          (std::string("Unable to delete ") + column.name)
+                              .c_str());
+                }
+            }
+            im.has_group[groups[i].name] = false;
+        }
+    }
+    if (!mark.mask_table && exists(im.f(), "mask_pixels")) {
+        for (const char* name : {"mask_pixels", "mask_sample", "mask_names"}) {
+            if (exists(im.f(), name)) {
+                check(H5Ldelete(im.f(), name, H5P_DEFAULT),
+                      (std::string("Unable to delete ") + name).c_str());
+            }
+        }
     }
 }
 

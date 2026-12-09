@@ -12,7 +12,7 @@ Each session writes settings the way the Python app does: through its own
 setters where they are plain functions (identity.set_user,
 duplicates.set_policy / set_distance_px, hover_snippet.set_hover_px /
 set_north_up, recent.remember_dir / remember_project,
-class_order.save_order), and otherwise with the Python types its windows
+class_order.save_order, h5_export.save_last_options), and otherwise with the Python types its windows
 pass to setValue (read off the source: "true"/"false" strings for the
 cycling and Labels menu switches, bool for the Snippet Editor's, int for
 spin boxes, float for the distances). Its QSettings is pointed at a
@@ -66,6 +66,7 @@ settings_scope.APPLICATION = APPLICATION
 BASE = rf"Software\{ORGANISATION}\{APPLICATION}"
 
 from app import duplicates, hover_snippet, identity, recent  # noqa: E402
+from app import h5_export                                    # noqa: E402
 from app.model_review import class_order                    # noqa: E402
 
 OUT = CPP / "tests" / "fixtures" / "settings_import"
@@ -128,6 +129,7 @@ BROUGHT = {
     "model_review/labels_panel": ("model_review/labels_panel", "flag"),
     "model_review/accept": ("model_review/accept", "number"),
     "confidence_review/accept": ("confidence_review/accept", "number"),
+    "h5_export/last_options": ("h5_export/last_options", "text"),
 }
 
 # How the Python app writes each one that no plain setter writes: the
@@ -354,6 +356,19 @@ def session_with_setters(rng, folders):
     hover_snippet.set_north_up(north)
     order = rng.sample(["car", "boat", "Zoë's \"truck\"", "plane"], k=3)
     class_order.save_order(settings(), order)
+    # The last HDF5 export's options (3.0.0), as _export_h5 keeps them.
+    options = {"height": rng.choice([32, 64, 96]), "width": 64,
+               "overlap": rng.choice([0.0, 0.25, 0.5]), "channels": 3,
+               "pixel_dtype": rng.choice(["uint8", "float16"]),
+               "split_value": rng.randint(0, 2), "chunk": 32,
+               "positive_offset": 8, "compression": rng.choice([None, "gzip"]),
+               "examples_scope": "all", "negatives_scope": "visible",
+               "object_ids": [], "split_negatives": rng.random() < 0.5,
+               "negative_ratio": (0.7, 0.15, 0.15),
+               # Forward slashes: json.dumps doubles a backslash, and
+               # as_if_in looks for the folder as it is spelt.
+               "out_path": Path(rng.choice(folders)).as_posix() + "/data.h5"}
+    h5_export.save_last_options(options)
 
 
 def write_as(key, how, rng):

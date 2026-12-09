@@ -97,11 +97,11 @@ float pairwise_sum(const float* values, size_t count) {
            pairwise_sum(values + half, count - half);
 }
 
-// A stored mask, read once for the whole image, and its entry for the
-// name.
+// A stored mask, read once for the whole image, and the name it is
+// written under.
 struct ImageMask {
     PreparedEntry prepared;
-    const Json* entry = nullptr;
+    std::string name;
 };
 
 // Why the Python app's prepare_entry refuses ``entry``, in its words for
@@ -144,26 +144,43 @@ std::string mask_name(const Json& entry) {
     return name.dump();
 }
 
+// A mask read for the export, or why it cannot be (Python's
+// _prepare_entry_named): its window and runs, and the name it is written
+// under - asked for here, before any crop, not when the first crop it
+// touches is written. Throws H5ImageError with Python's words.
+ImageMask read_mask(const Json& entry) {
+    auto prepared = prepare_entry(entry);
+    if (!prepared) throw H5ImageError(mask_problem(entry));
+    return {std::move(*prepared), mask_name(entry)};
+}
+
 // Every painted mask of the labels exported and of the image's other
 // labels, in that order, read once: each crop takes every one with a
-// pixel inside it.
-std::vector<ImageMask> image_masks(const ExportImage& image) {
-    std::vector<const Label*> masked;
+// pixel inside it. One of an exported label that cannot be read fails the
+// image (throws) before anything of it is written; one of a label only
+// protected is left out, and why goes to ``skipped`` as "label <id>:
+// <why>" (3.0.0: it failed the whole image for a label not even being
+// exported).
+std::vector<ImageMask> image_masks(const ExportImage& image,
+                                   std::vector<std::string>* skipped) {
     std::set<LabelId> exported;
+    std::vector<ImageMask> masks;
     for (const Label& label : image.labels) {
-        masked.push_back(&label);
         exported.insert(label.id);
+        if (!label.masks.is_array()) continue;
+        for (const Json& entry : label.masks) masks.push_back(read_mask(entry));
     }
     for (const Label& label : image.protect) {
-        if (!exported.count(label.id)) masked.push_back(&label);
-    }
-    std::vector<ImageMask> masks;
-    for (const Label* label : masked) {
-        if (!label->masks.is_array()) continue;
-        for (const Json& entry : label->masks) {
-            auto prepared = prepare_entry(entry);
-            if (!prepared) throw H5ImageError(mask_problem(entry));
-            masks.push_back({std::move(*prepared), &entry});
+        if (exported.count(label.id) || !label.masks.is_array()) continue;
+        for (const Json& entry : label.masks) {
+            try {
+                masks.push_back(read_mask(entry));
+            } catch (const H5ImageError& e) {
+                if (skipped != nullptr) {
+                    skipped->push_back("label " + std::to_string(label.id) +
+                                       ": " + e.what());
+                }
+            }
         }
     }
     return masks;
@@ -343,7 +360,8 @@ ImageExport export_image(H5DatasetWriter& writer, const ExportImage& image,
                          const H5Options& options, int hard_negative_index,
                          const std::function<bool()>& cancelled,
                          const std::array<double, 3>* negative_ratio,
-                         NumpyGenerator& rng) {
+                         NumpyGenerator& rng,
+                         std::vector<std::string>* skipped_masks) {
     ImageExport result;
     const int width = options.width;
     const int height = options.height;
@@ -367,9 +385,10 @@ ImageExport export_image(H5DatasetWriter& writer, const ExportImage& image,
         owners.push_back(&label);
     }
 
-    // Read before the raster is opened: a mask that cannot be read fails
-    // the image before anything of it is written.
-    const std::vector<ImageMask> masks = image_masks(image);
+    // Read before the raster is opened: a mask of a label exported that
+    // cannot be read - its numbers, or its name - fails the image before
+    // anything of it is written.
+    const std::vector<ImageMask> masks = image_masks(image, skipped_masks);
 
     std::string error;
     const std::unique_ptr<Source> source = Source::open(image.path, &error);
@@ -428,7 +447,7 @@ ImageExport export_image(H5DatasetWriter& writer, const ExportImage& image,
                           std::uint8_t{1}) == layer->bits.end()) {
                 continue;
             }
-            writer.add_mask(row, mask_name(*mask.entry), *layer);
+            writer.add_mask(row, mask.name, *layer);
         }
         ++result.added;
     }
@@ -513,6 +532,14 @@ H5ExportResult run_h5_export(const std::string& out_path,
     }
     const int hard_negative_index =
         static_cast<int>(hard_negative - options.classes.begin());
+    if (options.split_value < 0 || options.split_value > 2) {
+        // -1 used to count the negatives as test (Python's list end) and
+        // write 255 in the split column (3.0.0).
+        result.error =
+            "split_value must be 0 (train), 1 (validate) or 2 (test), not " +
+            std::to_string(options.split_value) + ".";
+        return result;
+    }
     const std::array<double, 3>* negative_ratio =
         options.split_negatives ? &options.negative_ratio : nullptr;
     // One generator for the whole run: each image's negatives shuffled on
@@ -526,8 +553,12 @@ H5ExportResult run_h5_export(const std::string& out_path,
         storage.compression = options.compression;
         storage.overlap = options.overlap;
         storage.split_negatives = options.split_negatives;
-        storage.negative_ratio = std::vector<double>(
-            options.negative_ratio.begin(), options.negative_ratio.end());
+        // Recorded only when it was used: the dialog's ratio with the split
+        // off was written as the file's (3.0.0).
+        if (negative_ratio != nullptr) {
+            storage.negative_ratio = std::vector<double>(
+                negative_ratio->begin(), negative_ratio->end());
+        }
         storage.positive_offset = options.positive_offset;
         storage.pixel_dtype = options.pixel_dtype;
         writer = std::make_unique<H5DatasetWriter>(
@@ -546,19 +577,28 @@ H5ExportResult run_h5_export(const std::string& out_path,
                 result.errors.emplace_back(request.path, "file not found");
                 continue;
             }
+            const H5DatasetWriter::Mark mark = writer->mark();
+            std::vector<std::string> notes;
+            ImageExport done;
             try {
-                const ImageExport done =
-                    export_image(*writer, request, options,
-                                 hard_negative_index, cancelled,
-                                 negative_ratio, rng);
-                samples += done.added;
-                result.excluded += done.excluded;
-                for (size_t split = 0; split < 3; ++split) {
-                    result.negative_counts[split] +=
-                        done.negative_counts[split];
-                }
+                done = export_image(*writer, request, options,
+                                    hard_negative_index, cancelled,
+                                    negative_ratio, rng, &notes);
             } catch (const std::exception& e) {
+                // Nothing of a failed image stays in the file (3.0.0): the
+                // samples counted are the samples written.
+                writer->rollback(mark);
                 result.errors.emplace_back(request.path, e.what());
+                continue;
+            }
+            samples += done.added;
+            result.excluded += done.excluded;
+            for (size_t split = 0; split < 3; ++split) {
+                result.negative_counts[split] += done.negative_counts[split];
+            }
+            for (std::string& note : notes) {
+                result.skipped_masks.emplace_back(request.path,
+                                                  std::move(note));
             }
         }
         result.added_classes = writer->added_classes();
