@@ -8,6 +8,12 @@
 // point (22 bits after the point), a pass across and a pass down, each
 // rounded to bytes.
 //
+// Ported from Pillow, used under its MIT-CMU licence, whose notice ships in
+// packaging/notices/pillow-resample.txt:
+//     Copyright (c) 1997-2011 by Secret Labs AB
+//     Copyright (c) 1995-2011 by Fredrik Lundh and contributors
+//     Copyright (c) 2010 by Jeffrey 'Alex' Clark and contributors
+//
 // No GDAL here; it is in raster because the pictures it works on are.
 
 #include <optional>

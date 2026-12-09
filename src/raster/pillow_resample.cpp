@@ -1,3 +1,10 @@
+// Ported from Pillow's libImaging/Resample.c (Pillow 13.0.0), used under its
+// MIT-CMU licence: see pillow_resample.h and
+// packaging/notices/pillow-resample.txt.
+//     Copyright (c) 1997-2011 by Secret Labs AB
+//     Copyright (c) 1995-2011 by Fredrik Lundh and contributors
+//     Copyright (c) 2010 by Jeffrey 'Alex' Clark and contributors
+
 #include "raster/pillow_resample.h"
 
 #include <climits>
