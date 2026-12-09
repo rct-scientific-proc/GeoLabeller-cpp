@@ -11,8 +11,9 @@
 //
 //   - every label with a class that was not rejected is a row of its
 //     class, cut at its place. A label deleted, rejected, given another
-//     class or moved more than kSamePlacePx marks its row removed, and a
-//     label without a row (new, moved, re-classed) gets one;
+//     class, linked or unlinked, or moved more than kSamePlacePx marks its
+//     row removed, and a label without a row (new, moved, re-classed,
+//     relinked) gets one;
 //   - every proposal a person ignored in Model Review is a hard negative
 //     row;
 //   - on a fully labelled image (any label a person placed: Ryan,
@@ -238,7 +239,6 @@ struct Applied {
     std::int64_t unread = 0;    // rows on no data, or on an image not read
     // (image name, why) for each image that could not be read.
     std::vector<std::pair<std::string, std::string>> unreadable;
-    bool stopped = false;
 };
 
 // Marks the plan's removed rows, then reads and adds its new rows image by

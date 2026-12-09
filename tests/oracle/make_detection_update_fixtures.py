@@ -511,13 +511,36 @@ def held_case():
     return out
 
 
+def relinked_case():
+    """Labels linked or unlinked since their rows were cut (2026-12-09,
+    python b8e88cd): cut again, so an object's views are in one split."""
+    a = image_facts("D:/t/a.tif", 400, 400, (1.0, 1.0), "mA", True,
+                    labels=[(1, "o1", 100, 100, "car"),
+                            (2, "", 300, 300, "car"),
+                            (3, "o2", 200, 50, "car")])
+    b = image_facts("D:/t/b.tif", 400, 400, (1.0, 1.0), "mB", True,
+                    labels=[(4, "o1", 150, 150, "car"),
+                            (5, "o2", 50, 350, "car")])
+    rows = [(0, LABEL, "car", 100, 100, 1, "", 0, False),     # linked since
+            (0, LABEL, "car", 300, 300, 2, "o9", 1, False),   # unlinked since
+            (0, LABEL, "car", 200, 50, 3, "o2", 2, False),    # as it was
+            (1, LABEL, "car", 150, 150, 4, "", 2, False),     # linked since
+            (1, LABEL, "car", 50, 350, 5, "o2", 2, False)]    # as it was
+    table = table_of(["car", HN], [("D:/t/a.tif", "mA"),
+                                   ("D:/t/b.tif", "mB")], rows)
+    return {"name": "relinked", "table": table, "facts": U.Facts([a, b]),
+            "pixels": 32, "ratio": 0.0, "shares": [0.7, 0.15, 0.15],
+            "seed": 6}
+
+
 def facts_of_plan(facts: U.Facts) -> list:
     return facts_json(facts)
 
 
 def plan_cases():
     out = []
-    for case in [rules_case(), fresh_case()] + held_case():
+    for case in [rules_case(), fresh_case()] + held_case() + [
+            relinked_case()]:
         rng = np.random.default_rng(case["seed"])
         plan = U.plan_update(case["table"], case["facts"], case["pixels"],
                              case["ratio"], case["shares"], rng)
@@ -710,8 +733,7 @@ def apply_cases(trunk):
                             "removed": applied.removed,
                             "unread": applied.unread,
                             "unreadable": [[name, tokens(why)] for name, why
-                                           in applied.unreadable],
-                            "stopped": applied.stopped},
+                                           in applied.unreadable]},
                 "progress": told,
                 "table": table_json(after),
                 "file_features": write_array(f"file_{step}.f16",

@@ -380,8 +380,11 @@ Plan plan_update(const ts::Table& table, const Facts& facts, int pixels, double 
                 const auto& of = labels_of.at(path);
                 const auto found = of.find(table.label_ids.at(r));
                 const FactLabel* label = found == of.end() ? nullptr : found->second;
+                // Linked or unlinked since: cut again, so the object's
+                // views are split together.
                 keep = label != nullptr && has_row.count({path, label->id}) == 0 &&
                        label->class_name == table.classes.at(table.labels.at(r)) &&
+                       label->object_id == table.object_ids.at(r) &&
                        close_to(label->x, label->y, x, y);
                 if (keep) has_row.insert({path, label->id});
             } else if (kind == ts::kIgnored) {
@@ -579,8 +582,7 @@ Applied apply_update(const learn::Trunk& trunk, ts::TrainingSet& training_set,
         try {
             read = read_rows(trunk, f, rows, pixels, stop);
         } catch (const LearnCancelled&) {
-            out.stopped = true;
-            throw;
+            throw;  // what is read is in the file already
         } catch (const std::exception& error) {
             // An unreadable image: passed over.
             out.unreadable.emplace_back(f.name, error.what());

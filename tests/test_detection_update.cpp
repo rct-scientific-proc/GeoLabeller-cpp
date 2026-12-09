@@ -689,7 +689,6 @@ TEST_CASE("apply_update writes the Python app's rows", "[detection_update]") {
         CHECK(applied.added == added);
         CHECK(applied.removed == w["removed"].get<std::int64_t>());
         CHECK(applied.unread == w["unread"].get<std::int64_t>());
-        CHECK(applied.stopped == w["stopped"].get<bool>());
         REQUIRE(applied.unreadable.size() == w["unreadable"].size());
         for (size_t i = 0; i < applied.unreadable.size(); ++i) {
             CHECK(applied.unreadable[i].first == w["unreadable"][i][0].get<std::string>());
