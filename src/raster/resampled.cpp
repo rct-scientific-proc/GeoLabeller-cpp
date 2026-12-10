@@ -18,7 +18,7 @@ namespace {
 
 // Where position ``i`` of an axis ``n`` long reads from when the axis is
 // mirrored without end past both edges, the edge pixel repeated: numpy's
-// pad(mode="symmetric"), which reflects a short axis over and over.
+// pad(mode="symmetric") of the whole axis (the Python app's _mirrored).
 int symmetric(std::int64_t i, int n) {
     const std::int64_t period = 2 * static_cast<std::int64_t>(n);
     std::int64_t m = i % period;
@@ -94,26 +94,52 @@ RgbImage Resampled::read(int ox0, int oy0, int ow, int oh) {
     if (ow < 0 || oh < 0) {
         throw std::invalid_argument("a rectangle cannot have a negative size");
     }
-    const int cx0 = std::max(0, ox0);
-    const int cy0 = std::max(0, oy0);
-    const int cx1 = static_cast<int>(std::min<std::int64_t>(
-        out_width_, static_cast<std::int64_t>(ox0) + ow));
-    const int cy1 = static_cast<int>(std::min<std::int64_t>(
-        out_height_, static_cast<std::int64_t>(oy0) + oh));
-    if (cx1 <= cx0 || cy1 <= cy0) {
-        // Wholly outside: the nearest pixel, all over.
-        const int near_x = std::min(std::max(ox0, 0), out_width_ - 1);
-        const int near_y = std::min(std::max(oy0, 0), out_height_ - 1);
-        const RgbImage edge = read(near_x, near_y, 1, 1);
-        RgbImage out;
-        out.width = ow;
-        out.height = oh;
-        out.rgb.resize(static_cast<size_t>(ow) * oh * 3);
-        for (size_t i = 0; i < out.rgb.size(); i += 3) {
-            std::memcpy(out.rgb.data() + i, edge.rgb.data(), 3);
-        }
-        return out;
+    if (ow == 0 || oh == 0) {
+        RgbImage none;
+        none.width = ow;
+        none.height = oh;
+        return none;
     }
+    if (ox0 >= 0 && oy0 >= 0 &&
+        static_cast<std::int64_t>(ox0) + ow <= out_width_ &&
+        static_cast<std::int64_t>(oy0) + oh <= out_height_) {
+        return inside(ox0, oy0, ow, oh);
+    }
+    // The whole image mirrored: each column and row of the rectangle is one
+    // of the image's; the part they span is read once, then gathered.
+    std::vector<int> columns(static_cast<size_t>(ow));
+    for (int x = 0; x < ow; ++x) {
+        columns[static_cast<size_t>(x)] =
+            symmetric(static_cast<std::int64_t>(ox0) + x, out_width_);
+    }
+    std::vector<int> rows(static_cast<size_t>(oh));
+    for (int y = 0; y < oh; ++y) {
+        rows[static_cast<size_t>(y)] =
+            symmetric(static_cast<std::int64_t>(oy0) + y, out_height_);
+    }
+    const auto [left, right] = std::minmax_element(columns.begin(), columns.end());
+    const auto [top, bottom] = std::minmax_element(rows.begin(), rows.end());
+    const int x0 = *left;
+    const int y0 = *top;
+    const RgbImage part = inside(x0, y0, *right + 1 - x0, *bottom + 1 - y0);
+    RgbImage out;
+    out.width = ow;
+    out.height = oh;
+    out.rgb.resize(static_cast<size_t>(ow) * oh * 3);
+    for (int y = 0; y < oh; ++y) {
+        const int row = rows[static_cast<size_t>(y)] - y0;
+        std::uint8_t* line = out.rgb.data() + static_cast<size_t>(y) * ow * 3;
+        for (int x = 0; x < ow; ++x) {
+            std::memcpy(line + static_cast<size_t>(x) * 3,
+                        part.at(columns[static_cast<size_t>(x)] - x0, row), 3);
+        }
+    }
+    return out;
+}
+
+RgbImage Resampled::inside(int cx0, int cy0, int w, int h) {
+    const int cx1 = cx0 + w;
+    const int cy1 = cy0 + h;
     // The original pixels under it, with a margin for the filter.
     const double bx0 = cx0 / fx_;
     const double bx1 = cx1 / fx_;
@@ -150,27 +176,7 @@ RgbImage Resampled::read(int ox0, int oy0, int ow, int oh) {
                                          static_cast<double>(size_w),
                                          by1 - ry0});
     }
-    const int left = cx0 - ox0;
-    const int top = cy0 - oy0;
-    if (left == 0 && top == 0 && size_w == ow && size_h == oh) return part;
-    // Mirrored past the edge.
-    RgbImage out;
-    out.width = ow;
-    out.height = oh;
-    out.rgb.resize(static_cast<size_t>(ow) * oh * 3);
-    std::vector<int> columns(static_cast<size_t>(ow));
-    for (int x = 0; x < ow; ++x) {
-        columns[static_cast<size_t>(x)] = symmetric(x - left, size_w);
-    }
-    for (int y = 0; y < oh; ++y) {
-        const int row = symmetric(y - top, size_h);
-        std::uint8_t* line = out.rgb.data() + static_cast<size_t>(y) * ow * 3;
-        for (int x = 0; x < ow; ++x) {
-            std::memcpy(line + static_cast<size_t>(x) * 3,
-                        part.at(columns[static_cast<size_t>(x)], row), 3);
-        }
-    }
-    return out;
+    return part;
 }
 
 std::vector<RgbImage> Resampled::chips(const std::vector<double>& xs,

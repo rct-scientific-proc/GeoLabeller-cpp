@@ -14,8 +14,11 @@
 // centres fall in a resampled pixel, so a centre exactly on the line
 // between two goes to either by rounding: there, and only there, a
 // rectangle can differ from the whole image by one original row or column.
-// Past the image's edge the picture is mirrored, as numpy's "symmetric"
-// padding mirrors it.
+// Past the image's edge it is the whole image mirrored, as numpy's
+// "symmetric" padding of it would be: the edge pixel twice, then the image
+// backwards, and so on (the Python app's since 2026-12-09; before, a
+// rectangle wholly outside was one pixel spread over it, and one mostly
+// outside mirrored only the part it read).
 
 #include <cstdint>
 #include <memory>
@@ -67,8 +70,7 @@ public:
     RgbImage original(int x0, int y0, int w, int h);
 
     // ow x oh pixels of the resampled image at (ox0, oy0), as cut from the
-    // whole one. Beyond the image's edge the picture is mirrored; a
-    // rectangle wholly outside it is the nearest pixel, all over.
+    // whole one. Beyond the image's edge, the whole image mirrored (above).
     // std::invalid_argument for a negative size.
     RgbImage read(int ox0, int oy0, int ow, int oh);
 
@@ -81,6 +83,9 @@ public:
                                 const std::vector<double>& ys, int size);
 
 private:
+    // read() of a rectangle inside the image (w, h above nought).
+    RgbImage inside(int cx0, int cy0, int w, int h);
+
     std::string path_;
     PerAxis scale_;
     DisplaySettings display_;
