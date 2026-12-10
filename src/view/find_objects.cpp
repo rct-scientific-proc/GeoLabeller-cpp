@@ -1,0 +1,480 @@
+#include "view/find_objects.h"
+
+#include <algorithm>
+#include <cmath>
+#include <filesystem>
+#include <set>
+#include <system_error>
+
+#include "core/detection_scores.h"
+#include "core/numbers.h"
+#include "core/paths.h"
+#include "core/python_json.h"
+#include "core/python_text.h"
+#include "core/snippet_spec.h"
+
+namespace geolabeller::view::findobjects {
+
+namespace ts = raster::trainingset;
+namespace du = view::detection;
+
+namespace {
+
+// A spin box's value: rounded to its decimals, then held to its range;
+// NaN, which no box can show, is ``fallback``.
+double spin(double value, double low, double high, int decimals, double fallback) {
+    if (std::isnan(value)) return fallback;
+    if (std::isfinite(value)) {
+        const std::optional<double> rounded = python_float(fixed(value, decimals));
+        if (rounded) value = *rounded;
+    }
+    return std::clamp(value, low, high);
+}
+
+int spin(std::int64_t value, int low, int high) {
+    return static_cast<int>(std::clamp<std::int64_t>(value, low, high));
+}
+
+std::string plural(std::int64_t n, const char* word) {
+    return std::to_string(n) + " " + word + (n == 1 ? "" : "s");
+}
+
+std::string file_name(const std::string& path) {
+    return to_utf8(from_utf8(path).filename());
+}
+
+// describe_file, or nothing where it cannot say (a file it throws on is
+// not a training set to use).
+std::optional<ts::FileInfo> described(const std::string& path) {
+    try {
+        return ts::describe_file(path);
+    } catch (const std::exception&) {
+        return std::nullopt;
+    }
+}
+
+bool other_square(const ts::FileInfo& info, double metres, std::int64_t pixels) {
+    return std::abs(info.metres - metres) > 1e-6 || info.pixels != pixels;
+}
+
+double median(std::vector<double> values) {
+    std::sort(values.begin(), values.end());
+    const size_t n = values.size();
+    return n % 2 ? values[n / 2] : (values[n / 2 - 1] + values[n / 2]) / 2.0;
+}
+
+}  // namespace
+
+// -- the boxes ------------------------------------------------------------------------
+
+void Fields::hold() {
+    const Fields d;
+    metres = spin(metres, 0.5, 100000.0, 1, d.metres);
+    pixels = spin(pixels, 32, 512);
+    if (std::none_of(std::begin(kViewChoices), std::end(kViewChoices),
+                     [this](const ViewChoice& c) { return c.views == views; })) {
+        views = kViewChoices[0].views;
+    }
+    train_share = spin(train_share, 1, 100);
+    validate_share = spin(validate_share, 0, 100 - train_share);
+    ratio = spin(ratio, 1.0, 100.0, 0, d.ratio);
+    batch = spin(batch, 8, 4096);
+    epochs = spin(epochs, 1, 1000);
+    mining = spin(mining, 0, 5);
+    threshold = spin(threshold, 0.05, 0.99, 2, d.threshold);
+}
+
+std::string Fields::test_text() const {
+    return std::to_string(test_share()) + " % test";
+}
+
+// -- the settings kept --------------------------------------------------------------------
+
+geolabeller::detection::Settings stored_settings(const Settings& app) {
+    const std::string text = app.text(kSettingsKey);
+    if (text.empty()) return {};
+    try {
+        return geolabeller::detection::Settings::from_dict(python_json_load(text));
+    } catch (const std::exception&) {
+        return {};
+    }
+}
+
+void save_settings(Settings& app, const geolabeller::detection::Settings& settings) {
+    app.set_text(kSettingsKey, dump_python(settings.to_dict(), std::nullopt, true));
+}
+
+Fields fields_of(const geolabeller::detection::Settings& stored) {
+    Fields f;
+    f.metres = stored.metres;
+    f.pixels = static_cast<int>(std::clamp<std::int64_t>(stored.pixels, 0, 1 << 30));
+    f.second_look = stored.second_look;
+    f.views = static_cast<int>(stored.views);
+    f.train_share = static_cast<int>(std::clamp<std::int64_t>(stored.split[0], 0, 1000));
+    f.validate_share = static_cast<int>(std::clamp<std::int64_t>(stored.split[1], 0, 1000));
+    f.ratio = stored.ratio;
+    f.batch = static_cast<int>(std::clamp<std::int64_t>(stored.batch, 0, 1 << 30));
+    f.epochs = static_cast<int>(std::clamp<std::int64_t>(stored.epochs, 0, 1 << 30));
+    f.mining = static_cast<int>(std::clamp<std::int64_t>(stored.mining, 0, 1000));
+    f.threshold = stored.threshold;
+    f.hold();
+    return f;
+}
+
+// -- the classes ---------------------------------------------------------------------------
+
+std::vector<ClassRow> class_rows(const Project& project,
+                                 const std::vector<std::string>& left_out) {
+    const std::map<std::string, std::int64_t> counts = geolabeller::detection::class_counts(project);
+    std::vector<ClassRow> rows;
+    for (const std::string& name : geolabeller::detection::class_order(project)) {
+        ClassRow row;
+        row.name = name;
+        const auto it = counts.find(name);
+        row.count = it == counts.end() ? 0 : it->second;
+        row.teachable = row.count >= geolabeller::detection::kMinLabels;
+        row.ticked = row.teachable &&
+                     std::find(left_out.begin(), left_out.end(), name) == left_out.end();
+        row.text = name + " (" + plural(row.count, "label") +
+                   (row.teachable ? ")"
+                                  : "; needs " + std::to_string(geolabeller::detection::kMinLabels) + ")");
+        rows.push_back(std::move(row));
+    }
+    return rows;
+}
+
+geolabeller::detection::Settings settings_of(const Fields& fields, const std::vector<ClassRow>& rows,
+                                const geolabeller::detection::Settings& stored) {
+    std::set<std::string> left_out;
+    std::set<std::string> shown;
+    for (const ClassRow& row : rows) {
+        shown.insert(row.name);
+        if (row.teachable && !row.ticked) left_out.insert(row.name);
+    }
+    for (const std::string& name : stored.left_out) {
+        if (!shown.contains(name)) left_out.insert(name);
+    }
+    geolabeller::detection::Settings s;
+    s.metres = fields.metres;
+    s.pixels = fields.pixels;
+    s.left_out.assign(left_out.begin(), left_out.end());
+    const int validate = std::min(fields.validate_share, 100 - fields.train_share);
+    s.split = {fields.train_share, validate, 100 - fields.train_share - validate};
+    s.ratio = fields.ratio;
+    s.batch = fields.batch;
+    s.epochs = fields.epochs;
+    s.mining = fields.mining;
+    s.second_look = fields.second_look;
+    s.views = fields.views;
+    s.threshold = fields.threshold;
+    s.seed = stored.seed;
+    return s;
+}
+
+// -- the training set file ---------------------------------------------------------------
+
+std::map<std::string, std::string> chosen_sets(const Settings& app) {
+    std::map<std::string, std::string> out;
+    try {
+        const Json data = python_json_load(app.text(kSetsKey, "{}"));
+        if (!data.is_object()) return out;
+        for (const auto& [project, file] : data.items()) {
+            if (file.is_string() && !file.get<std::string>().empty()) {
+                out[project] = file.get<std::string>();
+            }
+        }
+    } catch (const std::exception&) {
+        return {};
+    }
+    return out;
+}
+
+void choose_set(Settings& app, const std::string& project_path,
+                const std::string& set_path) {
+    std::map<std::string, std::string> chosen = chosen_sets(app);
+    if (set_path.empty()) {
+        chosen.erase(project_path);
+    } else {
+        chosen[project_path] = set_path;
+    }
+    Json data = Json::object();
+    for (const auto& [project, file] : chosen) data[project] = file;
+    app.set_text(kSetsKey, dump_python(data, std::nullopt, true));
+}
+
+std::string training_set_path(const Settings& app, const std::string& project_path,
+                              double metres, int pixels) {
+    if (project_path.empty()) return {};
+    const std::map<std::string, std::string> chosen = chosen_sets(app);
+    if (const auto it = chosen.find(project_path); it != chosen.end()) return it->second;
+    return ts::default_path(project_path, metres, pixels);
+}
+
+SetTexts set_texts(const Settings& app, const std::string& project_path, double metres,
+                   int pixels) {
+    if (project_path.empty()) return {};
+    const std::string path = training_set_path(app, project_path, metres, pixels);
+    const bool chosen = chosen_sets(app).contains(project_path);
+    SetTexts out;
+    out.name = file_name(path) + (chosen ? "" : " (default)");
+    const std::optional<ts::FileInfo> info = described(path);
+    if (!info) {
+        std::error_code error;
+        const auto size = std::filesystem::file_size(from_utf8(path), error);
+        out.label = !error && size > 0
+                        ? "Not a training set: choose another file."
+                        : "Not made yet: Train or Update cuts the snippets into it.";
+    } else if (other_square(*info, metres, pixels)) {
+        out.label = "It holds " + general(info->metres) + " m squares at " +
+                    std::to_string(info->pixels) +
+                    " px, not the square set above: set the square back, or choose "
+                    "another file.";
+    } else {
+        out.label = describe_held(*info);
+    }
+    return out;
+}
+
+std::string describe_held(const ts::FileInfo& info) {
+    std::int64_t total = 0;
+    std::string each;
+    for (const auto& [name, n] : info.labels) {
+        total += n;
+        if (n == 0) continue;
+        each += (each.empty() ? "" : ", ") + name + " " + std::to_string(n);
+    }
+    const std::int64_t negatives = info.background + info.ignored + info.mistakes;
+    std::string text = "Holds " + plural(total, "label");
+    if (total) text += " (" + each + ")";
+    text += "; " + std::to_string(negatives) + " hard negatives (" +
+            std::to_string(info.background) + " background, " +
+            std::to_string(info.mistakes) + " mistakes, " + std::to_string(info.ignored) +
+            " ignored)";
+    text += "; split " + std::to_string(info.split[0]) + " / " +
+            std::to_string(info.split[1]) + " / " + std::to_string(info.split[2]);
+    text += "; " + fixed(static_cast<double>(info.bytes) / 1e6, 1) + " MB.";
+    return text;
+}
+
+std::string describe_applied(const du::Applied& applied) {
+    std::string text;
+    if (applied.added.empty() && !applied.removed) {
+        text = "The training set was up to date";
+    } else {
+        std::string parts;
+        for (const auto& [kind, word] : {std::pair{"label", "labels"},
+                                         std::pair{"background", "background"},
+                                         std::pair{"ignored", "ignored"},
+                                         std::pair{"mistake", "mistakes"}}) {
+            const auto it = applied.added.find(kind);
+            if (it == applied.added.end() || it->second == 0) continue;
+            parts += (parts.empty() ? "" : ", ") + std::to_string(it->second) + " " + word;
+        }
+        text = parts.empty() ? "Added nothing" : "Added " + parts;
+        if (applied.removed) {
+            text += "; " + std::to_string(applied.removed) + " no longer right set aside";
+        }
+    }
+    if (applied.unread) {
+        text += "; " + std::to_string(applied.unread) + " on no data or unreadable left out";
+    }
+    return text;
+}
+
+// -- the detector ---------------------------------------------------------------------------
+
+std::string hint(const Project& project, double metres, int pixels) {
+    std::vector<double> sizes;
+    std::vector<double> lengths;
+    for (const auto& image : project.images()) {
+        if (image->labels.empty()) continue;
+        if (const std::optional<PerAxis> per = metres_per_pixel(*image)) {
+            sizes.push_back(per->x);
+        }
+        for (const Label& label : image->labels) {
+            if (label.length_m && *label.length_m != 0.0) lengths.push_back(*label.length_m);
+        }
+    }
+    std::vector<std::string> parts;
+    if (!sizes.empty()) {
+        const double mpp = median(sizes);
+        const double original = metres / mpp;
+        parts.push_back("On the labelled images (" + fixed(mpp, 2) +
+                        " m a pixel) the square is about " + fixed(original, 0) +
+                        " original pixels, " +
+                        (pixels > original ? "enlarged" : "shrunk") + " to " +
+                        std::to_string(pixels) + ".");
+    }
+    if (!lengths.empty()) {
+        const double length = median(lengths);
+        parts.push_back("Measured labels are about " + fixed(length, 1) +
+                        " m long: a square of " + fixed(1.5 * length, 0) +
+                        " m suits them, and one comes out at " +
+                        fixed(length / metres * pixels, 0) + " px.");
+    }
+    std::string text;
+    for (const std::string& part : parts) text += (text.empty() ? "" : " ") + part;
+    return text;
+}
+
+std::string model_text(const geolabeller::detection::DetectorModel* model, bool saved, bool changed) {
+    if (model == nullptr) {
+        return saved ? "Not trained yet."
+                     : "Save the project first: the detector and its proposals are kept "
+                       "beside it.";
+    }
+    std::string when = model->trained_at;
+    std::replace(when.begin(), when.end(), 'T', ' ');
+    while (!when.empty() && when.back() == 'Z') when.pop_back();
+    const auto count = [&](const char* key) {
+        const Json& counts = model->counts;
+        return counts.is_object() && counts.contains(key) ? python_str(counts[key])
+                                                          : std::string("0");
+    };
+    std::string classes;
+    for (const std::string& name : model->classes) {
+        classes += (classes.empty() ? "" : ", ") + name;
+    }
+    std::string text = "Trained " + when + " (UTC) on " + count("labels") +
+                       " labels from " + count("images") + " images: " + classes + "; " +
+                       general(model->metres) + " m square at " +
+                       std::to_string(model->pixels) + " px" +
+                       (model->namer ? ", second look" : "") + ".";
+    const std::string summary =
+        geolabeller::detection::scores_summary(model->scores ? *model->scores : Json(nullptr));
+    if (!summary.empty()) text += "\n" + summary + ".";
+    if (changed) {
+        text += "\nThe labels or settings have changed since: train again to learn from them.";
+    }
+    return text;
+}
+
+bool labels_changed(const geolabeller::detection::DetectorModel& model, const Project& project,
+                    const geolabeller::detection::Settings& settings, const geolabeller::detection::Notes& notes) {
+    const std::vector<std::string> classes = geolabeller::detection::taught_classes(project, settings);
+    const du::Facts facts = du::project_facts(project, settings.spec(), notes);
+    return geolabeller::detection::training_signature(facts, settings, classes) != model.signature;
+}
+
+// -- what a training or an update starts from ------------------------------------------------
+
+Gather gather(const Project& project, const geolabeller::detection::Settings& settings,
+              const geolabeller::detection::Notes& notes, const std::string& set_path) {
+    Gather out;
+    Gathered g;
+    g.classes = geolabeller::detection::taught_classes(project, settings);
+    g.facts = du::project_facts(project, settings.spec(), notes);
+    if (g.facts.images.empty()) {
+        out.refusal = g.facts.no_ground
+                          ? "No labelled image has georeferencing: the square is measured "
+                            "in metres."
+                          : "Nothing is labelled.";
+        return out;
+    }
+    if (const std::optional<ts::FileInfo> info = described(set_path);
+        info && other_square(*info, settings.metres, settings.pixels)) {
+        out.refusal = file_name(set_path) + " holds " + general(info->metres) +
+                      " m squares at " + std::to_string(info->pixels) +
+                      " px: set the square back, or choose another training set (Default "
+                      "makes one for this square).";
+        return out;
+    }
+    g.set_path = set_path;
+    out.gathered = std::move(g);
+    return out;
+}
+
+// -- the words of the work ---------------------------------------------------------------------
+
+std::string training_text(size_t images, std::int64_t no_ground) {
+    return "Training on " + std::to_string(images) + " images" +
+           (no_ground ? "; " + std::to_string(no_ground) + " without georeferencing left out"
+                      : "") +
+           "...";
+}
+
+std::string trained_text(double seconds, const std::string& kept_as,
+                         const du::Applied& applied, std::int64_t mined) {
+    return "Trained in " + fixed(seconds, 0) + " s and kept as " + kept_as + ". " +
+           describe_applied(applied) +
+           (mined ? "; " + std::to_string(mined) + " of its mistakes added" : "") + ".";
+}
+
+std::string updated_text(double seconds, const du::Applied& applied) {
+    return "Training set updated in " + fixed(seconds, 0) + " s. " +
+           describe_applied(applied) + ".";
+}
+
+std::string weights_path(const std::string& project_path, double metres, std::int64_t pixels) {
+    if (project_path.empty()) return {};
+    const std::filesystem::path project = from_utf8(project_path);
+    return to_utf8(project.parent_path() /
+                   from_utf8(to_utf8(project.stem()) + "-" + general(metres) + "m-" +
+                             std::to_string(pixels) + "px.h5"));
+}
+
+std::string loaded_weights_text(const std::string& picked_name,
+                                const geolabeller::detection::DetectorModel& model,
+                                const std::string& kept_as) {
+    std::string classes;
+    for (const std::string& name : model.classes) {
+        classes += (classes.empty() ? "" : ", ") + name;
+    }
+    return "Loaded the weights in " + picked_name + " (" + classes + "; " +
+           general(model.metres) + " m at " + std::to_string(model.pixels) +
+           " px) and kept them as " + kept_as + ".";
+}
+
+std::string nothing_to_look_at(const std::string& what, std::int64_t no_ground) {
+    return "Nothing to look at " + what +
+           ": every image is fully labelled, a hard negative source" +
+           (no_ground ? ", or without georeferencing." : ".");
+}
+
+std::string looking_at(size_t images, const std::string& what) {
+    return "Looking at " + plural(static_cast<std::int64_t>(images), "image") + " " + what +
+           "...";
+}
+
+std::string ran_text(const geolabeller::detection::ScanResult& result, const geolabeller::detection::Written& written,
+                     std::int64_t no_ground) {
+    std::string text = result.summary() + " (" + fixed(result.seconds, 0) + " s)";
+    if (written.kept || written.elsewhere) {
+        text += "; the file keeps " + std::to_string(written.kept) + " answered before and " +
+                std::to_string(written.elsewhere) + " on other images";
+    }
+    if (!written.set_aside.empty()) {
+        text += "; the file there could not be read, so it was kept as " + written.set_aside;
+    }
+    if (no_ground) {
+        text += "; " + std::to_string(no_ground) + " without georeferencing left out";
+    }
+    return text + ".";
+}
+
+std::string failed_text(Job job, const std::string& why) {
+    const char* what = "";
+    switch (job) {
+        case Job::Train: what = "Training"; break;
+        case Job::Scan: what = "The run"; break;
+        case Job::Load: what = "Reading the detector"; break;
+        case Job::Update: what = "Updating the training set"; break;
+        case Job::Weights: what = "Loading the weights"; break;
+        case Job::None: break;
+    }
+    return *what ? std::string(what) + ": " + why : why;
+}
+
+Json run_meta(const geolabeller::detection::DetectorModel& model, double threshold) {
+    Json detector = Json::object();
+    detector["metres"] = model.metres;
+    detector["pixels"] = model.pixels;
+    detector["classes"] = model.classes;
+    detector["trained_at"] = model.trained_at;
+    detector["threshold"] = threshold;
+    Json meta = Json::object();
+    meta["detector"] = std::move(detector);
+    return meta;
+}
+
+}  // namespace geolabeller::view::findobjects

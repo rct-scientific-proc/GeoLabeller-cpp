@@ -204,6 +204,10 @@ constexpr Brought kBrought[] = {
     {"model_review/labels_panel", "model_review/labels_panel", Type::Flag},
     {"model_review/accept", "model_review/accept", Type::Number},
     {"confidence_review/accept", "confidence_review/accept", Type::Number},
+    // Labels > Find Objects...: its choices and each project's training
+    // set file, JSON texts.
+    {"detection/settings", "detection/settings", Type::Text},
+    {"detection/training_sets", "detection/training_sets", Type::Text},
 };
 
 std::string lower(std::string text) {

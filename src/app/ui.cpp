@@ -7,6 +7,7 @@
 #include <ctime>
 #include <filesystem>
 #include <fstream>
+#include <set>
 #include <string_view>
 #include <system_error>
 
@@ -118,6 +119,25 @@ Ui::Ui(GLFWwindow* window, Settings& settings, raster::TileLoader& loader,
     review_ = std::make_unique<ReviewWindow>(session_, settings_, *learning_, for_picture_,
                                              [] { glfwPostEmptyEvent(); });
     review_->on_open_dialog = [this] { open_review_dialog(); };
+    find_objects_ = std::make_unique<FindObjectsWindow>(session_, settings_, *learning_,
+                                                        window_, for_picture_);
+    find_objects_->group_images = [this] {
+        // MainWindow._selected_group_images: the selected group's project
+        // images, sub-groups included, each once.
+        std::vector<const ImageEntry*> out;
+        std::set<const ImageEntry*> seen;
+        for (const LayerId id : session_.tree().layers_in_selected_group()) {
+            const view::Layer* layer = session_.scene().get(id);
+            if (layer == nullptr) continue;
+            const ImageEntry* image = session_.project().image(layer->path);
+            if (image != nullptr && seen.insert(image).second) out.push_back(image);
+        }
+        return out;
+    };
+    find_objects_->on_open_review = [this](const std::string& path) {
+        review_->open();
+        review_->open_file(path, true);
+    };
     review_->on_import = [this](std::vector<Chip> chips, std::string source) {
         import_model_review(std::move(chips), std::move(source));
     };
@@ -318,6 +338,7 @@ void Ui::frame() {
     learning_->poll();
     confidence_->frame();
     review_->frame();
+    find_objects_->frame();
     draw_release_notes();
     draw_notices();
     draw_licence();
@@ -442,7 +463,7 @@ bool Ui::animating() const {
            display_reading() || snippet_editor_->animating() ||
            snippet_editor_->loading() || snippet_panel_->loading() ||
            confidence_->loading() || review_->loading() || review_->animating() ||
-           learning_->probing();
+           find_objects_->loading() || learning_->probing();
 }
 
 bool Ui::loading() const {
@@ -453,7 +474,8 @@ bool Ui::loading() const {
            (export_run_ && !export_run_->hold) || hover_.timing ||
            hover_.reading || cleaner_reading() || display_reading() ||
            snippet_editor_->loading() || snippet_panel_->loading() ||
-           confidence_->loading() || review_->loading() || learning_->probing();
+           confidence_->loading() || review_->loading() || find_objects_->loading() ||
+           learning_->probing();
 }
 
 void Ui::files_dropped(std::vector<std::string> paths) {
@@ -693,6 +715,10 @@ void Ui::menu_labels() {
     ImGui::SetItemTooltip(
         "The model team's mistakes, looked at and labelled: chips from a JSON "
         "file, imported as labels");
+    if (ImGui::MenuItem("Find Objects...")) find_objects_->open();
+    ImGui::SetItemTooltip(
+        "Train a detector on the project's labels and run it on the images "
+        "nobody has labelled; its proposals open in Model Review");
     ImGui::Separator();
     bool warn = session_.warn_before_cross_image_move();
     if (ImGui::MenuItem("Warn Before Moving a Label to Another Image", nullptr,
@@ -1101,6 +1127,7 @@ void Ui::keys() {
     if (snippet_editor_->focused()) return;
     if (confidence_->focused()) return;
     if (review_->focused()) return;
+    if (find_objects_->focused()) return;
 
     const ImGuiInputFlags global = ImGuiInputFlags_RouteGlobal;
     if (ImGui::Shortcut(ImGuiMod_Ctrl | ImGuiKey_N, global)) new_project();
@@ -2064,6 +2091,7 @@ bool Ui::run_command(const std::string& command) {
     if (verb == "snippets") return snippet_panel_->run_command(rest);
     if (verb == "suggest") return confidence_->run_command(rest);
     if (verb == "review") return review_->run_command(rest);
+    if (verb == "find") return find_objects_->run_command(rest);
     if (verb == "newproject") {
         // File > New Project, with its questions.
         new_project();

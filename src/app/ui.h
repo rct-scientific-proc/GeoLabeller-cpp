@@ -52,6 +52,7 @@
 #include "view/h5_gather.h"
 #include "view/session.h"
 #include "app/confidence_window.h"
+#include "app/find_objects_window.h"
 #include "app/review_window.h"
 #include "app/learning.h"
 #include "app/snippet_editor.h"
@@ -811,6 +812,8 @@ private:
     // Labels > Suggest Confidence Ratings...: a window of its own.
     std::unique_ptr<ConfidenceWindow> confidence_;
     std::unique_ptr<ReviewWindow> review_;
+    // Labels > Find Objects...: a window of its own.
+    std::unique_ptr<FindObjectsWindow> find_objects_;
 };
 
 }  // namespace geolabeller::app

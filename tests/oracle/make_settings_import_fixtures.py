@@ -130,6 +130,9 @@ BROUGHT = {
     "model_review/accept": ("model_review/accept", "number"),
     "confidence_review/accept": ("confidence_review/accept", "number"),
     "h5_export/last_options": ("h5_export/last_options", "text"),
+    # Labels > Find Objects...: JSON texts (window.py).
+    "detection/settings": ("detection/settings", "text"),
+    "detection/training_sets": ("detection/training_sets", "text"),
 }
 
 # How the Python app writes each one that no plain setter writes: the

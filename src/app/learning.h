@@ -31,6 +31,10 @@ public:
 
     // Loaded: the network, for as long as this lives; else null.
     const learn::FeatureNet* net() const { return net_.get(); }
+    // Loaded: the trunk under it (Find Objects scans with it); else null.
+    std::shared_ptr<const learn::Trunk> trunk() const {
+        return net_ ? net_->trunk() : nullptr;
+    }
     // What the windows say of it: "Loading the model...", "ResNet18 on the
     // CPU (ONNX Runtime 1.32.0)", or why it cannot be had.
     std::string text() const;

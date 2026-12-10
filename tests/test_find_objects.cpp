@@ -1,0 +1,394 @@
+// view/find_objects: what the Find Objects window's boxes hold, the
+// settings and training set file it keeps, its classes and the words it
+// says - the Python app's tests/test_find_objects_window.py, in the
+// window's own terms (Ryan, 2026-12-09: the two apps need not match
+// exactly, so the words are checked here, not against the Python app).
+
+#include <catch2/catch_test_macros.hpp>
+#include <catch2/matchers/catch_matchers_string.hpp>
+
+#include <cmath>
+#include <filesystem>
+#include <fstream>
+#include <limits>
+#include <string>
+#include <vector>
+
+#include "core/detection_settings.h"
+#include "core/detections.h"
+#include "core/detector_model.h"
+#include "core/paths.h"
+#include "core/project.h"
+#include "core/settings.h"
+#include "raster/training_set.h"
+#include "scratch.h"
+#include "view/detection_session.h"
+#include "view/find_objects.h"
+
+using namespace geolabeller;
+using namespace geolabeller::testing;
+namespace fo = geolabeller::view::findobjects;
+namespace ts = geolabeller::raster::trainingset;
+using Catch::Matchers::ContainsSubstring;
+
+namespace {
+
+std::filesystem::path work_dir(const std::string& name) {
+    const std::filesystem::path out = scratch_root() / "find_objects" / name;
+    std::error_code ignored;
+    std::filesystem::remove_all(out, ignored);
+    std::filesystem::create_directories(out);
+    return out;
+}
+
+// Three images 400 px at 0.5 m a pixel, 100 m apart; the first with 12
+// boat and 3 buoy labels (the Python test's harbour).
+Project harbour(const std::filesystem::path& folder) {
+    Project project;
+    project.add_class("boat");
+    project.add_class("buoy");
+    int i = 0;
+    for (const char* name : {"labelled", "fresh_1", "fresh_2"}) {
+        const std::string path = to_utf8(folder / (std::string(name) + ".tif"));
+        ImageEntry& image = project.add_image(path, name, "survey", 400, 400);
+        image.affine = std::array<double, 6>{0.5, 0.0, 500000.0 + 100.0 * i, 0.0, -0.5,
+                                             4650000.0};
+        image.crs_epsg = 32618;
+        ++i;
+    }
+    const std::string labelled = to_utf8(folder / "labelled.tif");
+    for (int k = 0; k < 15; ++k) {
+        project.add_label(k < 12 ? "boat" : "buoy", 20.0 + 20.0 * k, 50.0, std::nullopt,
+                          std::nullopt, "labelled", "survey", labelled);
+    }
+    return project;
+}
+
+void make_set(const std::string& path, double metres, int pixels) {
+    ts::TrainingSet set(path, metres, pixels);
+    std::vector<ts::NewRow> rows(3);
+    rows[0] = {"a.tif", 1.0, 1.0, "boat", ts::kLabel, ts::kTrain};
+    rows[1] = {"a.tif", 2.0, 1.0, "boat", ts::kLabel, ts::kTest};
+    rows[2] = {"a.tif", 90.0, 90.0, ts::kHardNegative, ts::kBackground, ts::kValidate};
+    const size_t chip = static_cast<size_t>(pixels) * static_cast<size_t>(pixels) * 3;
+    set.append(rows, std::vector<std::uint8_t>(rows.size() * chip, 0),
+               std::vector<float>(rows.size() * ts::kFeatures, 0.0f), {});
+}
+
+detection::DetectorModel fake_model(const std::string& signature = "") {
+    detection::DetectorModel m;
+    m.metres = 10.0;
+    m.pixels = 64;
+    m.classes = {"boat"};
+    m.signature = signature;
+    m.counts = Json{{"labels", 12}, {"images", 1}};
+    m.trained_at = "2026-12-09T10:00:00Z";
+    return m;
+}
+
+}  // namespace
+
+TEST_CASE("The boxes hold what they are given, as the spin boxes do", "[find_objects]") {
+    fo::Fields f;
+    CHECK(f.test_text() == "15 % test");
+    f.train_share = 90;
+    f.hold();
+    CHECK(f.validate_share == 10);
+    CHECK(f.test_text() == "0 % test");
+    f.metres = 24.37;
+    f.pixels = 600;
+    f.ratio = 12.6;
+    f.threshold = 0.333;
+    f.views = 3;
+    f.batch = 2;
+    f.epochs = 5000;
+    f.mining = 9;
+    f.hold();
+    CHECK(f.metres == 24.4);
+    CHECK(f.pixels == 512);
+    CHECK(f.ratio == 13.0);
+    CHECK(f.threshold == 0.33);
+    CHECK(f.views == 8);
+    CHECK(f.batch == 8);
+    CHECK(f.epochs == 1000);
+    CHECK(f.mining == 5);
+    f.metres = 0.1;
+    f.threshold = std::numeric_limits<double>::quiet_NaN();
+    f.hold();
+    CHECK(f.metres == 0.5);
+    CHECK(f.threshold == 0.5);
+}
+
+TEST_CASE("The settings are kept, and what cannot be read is the defaults",
+          "[find_objects]") {
+    Settings app;
+    CHECK(fo::stored_settings(app) == detection::Settings{});
+    detection::Settings s;
+    s.metres = 24.0;
+    s.pixels = 128;
+    s.split = {80, 10, 10};
+    s.ratio = 20.0;
+    s.batch = 128;
+    s.epochs = 40;
+    s.mining = 2;
+    s.views = 2;
+    s.threshold = 0.7;
+    s.left_out = {"boat"};
+    fo::save_settings(app, s);
+    CHECK(fo::stored_settings(app) == s);
+    const fo::Fields f = fo::fields_of(s);
+    CHECK(f.metres == 24.0);
+    CHECK(f.pixels == 128);
+    CHECK(f.train_share == 80);
+    CHECK(f.validate_share == 10);
+    CHECK(f.views == 2);
+    CHECK(f.threshold == 0.7);
+    CHECK(fo::settings_of(f, {}, s) == s);
+    app.set_text(fo::kSettingsKey, "not JSON");
+    CHECK(fo::stored_settings(app) == detection::Settings{});
+    app.set_text(fo::kSettingsKey, "[1, 2]");
+    CHECK(fo::stored_settings(app) == detection::Settings{});
+}
+
+TEST_CASE("A class needs ten labels and can be left out", "[find_objects]") {
+    Project project = harbour(work_dir("classes"));
+    // A rejected label is not one to learn from.
+    project.add_label("kayak", 5.0, 5.0, std::nullopt, std::nullopt, "fresh_1", "survey",
+                      project.images()[1]->path)
+        .review = "rejected";
+    std::vector<fo::ClassRow> rows = fo::class_rows(project, {});
+    REQUIRE(rows.size() == 2);
+    CHECK(rows[0].name == "boat");
+    CHECK(rows[0].text == "boat (12 labels)");
+    CHECK(rows[0].teachable);
+    CHECK(rows[0].ticked);
+    CHECK(rows[1].text == "buoy (3 labels; needs 10)");
+    CHECK_FALSE(rows[1].teachable);
+    CHECK_FALSE(rows[1].ticked);
+
+    detection::Settings stored;
+    stored.left_out = {"buoy", "gone"};
+    rows[0].ticked = false;
+    // Boat untick'd; buoy shown, so not kept left out; gone not shown, kept.
+    CHECK(fo::settings_of(fo::Fields{}, rows, stored).left_out ==
+          std::vector<std::string>{"boat", "gone"});
+    // The kept choice ticks the list it fills.
+    rows = fo::class_rows(project, {"boat"});
+    CHECK_FALSE(rows[0].ticked);
+}
+
+TEST_CASE("The training set is beside the project unless another is chosen",
+          "[find_objects]") {
+    const std::filesystem::path folder = work_dir("set");
+    const std::string project = to_utf8(folder / "harbour.geolabel");
+    Settings app;
+    CHECK(fo::training_set_path(app, project, 30.0, 100) ==
+          to_utf8(folder / "harbour.training-30m-100px.h5"));
+    fo::SetTexts texts = fo::set_texts(app, project, 30.0, 100);
+    CHECK(texts.name == "harbour.training-30m-100px.h5 (default)");
+    CHECK_THAT(texts.label, ContainsSubstring("Not made yet"));
+    CHECK(fo::set_texts(app, project, 24.0, 100).name ==
+          "harbour.training-24m-100px.h5 (default)");
+    CHECK(fo::set_texts(app, "", 30.0, 100).name.empty());
+
+    // Made: what it holds.
+    make_set(to_utf8(folder / "harbour.training-30m-100px.h5"), 30.0, 100);
+    texts = fo::set_texts(app, project, 30.0, 100);
+    CHECK_THAT(texts.label, ContainsSubstring("Holds 2 labels (boat 2)"));
+    CHECK_THAT(texts.label, ContainsSubstring("1 hard negatives (1 background"));
+    CHECK_THAT(texts.label, ContainsSubstring("split 1 / 1 / 1"));
+
+    // Another file, of another square.
+    const std::string elsewhere = to_utf8(folder / "elsewhere.h5");
+    make_set(elsewhere, 24.0, 128);
+    fo::choose_set(app, project, elsewhere);
+    CHECK(fo::training_set_path(app, project, 30.0, 100) == elsewhere);
+    texts = fo::set_texts(app, project, 24.0, 100);
+    CHECK(texts.name == "elsewhere.h5");
+    CHECK_THAT(texts.label, ContainsSubstring("holds 24 m squares at 128 px, not the square"));
+    CHECK(fo::chosen_sets(app).at(project) == elsewhere);
+
+    // Something else in the file.
+    const std::string export_file = to_utf8(folder / "export.h5");
+    std::ofstream(from_utf8(export_file), std::ios::binary) << "not a training set";
+    fo::choose_set(app, project, export_file);
+    CHECK(fo::set_texts(app, project, 30.0, 100).label ==
+          "Not a training set: choose another file.");
+
+    fo::choose_set(app, project, "");
+    CHECK(fo::chosen_sets(app).empty());
+    CHECK(fo::training_set_path(app, project, 30.0, 100) ==
+          to_utf8(folder / "harbour.training-30m-100px.h5"));
+}
+
+TEST_CASE("What a training set holds and what an update did, in words", "[find_objects]") {
+    ts::FileInfo info;
+    info.labels = {{"car", 12}, {"truck", 0}, {"van", 3}};
+    info.background = 100;
+    info.mistakes = 7;
+    info.ignored = 2;
+    info.split = {80, 20, 24};
+    info.bytes = 4'250'000;
+    CHECK(fo::describe_held(info) ==
+          "Holds 15 labels (car 12, van 3); 109 hard negatives (100 background, 7 "
+          "mistakes, 2 ignored); split 80 / 20 / 24; 4.2 MB.");
+    ts::FileInfo none;
+    CHECK(fo::describe_held(none) ==
+          "Holds 0 labels; 0 hard negatives (0 background, 0 mistakes, 0 ignored); "
+          "split 0 / 0 / 0; 0.0 MB.");
+    none.labels = {{"car", 1}};
+    CHECK_THAT(fo::describe_held(none), ContainsSubstring("Holds 1 label (car 1);"));
+
+    view::detection::Applied applied;
+    CHECK(fo::describe_applied(applied) == "The training set was up to date");
+    applied.unread = 5;
+    CHECK(fo::describe_applied(applied) ==
+          "The training set was up to date; 5 on no data or unreadable left out");
+    applied = {};
+    applied.added = {{"label", 15}, {"background", 150}, {"mistake", 3}};
+    CHECK(fo::describe_applied(applied) == "Added 15 labels, 150 background, 3 mistakes");
+    applied.added = {{"label", 0}};
+    applied.removed = 3;
+    CHECK(fo::describe_applied(applied) == "Added nothing; 3 no longer right set aside");
+}
+
+TEST_CASE("The hint reads the imagery and the measured labels", "[find_objects]") {
+    Project project = harbour(work_dir("hint"));
+    std::string text = fo::hint(project, 30.0, 100);
+    CHECK_THAT(text, ContainsSubstring("0.50 m a pixel"));
+    CHECK_THAT(text, ContainsSubstring("about 60 original pixels, enlarged to 100."));
+    CHECK_THAT(fo::hint(project, 60.0, 100),
+               ContainsSubstring("about 120 original pixels, shrunk to 100."));
+    for (Label& label : project.images()[0]->labels) label.length_m = 8.0;
+    project.images()[0]->labels[0].length_m = 2.0;
+    text = fo::hint(project, 30.0, 100);
+    CHECK_THAT(text, ContainsSubstring(
+                         "Measured labels are about 8.0 m long: a square of 12 m suits "
+                         "them, and one comes out at 27 px."));
+    CHECK(fo::hint(Project{}, 30.0, 100).empty());
+}
+
+TEST_CASE("The detector's line says when and on what it was trained", "[find_objects]") {
+    CHECK(fo::model_text(nullptr, true, false) == "Not trained yet.");
+    CHECK_THAT(fo::model_text(nullptr, false, false),
+               ContainsSubstring("Save the project first"));
+    detection::DetectorModel m = fake_model();
+    CHECK(fo::model_text(&m, true, false) ==
+          "Trained 2026-12-09 10:00:00 (UTC) on 12 labels from 1 images: boat; 10 m square "
+          "at 64 px.");
+    m.scores = Json{{"detector", {{"labels", 90}, {"hard_negatives", 900},
+                                  {"threshold", 0.5}, {"recall", 0.94},
+                                  {"precision", 0.68}, {"false_alarms", 0.04},
+                                  {"average_precision", 0.93}, {"class_right", 0.56}}},
+                    {"namer", {{"labels", 90}, {"right", 0.79}}}};
+    m.namer.emplace();
+    const std::string text = fo::model_text(&m, true, true);
+    CHECK_THAT(text, ContainsSubstring("64 px, second look."));
+    CHECK_THAT(text, ContainsSubstring("(79% with the second look)."));
+    CHECK_THAT(text, ContainsSubstring("have changed since"));
+}
+
+TEST_CASE("The labels have changed since the detector was trained", "[find_objects]") {
+    Project project = harbour(work_dir("changed"));
+    const detection::Settings s;
+    const detection::Notes notes;
+    const std::vector<std::string> classes = detection::taught_classes(project, s);
+    const view::detection::Facts facts =
+        view::detection::project_facts(project, s.spec(), notes);
+    const detection::DetectorModel m =
+        fake_model(detection::training_signature(facts, s, classes));
+    CHECK_FALSE(fo::labels_changed(m, project, s, notes));
+    project.add_label("boat", 300.0, 300.0, std::nullopt, std::nullopt, "labelled",
+                      "survey", project.images()[0]->path);
+    CHECK(fo::labels_changed(m, project, s, notes));
+    project.images()[0]->labels.pop_back();
+    detection::Settings other = s;
+    other.epochs = 40;
+    CHECK(fo::labels_changed(m, project, other, notes));
+}
+
+TEST_CASE("A training is refused, saying why, when there is nothing to learn from",
+          "[find_objects]") {
+    const std::filesystem::path folder = work_dir("gather");
+    const detection::Settings s;
+    const std::string set_path = to_utf8(folder / "set.h5");
+    CHECK(fo::gather(Project{}, s, {}, set_path).refusal == "Nothing is labelled.");
+
+    Project bare;
+    bare.add_label("boat", 5.0, 5.0, std::nullopt, std::nullopt, "plain", "g",
+                   to_utf8(folder / "plain.tif"));
+    CHECK_THAT(fo::gather(bare, s, {}, set_path).refusal,
+               ContainsSubstring("No labelled image has georeferencing"));
+
+    const Project project = harbour(folder);
+    make_set(set_path, 24.0, 128);
+    CHECK(fo::gather(project, s, {}, set_path).refusal ==
+          "set.h5 holds 24 m squares at 128 px: set the square back, or choose another "
+          "training set (Default makes one for this square).");
+    const fo::Gather g = fo::gather(project, s, {}, to_utf8(folder / "new.h5"));
+    REQUIRE(g.gathered);
+    CHECK(g.gathered->classes == std::vector<std::string>{"boat"});
+    CHECK(g.gathered->facts.images.size() == 1);
+}
+
+TEST_CASE("The words of the work", "[find_objects]") {
+    view::detection::Applied applied;
+    applied.added = {{"label", 15}, {"background", 150}};
+    CHECK(fo::training_text(3, 0) == "Training on 3 images...");
+    CHECK(fo::training_text(3, 2) == "Training on 3 images; 2 without georeferencing left out...");
+    CHECK(fo::trained_text(3.0, "harbour.detector.h5", applied, 12) ==
+          "Trained in 3 s and kept as harbour.detector.h5. Added 15 labels, 150 "
+          "background; 12 of its mistakes added.");
+    CHECK(fo::trained_text(2.5, "d.h5", {}, 0) ==
+          "Trained in 2 s and kept as d.h5. The training set was up to date.");
+    CHECK(fo::updated_text(2.0, applied) ==
+          "Training set updated in 2 s. Added 15 labels, 150 background.");
+    const std::filesystem::path folder = work_dir("words");
+    CHECK(fo::weights_path(to_utf8(folder / "harbour.geolabel"), 10.0, 64) ==
+          to_utf8(folder / "harbour-10m-64px.h5"));
+    CHECK(fo::weights_path(to_utf8(folder / "harbour.geolabel"), 24.5, 128) ==
+          to_utf8(folder / "harbour-24.5m-128px.h5"));
+    detection::DetectorModel m = fake_model();
+    m.classes = {"boat", "buoy"};
+    m.metres = 24.0;
+    m.pixels = 128;
+    CHECK(fo::loaded_weights_text("boats.h5", m, "harbour.detector.h5") ==
+          "Loaded the weights in boats.h5 (boat, buoy; 24 m at 128 px) and kept them as "
+          "harbour.detector.h5.");
+    CHECK(fo::nothing_to_look_at("in the selected group", 0) ==
+          "Nothing to look at in the selected group: every image is fully labelled, a hard "
+          "negative source.");
+    CHECK_THAT(fo::nothing_to_look_at("in the selected group", 1),
+               ContainsSubstring("source, or without georeferencing."));
+    CHECK(fo::looking_at(1, "in the selected group") ==
+          "Looking at 1 image in the selected group...");
+    CHECK(fo::looking_at(2, "in the selected group") ==
+          "Looking at 2 images in the selected group...");
+
+    detection::ScanResult result;
+    result.records.resize(2);
+    result.covered = {"a", "b"};
+    result.seconds = 1.0;
+    detection::Written written;
+    CHECK(fo::ran_text(result, written, 0) == "2 proposals on 2 images (1 s).");
+    written.kept = 3;
+    written.set_aside = "harbour.detections.unreadable.json";
+    CHECK(fo::ran_text(result, written, 1) ==
+          "2 proposals on 2 images (1 s); the file keeps 3 answered before and 0 on other "
+          "images; the file there could not be read, so it was kept as "
+          "harbour.detections.unreadable.json; 1 without georeferencing left out.");
+
+    CHECK(fo::failed_text(fo::Job::Train, "Stopped.") == "Training: Stopped.");
+    CHECK(fo::failed_text(fo::Job::Scan, "x") == "The run: x");
+    CHECK(fo::failed_text(fo::Job::Load, "x") == "Reading the detector: x");
+    CHECK(fo::failed_text(fo::Job::Update, "x") == "Updating the training set: x");
+    CHECK(fo::failed_text(fo::Job::Weights, "x") == "Loading the weights: x");
+    CHECK(fo::failed_text(fo::Job::None, "x") == "x");
+
+    const Json meta = fo::run_meta(m, 0.6);
+    CHECK(meta["detector"]["classes"] == Json{"boat", "buoy"});
+    CHECK(meta["detector"]["metres"] == 24.0);
+    CHECK(meta["detector"]["pixels"] == 128);
+    CHECK(meta["detector"]["trained_at"] == "2026-12-09T10:00:00Z");
+    CHECK(meta["detector"]["threshold"] == 0.6);
+}

@@ -299,6 +299,14 @@ const std::vector<ShortcutSection>& shortcut_sections() {
            "Redo, likewise"},
           {"Ctrl+S",
            "Save Project"}}},
+        {"Finding Objects (Labels > Find Objects...)",
+         {{"Train",
+           "Learn the classes from the labels: an image with any label counts as fully "
+           "labelled, the rest of it as background"},
+          {"In the Selected Group",
+           "Look at its images nobody has labelled; the proposals open in Model Review"},
+          {"Ignore (Model Review)",
+           "Learnt as background the next time it trains"}}},
         {"Help", {{"F1", "Show this help"}}},
     };
     return sections;

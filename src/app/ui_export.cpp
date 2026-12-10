@@ -67,6 +67,7 @@ void Ui::closing() {
     snippet_panel_->closing();
     confidence_->closing();
     review_->closing();
+    find_objects_->closing();
     if (export_run_) {
         export_run_->cancel = true;
         export_run_->hold = false;
