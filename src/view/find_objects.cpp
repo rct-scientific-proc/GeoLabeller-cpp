@@ -88,6 +88,14 @@ std::string Fields::test_text() const {
     return std::to_string(test_share()) + " % test";
 }
 
+std::string Fields::options_text() const {
+    const char* dot = " \xC2\xB7 ";
+    return "split " + std::to_string(train_share) + " / " + std::to_string(validate_share) +
+           " / " + std::to_string(test_share()) + dot + fixed(ratio, 0) + "x negatives" + dot +
+           "batch " + std::to_string(batch) + dot + plural(epochs, "epoch") + dot + "mining " +
+           std::to_string(mining);
+}
+
 // -- the settings kept --------------------------------------------------------------------
 
 geolabeller::detection::Settings stored_settings(const Settings& app) {
@@ -221,10 +229,11 @@ SetTexts set_texts(const Settings& app, const std::string& project_path, double 
     if (!info) {
         std::error_code error;
         const auto size = std::filesystem::file_size(from_utf8(path), error);
-        out.label = !error && size > 0
-                        ? "Not a training set: choose another file."
-                        : "Not made yet: Train or Update cuts the snippets into it.";
+        out.problem = !error && size > 0;
+        out.label = out.problem ? "Not a training set: choose another file."
+                                : "Not made yet: Train or Update cuts the snippets into it.";
     } else if (other_square(*info, metres, pixels)) {
+        out.problem = true;
         out.label = "It holds " + general(info->metres) + " m squares at " +
                     std::to_string(info->pixels) +
                     " px, not the square set above: set the square back, or choose "
@@ -317,38 +326,126 @@ std::string hint(const Project& project, double metres, int pixels) {
     return text;
 }
 
-std::string model_text(const geolabeller::detection::DetectorModel* model, bool saved, bool changed) {
-    if (model == nullptr) {
-        return saved ? "Not trained yet."
-                     : "Save the project first: the detector and its proposals are kept "
-                       "beside it.";
+namespace {
+
+// object[key] where it is a number (not a bool), else nothing.
+std::optional<double> number_at(const Json& object, const char* key) {
+    if (!object.is_object()) return std::nullopt;
+    const auto it = object.find(key);
+    if (it == object.end() || !it->is_number()) return std::nullopt;
+    return it->get<double>();
+}
+
+// "93%", or "-" where there is no such score.
+std::string percent_at(const Json& object, const char* key) {
+    const std::optional<double> value = number_at(object, key);
+    return value && std::isfinite(*value) ? fixed(*value * 100.0, 0) + "%" : "-";
+}
+
+// A count as the file holds it: "90", or "-".
+std::string count_at(const Json& object, const char* key) {
+    const std::optional<double> value = number_at(object, key);
+    return value && std::isfinite(*value) ? general(*value) : "-";
+}
+
+// "2026-12-09T10:00:00Z" -> "2026-12-09 10:00 UTC"; what is not such a
+// time is shown as it is.
+std::string trained_when(const std::string& stamp) {
+    if (stamp.size() >= 16 && stamp[10] == 'T') {
+        return stamp.substr(0, 10) + " " + stamp.substr(11, 5) + " UTC";
     }
-    std::string when = model->trained_at;
-    std::replace(when.begin(), when.end(), 'T', ' ');
-    while (!when.empty() && when.back() == 'Z') when.pop_back();
+    return stamp;
+}
+
+}  // namespace
+
+DetectorCard detector_card(const geolabeller::detection::DetectorModel* model, bool saved,
+                           bool changed) {
+    DetectorCard card;
+    if (model == nullptr) {
+        card.state = saved ? DetectorState::Untrained : DetectorState::Unsaved;
+        card.headline = saved ? "Not trained yet" : "Not saved";
+        card.note = saved ? "Tick the classes to learn, then Train."
+                          : "Save the project first: the detector and its proposals are "
+                            "kept beside it.";
+        return card;
+    }
+    card.state = changed ? DetectorState::OutOfDate : DetectorState::Trained;
+    card.headline = changed ? "Out of date" : "Trained";
+    card.when = trained_when(model->trained_at);
+    if (changed) {
+        card.note = "The labels or settings have changed since: train again to learn "
+                    "from them.";
+    }
     // "12 labels", "1 image": a count the file holds, with its noun.
     const auto count = [&](const char* key, const char* word) {
-        const Json& counts = model->counts;
-        if (!counts.is_object() || !counts.contains(key)) return plural(0, word);
-        if (counts[key].is_number_integer()) return plural(counts[key].get<std::int64_t>(), word);
-        return python_str(counts[key]) + " " + word + "s";
+        const std::optional<double> n = number_at(model->counts, key);
+        if (!n || !std::isfinite(*n)) return plural(0, word);
+        return std::trunc(*n) == *n ? plural(static_cast<std::int64_t>(*n), word)
+                                    : general(*n) + " " + word + "s";
     };
     std::string classes;
     for (const std::string& name : model->classes) {
         classes += (classes.empty() ? "" : ", ") + name;
     }
-    std::string text = "Trained " + when + " (UTC) on " + count("labels", "label") +
-                       " from " + count("images", "image") + ": " + classes + "; " +
-                       general(model->metres) + " m square at " +
-                       std::to_string(model->pixels) + " px" +
-                       (model->namer ? ", second look" : "") + ".";
-    const std::string summary =
-        geolabeller::detection::scores_summary(model->scores ? *model->scores : Json(nullptr));
-    if (!summary.empty()) text += "\n" + summary + ".";
-    if (changed) {
-        text += "\nThe labels or settings have changed since: train again to learn from them.";
+    card.details = count("labels", "label") + " from " + count("images", "image") + " \xC2\xB7 " +
+                   classes + " \xC2\xB7 " + general(model->metres) + " m square at " +
+                   std::to_string(model->pixels) + " px" +
+                   (model->namer ? " \xC2\xB7 second look" : "");
+
+    const Json& scores = model->scores ? *model->scores : Json(nullptr);
+    const Json* d = nullptr;
+    if (scores.is_object() && scores.contains("detector") && scores.at("detector").is_object()) {
+        d = &scores.at("detector");
     }
-    return text;
+    if (d == nullptr || d->empty()) return card;
+    const std::optional<double> threshold = number_at(*d, "threshold");
+    card.scored_on = "Test split: " + plural(static_cast<std::int64_t>(
+                                                 number_at(*d, "labels").value_or(0.0)),
+                                             "label") +
+                     " and " +
+                     plural(static_cast<std::int64_t>(
+                                number_at(*d, "hard_negatives").value_or(0.0)),
+                            "hard negative") +
+                     (threshold ? ", proposing at " + fixed(*threshold, 2) : "");
+    const std::optional<double> ap = number_at(*d, "average_precision");
+    card.figures.push_back(
+        {"Average precision", ap && std::isfinite(*ap) ? fixed(*ap, 2) : "-",
+         "How well its sureness puts the objects before the empty ground, from 0 to 1:\n"
+         "the one figure to compare detectors by."});
+    card.figures.push_back({"Found", percent_at(*d, "recall"),
+                            "Of the labels in the test split, the share it proposes\n"
+                            "(recall)."});
+    card.figures.push_back({"Precision", percent_at(*d, "precision"),
+                            "Of what it proposes in the test split, the share that is\n"
+                            "a labelled object."});
+    card.figures.push_back({"False alarms", percent_at(*d, "false_alarms"),
+                            "Of the hard negatives in the test split - ground with\n"
+                            "nothing on it - the share it takes for an object."});
+    card.figures.push_back({"Class right", percent_at(*d, "class_right"),
+                            "Of the labels it finds, the share it gives the right class."});
+    if (scores.contains("namer") && scores.at("namer").is_object() &&
+        number_at(scores.at("namer"), "labels").value_or(0.0) > 0.0) {
+        card.figures.push_back({"Second look", percent_at(scores.at("namer"), "right"),
+                                "Of the labels, the share the second look gives the\n"
+                                "right class."});
+    }
+    if (d->contains("classes") && d->at("classes").is_object() && d->at("classes").size() > 1) {
+        for (const auto& [name, entry] : d->at("classes").items()) {
+            card.classes.push_back({name, count_at(entry, "labels"), percent_at(entry, "recall"),
+                                    percent_at(entry, "precision")});
+        }
+        // In the detector's order of classes, where it names them.
+        const auto rank = [&](const std::string& name) {
+            const auto it = std::find(model->classes.begin(), model->classes.end(), name);
+            return static_cast<size_t>(it - model->classes.begin());
+        };
+        std::stable_sort(card.classes.begin(), card.classes.end(),
+                         [&](const ClassFigures& a, const ClassFigures& b) {
+                             return rank(a.name) < rank(b.name);
+                         });
+    }
+    return card;
 }
 
 bool labels_changed(const geolabeller::detection::DetectorModel& model, const Project& project,

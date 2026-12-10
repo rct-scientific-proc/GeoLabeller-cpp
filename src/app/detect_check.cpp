@@ -183,6 +183,7 @@ int detect_check(const std::vector<std::string>& args) {
         gd::DetectorModel model;
         if (!detector_path.empty()) {
             model = raster::detectorfile::load(detector_path);
+            gd::check_runnable(model);
             std::string classes;
             for (const std::string& name : model.classes) {
                 classes += (classes.empty() ? "" : ", ") + name;

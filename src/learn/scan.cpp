@@ -2,8 +2,11 @@
 
 #include <algorithm>
 #include <cmath>
+#include <cstdint>
+#include <map>
 #include <numeric>
 #include <stdexcept>
+#include <utility>
 
 #include "core/chip_source.h"
 #include "learn/numpy_sum.h"
@@ -176,7 +179,14 @@ std::vector<Peak> peaks(const std::vector<double>& xs,
     });
     std::reverse(order.begin(), order.end());
 
-    std::vector<std::pair<double, double>> kept;
+    // The places kept, by the square of side ``spacing`` they are in: one
+    // nearer than ``spacing`` is in the same square or one beside it, so
+    // only those nine are looked through (2026-12-10: looking through
+    // every place kept took a minute on a 10,000-pixel image of weak
+    // scores). No spacing, no check, as scan.peaks.
+    std::map<std::pair<std::int64_t, std::int64_t>,
+             std::vector<std::pair<double, double>>>
+        kept;
     std::vector<Peak> out;
     for (const size_t i : order) {
         const int r = found[i].row;
@@ -206,15 +216,26 @@ std::vector<Peak> peaks(const std::vector<double>& xs,
         const double sum_y = numpy_sum(along_y, k);
         const double x = total > 0.0f ? sum_x / total : xs[static_cast<size_t>(c)];
         const double y = total > 0.0f ? sum_y / total : ys[static_cast<size_t>(r)];
-        bool near = false;
-        for (const auto& [kx, ky] : kept) {
-            if ((x - kx) * (x - kx) + (y - ky) * (y - ky) < spacing * spacing) {
-                near = true;
-                break;
+        if (spacing > 0.0) {
+            const auto cx = static_cast<std::int64_t>(std::floor(x / spacing));
+            const auto cy = static_cast<std::int64_t>(std::floor(y / spacing));
+            bool near = false;
+            for (std::int64_t ax = cx - 1; ax <= cx + 1 && !near; ++ax) {
+                for (std::int64_t ay = cy - 1; ay <= cy + 1 && !near; ++ay) {
+                    const auto square = kept.find({ax, ay});
+                    if (square == kept.end()) continue;
+                    for (const auto& [kx, ky] : square->second) {
+                        if ((x - kx) * (x - kx) + (y - ky) * (y - ky) <
+                            spacing * spacing) {
+                            near = true;
+                            break;
+                        }
+                    }
+                }
             }
+            if (near) continue;
+            kept[{cx, cy}].emplace_back(x, y);
         }
-        if (near) continue;
-        kept.emplace_back(x, y);
         Peak peak;
         peak.x = x;
         peak.y = y;

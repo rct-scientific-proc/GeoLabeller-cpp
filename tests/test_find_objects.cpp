@@ -30,6 +30,7 @@ using namespace geolabeller::testing;
 namespace fo = geolabeller::view::findobjects;
 namespace ts = geolabeller::raster::trainingset;
 using Catch::Matchers::ContainsSubstring;
+using Catch::Matchers::EndsWith;
 
 namespace {
 
@@ -197,6 +198,7 @@ TEST_CASE("The training set is beside the project unless another is chosen",
     CHECK_THAT(texts.label, ContainsSubstring("Holds 2 labels (boat 2)"));
     CHECK_THAT(texts.label, ContainsSubstring("1 hard negatives (1 background"));
     CHECK_THAT(texts.label, ContainsSubstring("split 1 / 1 / 1"));
+    CHECK_FALSE(texts.problem);
 
     // Another file, of another square.
     const std::string elsewhere = to_utf8(folder / "elsewhere.h5");
@@ -206,14 +208,16 @@ TEST_CASE("The training set is beside the project unless another is chosen",
     texts = fo::set_texts(app, project, 24.0, 100);
     CHECK(texts.name == "elsewhere.h5");
     CHECK_THAT(texts.label, ContainsSubstring("holds 24 m squares at 128 px, not the square"));
+    CHECK(texts.problem);
     CHECK(fo::chosen_sets(app).at(project) == elsewhere);
 
     // Something else in the file.
     const std::string export_file = to_utf8(folder / "export.h5");
     std::ofstream(from_utf8(export_file), std::ios::binary) << "not a training set";
     fo::choose_set(app, project, export_file);
-    CHECK(fo::set_texts(app, project, 30.0, 100).label ==
-          "Not a training set: choose another file.");
+    texts = fo::set_texts(app, project, 30.0, 100);
+    CHECK(texts.label == "Not a training set: choose another file.");
+    CHECK(texts.problem);
 
     fo::choose_set(app, project, "");
     CHECK(fo::chosen_sets(app).empty());
@@ -268,24 +272,71 @@ TEST_CASE("The hint reads the imagery and the measured labels", "[find_objects]"
     CHECK(fo::hint(Project{}, 30.0, 100).empty());
 }
 
-TEST_CASE("The detector's line says when and on what it was trained", "[find_objects]") {
-    CHECK(fo::model_text(nullptr, true, false) == "Not trained yet.");
-    CHECK_THAT(fo::model_text(nullptr, false, false),
-               ContainsSubstring("Save the project first"));
+TEST_CASE("The detector's card says where it stands, on what it was trained, how it scored",
+          "[find_objects]") {
+    const fo::DetectorCard none = fo::detector_card(nullptr, true, false);
+    CHECK(none.state == fo::DetectorState::Untrained);
+    CHECK(none.headline == "Not trained yet");
+    CHECK(none.figures.empty());
+    const fo::DetectorCard unsaved = fo::detector_card(nullptr, false, false);
+    CHECK(unsaved.state == fo::DetectorState::Unsaved);
+    CHECK_THAT(unsaved.note, ContainsSubstring("Save the project first"));
+
     detection::DetectorModel m = fake_model();
-    CHECK(fo::model_text(&m, true, false) ==
-          "Trained 2026-12-09 10:00:00 (UTC) on 12 labels from 1 image: boat; 10 m square "
-          "at 64 px.");
+    const fo::DetectorCard plain = fo::detector_card(&m, true, false);
+    CHECK(plain.state == fo::DetectorState::Trained);
+    CHECK(plain.headline == "Trained");
+    CHECK(plain.when == "2026-12-09 10:00 UTC");
+    CHECK(plain.details ==
+          "12 labels from 1 image \xC2\xB7 boat \xC2\xB7 10 m square at 64 px");
+    CHECK(plain.note.empty());
+    CHECK(plain.figures.empty());
+
+    m.classes = {"boat", "buoy"};
     m.scores = Json{{"detector", {{"labels", 90}, {"hard_negatives", 900},
                                   {"threshold", 0.5}, {"recall", 0.94},
                                   {"precision", 0.68}, {"false_alarms", 0.04},
-                                  {"average_precision", 0.93}, {"class_right", 0.56}}},
+                                  {"average_precision", 0.93}, {"class_right", 0.56},
+                                  {"classes", {{"buoy", {{"labels", 30}, {"recall", 0.9},
+                                                         {"precision", 0.5}}},
+                                               {"boat", {{"labels", 60}, {"recall", 0.96},
+                                                         {"precision", nullptr}}}}}}},
                     {"namer", {{"labels", 90}, {"right", 0.79}}}};
     m.namer.emplace();
-    const std::string text = fo::model_text(&m, true, true);
-    CHECK_THAT(text, ContainsSubstring("64 px, second look."));
-    CHECK_THAT(text, ContainsSubstring("(79% with the second look)."));
-    CHECK_THAT(text, ContainsSubstring("have changed since"));
+    const fo::DetectorCard card = fo::detector_card(&m, true, true);
+    CHECK(card.state == fo::DetectorState::OutOfDate);
+    CHECK(card.headline == "Out of date");
+    CHECK_THAT(card.details, EndsWith("64 px \xC2\xB7 second look"));
+    CHECK_THAT(card.note, ContainsSubstring("have changed since"));
+    CHECK(card.scored_on ==
+          "Test split: 90 labels and 900 hard negatives, proposing at 0.50");
+    std::vector<std::string> shown;
+    for (const fo::ScoreFigure& f : card.figures) shown.push_back(f.name + " " + f.value);
+    CHECK(shown == std::vector<std::string>{"Average precision 0.93", "Found 94%",
+                                            "Precision 68%", "False alarms 4%",
+                                            "Class right 56%", "Second look 79%"});
+    // Per class, in the detector's order; a score the file lacks is "-".
+    REQUIRE(card.classes.size() == 2);
+    CHECK(card.classes[0].name == "boat");
+    CHECK(card.classes[0].labels == "60");
+    CHECK(card.classes[0].found == "96%");
+    CHECK(card.classes[0].precision == "-");
+    CHECK(card.classes[1].name == "buoy");
+
+    // A file's scores missing their figures: shown as "-", never thrown.
+    m.scores = Json{{"detector", {{"labels", 4}}}};
+    const fo::DetectorCard sparse = fo::detector_card(&m, true, false);
+    REQUIRE(sparse.figures.size() == 5);
+    CHECK(sparse.figures[0].value == "-");
+    CHECK(sparse.scored_on == "Test split: 4 labels and 0 hard negatives");
+}
+
+TEST_CASE("The training options in a line, for their folded header", "[find_objects]") {
+    fo::Fields f;
+    CHECK(f.options_text() == "split 70 / 15 / 15 \xC2\xB7 10x negatives \xC2\xB7 batch 64 "
+                              "\xC2\xB7 100 epochs \xC2\xB7 mining 1");
+    f.epochs = 1;
+    CHECK_THAT(f.options_text(), ContainsSubstring("1 epoch \xC2\xB7"));
 }
 
 TEST_CASE("The labels have changed since the detector was trained", "[find_objects]") {

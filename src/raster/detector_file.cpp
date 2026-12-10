@@ -297,6 +297,11 @@ Whole int_of(const Value& value) {
             return {std::nullopt, "OverflowError",
                     "cannot convert float infinity to integer"};
         }
+        // Past what a whole number here holds (Python's int() would take
+        // it, and the file fail later): refused, not cast out of range.
+        if (!(value.real > -9223372036854775808.0 && value.real < 9223372036854775808.0)) {
+            return {std::nullopt, "OverflowError", "the number is too large for this file"};
+        }
         return {static_cast<std::int64_t>(value.real), "", ""};
     }
     if (value.kind == Value::Kind::kText) {
@@ -585,6 +590,13 @@ DetectorModel read_file(hid_t f) {
                                static_cast<int>(namer.classes.size()));
         namer.views = whole_of(required(group.get(), "views"));
         namer.net_px = whole_of(required(group.get(), "net_px"));
+        // Turns of a snippet (1, 2, 8: fewer is one, more is eight), and
+        // the side it is enlarged to (0: not enlarged).
+        if (namer.views < -1000 || namer.views > 1000 || namer.net_px < 0 ||
+            namer.net_px > 4096) {
+            damaged("ValueError", "/namer: " + std::to_string(namer.views) + " views at " +
+                                      std::to_string(namer.net_px) + " px");
+        }
         model.namer = std::move(namer);
     }
     const Json scores = json_attribute(f, "scores");

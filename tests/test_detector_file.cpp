@@ -577,6 +577,36 @@ TEST_CASE("a detector written here reads back whole, laid out as the Python app'
     }
 }
 
+TEST_CASE("numbers past a whole number's range, and a second look out of range, are "
+          "refused", "[detector_file]") {
+    const std::filesystem::path dir = work_dir("ranges");
+    const std::string base = to_utf8(dir / "base.detector.h5");
+    df::save(made_model(), base);
+    REQUIRE(outcome_of(base).kind == "model");
+    // Each edit, and the reason it is refused with.
+    const std::vector<std::pair<Json, std::string>> cases = {
+        {Json::array({"set", "/", "pixels", 1e20}), "OverflowError: the number is too large"},
+        {Json::array({"set", "/", "pixels", -1e300}), "OverflowError: the number is too large"},
+        {Json::array({"set", "/namer", "views", 1e19}), "OverflowError: the number is too large"},
+        {Json::array({"set", "/namer", "net_px", -5}), "/namer: 2 views at -5 px"},
+        {Json::array({"set", "/namer", "net_px", 100000}), "/namer: 2 views at 100000 px"},
+    };
+    int k = 0;
+    for (const auto& [op, why] : cases) {
+        INFO(op.dump());
+        const std::filesystem::path target = dir / ("edit" + std::to_string(k++) + ".h5");
+        std::filesystem::copy_file(from_utf8(base), target,
+                                   std::filesystem::copy_options::overwrite_existing);
+        {
+            H5 file(H5Fopen(to_utf8(target).c_str(), H5F_ACC_RDWR, H5P_DEFAULT), H5Fclose);
+            apply(file.id, op);
+        }
+        const Outcome got = outcome_of(to_utf8(target));
+        CHECK(got.kind == "refused");
+        CHECK(got.text.find(why) != std::string::npos);
+    }
+}
+
 TEST_CASE("the heads pass between the file and the learning unchanged",
           "[detector_file]") {
     const HeadWeights weights = made_head(9, 4, 707);

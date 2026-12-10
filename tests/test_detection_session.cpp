@@ -31,6 +31,7 @@
 #include "core/python_random.h"
 #include "core/sha256.h"
 #include "fixture_values.h"
+#include "learn/scan.h"
 #include "learn/trunk.h"
 #include "raster/training_set.h"
 #include "raster_fixture.h"
@@ -349,16 +350,78 @@ TEST_CASE("mine adds the Python app's mistakes, and passes by an image it "
     check_mine("mine");
 }
 
-TEST_CASE("mine keeps at most 100 mistakes an image, however many tiles find them",
-          "[detection_session][network]") {
-    // 99 kept on the first tile: room for one of the strip's two.
-    check_mine("mine_room");
-    CHECK(cases()["mine_room"]["runs"][0]["added"] == 100);
+TEST_CASE("surest_mistakes keeps the surest, none within reach of a surer one",
+          "[detection_session]") {
+    // 2026-12-10 (Ryan: mining always trains on the most confident errors).
+    const PerAxis reach{10.0, 20.0};
+    const auto m = [](double score, double x, double y) {
+        ds::Mistake out;
+        out.score = score;
+        out.x = x;
+        out.y = y;
+        return out;
+    };
+    const std::vector<ds::Mistake> pool = {
+        m(0.5, 0, 0),        // past the cap
+        m(0.9, 200, 0),      // as sure as the next 0.9, and before it
+        m(0.7, 105, 0),      // within reach of the 0.9 at 100
+        m(0.9, 100, 0),
+        m(0.65, 110, 0),     // on the edge of its reach: not beyond it
+        m(0.6, 300, 0),
+        m(0.8, 100, 19),     // within reach down
+        m(0.85, 100, 21)};   // beyond it
+    const std::vector<ds::Mistake> kept = ds::surest_mistakes(pool, reach, 4);
+    std::vector<std::pair<double, double>> places;
+    for (const ds::Mistake& k : kept) places.emplace_back(k.x, k.y);
+    CHECK(places == std::vector<std::pair<double, double>>{
+                        {200, 0}, {100, 0}, {100, 21}, {300, 0}});
+    CHECK(ds::surest_mistakes(pool, reach, 2).size() == 2);
+    CHECK(ds::surest_mistakes({}, reach, 4).empty());
 }
 
-TEST_CASE("mine keeps a tile's mistakes away from those an earlier tile kept",
-          "[detection_session][network]") {
-    check_mine("mine_seam");
+TEST_CASE("mine keeps an image's surest mistakes from every tile, none within "
+          "reach of another", "[detection_session][network]") {
+    // The seam image: two tiles at the scale, a patch of places across
+    // where they meet - of two within reach there, the surer is kept,
+    // whichever tile found it.
+    const std::string& src = image_folder();
+    du::ImageFacts f = facts_of(cases()["mine"]["facts"][0], src);
+    f.path = untoken("{SRC}/seam.tif", src);
+    f.name = "seam";
+    f.width = 2400;
+    f.height = 190;
+    f.complete = true;
+    f.labels.clear();
+    f.others.clear();
+    f.ignored.clear();
+    du::Facts facts;
+    facts.images.push_back(f);
+    const std::filesystem::path path = work_dir("mine_seam") / "set.h5";
+    ts::TrainingSet set(to_utf8(path), 24.0, 40);
+    const ds::Settings settings = ds::Settings::from_dict(cases()["mine"]["settings"]);
+    NumpyGenerator rng(1);
+    const std::int64_t added =
+        ds::mine(trunk(), head_weights(cases()["heads"]["detector"]), set, facts,
+                 settings, rng);
+    const ts::Table table = set.table();
+    REQUIRE(static_cast<std::int64_t>(table.size()) == added);
+    CHECK(added > 2);
+    CHECK(added <= ds::kMinedPerImage);
+    const PerAxis reach = du::keep_away_px(f, settings.pixels);
+    const double seam = learn::kScanCore / f.scale.x;
+    bool by_seam = false;
+    for (size_t i = 0; i < table.size(); ++i) {
+        by_seam = by_seam || std::abs(table.xs[i] - seam) < 2.0 * reach.x;
+        // Top to bottom.
+        if (i > 0) CHECK(table.ys[i - 1] <= table.ys[i]);
+        for (size_t j = i + 1; j < table.size(); ++j) {
+            const double dx = (table.xs[i] - table.xs[j]) / reach.x;
+            const double dy = (table.ys[i] - table.ys[j]) / reach.y;
+            INFO("rows " << i << " and " << j);
+            CHECK(dx * dx + dy * dy > 1.0);
+        }
+    }
+    CHECK(by_seam);
 }
 
 namespace {
@@ -632,6 +695,32 @@ TEST_CASE("scan_job keeps what it did when stopped", "[detection_session][networ
     CHECK(result.summary() == "3 proposals on 1 image; 1 could not be read; stopped early");
 }
 
+TEST_CASE("A detector made for another network is refused, not read past",
+          "[detection_session][network]") {
+    CHECK_NOTHROW(ds::check_runnable(model_of(8)));
+    // A head taking 8 numbers a place, as an edited file or another
+    // network's would: refused as it is read...
+    ds::DetectorModel narrow = model_of(std::nullopt);
+    narrow.detector.inputs = 8;
+    narrow.detector.layer1_weight.resize(256 * 8);
+    narrow.detector.mean.assign(8, 0.0f);
+    narrow.detector.std.assign(8, 1.0f);
+    CHECK_THROWS_AS(ds::check_runnable(narrow), std::invalid_argument);
+    ds::DetectorModel wide = model_of(8);
+    wide.namer->head.inputs = 1024;
+    wide.namer->head.layer1_weight.resize(256 * 1024);
+    wide.namer->head.mean.assign(1024, 0.0f);
+    wide.namer->head.std.assign(1024, 1.0f);
+    CHECK_THROWS_AS(ds::check_runnable(wide), std::invalid_argument);
+    // ...and a run given one anyway reads no image with it.
+    const std::vector<du::Source> sources = scan_sources_of(image_folder());
+    const ds::ScanResult result = ds::scan_job(trunk(), sources, narrow, 0.5);
+    CHECK(result.records.empty());
+    CHECK(result.covered.empty());
+    REQUIRE_FALSE(result.unreadable.empty());
+    CHECK(result.unreadable[0].second.find("takes 8 numbers a place") != std::string::npos);
+}
+
 TEST_CASE("scan_sources picks the images a run looks at, as the Python app "
           "does", "[detection_session]") {
     const Json update = json_file(std::string(GEOLABELLER_FIXTURES) +
@@ -818,6 +907,40 @@ TEST_CASE("train_job learns a detector and its second look from the "
     REQUIRE(again.model.scores.has_value());
     CHECK_FALSE(again.model.scores->contains("namer"));
     CHECK(again.model.classes == std::vector<std::string>{"car", "truck"});
+}
+
+TEST_CASE("fit_detector refuses a train split with no ground to learn",
+          "[detection_session]") {
+    // 2026-12-10: with no hard negative in the train split the detector
+    // learnt that everything is an object, scored perfectly on a test split
+    // of labels only, then proposed hundreds of places on bare ground.
+    const std::filesystem::path path = work_dir("no_ground") / "set.h5";
+    ts::TrainingSet set(to_utf8(path), 24.0, 40);
+    ts::Table table;
+    table.classes = {"car", ts::kHardNegative};
+    const auto add = [&](int kind, std::uint8_t split) {
+        table.labels.push_back(kind == ts::kLabel ? 0 : 1);
+        table.kinds.push_back(static_cast<std::uint8_t>(kind));
+        table.gt.push_back(kind == ts::kLabel);
+        table.split.push_back(split);
+        table.removed.push_back(false);
+        table.label_ids.push_back(static_cast<std::int64_t>(table.labels.size()));
+        table.sources.push_back(0);
+        table.xs.push_back(10.0);
+        table.ys.push_back(10.0);
+        table.object_ids.emplace_back();
+    };
+    for (int i = 0; i < 12; ++i) add(ts::kLabel, static_cast<std::uint8_t>(i % 3));
+    // Ground in the validate and test splits only: still none to learn.
+    add(ts::kBackground, ts::kValidate);
+    add(ts::kBackground, ts::kTest);
+    NumpyGenerator rng(0);
+    try {
+        ds::fit_detector(set, table, {"car"}, ds::Settings(), rng);
+        FAIL("a train split of labels only was learnt from");
+    } catch (const LearnRefused& e) {
+        CHECK(std::string(e.what()) == ds::kNoGroundToLearn);
+    }
 }
 
 TEST_CASE("train_job refuses a negative seed and a set with no class to "

@@ -131,9 +131,16 @@ struct FitDetector {
     std::vector<float> X;       // the chosen rows' descriptions
 };
 
+// Why a training is refused when the train split holds no hard negative:
+// the head would never see ground with nothing on it.
+inline constexpr std::string_view kNoGroundToLearn =
+    "no hard negatives to learn from: no labelled image has ground half a square or more "
+    "from its labels - try a smaller square, or label larger images";
+
 // _fit_detector: choose_rows, then fit_focal on their descriptions with
 // the background and each class as outputs. LearnRefused(kNothingToLearn)
-// when no row is in the train split.
+// when no row is in the train split, LearnRefused(kNoGroundToLearn) when
+// none of them is a hard negative.
 FitDetector fit_detector(const raster::trainingset::TrainingSet& training_set,
                          const raster::trainingset::Table& table,
                          const std::vector<std::string>& classes,
@@ -153,14 +160,40 @@ std::vector<MiningTile> mining_tiles(
     const std::vector<const view::detection::ImageFacts*>& images,
     NumpyGenerator& rng, double area = kMiningArea);
 
-// mine: the detector's mistakes on the scan tiles of the fully labelled
-// images (mining_tiles: ``area`` resampled pixels taken at random) - the
-// places it is at least kMinedFloor sure of, further than kKeepAway of a
-// snippet from every label and from the hard negatives already there, at
-// most kMinedPerImage of an image, surest first - added to the file as
-// hard negatives, split like the rest. A mistake's snippet and description
-// are cut from the tile that found it, as the scan saw it. An image that
-// cannot be read is passed by. Returns how many rows were added.
+// A place mine may keep: how sure the detector was of something there,
+// where (the resampled picture's pixels, and the image's own), and - once
+// kept - its snippet and description, cut from the tile that found it.
+struct Mistake {
+    double score = 0.0;
+    double rx = 0.0;
+    double ry = 0.0;
+    double x = 0.0;
+    double y = 0.0;
+    bool cut = false;
+    std::vector<std::uint8_t> chip;
+    std::vector<float> described;
+};
+
+// surest_mistakes: the surest of ``pool``, at most ``most``, none within
+// ``reach`` (across and down, in the image's pixels) of a surer one kept;
+// equal scores in the pool's order.
+std::vector<Mistake> surest_mistakes(std::vector<Mistake> pool, const PerAxis& reach,
+                                     size_t most = kMinedPerImage);
+
+// mine: the detector's surest mistakes on the scan tiles of the fully
+// labelled images (mining_tiles: ``area`` resampled pixels taken at
+// random), added to the file as hard negatives, split like the rest. A
+// mistake is a place it is at least kMinedFloor sure of, further than
+// kKeepAway of a snippet from every label and from the hard negatives
+// already there. Every tile of an image is looked at, and the image keeps
+// its kMinedPerImage surest, none within kKeepAway of a surer one
+// (surest_mistakes, after each tile: one dropped is not taken back),
+// written top to bottom. A mistake's snippet and description are cut from
+// the tile that found it, as the scan saw it. An image that cannot be read
+// is passed by. Returns how many rows were added. (2026-12-10, Ryan:
+// mining always trains on the most confident errors; before, an image
+// kept the first it met in tile order, and once full its other tiles were
+// not looked at.)
 std::int64_t mine(const learn::Trunk& trunk, const HeadWeights& detector,
                   raster::trainingset::TrainingSet& training_set,
                   const view::detection::Facts& facts,
@@ -261,6 +294,12 @@ struct ScanResult {
     // "3 proposals on 1 image; 2 could not be read; stopped early"
     std::string summary() const;
 };
+
+// A detector this app can run: its heads take the network's description
+// of a place, learn::kTrunkFeatures numbers. std::invalid_argument saying
+// why not - one made for other descriptions (another network, an edited
+// file) is refused as it is read, not image by image.
+void check_runnable(const DetectorModel& model);
 
 // scan_job: every image of ``sources`` scanned, image by image; a stop
 // keeps what is done. Progress "Looking at <name>", in hundredths of an

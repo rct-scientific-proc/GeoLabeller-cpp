@@ -10,6 +10,7 @@
 #include <imgui.h>
 
 #include "app/file_dialogs.h"
+#include "app/ui_parts.h"
 #include "core/detections.h"
 #include "core/paths.h"
 #include "core/python_text.h"
@@ -24,6 +25,8 @@ using fo::Job;
 namespace {
 
 constexpr const char* kToleranceKey = "model_review/tolerance";
+// The training options shown (true) or folded.
+constexpr const char* kOptionsKey = "detection/options_open";
 
 constexpr const char* kSquareTip =
     "The side of the square of ground the detector looks at. About\n"
@@ -108,22 +111,6 @@ std::optional<double> number_in(const std::string& text) {
     return python_float(text);
 }
 
-// The label column of the form.
-void row_label(const char* text, float width) {
-    ImGui::AlignTextToFramePadding();
-    ImGui::TextUnformatted(text);
-    ImGui::SameLine(width);
-}
-
-// A wrapped line of text in the form's second column.
-void wrapped(const std::string& text, float indent) {
-    if (text.empty()) return;
-    ImGui::SetCursorPosX(indent);
-    ImGui::PushTextWrapPos(0.0f);
-    ImGui::TextUnformatted(text.c_str());
-    ImGui::PopTextWrapPos();
-}
-
 // A box's value committed: its +/- pressed, or typing done.
 bool committed(bool changed) {
     return (changed && !ImGui::IsItemActive()) || ImGui::IsItemDeactivatedAfterEdit();
@@ -140,6 +127,7 @@ FindObjectsWindow::FindObjectsWindow(view::Session& session, Settings& settings,
       window_(window),
       for_picture_(for_picture) {
     fields_ = fo::fields_of(fo::stored_settings(store()));
+    options_open_ = store().flag(kOptionsKey, false);
 }
 
 FindObjectsWindow::~FindObjectsWindow() {
@@ -243,6 +231,13 @@ void FindObjectsWindow::refill_classes() {
 
 void FindObjectsWindow::show_set() {
     set_ = fo::set_texts(store(), project_path(), fields_.metres, fields_.pixels);
+    // A training set that cannot be used is shown, not left folded away
+    // (for now: what was chosen is kept).
+    if (set_.problem && !options_open_) {
+        options_open_ = true;
+        refit_ = true;
+        refit_width_ = 0.0f;
+    }
 }
 
 void FindObjectsWindow::show_model() {
@@ -255,7 +250,7 @@ void FindObjectsWindow::show_model() {
             changed = true;
         }
     }
-    model_text_ = fo::model_text(model_ ? &*model_ : nullptr, saved, changed);
+    card_ = fo::detector_card(model_ ? &*model_ : nullptr, saved, changed);
 }
 
 bool FindObjectsWindow::can_learn() const {
@@ -313,7 +308,9 @@ void FindObjectsWindow::poll_work() {
 void FindObjectsWindow::load_model(const std::string& path, Job job) {
     start(job, [path](const LearnProgress& progress, const LearnStop&) -> Outcome {
         if (progress) progress("Reading the detector", 0, 1);
-        return Loaded{raster::detectorfile::load(path), path};
+        Loaded loaded{raster::detectorfile::load(path), path};
+        detection::check_runnable(loaded.model);
+        return loaded;
     });
 }
 
@@ -511,22 +508,137 @@ void FindObjectsWindow::took_load(Loaded& loaded) {
 
 // -- drawing ----------------------------------------------------------------------------------
 
+namespace {
+
+const ImVec4 kGreen(0.42f, 0.78f, 0.50f, 1.0f);
+const ImVec4 kAmber(0.96f, 0.72f, 0.30f, 1.0f);
+
+float unit_of() { return std::max(1.0f, ImGui::GetStyle().FontScaleDpi); }
+
+// Text a step quieter than the window's: what explains, not what is set.
+ImVec4 muted() {
+    const ImGuiStyle& style = ImGui::GetStyle();
+    const ImVec4 a = style.Colors[ImGuiCol_Text];
+    const ImVec4 b = style.Colors[ImGuiCol_TextDisabled];
+    return ImVec4(a.x + (b.x - a.x) * 0.55f, a.y + (b.y - a.y) * 0.55f,
+                  a.z + (b.z - a.z) * 0.55f, a.w);
+}
+
+// ``text`` wrapped to the room there is, in ``colour``.
+void wrapped_in(const std::string& text, const ImVec4& colour) {
+    if (text.empty()) return;
+    ImGui::PushStyleColor(ImGuiCol_Text, colour);
+    ImGui::PushTextWrapPos(0.0f);
+    ImGui::TextUnformatted(text.c_str());
+    ImGui::PopTextWrapPos();
+    ImGui::PopStyleColor();
+}
+
+void plain_wrapped(const std::string& text) { wrapped_in(text, ImGui::GetStyle().Colors[ImGuiCol_Text]); }
+
+// A step's heading: "1  What to look for", in bold with a rule after it.
+void step(const char* title) {
+    ImGui::Spacing();
+    if (ImFont* bold = bold_font()) ImGui::PushFont(bold, 0.0f);
+    ImGui::SeparatorText(title);
+    if (bold_font()) ImGui::PopFont();
+}
+
+// The form of a step: names in a column of their own, what they set beside
+// them.
+bool begin_form(const char* id) {
+    if (!ImGui::BeginTable(id, 2, ImGuiTableFlags_None)) return false;
+    ImGui::TableSetupColumn("##name", ImGuiTableColumnFlags_WidthFixed,
+                            ImGui::GetFontSize() * 7.5f);
+    ImGui::TableSetupColumn("##value", ImGuiTableColumnFlags_WidthStretch);
+    return true;
+}
+
+void form_row(const char* name) {
+    ImGui::TableNextRow();
+    ImGui::TableSetColumnIndex(0);
+    if (*name) {
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextUnformatted(name);
+    }
+    ImGui::TableSetColumnIndex(1);
+}
+
+// The button of a step that moves the work on (Train, Find): in the accent
+// colour while it can be pressed, greyed like the rest when not.
+bool primary_button(const char* label, bool enabled) {
+    ImGui::BeginDisabled(!enabled);
+    if (enabled) {
+        ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0.17f, 0.42f, 0.80f, 1.0f));
+        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, ImVec4(0.24f, 0.51f, 0.92f, 1.0f));
+        ImGui::PushStyleColor(ImGuiCol_ButtonActive, ImVec4(0.13f, 0.34f, 0.68f, 1.0f));
+    }
+    const ImVec2 padding = ImGui::GetStyle().FramePadding;
+    ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(padding.x * 3.0f, padding.y));
+    const bool pressed = ImGui::Button(label);
+    ImGui::PopStyleVar();
+    if (enabled) ImGui::PopStyleColor(3);
+    ImGui::EndDisabled();
+    return pressed;
+}
+
+// A dot in ``colour``, a line high: the card's state at a glance.
+void dot(const ImVec4& colour) {
+    const float height = ImGui::GetTextLineHeight();
+    const float radius = ImGui::GetFontSize() * 0.27f;
+    const ImVec2 at = ImGui::GetCursorScreenPos();
+    ImGui::GetWindowDrawList()->AddCircleFilled(ImVec2(at.x + radius, at.y + height * 0.5f),
+                                                radius, ImGui::GetColorU32(colour));
+    ImGui::Dummy(ImVec2(radius * 2.0f, height));
+}
+
+ImVec4 state_colour(fo::DetectorState state) {
+    switch (state) {
+        case fo::DetectorState::Trained: return kGreen;
+        case fo::DetectorState::OutOfDate: return kAmber;
+        default: return ImGui::GetStyle().Colors[ImGuiCol_TextDisabled];
+    }
+}
+
+}  // namespace
+
+void FindObjectsWindow::show_options(bool open) {
+    if (open == options_open_) return;
+    options_open_ = open;
+    store().set_flag(kOptionsKey, open);
+    refit_ = true;
+    refit_width_ = 0.0f;            // the width it has
+}
+
+void FindObjectsWindow::fields_changed(bool square) {
+    fields_.hold();
+    if (square) {
+        hint_ = fo::hint(session_.project(), fields_.metres, fields_.pixels);
+        show_set();
+    }
+    show_model();
+}
+
 void FindObjectsWindow::frame() {
     if (!open_) return;
     follow();
     if (!open_) return;
     poll_work();
 
-    const float unit = std::max(1.0f, ImGui::GetStyle().FontScaleDpi);
+    const float unit = unit_of();
     const ImGuiViewport* main = ImGui::GetMainViewport();
     // A height of 0 fits the window to what it holds.
     ImGui::SetNextWindowSize(ImVec2(std::min(600.0f * unit, main->Size.x * 0.95f), 0.0f),
                              ImGuiCond_FirstUseEver);
-    if (refit_) {
+    if (refit_ && refit_width_ > 0.0f) {
         ImGui::SetNextWindowSize(ImVec2(refit_width_, 0.0f));
         refit_ = false;
     }
     ImGui::SetNextWindowPos(main->GetCenter(), ImGuiCond_FirstUseEver, ImVec2(0.5f, 0.5f));
+    if (lift_) {
+        ImGui::SetNextWindowPos(ImVec2(lift_x_, lift_y_));
+        lift_ = false;
+    }
     // Its own window on the desktop, never merged into the main one.
     ImGuiWindowClass own;
     own.ViewportFlagsOverrideSet = ImGuiViewportFlags_NoAutoMerge;
@@ -540,91 +652,243 @@ void FindObjectsWindow::frame() {
                                     ImGuiWindowFlags_NoDocking | ImGuiWindowFlags_NoCollapse);
     focused_ = shown && ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows);
     if (shown) {
-        ImGui::PushTextWrapPos(0.0f);
-        ImGui::TextUnformatted(learning_.text().c_str());
-        ImGui::PopTextWrapPos();
-        draw_detector();
+        // What runs the network, quiet; loud only when nothing can.
+        wrapped_in(learning_.text(),
+                   can_learn() || learning_.text().empty() ? muted() : kAmber);
+        draw_target();
+        draw_training();
         draw_finding();
         draw_bottom();
         const ImGuiStyle& style = ImGui::GetStyle();
         const float needed =
             ImGui::GetCursorPosY() - style.ItemSpacing.y + style.WindowPadding.y;
-        if (needed > ImGui::GetWindowHeight() + 1.0f) {
-            refit_ = true;
+        if (needed > ImGui::GetWindowHeight() + 1.0f) refit_ = true;
+        // A fit asked for this frame (the options opened or folded) keeps
+        // the width the window has; one that would run past the foot of
+        // the room lifts the window.
+        if (refit_) {
             refit_width_ = ImGui::GetWindowWidth();
+            const float height = std::max(needed, ImGui::GetWindowHeight());
+            const ImVec2 at = ImGui::GetWindowPos();
+            const float foot = main->WorkPos.y + main->WorkSize.y;
+            if (at.y + height > foot && at.y > main->WorkPos.y) {
+                lift_ = true;
+                lift_x_ = at.x;
+                lift_y_ = std::max(main->WorkPos.y, foot - height);
+            }
         }
     }
     ImGui::End();
     if (!keep) close_now();
 }
 
-void FindObjectsWindow::draw_detector() {
+void FindObjectsWindow::draw_target() {
     const float em = ImGui::GetFontSize();
-    const float label = em * 8.0f;
+    const bool busy = task_ != nullptr;
+    step("1   What to look for");
+    ImGui::BeginDisabled(busy);
+    if (begin_form("##target")) {
+        form_row("Square");
+        ImGui::SetNextItemWidth(em * 8.0f);
+        bool square =
+            committed(ImGui::InputDouble("##metres", &fields_.metres, 0.5, 5.0, "%.1f m"));
+        ImGui::SetItemTooltip("%s", kSquareTip);
+        ImGui::SameLine();
+        ImGui::TextUnformatted("resampled to");
+        ImGui::SameLine();
+        ImGui::SetNextItemWidth(em * 7.0f);
+        square = committed(ImGui::InputInt("##pixels", &fields_.pixels, 4, 16)) || square;
+        ImGui::SetItemTooltip("%s", kPixelsTip);
+        if (square) fields_changed(true);
+        if (!hint_.empty()) {
+            form_row("");
+            wrapped_in(hint_, muted());
+        }
+
+        form_row("Classes");
+        // A tick box a row, two to six rows; more scroll.
+        const float rows_height =
+            ImGui::GetFrameHeightWithSpacing() *
+                static_cast<float>(std::clamp<size_t>(rows_.size(), 2, 6)) -
+            ImGui::GetStyle().ItemSpacing.y + ImGui::GetStyle().WindowPadding.y * 2.0f;
+        if (ImGui::BeginChild("##classes", ImVec2(0.0f, rows_height), ImGuiChildFlags_Borders)) {
+            bool ticked_changed = false;
+            for (fo::ClassRow& row : rows_) {
+                ImGui::BeginDisabled(!row.teachable);
+                ImGui::PushID(row.name.c_str());
+                ticked_changed = ImGui::Checkbox(row.text.c_str(), &row.ticked) || ticked_changed;
+                ImGui::PopID();
+                ImGui::EndDisabled();
+            }
+            if (rows_.empty()) ImGui::TextDisabled("No labels yet.");
+            if (ticked_changed) show_model();
+        }
+        ImGui::EndChild();
+        ImGui::SetItemTooltip("%s", kClassesTip);
+
+        form_row("Second look");
+        if (ImGui::Checkbox("Name each proposal's class again", &fields_.second_look)) {
+            show_model();
+        }
+        ImGui::SetItemTooltip("%s", kSecondLookTip);
+        form_row("Views");
+        ImGui::BeginDisabled(!fields_.second_look);
+        ImGui::SetNextItemWidth(-FLT_MIN);
+        const char* current = fo::kViewChoices[0].text;
+        for (const fo::ViewChoice& c : fo::kViewChoices) {
+            if (c.views == fields_.views) current = c.text;
+        }
+        if (ImGui::BeginCombo("##views", current)) {
+            for (const fo::ViewChoice& c : fo::kViewChoices) {
+                if (ImGui::Selectable(c.text, c.views == fields_.views)) {
+                    fields_.views = c.views;
+                    show_model();
+                }
+            }
+            ImGui::EndCombo();
+        }
+        ImGui::SetItemTooltip("%s", kViewsTip);
+        ImGui::EndDisabled();
+        ImGui::EndTable();
+    }
+    ImGui::EndDisabled();
+}
+
+void FindObjectsWindow::draw_training() {
+    const bool busy = task_ != nullptr;
+    const bool ready = can_learn() && !project_path().empty();
+    step("2   Train the detector");
+    draw_card();
+    ImGui::Spacing();
+    if (primary_button("Train", ready && !busy)) train();
+    ImGui::SetItemTooltip("%s", kTrainTip);
+    ImGui::SameLine();
+    ImGui::BeginDisabled(!ready || busy);
+    if (ImGui::Button("Load Weights...")) {
+        if (const auto picked = ask_open_file(window_, {{"Detector weights", "h5"}},
+                                              folder_of(project_path()))) {
+            status_ = "Reading " + file_name(*picked) + "...";
+            load_model(*picked, Job::Weights);
+        }
+    }
+    ImGui::SetItemTooltip("%s", kLoadWeightsTip);
+    ImGui::EndDisabled();
+    ImGui::SameLine();
+    ImGui::BeginDisabled(!ready || busy || !model_);
+    if (ImGui::Button("Save Weights...")) {
+        const std::string start =
+            fo::weights_path(project_path(), model_->metres, model_->pixels);
+        if (const auto picked = ask_save_file(window_, {{"Detector weights", "h5"}},
+                                              folder_of(start), file_name(start))) {
+            save_weights(*picked);
+        }
+    }
+    ImGui::SetItemTooltip("%s", kSaveWeightsTip);
+    ImGui::EndDisabled();
+    draw_options();
+}
+
+void FindObjectsWindow::draw_card() {
+    const fo::DetectorCard& card = card_;
+    const float unit = unit_of();
+    const ImGuiStyle& style = ImGui::GetStyle();
+    ImGui::PushStyleColor(ImGuiCol_ChildBg, ImVec4(1.0f, 1.0f, 1.0f, 0.04f));
+    ImGui::PushStyleVar(ImGuiStyleVar_ChildRounding, 5.0f * unit);
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(10.0f * unit, 8.0f * unit));
+    const bool shown = ImGui::BeginChild(
+        "##card", ImVec2(0.0f, 0.0f),
+        ImGuiChildFlags_Borders | ImGuiChildFlags_AutoResizeY |
+            ImGuiChildFlags_AlwaysUseWindowPadding);
+    ImGui::PopStyleVar(2);
+    ImGui::PopStyleColor();
+    if (shown) {
+        dot(state_colour(card.state));
+        ImGui::SameLine();
+        bold_text(card.headline.c_str());
+        if (!card.when.empty()) {
+            ImGui::SameLine();
+            ImGui::PushStyleColor(ImGuiCol_Text, muted());
+            ImGui::TextUnformatted(card.when.c_str());
+            ImGui::PopStyleColor();
+        }
+        plain_wrapped(card.details);
+        wrapped_in(card.note, card.state == fo::DetectorState::OutOfDate ? kAmber : muted());
+        if (!card.figures.empty()) {
+            ImGui::Spacing();
+            wrapped_in(card.scored_on, muted());
+            const int n = static_cast<int>(card.figures.size());
+            if (ImGui::BeginTable("##figures", n, ImGuiTableFlags_SizingStretchSame)) {
+                ImGui::TableNextRow();
+                for (const fo::ScoreFigure& figure : card.figures) {
+                    ImGui::TableNextColumn();
+                    ImGui::PushFont(nullptr, style.FontSizeBase * 0.9f);
+                    wrapped_in(figure.name, muted());
+                    ImGui::PopFont();
+                    ImGui::SetItemTooltip("%s", figure.tip);
+                }
+                ImGui::TableNextRow();
+                for (const fo::ScoreFigure& figure : card.figures) {
+                    ImGui::TableNextColumn();
+                    ImGui::PushFont(bold_font(), style.FontSizeBase * 1.35f);
+                    ImGui::TextUnformatted(figure.value.c_str());
+                    ImGui::PopFont();
+                    ImGui::SetItemTooltip("%s", figure.tip);
+                }
+                ImGui::EndTable();
+            }
+            if (!card.classes.empty()) {
+                ImGui::Spacing();
+                const ImGuiTableFlags flags =
+                    ImGuiTableFlags_SizingStretchProp | ImGuiTableFlags_BordersInnerH;
+                if (ImGui::BeginTable("##per_class", 4, flags)) {
+                    ImGui::TableSetupColumn("Class", ImGuiTableColumnFlags_WidthStretch, 2.0f);
+                    ImGui::TableSetupColumn("Test labels", ImGuiTableColumnFlags_WidthStretch, 1.0f);
+                    ImGui::TableSetupColumn("Found", ImGuiTableColumnFlags_WidthStretch, 1.0f);
+                    ImGui::TableSetupColumn("Precision", ImGuiTableColumnFlags_WidthStretch, 1.0f);
+                    ImGui::PushStyleColor(ImGuiCol_Text, muted());
+                    ImGui::TableHeadersRow();
+                    ImGui::PopStyleColor();
+                    for (const fo::ClassFigures& row : card.classes) {
+                        ImGui::TableNextRow();
+                        ImGui::TableNextColumn();
+                        ImGui::TextUnformatted(row.name.c_str());
+                        ImGui::TableNextColumn();
+                        ImGui::TextUnformatted(row.labels.c_str());
+                        ImGui::TableNextColumn();
+                        ImGui::TextUnformatted(row.found.c_str());
+                        ImGui::TableNextColumn();
+                        ImGui::TextUnformatted(row.precision.c_str());
+                    }
+                    ImGui::EndTable();
+                }
+            }
+        }
+    }
+    ImGui::EndChild();
+}
+
+void FindObjectsWindow::draw_options() {
+    const float em = ImGui::GetFontSize();
     const bool busy = task_ != nullptr;
     const bool saved = !project_path().empty();
     const bool ready = can_learn() && saved;
-    ImGui::SeparatorText("The detector");
-
-    ImGui::BeginDisabled(busy);
-    row_label("Square", label);
-    ImGui::SetNextItemWidth(em * 8.0f);
-    bool square = committed(ImGui::InputDouble("##metres", &fields_.metres, 0.5, 5.0, "%.1f m"));
-    ImGui::SetItemTooltip("%s", kSquareTip);
-    ImGui::SameLine();
-    ImGui::TextUnformatted("resampled to");
-    ImGui::SameLine();
-    ImGui::SetNextItemWidth(em * 7.0f);
-    square = committed(ImGui::InputInt("##pixels", &fields_.pixels, 4, 16)) || square;
-    ImGui::SetItemTooltip("%s", kPixelsTip);
-    if (square) {
-        fields_.hold();
-        hint_ = fo::hint(session_.project(), fields_.metres, fields_.pixels);
-        show_set();
+    ImGui::Spacing();
+    ImGui::SetNextItemOpen(options_open_, ImGuiCond_Always);
+    const bool open = ImGui::TreeNodeEx("Training options##options",
+                                        ImGuiTreeNodeFlags_NoTreePushOnOpen |
+                                            ImGuiTreeNodeFlags_FramePadding);
+    ImGui::SetItemTooltip("The file the snippets are kept in, and how it learns from them.");
+    if (open != options_open_) show_options(open);
+    if (!open) {
+        // What they are, folded.
+        ImGui::SameLine();
+        ImGui::PushStyleColor(ImGuiCol_Text, muted());
+        ImGui::TextUnformatted(fields_.options_text().c_str());
+        ImGui::PopStyleColor();
+        return;
     }
-    wrapped(hint_, label);
-
-    row_label("Classes", label);
-    const float rows_height =
-        ImGui::GetTextLineHeightWithSpacing() *
-            static_cast<float>(std::clamp<size_t>(rows_.size(), 3, 6)) +
-        ImGui::GetStyle().FramePadding.y * 2.0f;
-    if (ImGui::BeginChild("##classes", ImVec2(0.0f, rows_height), ImGuiChildFlags_Borders)) {
-        bool ticked_changed = false;
-        for (fo::ClassRow& row : rows_) {
-            ImGui::BeginDisabled(!row.teachable);
-            ImGui::PushID(row.name.c_str());
-            ticked_changed = ImGui::Checkbox(row.text.c_str(), &row.ticked) || ticked_changed;
-            ImGui::PopID();
-            ImGui::EndDisabled();
-        }
-        if (rows_.empty()) ImGui::TextDisabled("No labels yet.");
-        if (ticked_changed) show_model();
-    }
-    ImGui::EndChild();
-    ImGui::SetItemTooltip("%s", kClassesTip);
-
-    ImGui::SetCursorPosX(label);
-    ImGui::Checkbox("Second look at each proposal's class", &fields_.second_look);
-    ImGui::SetItemTooltip("%s", kSecondLookTip);
-    ImGui::SameLine();
-    ImGui::BeginDisabled(!fields_.second_look);
-    ImGui::SetNextItemWidth(-FLT_MIN);
-    const char* current = fo::kViewChoices[0].text;
-    for (const fo::ViewChoice& c : fo::kViewChoices) {
-        if (c.views == fields_.views) current = c.text;
-    }
-    if (ImGui::BeginCombo("##views", current)) {
-        for (const fo::ViewChoice& c : fo::kViewChoices) {
-            if (ImGui::Selectable(c.text, c.views == fields_.views)) fields_.views = c.views;
-        }
-        ImGui::EndCombo();
-    }
-    ImGui::SetItemTooltip("%s", kViewsTip);
-    ImGui::EndDisabled();
-    ImGui::EndDisabled();
-
-    row_label("Training set", label);
+    if (!begin_form("##options_form")) return;
+    form_row("Training set");
     ImGui::TextUnformatted(set_.name.c_str());
     if (!set_.name.empty()) {
         ImGui::SetItemTooltip("%s",
@@ -632,7 +896,7 @@ void FindObjectsWindow::draw_detector() {
                                                     fields_.pixels)
                                   .c_str());
     }
-    ImGui::SetCursorPosX(label);
+    form_row("");
     ImGui::BeginDisabled(!saved || busy);
     if (ImGui::Button("Choose...")) {
         const std::string now = fo::training_set_path(store(), project_path(), fields_.metres,
@@ -654,129 +918,119 @@ void FindObjectsWindow::draw_detector() {
     if (ImGui::Button("Update")) update_training_set();
     ImGui::SetItemTooltip("%s", kUpdateTip);
     ImGui::EndDisabled();
-    wrapped(set_.label, label);
+    if (!set_.label.empty()) {
+        form_row("");
+        wrapped_in(set_.label, set_.problem ? kAmber : muted());
+    }
 
     ImGui::BeginDisabled(busy);
-    row_label("Split", label);
-    ImGui::SetNextItemWidth(em * 7.0f);
-    if (committed(ImGui::InputInt("% train", &fields_.train_share))) fields_.hold();
+    form_row("Split");
+    ImGui::SetNextItemWidth(em * 6.5f);
+    bool changed = committed(ImGui::InputInt("% train", &fields_.train_share));
     ImGui::SetItemTooltip("%s", kSplitTip);
     ImGui::SameLine();
-    ImGui::SetNextItemWidth(em * 7.0f);
-    if (committed(ImGui::InputInt("% validate", &fields_.validate_share))) fields_.hold();
+    ImGui::SetNextItemWidth(em * 6.5f);
+    changed = committed(ImGui::InputInt("% validate", &fields_.validate_share)) || changed;
     ImGui::SetItemTooltip("%s", kSplitTip);
     ImGui::SameLine();
     ImGui::TextUnformatted(fields_.test_text().c_str());
 
-    row_label("Hard negatives", label);
-    ImGui::SetNextItemWidth(em * 7.0f);
-    if (committed(ImGui::InputDouble("##ratio", &fields_.ratio, 1.0, 5.0, "%.0f x"))) {
-        fields_.hold();
-    }
+    form_row("Hard negatives");
+    ImGui::SetNextItemWidth(em * 6.5f);
+    changed = committed(ImGui::InputDouble("##ratio", &fields_.ratio, 1.0, 5.0, "%.0f x")) ||
+              changed;
     ImGui::SetItemTooltip("%s", kRatioTip);
     ImGui::SameLine();
     ImGui::TextUnformatted("the labels at most");
 
-    row_label("Learning", label);
-    ImGui::TextUnformatted("batch");
-    ImGui::SameLine();
-    ImGui::SetNextItemWidth(em * 6.0f);
-    if (committed(ImGui::InputInt("##batch", &fields_.batch, 8, 64))) fields_.hold();
+    form_row("Batch");
+    ImGui::SetNextItemWidth(em * 6.5f);
+    changed = committed(ImGui::InputInt("##batch", &fields_.batch, 8, 64)) || changed;
     ImGui::SetItemTooltip("Snippets in each step of learning.");
     ImGui::SameLine();
-    ImGui::TextUnformatted("epochs at most");
-    ImGui::SameLine();
-    ImGui::SetNextItemWidth(em * 6.0f);
-    if (committed(ImGui::InputInt("##epochs", &fields_.epochs, 1, 10))) fields_.hold();
+    ImGui::TextUnformatted("snippets a step");
+
+    form_row("Epochs");
+    ImGui::SetNextItemWidth(em * 6.5f);
+    changed = committed(ImGui::InputInt("##epochs", &fields_.epochs, 1, 10)) || changed;
     ImGui::SetItemTooltip("%s", kEpochsTip);
-    row_label("Mining", label);
-    ImGui::SetNextItemWidth(em * 6.0f);
-    if (committed(ImGui::InputInt("##mining", &fields_.mining, 1, 1))) fields_.hold();
+    ImGui::SameLine();
+    ImGui::TextUnformatted("at most");
+
+    form_row("Mining");
+    ImGui::SetNextItemWidth(em * 6.5f);
+    changed = committed(ImGui::InputInt("##mining", &fields_.mining, 1, 1)) || changed;
     ImGui::SetItemTooltip("%s", kMiningTip);
     ImGui::SameLine();
     ImGui::TextUnformatted("rounds of looking for its own mistakes");
     ImGui::EndDisabled();
-
-    ImGui::SetCursorPosX(label);
-    ImGui::BeginDisabled(!ready || busy);
-    if (ImGui::Button("Train")) train();
-    ImGui::SetItemTooltip("%s", kTrainTip);
-    ImGui::EndDisabled();
-    ImGui::SameLine();
-    ImGui::BeginDisabled(!ready || busy || !model_);
-    if (ImGui::Button("Save Weights...")) {
-        const std::string start =
-            fo::weights_path(project_path(), model_->metres, model_->pixels);
-        if (const auto picked = ask_save_file(window_, {{"Detector weights", "h5"}},
-                                              folder_of(start), file_name(start))) {
-            save_weights(*picked);
-        }
-    }
-    ImGui::SetItemTooltip("%s", kSaveWeightsTip);
-    ImGui::EndDisabled();
-    ImGui::SameLine();
-    ImGui::BeginDisabled(!ready || busy);
-    if (ImGui::Button("Load Weights...")) {
-        if (const auto picked = ask_open_file(window_, {{"Detector weights", "h5"}},
-                                              folder_of(project_path()))) {
-            status_ = "Reading " + file_name(*picked) + "...";
-            load_model(*picked, Job::Weights);
-        }
-    }
-    ImGui::SetItemTooltip("%s", kLoadWeightsTip);
-    ImGui::EndDisabled();
-    wrapped(model_text_, label);
+    if (changed) fields_changed(false);
+    ImGui::EndTable();
 }
 
 void FindObjectsWindow::draw_finding() {
     const float em = ImGui::GetFontSize();
-    const float label = em * 8.0f;
     const bool busy = task_ != nullptr;
     const bool ready = can_learn() && !project_path().empty();
-    ImGui::SeparatorText("Finding objects");
-    row_label("Propose at", label);
-    ImGui::SetNextItemWidth(em * 7.0f);
+    step("3   Find objects");
+    if (!begin_form("##finding")) return;
+    form_row("Propose at");
+    ImGui::SetNextItemWidth(em * 6.5f);
     ImGui::BeginDisabled(busy);
     if (committed(ImGui::InputDouble("##threshold", &fields_.threshold, 0.05, 0.1, "%.2f"))) {
         fields_.hold();
     }
     ImGui::SetItemTooltip("%s", kThresholdTip);
     ImGui::EndDisabled();
-    ImGui::SetCursorPosX(label);
-    ImGui::BeginDisabled(!ready || busy || !model_);
-    if (ImGui::Button("In the Selected Group")) run_group();
+    ImGui::SameLine();
+    ImGui::PushStyleColor(ImGuiCol_Text, muted());
+    ImGui::TextUnformatted("sure or more");
+    ImGui::PopStyleColor();
+    form_row("");
+    if (primary_button("Find in Selected Group", ready && !busy && model_)) run_group();
     ImGui::SetItemTooltip("%s", kGroupTip);
-    ImGui::EndDisabled();
     ImGui::SameLine();
     const std::string path = project_path();
     ImGui::BeginDisabled(path.empty() || !exists(detection::proposals_path(path)));
     if (ImGui::Button("Open in Model Review")) open_in_review();
     ImGui::SetItemTooltip("%s", kReviewTip);
     ImGui::EndDisabled();
+    ImGui::EndTable();
 }
 
 void FindObjectsWindow::draw_bottom() {
     ImGui::Spacing();
-    const float unit = std::max(1.0f, ImGui::GetStyle().FontScaleDpi);
+    ImGui::Separator();
+    ImGui::Spacing();
     float fraction = 0.0f;
     std::string status = status_;
+    std::string overlay;
     if (task_) {
         const learn::TaskProgress progress = task_->progress();
         if (!stopping_ && !progress.text.empty()) status = progress.text;
-        fraction = progress.total > 0
-                       ? static_cast<float>(std::min(progress.done, progress.total)) /
-                             static_cast<float>(progress.total)
-                       : -1.0f * static_cast<float>(ImGui::GetTime());
+        if (progress.total > 0) {
+            const std::int64_t done = std::min(progress.done, progress.total);
+            fraction = static_cast<float>(done) / static_cast<float>(progress.total);
+            overlay = std::to_string(done) + " / " + std::to_string(progress.total);
+        } else {
+            fraction = -1.0f * static_cast<float>(ImGui::GetTime());
+        }
     }
-    ImGui::ProgressBar(fraction, ImVec2(-FLT_MIN, std::round(8.0f * unit)), "");
-    ImGui::PushTextWrapPos(0.0f);
-    ImGui::TextUnformatted(status.c_str());
-    ImGui::PopTextWrapPos();
+    // The bar, and Stop at its end.
+    const ImGuiStyle& style = ImGui::GetStyle();
+    const float stop_width = ImGui::CalcTextSize("Stop").x + style.FramePadding.x * 2.0f;
+    ImGui::ProgressBar(fraction,
+                       ImVec2(ImGui::GetContentRegionAvail().x - stop_width - style.ItemSpacing.x,
+                              ImGui::GetFrameHeight()),
+                       overlay.c_str());
+    ImGui::SameLine();
     ImGui::BeginDisabled(!task_);
     if (ImGui::Button("Stop")) stop_work();
     ImGui::EndDisabled();
-    ImGui::SameLine(ImGui::GetContentRegionMax().x - ImGui::CalcTextSize("Close").x -
-                    ImGui::GetStyle().FramePadding.x * 2.0f);
+    plain_wrapped(status);
+    ImGui::Spacing();
+    const float close_width = ImGui::CalcTextSize("Close").x + style.FramePadding.x * 2.0f;
+    ImGui::SetCursorPosX(ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x - close_width);
     if (ImGui::Button("Close")) close_now();
 }
 
@@ -846,6 +1100,7 @@ bool FindObjectsWindow::run_command(const std::string& command) {
     }
     if (verb == "second_look") {
         fields_.second_look = rest == "on";
+        show_model();
         return true;
     }
     if (verb == "split") {
@@ -857,7 +1112,11 @@ bool FindObjectsWindow::run_command(const std::string& command) {
         if (!train || !validate) return false;
         fields_.train_share = static_cast<int>(*train);
         fields_.validate_share = static_cast<int>(*validate);
-        fields_.hold();
+        fields_changed(false);
+        return true;
+    }
+    if (verb == "options") {
+        show_options(rest == "on");
         return true;
     }
     const std::optional<double> number = number_in(rest);
@@ -881,11 +1140,7 @@ bool FindObjectsWindow::run_command(const std::string& command) {
     } else {
         return false;
     }
-    fields_.hold();
-    if (verb == "metres" || verb == "pixels") {
-        hint_ = fo::hint(session_.project(), fields_.metres, fields_.pixels);
-        show_set();
-    }
+    fields_changed(verb == "metres" || verb == "pixels");
     return true;
 }
 

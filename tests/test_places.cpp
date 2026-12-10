@@ -7,6 +7,7 @@
 #include <cstdint>
 #include <cstring>
 #include <string>
+#include <utility>
 #include <vector>
 
 #include <catch2/catch_test_macros.hpp>
@@ -305,6 +306,76 @@ TEST_CASE("The peaks of given probabilities are the Python app's, exactly",
             CHECK(got[i].score == expected[i][2].get<double>());
             CHECK(got[i].best == expected[i][3].get<int>());
             CHECK(got[i].class_score == expected[i][4].get<double>());
+        }
+    }
+}
+
+TEST_CASE("A grid of no places has no peaks", "[scan]") {
+    // 2026-12-10: the Python app crashed on an image narrower than half a
+    // step; the C++ must keep answering none.
+    for (const auto& [rows, columns] :
+         std::vector<std::pair<int, int>>{{0, 5}, {5, 0}, {0, 0}}) {
+        learn::Probabilities probs;
+        probs.rows = rows;
+        probs.columns = columns;
+        probs.outputs = 3;
+        std::vector<double> xs(static_cast<size_t>(columns), 1.0);
+        std::vector<double> ys(static_cast<size_t>(rows), 1.0);
+        CHECK(learn::peaks(xs, ys, probs, 0.5, 40.0).empty());
+    }
+}
+
+TEST_CASE("Peaks kept by their squares are those every kept one would keep",
+          "[scan]") {
+    // 2026-12-10: the places kept are filed by the square of side
+    // ``spacing`` they are in, instead of each new one looked at against
+    // every one kept. Peaks at no spacing, thinned by the old rule, are the
+    // peaks at the spacing.
+    std::uint64_t state = 12345;
+    const auto next = [&]() {
+        state = state * 6364136223846793005ULL + 1442695040888963407ULL;
+        return static_cast<double>(state >> 11) / 9007199254740992.0;
+    };
+    for (int trial = 0; trial < 20; ++trial) {
+        const int size = 5 + static_cast<int>(next() * 55);
+        learn::Probabilities probs;
+        probs.rows = size;
+        probs.columns = size;
+        probs.outputs = 3;
+        for (int i = 0; i < size * size; ++i) {
+            const double a = next() + 1e-3;
+            const double b = next() + 1e-3;
+            const double c = next() + 1e-3;
+            const double sum = a + b + c;
+            probs.values.push_back(static_cast<float>(a / sum));
+            probs.values.push_back(static_cast<float>(b / sum));
+            probs.values.push_back(static_cast<float>(c / sum));
+        }
+        std::vector<double> xs, ys;
+        const double x0 = next() * 100.0 - 50.0;
+        const double y0 = next() * 100.0 - 50.0;
+        for (int i = 0; i < size; ++i) {
+            xs.push_back(x0 + 7.0 * i);
+            ys.push_back(y0 + 7.0 * i);
+        }
+        const double spacings[] = {0.0, 3.0, 7.0, 15.5, 40.0};
+        const double spacing = spacings[trial % 5];
+        INFO("trial " << trial << " spacing " << spacing);
+        const std::vector<learn::Peak> every = learn::peaks(xs, ys, probs, 0.3, 0.0);
+        std::vector<learn::Peak> kept;
+        for (const learn::Peak& p : every) {
+            const bool near = std::any_of(kept.begin(), kept.end(), [&](const learn::Peak& k) {
+                return (p.x - k.x) * (p.x - k.x) + (p.y - k.y) * (p.y - k.y) <
+                       spacing * spacing;
+            });
+            if (!near) kept.push_back(p);
+        }
+        const std::vector<learn::Peak> got = learn::peaks(xs, ys, probs, 0.3, spacing);
+        REQUIRE(got.size() == kept.size());
+        for (size_t i = 0; i < got.size(); ++i) {
+            CHECK(got[i].x == kept[i].x);
+            CHECK(got[i].y == kept[i].y);
+            CHECK(got[i].score == kept[i].score);
         }
     }
 }

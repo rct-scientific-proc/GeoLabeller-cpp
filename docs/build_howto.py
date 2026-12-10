@@ -2649,7 +2649,7 @@ FIND_SETTINGS = ("find:open; find:metres:40; find:pixels:64; find:epochs:20; "
                  "find:mining:1")
 TRAIN = FIND_SETTINGS + "; find:train; wait; wait; wait"
 
-shot("find_window", ALEX + "; find:open", crop=FIND_WINDOW,
+shot("find_window", ALEX + "; find:open; find:options:on", crop=FIND_WINDOW,
      start="objects.geolabel", size=EDITOR)
 shot("find_trained", ALEX + "; " + TRAIN, crop=FIND_WINDOW,
      start="trained.geolabel", size=EDITOR)
@@ -2671,10 +2671,14 @@ def _findobjects(g):
         ground with nothing on it. Like the rest of the learning, it needs
         nothing installed.""")
     g.figure("find_window", """The window on the moorings project before any
-        training: 54 vessels and 10 buoys labelled on moorings.tif, and two
-        images of the outer moorings beside it that nobody has
-        labelled.""")
-    g.h2("The detector")
+        training, its training options open: 54 vessels and 10 buoys
+        labelled on moorings.tif, and two images of the outer moorings
+        beside it that nobody has labelled.""")
+    g.body("""The window goes in three steps, top to bottom: **What to look
+        for**, **Train the detector**, and **Find objects**. The bar at the
+        bottom, with **Stop** at its end, shows the work in hand, and the
+        line under it what the last of it did.""")
+    g.h2("What to look for")
     g.table([
         ("Square, resampled to", """How much ground each snippet covers, in
             metres, and its size in pixels once cut. The square should take
@@ -2687,10 +2691,20 @@ def _findobjects(g):
             to be learnt: one with fewer is greyed, and says how many more
             it needs. Untick a class to leave it out."""),
         ("Second look", """Names each proposal's class again from its own
-            snippet, enlarged: better at telling classes apart. The box
-            beside it is the turns of a snippet it learns from and looks
-            at - 8 for objects at any angle, as on overhead imagery, 2 for
-            objects always upright."""),
+            snippet, enlarged: better at telling classes apart."""),
+        ("Views", """The turns of a snippet the second look learns from and
+            looks at: 8 for objects at any angle, as on overhead imagery, 2
+            for objects always upright."""),
+    ], first=40)
+    g.tip("""An image with any label counts as fully labelled: all of it
+        away from the labels is learnt as ground with nothing on it. Label
+        every object on an image before training, or none of them.""")
+    g.h2("Training options")
+    g.body("""Under the buttons of the second step, folded away until
+        clicked open; folded, the line says what they are set to. They
+        open by themselves when the training set cannot be used as the
+        square stands.""")
+    g.table([
         ("Training set", """The file the snippets are cut into, kept beside
             the project as <project>.training-<metres>m-<pixels>px.h5, one
             for each square. **Choose...** keeps them in another file, or
@@ -2706,33 +2720,38 @@ def _findobjects(g):
             images, the proposals ignored in Model Review, and its own
             mistakes: at most this many times the labels, in each
             split."""),
-        ("Learning", """Snippets in each step, and passes over the train
-            split at most: it stops sooner when it no longer does better on
-            validate."""),
+        ("Batch", """Snippets in each step of learning."""),
+        ("Epochs", """Passes over the train split at most: it stops sooner
+            when it no longer does better on validate."""),
         ("Mining", """After learning, it looks over the labelled images for
             places it is sure of away from every label - its own mistakes -
             adds them as hard negatives, and learns again; this many
             times."""),
     ], first=40)
-    g.tip("""An image with any label counts as fully labelled: all of it
-        away from the labels is learnt as ground with nothing on it. Label
-        every object on an image before training, or none of them.""")
     g.h2("Training")
     g.body("""**Train** brings the training set up to date with the project's
         labels - only what is new is cut - learns from it, and mines its
         mistakes. The bar and the line under it say what it is doing;
         **Stop** ends it, as does **Close**. The detector is kept beside the
         project, as <project>.detector.h5, and read back when the window
-        next opens. The line under the buttons says when it was trained, on
-        what, and how it did on the test split, and says so when the labels
-        or the settings have changed since.""")
+        next opens.""")
+    g.body("""The card above the buttons says where the detector stands -
+        **Trained**, **Out of date** when the labels or the settings have
+        changed since, or **Not trained yet** - when and on what it was
+        trained, and how it did on the test split: its average precision
+        (how well its sureness puts the objects before the empty ground,
+        the one figure to compare detectors by), the share of the labels it
+        found, its precision, the share of the hard negatives it took for
+        objects, and the share of the classes it got right, with the second
+        look and, for two classes or more, class by class. Hold the pointer
+        on a figure for what it means.""")
     g.figure("find_trained", """After Train, with a 40 m square at 64
         pixels.""")
     g.body("""**Save Weights...** keeps the detector in a file of your
         choosing. **Load Weights...** uses one saved before, from this
         project or another, in place of the one beside the project.""")
     g.h2("Finding objects")
-    g.body("""Select a group in the Layers panel, then **In the Selected
+    g.body("""Select a group in the Layers panel, then **Find in Selected
         Group**: each of the group's images with no label on it is looked
         at, square by square, and every place the detector is at least
         **Propose at** sure of becomes a proposal - lower finds more, and

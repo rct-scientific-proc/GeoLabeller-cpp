@@ -45,7 +45,14 @@ learn::HeadProbabilities head_function(const HeadWeights& weights) {
     auto head = std::make_shared<const learn::DetectorHead>(learn::head_of(weights));
     auto mean = std::make_shared<const std::vector<float>>(weights.mean);
     auto spread = std::make_shared<const std::vector<float>>(weights.std);
-    return [head, mean, spread](const std::vector<float>& rows, size_t n) {
+    const auto inputs = static_cast<size_t>(std::max(weights.inputs, 0));
+    return [head, mean, spread, inputs](const std::vector<float>& rows, size_t n) {
+        // Rows of another width would be read past their end.
+        if (rows.size() != n * inputs) {
+            throw std::invalid_argument("the detector takes " + std::to_string(inputs) +
+                                        " numbers a place, and was given " +
+                                        std::to_string(n ? rows.size() / n : rows.size()));
+        }
         return learn::head_probabilities(*head, *mean, *spread, rows.data(), n);
     };
 }
@@ -385,6 +392,13 @@ FitDetector fit_detector(const ts::TrainingSet& training_set, const ts::Table& t
         chosen.split.end()) {
         throw LearnRefused(std::string(learn::kNothingToLearn));
     }
+    // A head that never sees ground with nothing on it calls everything an
+    // object, and its test-split scores look perfect: refused instead.
+    bool ground = false;
+    for (size_t i = 0; i < chosen.split.size() && !ground; ++i) {
+        ground = chosen.split[i] == ts::kTrain && chosen.y[i] == 0;
+    }
+    if (!ground) throw LearnRefused(std::string(kNoGroundToLearn));
     say(progress, "Reading the training set", 0, 1);
     out.X = training_set.features(chosen.rows);
     std::vector<int> y, split;
@@ -437,6 +451,27 @@ std::vector<MiningTile> mining_tiles(const std::vector<const upd::ImageFacts*>& 
     return out;
 }
 
+std::vector<Mistake> surest_mistakes(std::vector<Mistake> pool, const PerAxis& reach,
+                                     size_t most) {
+    std::stable_sort(pool.begin(), pool.end(), [](const Mistake& a, const Mistake& b) {
+        return a.score > b.score;
+    });
+    std::vector<Mistake> kept;
+    kept.reserve(std::min(most, pool.size()));
+    for (Mistake& m : pool) {
+        if (kept.size() >= most) break;
+        // Within the ellipse of a surer one kept (far_px's rule: far is
+        // beyond it).
+        const bool near = std::any_of(kept.begin(), kept.end(), [&](const Mistake& k) {
+            const double dx = (m.x - k.x) / reach.x;
+            const double dy = (m.y - k.y) / reach.y;
+            return dx * dx + dy * dy <= 1.0;
+        });
+        if (!near) kept.push_back(std::move(m));
+    }
+    return kept;
+}
+
 std::int64_t mine(const learn::Trunk& trunk, const HeadWeights& detector,
                   ts::TrainingSet& training_set, const upd::Facts& facts,
                   const Settings& settings, NumpyGenerator& rng,
@@ -475,9 +510,7 @@ std::int64_t mine(const learn::Trunk& trunk, const HeadWeights& detector,
     std::int64_t added = 0;
     std::int64_t done = 0;
     for (const auto& [f, rects] : by_image) {
-        std::vector<ts::NewRow> rows;
-        std::vector<std::uint8_t> chips;
-        std::vector<float> described;
+        std::vector<Mistake> kept;
         try {
             raster::Resampled resampled(f->path, f->scale, f->display);
             raster::ResampledReader picture(resampled);
@@ -486,7 +519,7 @@ std::int64_t mine(const learn::Trunk& trunk, const HeadWeights& detector,
             const PerAxis reach = upd::keep_away_px(*f, settings.pixels);
             std::vector<double> nx, ny;
             f->near(nx, ny);
-            std::vector<double> tx, ty;     // there: the hard negatives so far
+            std::vector<double> tx, ty;     // there: the hard negatives held
             if (const auto it = held.find(f->path); it != held.end()) {
                 for (const auto& [x, y] : it->second) {
                     tx.push_back(x);
@@ -500,7 +533,6 @@ std::int64_t mine(const learn::Trunk& trunk, const HeadWeights& detector,
                     "Looking for mistakes on " + f->name + " (square " +
                         std::to_string(done) + " of " + std::to_string(total) + ")",
                     done - 1, total);
-                if (rows.size() >= static_cast<size_t>(kMinedPerImage)) continue;
                 const std::optional<learn::TileGrid> grid =
                     learn::tile_grid(trunk, picture, head, detector.outputs, size,
                                      rect, axes, true);
@@ -526,36 +558,71 @@ std::int64_t mine(const learn::Trunk& trunk, const HeadWeights& detector,
                     const std::vector<bool> also = upd::far_px(px, py, tx, ty, reach);
                     for (size_t i = 0; i < far.size(); ++i) far[i] = far[i] && also[i];
                 }
-                const size_t room = static_cast<size_t>(kMinedPerImage) - rows.size();
-                std::vector<double> kx, ky;
-                for (size_t i = 0; i < far.size() && kx.size() < room; ++i) {
+                std::vector<Mistake> pool = std::move(kept);
+                const size_t before = pool.size();
+                for (size_t i = 0; i < far.size(); ++i) {
                     if (!far[i]) continue;
-                    ts::NewRow row;
-                    row.path = f->path;
-                    row.x = px[i];
-                    row.y = py[i];
-                    row.class_name = ts::kHardNegative;
-                    row.kind = ts::kMistake;
-                    rows.push_back(std::move(row));
-                    kx.push_back(rx[i]);
-                    ky.push_back(ry[i]);
+                    Mistake m;
+                    m.score = found[i].score;
+                    m.rx = rx[i];
+                    m.ry = ry[i];
+                    m.x = px[i];
+                    m.y = py[i];
+                    pool.push_back(std::move(m));
+                }
+                if (pool.size() == before) {
+                    kept = std::move(pool);
+                    continue;
+                }
+                kept = surest_mistakes(std::move(pool), reach,
+                                       static_cast<size_t>(kMinedPerImage));
+                std::vector<double> kx, ky;
+                for (const Mistake& m : kept) {
+                    if (m.cut) continue;
+                    kx.push_back(m.rx);
+                    ky.push_back(m.ry);
                 }
                 if (kx.empty()) continue;
-                for (size_t i = rows.size() - kx.size(); i < rows.size(); ++i) {
-                    tx.push_back(rows[i].x);
-                    ty.push_back(rows[i].y);
-                }
                 const std::vector<std::uint8_t> cut = grid->tile.chips(size, kx, ky);
-                chips.insert(chips.end(), cut.begin(), cut.end());
                 const std::vector<float> pooled = grid->tile.pooled(size, kx, ky);
-                described.insert(described.end(), pooled.begin(), pooled.end());
+                const size_t chip = cut.size() / kx.size();
+                const size_t width = pooled.size() / kx.size();
+                size_t k = 0;
+                for (Mistake& m : kept) {
+                    if (m.cut) continue;
+                    m.chip.assign(cut.begin() + static_cast<std::ptrdiff_t>(k * chip),
+                                  cut.begin() + static_cast<std::ptrdiff_t>((k + 1) * chip));
+                    m.described.assign(
+                        pooled.begin() + static_cast<std::ptrdiff_t>(k * width),
+                        pooled.begin() + static_cast<std::ptrdiff_t>((k + 1) * width));
+                    m.cut = true;
+                    ++k;
+                }
             }
         } catch (const LearnCancelled&) {
             throw;
         } catch (const std::exception&) {
             continue;   // an unreadable image is passed by
         }
-        if (rows.empty()) continue;
+        if (kept.empty()) continue;
+        // Top to bottom: an order two near-equal scores cannot swap.
+        std::sort(kept.begin(), kept.end(), [](const Mistake& a, const Mistake& b) {
+            return a.y != b.y ? a.y < b.y : a.x < b.x;
+        });
+        std::vector<ts::NewRow> rows;
+        std::vector<std::uint8_t> chips;
+        std::vector<float> described;
+        for (const Mistake& m : kept) {
+            ts::NewRow row;
+            row.path = f->path;
+            row.x = m.x;
+            row.y = m.y;
+            row.class_name = ts::kHardNegative;
+            row.kind = ts::kMistake;
+            rows.push_back(std::move(row));
+            chips.insert(chips.end(), m.chip.begin(), m.chip.end());
+            described.insert(described.end(), m.described.begin(), m.described.end());
+        }
         std::vector<std::string> names;
         for (const ts::NewRow& row : rows) names.push_back(row.class_name);
         const std::vector<int> splits = ts::assign_splits(
@@ -691,6 +758,20 @@ FitNamer fit_namer(const learn::Trunk& trunk, ts::TrainingSet& training_set,
 }
 
 // -- scanning ---------------------------------------------------------------------
+
+void check_runnable(const DetectorModel& model) {
+    const auto takes = [](const HeadWeights& head, const char* name) {
+        if (head.inputs != learn::kTrunkFeatures) {
+            throw std::invalid_argument(
+                std::string("this detector's ") + name + " takes " +
+                std::to_string(head.inputs) + " numbers a place, where the network describes "
+                "one in " + std::to_string(learn::kTrunkFeatures) +
+                ": it was made for another network");
+        }
+    };
+    takes(model.detector, "head");
+    if (model.namer) takes(model.namer->head, "second look");
+}
 
 ScanSources scan_sources(const Project& project,
                          const std::vector<const ImageEntry*>& images,

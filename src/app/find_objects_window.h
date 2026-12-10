@@ -66,6 +66,7 @@ public:
 
     // A picture's steps, "find:<what>": "open", "close", "train",
     // "update", "run" (in the selected group), "review", "stop",
+    // "options:on|off" (the training options shown or folded),
     // "metres:<m>", "pixels:<px>", "class:<name>=on|off",
     // "second_look:on|off", "views:<n>", "split:<train>,<validate>",
     // "ratio:<n>", "batch:<n>", "epochs:<n>", "mining:<n>",
@@ -113,9 +114,21 @@ private:
     void took_load(Loaded& loaded);
 
     // -- drawing ------------------------------------------------------------------------
-    void draw_detector();
+    // Three steps, top to bottom: what to look for, the detector and its
+    // training (the options folded away), and the run; then the work's
+    // progress and what it said.
+    void draw_target();
+    void draw_training();
+    void draw_card();
+    void draw_options();
     void draw_finding();
     void draw_bottom();
+    // The training options shown or folded (kept in the settings); the
+    // window fits its height again when they change.
+    void show_options(bool open);
+    // A box's value changed: held to its range; the hint and the training
+    // set's line again if it was the square; the detector's card again.
+    void fields_changed(bool square);
 
     view::Session& session_;
     Settings& settings_;
@@ -128,9 +141,16 @@ private:
     bool raise_ = false;
     bool focused_ = false;
     // The window is as tall as what it holds: when that grows past it (the
-    // detector's line after a training), the next frame fits it again.
+    // detector's card after a training), or the options open or fold, the
+    // next frame fits it again.
     bool refit_ = false;
     float refit_width_ = 0.0f;
+    // Grown past the foot of the main window's room, it is lifted (once,
+    // where a fit put it there) so that all of it shows.
+    bool lift_ = false;
+    float lift_x_ = 0.0f;
+    float lift_y_ = 0.0f;
+    bool options_open_ = false;
     std::uint64_t seen_serial_ = 0;
     std::uint64_t seen_epoch_ = 0;
 
@@ -138,7 +158,7 @@ private:
     std::vector<view::findobjects::ClassRow> rows_;
     std::string hint_;
     view::findobjects::SetTexts set_;
-    std::string model_text_;
+    view::findobjects::DetectorCard card_;
     std::string status_;
 
     std::optional<detection::DetectorModel> model_;

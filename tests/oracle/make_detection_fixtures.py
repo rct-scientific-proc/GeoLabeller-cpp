@@ -456,6 +456,16 @@ def settings_cases():
         '{"split": [Infinity, 15, 15]}', '{"mining": -Infinity}',
         '{"__class__": "x", "epochs": 7}',
         '{"__dict__": 1, "__init__": 2, "__module__": "m", "views": 1}',
+        # 2026-12-10: "false" read as true, NaN passed for the ratio and
+        # the threshold, and a negative seed made every training fail.
+        '{"second_look": "false"}', '{"second_look": "TRUE"}',
+        '{"second_look": " false"}', '{"second_look": ""}',
+        '{"second_look": null}', '{"second_look": 2}',
+        '{"second_look": 1.0}', '{"second_look": 0.0}',
+        '{"second_look": NaN}', '{"second_look": "\\u00e9"}',
+        '{"seed": 9223372036854775807}', '{"seed": 9223372036854775808}',
+        '{"seed": -1, "ratio": NaN, "threshold": NaN, "epochs": 9}',
+        '{"metres": -Infinity}',
     ]
     cases = []
     for text in texts:

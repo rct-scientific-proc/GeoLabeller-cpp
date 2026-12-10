@@ -67,15 +67,18 @@ struct Settings {
 
     // from_dict: the defaults with what ``data`` holds of them. A value
     // that int(), float() or (for the split) int() of each item cannot
-    // take is passed by; a list of left-out classes is read as str() spells
-    // each; anything but an object is the defaults. Then: a square or
-    // snippet size not above zero is the defaults whole; a split that is
-    // not three shares of at least 0 summing to 100, the first above 0, is
-    // 70 / 15 / 15; views other than 1, 2 and 8 are 8; mining is held to
-    // 0..5, the ratio to 1..100, the batch to 8..4096, the epochs to
-    // 1..1000 and the threshold to 0.05..0.99 (a NaN stays NaN, as
-    // Python's min and max leave it). PythonOverflowError where Python
-    // raises OverflowError (int() of an infinite float).
+    // take - an infinite number for a whole one included - is passed by;
+    // a list of left-out classes is read as str() spells each; the second
+    // look is true, false, 1, 0, "true" or "false" in any case, or passed
+    // by; anything but an object is the defaults. Then: a square that is
+    // not a finite number above zero, or a snippet size not above zero,
+    // is the defaults whole; a split that is not three shares of at least
+    // 0 summing to 100, the first above 0, is 70 / 15 / 15; views other
+    // than 1, 2 and 8 are 8; a NaN ratio or threshold, or a negative
+    // seed, is the default (2026-12-10: a NaN passed, and a negative seed
+    // made every training fail); mining is held to 0..5, the ratio to
+    // 1..100, the batch to 8..4096, the epochs to 1..1000 and the
+    // threshold to 0.05..0.99.
     static Settings from_dict(const Json& data);
 
     bool operator==(const Settings&) const = default;

@@ -336,7 +336,7 @@ TEST_CASE("evaluate: match, summary and per_class_recall are the Python app's",
 
 TEST_CASE("Settings.from_dict and to_dict are the Python app's", "[detection_scores]") {
     const Json cases = fixture("settings.json");
-    REQUIRE(cases.size() == 61);
+    REQUIRE(cases.size() == 75);
     for (const Json& c : cases) {
         INFO(c["input"].get<std::string>());
         const Settings settings =

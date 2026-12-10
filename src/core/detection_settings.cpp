@@ -1,6 +1,8 @@
 #include "core/detection_settings.h"
 
 #include <algorithm>
+#include <cctype>
+#include <cmath>
 #include <limits>
 #include <optional>
 #include <set>
@@ -39,6 +41,28 @@ std::optional<std::vector<std::int64_t>> whole_numbers(const Json& value) {
         out.push_back(*number);
     }
     return out;
+}
+
+// A remembered yes or no (session._strict_bool): true, false, 1, 0, and
+// "true" or "false" in any case; nullopt for anything else (2026-12-10:
+// "false" was read as true).
+std::optional<bool> strict_bool(const Json& value) {
+    if (value.is_boolean()) return value.get<bool>();
+    if (value.is_number()) {
+        const double number = value.get<double>();
+        if (number == 0.0) return false;
+        if (number == 1.0) return true;
+        return std::nullopt;
+    }
+    if (value.is_string()) {
+        std::string text = value.get<std::string>();
+        for (char& c : text) {
+            c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+        }
+        if (text == "true") return true;
+        if (text == "false") return false;
+    }
+    return std::nullopt;
 }
 
 }  // namespace
@@ -119,7 +143,9 @@ Settings Settings::from_dict(const Json& data) {
             } else if (key == "mining") {
                 whole(value, out.mining);
             } else if (key == "second_look") {
-                out.second_look = python_truthy(value);
+                if (const std::optional<bool> answer = strict_bool(value)) {
+                    out.second_look = *answer;
+                }
             } else if (key == "views") {
                 whole(value, out.views);
             } else if (key == "threshold") {
@@ -131,7 +157,8 @@ Settings Settings::from_dict(const Json& data) {
             continue;
         }
     }
-    if (pixels_beyond || !(out.metres > 0.0) || !(out.pixels > 0)) {
+    if (pixels_beyond || !std::isfinite(out.metres) || !(out.metres > 0.0) ||
+        !(out.pixels > 0)) {
         return Settings();
     }
     // Three shares of 0..100 summing to 100, the first above 0 (a share
@@ -150,6 +177,10 @@ Settings Settings::from_dict(const Json& data) {
         out.views = kSecondLookViews;
     }
     out.mining = std::min<std::int64_t>(std::max<std::int64_t>(out.mining, 0), 5);
+    const Settings defaults;
+    if (std::isnan(out.ratio)) out.ratio = defaults.ratio;
+    if (std::isnan(out.threshold)) out.threshold = defaults.threshold;
+    if (out.seed < 0) out.seed = defaults.seed;
     out.ratio = python_min(python_max(out.ratio, 1.0), 100.0);
     out.batch = std::min<std::int64_t>(std::max<std::int64_t>(out.batch, 8), 4096);
     out.epochs = std::min<std::int64_t>(std::max<std::int64_t>(out.epochs, 1), 1000);

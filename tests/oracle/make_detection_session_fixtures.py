@@ -22,13 +22,10 @@ those modules change.
               added (places, kinds, splits), their snippets' SHA-256 and
               a digest of their descriptions, the progress told, and the
               generator's next draw; once with every tile, once with one,
-              once stopped at the third ask
-  mine_room   mine() on the wide image alone with mistakes held on its first
-              tile until it keeps 99 there: the second tile has room for one
-              of its two (checked against a mine() that does not cut it)
-  mine_seam   mine() on the seam image alone: a mistake of its second tile
-              is passed by for being within reach of one its first kept
-              (checked against a mine() that does not hold them)
+              once stopped at the third ask (no two places whose order
+              decides what is kept are nearer in score than SCORE_MARGIN;
+              that an image keeps its surest is tested in each app by
+              itself)
   namer       _fit_namer's inputs on a training set of rows given here
               (snippets and second-look views made by formulas, below):
               the rows chosen, the rows described (and a digest of their
@@ -98,6 +95,7 @@ METRES = 24.0
 SCALE = (0.9, 0.9)
 # How far the C++ may differ (the network's 1e-4, and what that moves).
 PLACE_MARGIN = 2e-3     # a score kept this far from a threshold
+SCORE_MARGIN = 1e-4     # two mistakes' scores this far apart where it counts
 NAMER_MARGIN = 2e-3     # the second look's best this far above the next
 
 
@@ -200,7 +198,7 @@ RECIPES = [
                  "mod": 256, "offset": 0},
      "patches": [{"rows": [30, 50], "cols": [300, 330], "value": 240},
                  {"rows": [60, 80], "cols": [2100, 2130], "value": 15}]},
-    # Two tiles (at SCALE), a patch across where they meet: seam_case.
+    # Two tiles (at SCALE), a patch across where they meet: the C++ mining test.
     {"name": "seam.tif", "width": 2400, "height": 190, "bands": 3,
      "dtype": "uint8", "crs": "EPSG:32618", "transform": north(1.0),
      "pattern": {"kind": "ramp", "kx": 3, "ky": 5, "kb": 60, "kd": 7,
@@ -339,6 +337,28 @@ def floor_clear(det):
             assert abs(q.score - S.MINED_FLOOR) > PLACE_MARGIN, (name, q)
 
 
+SUREST = S.surest_mistakes
+
+
+UNCLEAR: list = []      # what order_clear found, said after the run
+
+
+def order_clear(pool, reach, most=S.MINED_PER_IMAGE):
+    """surest_mistakes, noting two places next to each other in its order,
+    one kept and the other not, nearer in score than SCORE_MARGIN: the
+    C++'s network could swap them (two both kept are written top to
+    bottom, whatever their order). Noted, not raised: mine() passes an
+    image by on any error."""
+    kept = SUREST(pool, reach, most)
+    chosen = {id(m) for m in kept}
+    order = sorted(pool, key=lambda m: -m.score)
+    for a, b in zip(order, order[1:]):
+        if (id(a) in chosen) != (id(b) in chosen) \
+                and not a.score - b.score > SCORE_MARGIN:
+            UNCLEAR.append((a.score, b.score))
+    return kept
+
+
 def counter(limit):
     """should_stop that says stop at its ``limit``-th ask."""
     asked = [0]
@@ -363,7 +383,8 @@ def mine_run(det, facts, rows, removed, seed, area, stop_at=None,
     rng = np.random.default_rng(seed)
     told = []
     stopped = False
-    with ts.TrainingSet(path, METRES, PIXELS) as tset:
+    with ts.TrainingSet(path, METRES, PIXELS) as tset, \
+            mock.patch.object(S, "surest_mistakes", order_clear):
         try:
             added = (mine or S.mine)(
                 torch, TRUNK, det, tset, facts, CLASSES, MINE_SETTINGS, rng,
@@ -377,6 +398,7 @@ def mine_run(det, facts, rows, removed, seed, area, stop_at=None,
         feats = tset.features(new) if new else []
         images = tset.images(new) if new else []
     clear_of_reach(facts, table, new)
+    assert not UNCLEAR, UNCLEAR
     return {
         "seed": seed, "area": area, "stop_at": stop_at,
         "added": added, "stopped": stopped, "progress": told,
@@ -411,67 +433,6 @@ def mine_cases(det):
                                         (one, 1.0, None),
                                         (21, S.MINING_AREA, 3))]
     return mine_case(facts, rows, removed, runs)
-
-
-def mine_without(old, new=""):
-    """mine() with its line ``old`` made ``new``: a mistake the C++ could
-    make, which the case using it must tell apart from mine()."""
-    import inspect
-    source = inspect.getsource(S.mine)
-    assert source.count(old) == 1, "session.mine has changed"
-    space = dict(S.__dict__)
-    exec(compile(source.replace(old, new), "mutated", "exec"), space)
-    return space["mine"]
-
-
-def room_case(det):
-    """The wide image alone, with mistakes held on its first tile until
-    it keeps 99 there: its second tile (a strip) has two, and room for
-    only one of them."""
-    facts = U.Facts([image_facts("wide.tif", 2300, 820, True)])
-    w_path = facts.images[0].path
-    seam = scan.SCAN_CORE / SCALE[0]          # the tiles' edge, original px
-    found = [q for q in peaks_on(det, "wide.tif", 2300, 820, S.MINED_FLOOR)
-             if q.x < seam - 2 * PIXELS / SCALE[0]]
-    mutated = mine_without("[:MINED_PER_IMAGE - len(rows)]",
-                           "[:MINED_PER_IMAGE]")
-    held = []
-    for q in sorted(found, key=lambda q: q.x):
-        trial = held + [[w_path, q.x, q.y, ts.HARD_NEGATIVE, ts.MISTAKE,
-                         ts.TRAIN]]
-        run = mine_run(det, facts, trial, [], 1, S.MINING_AREA)
-        first = sum(1 for r in run["rows"] if r[1] < seam)
-        if first < 99:
-            continue                  # held one too many: try another
-        held = trial
-        if first > 99:
-            continue
-        other = mine_run(det, facts, held, [], 1, S.MINING_AREA,
-                         mine=mutated)
-        assert run["added"] == 100 and other["added"] == 101, (
-            run["added"], other["added"])
-        return mine_case(facts, held, [], [run])
-    raise AssertionError("no way found to keep 99 on the first tile")
-
-
-def seam_case(det):
-    """The seam image alone: a patch across its tiles' edge, so a mistake
-    of its second tile is within reach of one its first kept - passed by,
-    as it would not be were a tile's mistakes not held for the next."""
-    facts = U.Facts([image_facts("seam.tif", 2400, 190, True)])
-    run = mine_run(det, facts, [], [], 1, S.MINING_AREA)
-    other = mine_run(det, facts, [], [], 1, S.MINING_AREA, mine=mine_without(
-        "there += [(float(px[k]), float(py[k])) for k in keep]", "pass"))
-    seam = scan.SCAN_CORE / SCALE[0]
-    kept = [(r[1], r[2]) for r in run["rows"] if r[1] < seam]
-    extra = [r for r in other["rows"] if r not in run["rows"]]
-    assert extra and run["added"] < other["added"], (run["added"],
-                                                     other["added"])
-    reach = PIXELS * U.KEEP_AWAY / SCALE[0]
-    for r in extra:
-        d = min(math.hypot(r[1] - x, r[2] - y) for x, y in kept) / reach
-        assert d < 0.99, ("only just within reach", r, d)
-    return mine_case(facts, [], [], [run])
 
 
 # -- the second look's inputs -------------------------------------------------------
@@ -739,8 +700,6 @@ def main():
                   "classes": CLASSES, "metres": METRES, "pixels": PIXELS},
         "images": images,
         "mine": mine,
-        "mine_room": room_case(det),
-        "mine_seam": seam_case(det),
         "namer": namer_cases(),
         "scan": scan_cases(det),
         "sources": sources_cases(),

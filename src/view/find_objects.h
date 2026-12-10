@@ -57,6 +57,9 @@ struct Fields {
     int test_share() const { return 100 - train_share - validate_share; }
     // "15 % test"
     std::string test_text() const;
+    // The training options in a line, for their folded header: "split 70 /
+    // 15 / 15 · 10x negatives · batch 64 · 100 epochs · mining 1"
+    std::string options_text() const;
 };
 
 // The views the second look may take, and how the box says each.
@@ -119,6 +122,9 @@ std::string training_set_path(const Settings& app, const std::string& project_pa
 struct SetTexts {
     std::string name;
     std::string label;
+    // The file cannot be trained into as the boxes stand: it is not a
+    // training set, or it holds another square.
+    bool problem = false;
 };
 SetTexts set_texts(const Settings& app, const std::string& project_path,
                    double metres, int pixels);
@@ -135,10 +141,46 @@ std::string describe_applied(const view::detection::Applied& applied);
 // What the square is on the labelled images, and what the labels'
 // measured lengths suggest for it ("" when neither is known).
 std::string hint(const Project& project, double metres, int pixels);
-// The detector's line: when and on what it was trained, its scores on the
-// test split, and whether the labels or settings changed since. Without
-// one: "Not trained yet.", or that the project must be saved first.
-std::string model_text(const geolabeller::detection::DetectorModel* model, bool saved, bool changed);
+
+// Where the detector stands: the project is not saved yet (nowhere to keep
+// one), none is trained, one is trained on the labels and settings as they
+// are, or the labels or settings have changed since.
+enum class DetectorState { Unsaved, Untrained, Trained, OutOfDate };
+
+// One of the test split's scores, as the card shows it: "Average
+// precision" "0.93", "Found" "94%"; "-" where the file has none.
+struct ScoreFigure {
+    std::string name;
+    std::string value;
+    const char* tip = "";
+};
+// A class's scores on the test split: its labels there, the share found,
+// and the share of what was called this class that was.
+struct ClassFigures {
+    std::string name;
+    std::string labels;
+    std::string found;
+    std::string precision;
+};
+
+// The window's detector card: its state, when and on what it was trained,
+// what to do next, and how it scored on the test split.
+struct DetectorCard {
+    DetectorState state = DetectorState::Untrained;
+    std::string headline;       // "Trained", "Out of date", "Not trained yet", "Not saved"
+    std::string when;           // "2026-12-09 10:00 UTC"
+    // "12 labels from 1 image · boat · 10 m square at 64 px · second look"
+    std::string details;
+    std::string note;           // what to do next, or ""
+    // "Test split: 90 labels and 900 hard negatives, proposing at 0.50"
+    std::string scored_on;
+    std::vector<ScoreFigure> figures;
+    std::vector<ClassFigures> classes;      // with two classes or more
+};
+// The card for ``model`` (none: nullptr). A file's scores are read as
+// they are: a figure it lacks is "-", never an error.
+DetectorCard detector_card(const geolabeller::detection::DetectorModel* model, bool saved,
+                           bool changed);
 // The labels or settings have changed since ``model`` was trained.
 bool labels_changed(const geolabeller::detection::DetectorModel& model, const Project& project,
                     const geolabeller::detection::Settings& settings, const geolabeller::detection::Notes& notes);
