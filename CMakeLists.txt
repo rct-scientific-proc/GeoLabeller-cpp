@@ -7,7 +7,7 @@ set(CMAKE_CONFIGURATION_TYPES "RelWithDebInfo;Release" CACHE STRING "" FORCE)
 # The version is the Python app's release this one matches (its VERSION
 # file): the two installers carry one number. packaging/build_msi.ps1 will
 # not package a build whose number differs.
-project(GeoLabeller VERSION 3.0.1 LANGUAGES C CXX)
+project(GeoLabeller VERSION 3.0.2 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)

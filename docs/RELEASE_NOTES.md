@@ -2,6 +2,38 @@
 
 Newest first. Before 3.0.0 this program was the C++ draft of GeoLabeller.
 
+## 3.0.2 (2026-12-10) - Find Objects fixes
+
+Find Objects:
+- The window is set out in three steps: What to look for, Train the
+  detector, and Find objects. The detector shows as a card: not trained,
+  trained, or out of date (the labels or a setting changed since it was
+  trained), when it was trained and on what, and its test scores in a
+  table, a row a class when it knows two or more. The training options
+  (the training set, the split, hard negatives, batch, epochs and mining)
+  fold away under Training options, with a line saying what they are; they
+  open by themselves when the training set cannot be used. Train and Find
+  in Selected Group stand out, and Stop sits beside the progress bar.
+- Mining now teaches the detector its most confident mistakes: each
+  image keeps the 100 it was surest of, from every square looked at.
+  Before, it kept the first 100 it met, square by square, and once an
+  image had 100 its other squares were not looked at, so mining can take
+  longer on images with many mistakes.
+- Train is refused, and says why, when no labelled image has ground away
+  from its labels to learn as background. Before, the detector learnt that
+  everything is an object, scored perfectly on its test split, and then
+  proposed hundreds of places on bare ground.
+- A detector file made for another network (its numbers not 512 a place)
+  is refused when it is loaded. Before, a run with one read past the end of
+  its numbers.
+- A detector file with a number too large for a whole number, or a second
+  look of an impossible number of views or size, is refused as damaged.
+- Picking out the proposals is many times faster on large images with many
+  weak scores.
+- Remembered settings that cannot be right are read as their defaults:
+  "false" for the second look was taken as yes, a ratio or threshold that
+  was not a number was kept, and a negative seed made every training fail.
+
 ## 3.0.1 (2026-12-10) - Find Objects
 
 - **Labels > Find Objects...**, in a window of its own: a detector learns
