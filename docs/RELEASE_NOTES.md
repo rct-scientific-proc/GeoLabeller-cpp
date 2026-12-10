@@ -2,6 +2,31 @@
 
 Newest first. Before 3.0.0 this program was the C++ draft of GeoLabeller.
 
+## Unreleased - Find Objects
+
+- **Labels > Find Objects...**, in a window of its own: a detector learns
+  the classes from the labels made so far, then looks through the
+  selected group's images that nobody has labelled. What it finds opens
+  in Model Review, a proposal at a time, to be accepted as a label or
+  ignored; an ignored proposal is kept and learnt as background the next
+  time.
+  - The square to look at, in metres, and the snippet's size in pixels,
+    with a hint from the labelled images' ground size and the measured
+    labels; a class with fewer than 10 labels cannot be learnt yet.
+  - The training set, kept beside the project
+    (`<project>.training-<m>m-<px>px.h5`), is brought up to date rather
+    than cut again; Choose... uses another.
+  - Train learns on part of the labelled images and gives the scores on
+    the rest; the rounds of mining teach it its own confident mistakes.
+    The detector is kept beside the project (`<project>.detector.h5`)
+    and read back the next time; Save Weights... and Load Weights... move
+    it.
+- The training set, the detector and the proposals file
+  (`<project>.detections.json`) are the files GeoLabeller (the Python
+  app) makes, so the work can go back and forth between the two.
+- Like the rest of the learning, it needs nothing installed: ResNet18
+  comes with the program and runs on the processor.
+
 ## 3.0.0 (2026-12-08) - GeoLabeller Slim, released beside GeoLabeller
 
 The C++ GeoLabeller is released as GeoLabeller Slim, beside GeoLabeller

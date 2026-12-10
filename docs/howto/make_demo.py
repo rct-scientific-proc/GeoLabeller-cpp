@@ -8,7 +8,9 @@ north-up and Waterfall draws it as stored. Beside the harbour: a 16-bit
 single-band radar scene, a paletted land-cover chart in latitude and
 longitude, and a picture with no georeferencing. Apart from them, in a
 folder of its own (``make_moorings``): a field of moorings, small boats and
-buoys a square each, for the pictures of Suggest Confidence Ratings.
+buoys a square each, for the pictures of Suggest Confidence Ratings; and
+(``make_outer``) two images of the outer moorings, the same boats and buoys
+scattered and unlabelled, for the pictures of Find Objects.
 
     python make_demo.py <folder>
 
@@ -281,43 +283,106 @@ def make_moorings(out) -> Path:
     h = MOORINGS_CELL * MOORINGS_ROWS
     w = MOORINGS_CELL * MOORINGS_COLUMNS
     water = smooth_noise(h, w, 160, rng) * 0.18 + smooth_noise(h, w, 23, rng) * 0.05
-    img = np.zeros((3, h, w), dtype=np.float32)
+    img = water_of(water)
+    for (kind, _rating, cx, cy, strength) in moorings_objects():
+        draw_mooring(img, kind, cx, cy, strength, rng)
+    path = out / "moorings.tif"
+    write_mooring_tif(path, img, 588000)
+    return path
+
+
+def water_of(water):
+    """The moorings' water, a (3, h, w) float image, from noise 0..1."""
+    img = np.zeros((3, *water.shape), dtype=np.float32)
     img[0] = 0.08 + water * 0.5
     img[1] = 0.20 + water * 0.7
     img[2] = 0.31 + water
-    for (kind, _rating, cx, cy, strength) in moorings_objects():
-        if kind == "buoy":
-            yy, xx = np.ogrid[-9:10, -9:10]
-            disc = (xx * xx + yy * yy) <= 64
-            colour = np.array([0.98, 0.80, 0.12])
-            patch = img[:, cy - 9:cy + 10, cx - 9:cx + 10]
-            for band in range(3):
-                patch[band][disc] += strength * (colour[band] - patch[band][disc])
-            continue
-        # A small boat: a white hull with a pointed bow, a darker cabin.
-        length = int(rng.integers(52, 72))
-        beam = 18
-        hull = np.zeros((h, w), dtype=bool)
-        x0, x1 = cx - length // 2, cx + length // 2
-        y0, y1 = cy - beam // 2, cy + beam // 2
-        hull[y0:y1, x0:x1 - beam // 2] = True
-        for k in range(beam // 2):
-            hull[y0 + k:y1 - k, x1 - beam // 2 + k] = True
-        cabin = np.zeros((h, w), dtype=bool)
-        cabin[cy - 5:cy + 5, cx - length // 5:cx + length // 8] = True
-        for mask, colour in ((hull, (0.95, 0.95, 0.92)),
-                             (cabin, (0.45, 0.40, 0.36))):
-            for band in range(3):
-                img[band][mask] += strength * (colour[band] - img[band][mask])
+    return img
+
+
+def draw_mooring(img, kind: str, cx: int, cy: int, strength: float, rng):
+    """A buoy (a yellow disc) or a small boat (a white hull with a pointed
+    bow, a darker cabin, its length drawn from ``rng``) at (cx, cy)."""
+    if kind == "buoy":
+        yy, xx = np.ogrid[-9:10, -9:10]
+        disc = (xx * xx + yy * yy) <= 64
+        colour = np.array([0.98, 0.80, 0.12])
+        patch = img[:, cy - 9:cy + 10, cx - 9:cx + 10]
+        for band in range(3):
+            patch[band][disc] += strength * (colour[band] - patch[band][disc])
+        return
+    h, w = img.shape[1:]
+    length = int(rng.integers(52, 72))
+    beam = 18
+    hull = np.zeros((h, w), dtype=bool)
+    x0, x1 = cx - length // 2, cx + length // 2
+    y0, y1 = cy - beam // 2, cy + beam // 2
+    hull[y0:y1, x0:x1 - beam // 2] = True
+    for k in range(beam // 2):
+        hull[y0 + k:y1 - k, x1 - beam // 2 + k] = True
+    cabin = np.zeros((h, w), dtype=bool)
+    cabin[cy - 5:cy + 5, cx - length // 5:cx + length // 8] = True
+    for mask, colour in ((hull, (0.95, 0.95, 0.92)),
+                         (cabin, (0.45, 0.40, 0.36))):
+        for band in range(3):
+            img[band][mask] += strength * (colour[band] - img[band][mask])
+
+
+def write_mooring_tif(path: Path, img, east: float):
+    """``img`` as an 8-bit GeoTIFF at half a metre a pixel, its top left
+    corner ``east`` metres east (UTM 18N) on the moorings' northing."""
     data = np.clip(img * 255, 0, 255).astype(np.uint8)
-    path = out / "moorings.tif"
-    with rasterio.open(path, "w", driver="GTiff", width=w, height=h, count=3,
-                       dtype="uint8", crs=UTM,
-                       transform=from_origin(588000, 4507400, 0.5, 0.5),
+    with rasterio.open(path, "w", driver="GTiff", width=img.shape[2],
+                       height=img.shape[1], count=3, dtype="uint8", crs=UTM,
+                       transform=from_origin(east, 4507400, 0.5, 0.5),
                        tiled=True, blockxsize=256, blockysize=256,
                        compress="deflate") as dst:
         dst.write(data)
-    return path
+
+
+# The outer moorings, for the pictures of Find Objects: the same small boats
+# and buoys, nobody's labels on them, scattered rather than one a square.
+# Two images east of the moorings, each this many cells of the moorings'
+# squares, with (vessels, buoys) on them.
+OUTER_COLUMNS = 6
+OUTER_ROWS = 4
+OUTER = [(9, 3), (7, 4)]
+
+
+def outer_objects(number: int) -> list[tuple[str, int, int]]:
+    """(class, x, y) of each object drawn on outer_<number>.tif (1 or 2):
+    in cells of their own, at random within them, none at an edge."""
+    rng = np.random.default_rng(40 + number)
+    vessels, buoys = OUTER[number - 1]
+    cells = rng.permutation(OUTER_COLUMNS * OUTER_ROWS)[:vessels + buoys]
+    objects = []
+    for i, cell in enumerate(cells):
+        kind = "vessel" if i < vessels else "buoy"
+        # A boat is up to 72 px long: it keeps 50 px from its cell's sides.
+        x = MOORINGS_CELL * (cell % OUTER_COLUMNS) + int(rng.integers(50, 174))
+        y = MOORINGS_CELL * (cell // OUTER_COLUMNS) + int(rng.integers(30, 194))
+        objects.append((kind, x, y))
+    return objects
+
+
+def make_outer(out) -> list[Path]:
+    """Write <out>/outer_1.tif and outer_2.tif. Returns their paths."""
+    out = Path(out)
+    out.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for number in (1, 2):
+        rng = np.random.default_rng(20 + number)
+        h, w = MOORINGS_CELL * OUTER_ROWS, MOORINGS_CELL * OUTER_COLUMNS
+        water = (smooth_noise(h, w, 160, rng) * 0.18 +
+                 smooth_noise(h, w, 23, rng) * 0.05)
+        img = water_of(water)
+        for kind, x, y in outer_objects(number):
+            draw_mooring(img, kind, x, y, float(rng.uniform(0.75, 1.0)), rng)
+        path = out / f"outer_{number}.tif"
+        # Side by side, a little apart, east of the moorings (1120 m wide).
+        write_mooring_tif(path, img, 589300 + (number - 1) * 800)
+        paths.append(path)
+    return paths
 
 
 def crop_left(path, columns: int):

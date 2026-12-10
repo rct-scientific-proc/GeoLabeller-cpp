@@ -290,6 +290,18 @@ def prepare(work: Path):
         "editor:close",
         "save:ratings.geolabel",
     ]))
+    # The moorings with the outer moorings beside them, nobody's labels on
+    # those: what Find Objects learns from and looks through. The detector
+    # and the training set are kept beside the project they were made for,
+    # so each picture that trains has a copy of its own, and the others
+    # start untrained whichever pictures were taken before them.
+    make_demo.make_outer(work / "outer")
+    stage("objects", "ratings.geolabel", ALEX + """
+        adddir:outer; wait; expand
+        save:objects.geolabel
+    """)
+    for copy in ("trained", "proposals"):
+        shutil.copyfile(work / "objects.geolabel", work / f"{copy}.geolabel")
 
 
 def write_review_file(path: Path):
@@ -2630,6 +2642,122 @@ def _review_import(g):
         session.""")
 
 
+FIND_WINDOW = around("Find Objects", margin=0)
+# A square of 40 m (the boats are 26 to 36 m long) at 64 px, and short
+# training, so that a picture's training is done in a minute or so.
+FIND_SETTINGS = ("find:open; find:metres:40; find:pixels:64; find:epochs:20; "
+                 "find:mining:1")
+TRAIN = FIND_SETTINGS + "; find:train; wait; wait; wait"
+
+shot("find_window", ALEX + "; find:open", crop=FIND_WINDOW,
+     start="objects.geolabel", size=EDITOR)
+shot("find_trained", ALEX + "; " + TRAIN, crop=FIND_WINDOW,
+     start="trained.geolabel", size=EDITOR)
+shot("find_proposals", ALEX + "; " + TRAIN + """
+     select:outer; find:run; wait; find:close
+     review:columns:5""",
+     crop=around("Model Review - proposals.detections.json", margin=0),
+     start="proposals.geolabel", size=EDITOR)
+
+
+@chapter("findobjects", "Find Objects: the objects nobody has labelled yet")
+def _findobjects(g):
+    g.body("""**Labels > Find Objects...** learns the project's classes from
+        the labels made so far, then looks for more of them on the images
+        of the selected group that nobody has labelled. What it finds - its
+        proposals - opens in Model Review (""" + ref("review") + """), a
+        chip each, to be given a class and imported as labels, or ignored.
+        An ignored proposal is not lost: the next training learns it as
+        ground with nothing on it. Like the rest of the learning, it needs
+        nothing installed.""")
+    g.figure("find_window", """The window on the moorings project before any
+        training: 54 vessels and 10 buoys labelled on moorings.tif, and two
+        images of the outer moorings beside it that nobody has
+        labelled.""")
+    g.h2("The detector")
+    g.table([
+        ("Square, resampled to", """How much ground each snippet covers, in
+            metres, and its size in pixels once cut. The square should take
+            in the largest object with some water round it: one and a half
+            times its length suits. An object should come out at 60 pixels
+            or so. The line under it says what that is on the labelled
+            images, and what the labels measured in the Snippet Editor say
+            of the objects' length."""),
+        ("Classes", """Each class, with its labels. A class needs 10 labels
+            to be learnt: one with fewer is greyed, and says how many more
+            it needs. Untick a class to leave it out."""),
+        ("Second look", """Names each proposal's class again from its own
+            snippet, enlarged: better at telling classes apart. The box
+            beside it is the turns of a snippet it learns from and looks
+            at - 8 for objects at any angle, as on overhead imagery, 2 for
+            objects always upright."""),
+        ("Training set", """The file the snippets are cut into, kept beside
+            the project as <project>.training-<metres>m-<pixels>px.h5, one
+            for each square. **Choose...** keeps them in another file, or
+            adds to one made before; **Default** goes back to the one beside
+            the project; **Update** cuts the snippets of the labels added
+            since, without training. The line under it says what the file
+            holds."""),
+        ("Split", """Each new snippet goes to train, validate or test at
+            random, each class near these shares, a linked object's views
+            together. It learns on train, keeps the pass that did best on
+            validate, and is scored on test. A snippet keeps its split."""),
+        ("Hard negatives", """Ground away from the labels on the labelled
+            images, the proposals ignored in Model Review, and its own
+            mistakes: at most this many times the labels, in each
+            split."""),
+        ("Learning", """Snippets in each step, and passes over the train
+            split at most: it stops sooner when it no longer does better on
+            validate."""),
+        ("Mining", """After learning, it looks over the labelled images for
+            places it is sure of away from every label - its own mistakes -
+            adds them as hard negatives, and learns again; this many
+            times."""),
+    ], first=40)
+    g.tip("""An image with any label counts as fully labelled: all of it
+        away from the labels is learnt as ground with nothing on it. Label
+        every object on an image before training, or none of them.""")
+    g.h2("Training")
+    g.body("""**Train** brings the training set up to date with the project's
+        labels - only what is new is cut - learns from it, and mines its
+        mistakes. The bar and the line under it say what it is doing;
+        **Stop** ends it, as does **Close**. The detector is kept beside the
+        project, as <project>.detector.h5, and read back when the window
+        next opens. The line under the buttons says when it was trained, on
+        what, and how it did on the test split, and says so when the labels
+        or the settings have changed since.""")
+    g.figure("find_trained", """After Train, with a 40 m square at 64
+        pixels.""")
+    g.body("""**Save Weights...** keeps the detector in a file of your
+        choosing. **Load Weights...** uses one saved before, from this
+        project or another, in place of the one beside the project.""")
+    g.h2("Finding objects")
+    g.body("""Select a group in the Layers panel, then **In the Selected
+        Group**: each of the group's images with no label on it is looked
+        at, square by square, and every place the detector is at least
+        **Propose at** sure of becomes a proposal - lower finds more, and
+        more that is not there. When it is done, Model Review opens on the
+        proposals, the surest first, each captioned with the class the
+        detector gave it. Give the ones that are right their class, ignore
+        the rest, and import them (""" + ref("review_import") + ").")
+    g.figure("find_proposals", """The proposals on the outer moorings, in
+        Model Review, the surest first: most are the boats and buoys, and a
+        few are water beside one - what Ignore is for.""")
+    g.bullets([
+        """The proposals are kept beside the project, as
+        <project>.detections.json, with what was said of each: **Open in
+        Model Review** opens the file again. A run adds to it; a proposal
+        already answered stays as it was.""",
+        """A label imported from a proposal is one the detector found, not
+        one a person placed: an image whose labels all came that way is
+        still looked at by the next run, and is not learnt from as fully
+        labelled until someone labels it.""",
+        """The training set, the detector and the proposals file are the
+        ones GeoLabeller (the Python app) makes: a detector trained in
+        either is used by the other.""",
+    ])
+
+
 # -----------------------------------------------------------------------------
 part("Projects and files")
 # -----------------------------------------------------------------------------
@@ -3153,6 +3281,7 @@ def _menus(g):
          "Names...", ref("classes").capitalize() + "."),
         ("Snippet Editor...", ref("editor").capitalize() + "."),
         ("Model Review...", ref("review").capitalize() + "."),
+        ("Find Objects...", ref("findobjects").capitalize() + "."),
         ("Warn Before Moving a Label to Another Image, Clear All Labels",
          ref("placing").capitalize() + "."),
         ("Clean Close Labels...", ref("tidy").capitalize() + "."),
