@@ -14,6 +14,10 @@
 //                                               load a project and save it:
 //                                               how the reading and writing
 //                                               are checked against Python
+//   GeoLabeller.exe --detect-check project.geolabel [options]
+//                                               train Find Objects' detector,
+//                                               scan the unlabelled images and
+//                                               score them (app/detect_check.h)
 //   GeoLabeller.exe --learn-check               load the network Model Review
 //                                               learns on, run it on a few
 //                                               chips, print what it took
@@ -31,6 +35,7 @@
 
 #include <nlohmann/json.hpp>
 
+#include "app/detect_check.h"
 #include "app/app.h"
 #include "core/paths.h"
 #include "core/project_io.h"
@@ -216,6 +221,13 @@ int main() {
         } else if (arg == "--learn-check") {
             use_parent_console();
             return learn_check();
+        } else if (arg == "--detect-check") {
+            // The rest of the line is the check's.
+            geolabeller::raster::init_beside_executable();
+            use_parent_console();
+            return geolabeller::app::detect_check(
+                std::vector<std::string>(args.begin() + static_cast<std::ptrdiff_t>(i) + 1,
+                                         args.end()));
         } else if (arg == "--resave" && i + 2 < args.size()) {
             geolabeller::raster::init_beside_executable();
             use_parent_console();
