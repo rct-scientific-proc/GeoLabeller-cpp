@@ -20,6 +20,7 @@
 #include "core/python_json.h"
 #include "core/python_text.h"
 #include "learn/trunk.h"
+#include "raster/detector_file.h"
 #include "raster/training_set.h"
 #include "view/detection_session.h"
 #include "view/detection_update.h"
@@ -68,9 +69,10 @@ void show(const std::string& title, const gd::Summary& result,
                     pad(python_percent(row.class_right, 1), 11).c_str());
     }
     if (!by_class.empty()) {
-        std::string line = "  recall by class:";
+        std::string line = "  recall by class: ";
         for (const auto& [name, recall] : by_class) {
-            line += " " + name + " " + python_percent(recall, 0);
+            if (&name != &by_class.front().first) line += ", ";
+            line += name + " " + python_percent(recall, 0);
         }
         std::printf("%s\n", line.c_str());
     }
@@ -87,6 +89,8 @@ int detect_check(const std::vector<std::string>& args) {
     std::string set_path;
     std::string truth_path;
     std::string review_path;
+    std::string keep_path;
+    std::string detector_path;
     for (size_t i = 0; i < args.size(); ++i) {
         const std::string& arg = args[i];
         const bool more = i + 1 < args.size();
@@ -117,6 +121,10 @@ int detect_check(const std::vector<std::string>& args) {
             truth_path = args[++i];
         } else if (arg == "--review" && more) {
             review_path = args[++i];
+        } else if (arg == "--keep" && more) {
+            keep_path = args[++i];
+        } else if (arg == "--detector" && more) {
+            detector_path = args[++i];
         } else if (!arg.empty() && arg[0] != '-' && project_path.empty()) {
             project_path = arg;
         } else {
@@ -172,28 +180,62 @@ int detect_check(const std::vector<std::string>& args) {
                 std::fflush(stdout);
             }
         };
-        gd::TrainResult result = gd::train_job(*trunk, facts, gd::class_order(project),
-                                               settings, set_path, "", progress);
-        const gd::DetectorModel& model = result.model;
-        std::string added;
-        for (const auto& [kind, n] : result.applied.added) {
-            added += (added.empty() ? "" : ", ") + kind + ": " + std::to_string(n);
+        gd::DetectorModel model;
+        if (!detector_path.empty()) {
+            model = raster::detectorfile::load(detector_path);
+            std::string classes;
+            for (const std::string& name : model.classes) {
+                classes += (classes.empty() ? "" : ", ") + name;
+            }
+            std::printf("detector %s: %s m -> %lld px, %s; trained %s by %s; second look %s\n",
+                        detector_path.c_str(), general(model.metres).c_str(),
+                        static_cast<long long>(model.pixels), classes.c_str(),
+                        model.trained_at.c_str(), model.creator.c_str(),
+                        model.namer ? "yes" : "no");
+        } else {
+            gd::TrainResult result = gd::train_job(*trunk, facts, gd::class_order(project),
+                                                   settings, set_path, "", progress);
+            model = std::move(result.model);
+            std::string added;
+            for (const auto& [kind, n] : result.applied.added) {
+                added += (added.empty() ? "" : ", ") + kind + ": " + std::to_string(n);
+            }
+            std::string mined;
+            for (const std::int64_t n : result.mined) {
+                mined += (mined.empty() ? "" : ", ") + std::to_string(n);
+            }
+            std::printf("trained in %s s; the update {%s}, %lld set aside; mined [%s]\n",
+                        fixed(result.seconds, 1).c_str(), added.c_str(),
+                        static_cast<long long>(result.applied.removed), mined.c_str());
+            if (!keep_path.empty()) {
+                raster::detectorfile::save(model, keep_path);
+                std::printf("kept as %s\n", keep_path.c_str());
+            }
         }
-        std::string mined;
-        for (const std::int64_t n : result.mined) {
-            mined += (mined.empty() ? "" : ", ") + std::to_string(n);
-        }
-        std::printf("trained in %s s; the update {%s}, %lld set aside; mined [%s]\n",
-                    fixed(result.seconds, 1).c_str(), added.c_str(),
-                    static_cast<long long>(result.applied.removed), mined.c_str());
         std::printf("head report %s\n", model.report.dump().c_str());
         std::printf("%s\n",
                     gd::scores_summary(model.scores ? *model.scores : Json(nullptr)).c_str());
+        if (model.scores && model.scores->is_object() && model.scores->contains("detector") &&
+            (*model.scores)["detector"].is_object() &&
+            (*model.scores)["detector"].contains("classes")) {
+            // "R0.27 P0.22" a class; a value the scores leave null is 0.
+            const auto value = [](const Json& c, const char* key) {
+                return c.contains(key) && c[key].is_number() ? c[key].get<double>() : 0.0;
+            };
+            std::string line = "  per class: ";
+            bool first = true;
+            for (const auto& [name, c] : (*model.scores)["detector"]["classes"].items()) {
+                line += (first ? "" : ", ") + name + " R" + fixed(value(c, "recall"), 2) + " P" +
+                        fixed(value(c, "precision"), 2);
+                first = false;
+            }
+            std::printf("%s\n", line.c_str());
+        }
         std::fflush(stdout);
 
         std::vector<const ImageEntry*> all;
         for (const auto& image : project.images()) all.push_back(image.get());
-        const gd::ScanSources targets = gd::scan_sources(project, all, spec, notes);
+        const gd::ScanSources targets = gd::scan_sources(project, all, model.spec(), notes);
         const auto began = Clock::now();
         const double floor =
             truth_path.empty() ? settings.threshold : std::min(0.1, settings.threshold);

@@ -10,6 +10,10 @@
 //   --metres 32 --pixels 100 --threshold 0.5 --views 8 (0: no second look)
 //   --mining 1 --ratio 10 --batch 64 --epochs 100 --split 70 15 15
 //   --seed 0 --set file.h5 --truth truth.json --review out.json
+//   --keep detector.h5      keep the trained detector in that file
+//   --detector file.h5      scan with a detector kept before (by either
+//                           app) without training: its own square and
+//                           second look, this threshold
 
 #include <string>
 #include <vector>

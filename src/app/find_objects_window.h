@@ -127,6 +127,10 @@ private:
     bool open_ = false;
     bool raise_ = false;
     bool focused_ = false;
+    // The window is as tall as what it holds: when that grows past it (the
+    // detector's line after a training), the next frame fits it again.
+    bool refit_ = false;
+    float refit_width_ = 0.0f;
     std::uint64_t seen_serial_ = 0;
     std::uint64_t seen_epoch_ = 0;
 

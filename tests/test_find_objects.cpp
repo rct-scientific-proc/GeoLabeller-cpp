@@ -274,7 +274,7 @@ TEST_CASE("The detector's line says when and on what it was trained", "[find_obj
                ContainsSubstring("Save the project first"));
     detection::DetectorModel m = fake_model();
     CHECK(fo::model_text(&m, true, false) ==
-          "Trained 2026-12-09 10:00:00 (UTC) on 12 labels from 1 images: boat; 10 m square "
+          "Trained 2026-12-09 10:00:00 (UTC) on 12 labels from 1 image: boat; 10 m square "
           "at 64 px.");
     m.scores = Json{{"detector", {{"labels", 90}, {"hard_negatives", 900},
                                   {"threshold", 0.5}, {"recall", 0.94},
@@ -335,6 +335,7 @@ TEST_CASE("The words of the work", "[find_objects]") {
     view::detection::Applied applied;
     applied.added = {{"label", 15}, {"background", 150}};
     CHECK(fo::training_text(3, 0) == "Training on 3 images...");
+    CHECK(fo::training_text(1, 0) == "Training on 1 image...");
     CHECK(fo::training_text(3, 2) == "Training on 3 images; 2 without georeferencing left out...");
     CHECK(fo::trained_text(3.0, "harbour.detector.h5", applied, 12) ==
           "Trained in 3 s and kept as harbour.detector.h5. Added 15 labels, 150 "

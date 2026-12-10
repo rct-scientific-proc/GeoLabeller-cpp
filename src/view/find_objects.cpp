@@ -326,17 +326,19 @@ std::string model_text(const geolabeller::detection::DetectorModel* model, bool 
     std::string when = model->trained_at;
     std::replace(when.begin(), when.end(), 'T', ' ');
     while (!when.empty() && when.back() == 'Z') when.pop_back();
-    const auto count = [&](const char* key) {
+    // "12 labels", "1 image": a count the file holds, with its noun.
+    const auto count = [&](const char* key, const char* word) {
         const Json& counts = model->counts;
-        return counts.is_object() && counts.contains(key) ? python_str(counts[key])
-                                                          : std::string("0");
+        if (!counts.is_object() || !counts.contains(key)) return plural(0, word);
+        if (counts[key].is_number_integer()) return plural(counts[key].get<std::int64_t>(), word);
+        return python_str(counts[key]) + " " + word + "s";
     };
     std::string classes;
     for (const std::string& name : model->classes) {
         classes += (classes.empty() ? "" : ", ") + name;
     }
-    std::string text = "Trained " + when + " (UTC) on " + count("labels") +
-                       " labels from " + count("images") + " images: " + classes + "; " +
+    std::string text = "Trained " + when + " (UTC) on " + count("labels", "label") +
+                       " from " + count("images", "image") + ": " + classes + "; " +
                        general(model->metres) + " m square at " +
                        std::to_string(model->pixels) + " px" +
                        (model->namer ? ", second look" : "") + ".";
@@ -387,7 +389,7 @@ Gather gather(const Project& project, const geolabeller::detection::Settings& se
 // -- the words of the work ---------------------------------------------------------------------
 
 std::string training_text(size_t images, std::int64_t no_ground) {
-    return "Training on " + std::to_string(images) + " images" +
+    return "Training on " + plural(static_cast<std::int64_t>(images), "image") +
            (no_ground ? "; " + std::to_string(no_ground) + " without georeferencing left out"
                       : "") +
            "...";

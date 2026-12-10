@@ -519,9 +519,13 @@ void FindObjectsWindow::frame() {
 
     const float unit = std::max(1.0f, ImGui::GetStyle().FontScaleDpi);
     const ImGuiViewport* main = ImGui::GetMainViewport();
-    ImGui::SetNextWindowSize(ImVec2(std::min(600.0f * unit, main->Size.x * 0.95f),
-                                    std::min(820.0f * unit, main->Size.y * 0.95f)),
+    // A height of 0 fits the window to what it holds.
+    ImGui::SetNextWindowSize(ImVec2(std::min(600.0f * unit, main->Size.x * 0.95f), 0.0f),
                              ImGuiCond_FirstUseEver);
+    if (refit_) {
+        ImGui::SetNextWindowSize(ImVec2(refit_width_, 0.0f));
+        refit_ = false;
+    }
     ImGui::SetNextWindowPos(main->GetCenter(), ImGuiCond_FirstUseEver, ImVec2(0.5f, 0.5f));
     // Its own window on the desktop, never merged into the main one.
     ImGuiWindowClass own;
@@ -542,6 +546,13 @@ void FindObjectsWindow::frame() {
         draw_detector();
         draw_finding();
         draw_bottom();
+        const ImGuiStyle& style = ImGui::GetStyle();
+        const float needed =
+            ImGui::GetCursorPosY() - style.ItemSpacing.y + style.WindowPadding.y;
+        if (needed > ImGui::GetWindowHeight() + 1.0f) {
+            refit_ = true;
+            refit_width_ = ImGui::GetWindowWidth();
+        }
     }
     ImGui::End();
     if (!keep) close_now();
