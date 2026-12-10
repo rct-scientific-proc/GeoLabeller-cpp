@@ -2,7 +2,7 @@
 
 Newest first. Before 3.0.0 this program was the C++ draft of GeoLabeller.
 
-## Unreleased - Find Objects
+## 3.0.1 (2026-12-10) - Find Objects
 
 - **Labels > Find Objects...**, in a window of its own: a detector learns
   the classes from the labels made so far, then looks through the
@@ -16,8 +16,11 @@ Newest first. Before 3.0.0 this program was the C++ draft of GeoLabeller.
   - The training set, kept beside the project
     (`<project>.training-<m>m-<px>px.h5`), is brought up to date rather
     than cut again; Choose... uses another.
-  - Train learns on part of the labelled images and gives the scores on
-    the rest; the rounds of mining teach it its own confident mistakes.
+  - An image with any label counts as fully labelled: its ground away
+    from the labels is learnt as having nothing on it.
+  - Train learns on part of the snippets (70/15/15 by default, a linked
+    object's views together) and gives the scores on those held back for
+    the test; the rounds of mining teach it its own confident mistakes.
     The detector is kept beside the project (`<project>.detector.h5`)
     and read back the next time; Save Weights... and Load Weights... move
     it.
