@@ -26,6 +26,9 @@ Newest first. Before 3.0.0 this program was the C++ draft of GeoLabeller.
   app) makes, so the work can go back and forth between the two.
 - Like the rest of the learning, it needs nothing installed: ResNet18
   comes with the program and runs on the processor.
+- Help > About > Third-Party Notices... also gives the notices of NumPy,
+  Python and PyTorch: the learning has parts of them rewritten in C++, so
+  that it draws the same numbers as the Python app.
 
 ## 3.0.0 (2026-12-08) - GeoLabeller Slim, released beside GeoLabeller
 
