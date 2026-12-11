@@ -3,11 +3,13 @@
 #include <algorithm>
 #include <cfloat>
 #include <cmath>
+#include <cstdlib>
 #include <exception>
 #include <filesystem>
 #include <utility>
 
 #include <imgui.h>
+#include <imgui_internal.h>     // GetViewportPlatformMonitor
 
 #include "app/file_dialogs.h"
 #include "app/ui_parts.h"
@@ -167,6 +169,9 @@ void FindObjectsWindow::open() {
         learning_.probe();
         status_.clear();
         refresh();
+        // As tall as its steps, for the frames their texts take to settle.
+        fit_frames_ = 3;
+        in_view_ = true;
     }
     raise_ = true;
 }
@@ -235,8 +240,7 @@ void FindObjectsWindow::show_set() {
     // (for now: what was chosen is kept).
     if (set_.problem && !options_open_) {
         options_open_ = true;
-        refit_ = true;
-        refit_width_ = 0.0f;
+        fit_frames_ = 2;
     }
 }
 
@@ -515,6 +519,30 @@ const ImVec4 kAmber(0.96f, 0.72f, 0.30f, 1.0f);
 
 float unit_of() { return std::max(1.0f, ImGui::GetStyle().FontScaleDpi); }
 
+// The height the system's title bar and frame take above and below a
+// window of its own on the desktop, at 100%.
+constexpr float kSystemFrame = 40.0f;
+
+// Where the window may be, top to foot, in ImGui's coordinates: the work
+// area of its screen, less the system's title bar, with the windows on the
+// desktop; else the main window's.
+struct Room {
+    float top = 0.0f;
+    float foot = 0.0f;
+};
+
+Room room_of() {
+    if ((ImGui::GetIO().ConfigFlags & ImGuiConfigFlags_ViewportsEnable) != 0) {
+        if (const ImGuiPlatformMonitor* monitor =
+                ImGui::GetViewportPlatformMonitor(ImGui::GetWindowViewport())) {
+            return {monitor->WorkPos.y + kSystemFrame * unit_of(),
+                    monitor->WorkPos.y + monitor->WorkSize.y};
+        }
+    }
+    const ImGuiViewport* main = ImGui::GetMainViewport();
+    return {main->WorkPos.y, main->WorkPos.y + main->WorkSize.y};
+}
+
 // Text a step quieter than the window's: what explains, not what is set.
 ImVec4 muted() {
     const ImGuiStyle& style = ImGui::GetStyle();
@@ -606,8 +634,7 @@ void FindObjectsWindow::show_options(bool open) {
     if (open == options_open_) return;
     options_open_ = open;
     store().set_flag(kOptionsKey, open);
-    refit_ = true;
-    refit_width_ = 0.0f;            // the width it has
+    fit_frames_ = 2;
 }
 
 void FindObjectsWindow::fields_changed(bool square) {
@@ -627,17 +654,30 @@ void FindObjectsWindow::frame() {
 
     const float unit = unit_of();
     const ImGuiViewport* main = ImGui::GetMainViewport();
-    // A height of 0 fits the window to what it holds.
+    const ImGuiStyle& style = ImGui::GetStyle();
+    // The first time, 600 px wide; a height of 0 keeps it hidden the frame
+    // it is first measured in, and fit_height sizes it.
     ImGui::SetNextWindowSize(ImVec2(std::min(600.0f * unit, main->Size.x * 0.95f), 0.0f),
                              ImGuiCond_FirstUseEver);
-    if (refit_ && refit_width_ > 0.0f) {
-        ImGui::SetNextWindowSize(ImVec2(refit_width_, 0.0f));
-        refit_ = false;
+    sized_ = want_height_ > 0.0f;
+    if (sized_) {
+        ImGui::SetNextWindowSize(ImVec2(want_width_, want_height_));
+        want_height_ = 0.0f;
+    } else if (user_height_ > 0.0f && width_seen_ > 0.0f) {
+        ImGui::SetNextWindowSize(ImVec2(width_seen_, user_height_));   // find:height
+        user_height_ = 0.0f;
     }
     ImGui::SetNextWindowPos(main->GetCenter(), ImGuiCond_FirstUseEver, ImVec2(0.5f, 0.5f));
     if (lift_) {
         ImGui::SetNextWindowPos(ImVec2(lift_x_, lift_y_));
         lift_ = false;
+    }
+    // Never shorter than its foot and a few rows of the steps.
+    if (foot_height_ > 0.0f) {
+        ImGui::SetNextWindowSizeConstraints(
+            ImVec2(0.0f, chrome_ + foot_height_ + style.ItemSpacing.y +
+                             ImGui::GetFrameHeightWithSpacing() * 4.0f),
+            ImVec2(FLT_MAX, FLT_MAX));
     }
     // Its own window on the desktop, never merged into the main one.
     ImGuiWindowClass own;
@@ -649,37 +689,79 @@ void FindObjectsWindow::frame() {
     }
     bool keep = true;
     const bool shown = ImGui::Begin(kTitle, &keep,
-                                    ImGuiWindowFlags_NoDocking | ImGuiWindowFlags_NoCollapse);
+                                    ImGuiWindowFlags_NoDocking | ImGuiWindowFlags_NoCollapse |
+                                        ImGuiWindowFlags_NoScrollbar |
+                                        ImGuiWindowFlags_NoScrollWithMouse);
     focused_ = shown && ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows);
     if (shown) {
-        // What runs the network, quiet; loud only when nothing can.
-        wrapped_in(learning_.text(),
-                   can_learn() || learning_.text().empty() ? muted() : kAmber);
-        draw_target();
-        draw_training();
-        draw_finding();
+        const float height = ImGui::GetWindowHeight();
+        chrome_ = height - ImGui::GetContentRegionAvail().y;
+        // The steps, in a pane that scrolls when the window is shorter than
+        // they are; the foot stays under it.
+        float steps_need = -1.0f;
+        if (ImGui::BeginChild("##steps", ImVec2(0.0f, -(foot_height_ + style.ItemSpacing.y)))) {
+            // What runs the network, quiet; loud only when nothing can.
+            wrapped_in(learning_.text(),
+                       can_learn() || learning_.text().empty() ? muted() : kAmber);
+            draw_target();
+            draw_training();
+            draw_finding();
+            steps_need = ImGui::GetCursorPosY() - style.ItemSpacing.y;
+        }
+        ImGui::EndChild();
+        const float foot_top = ImGui::GetCursorPosY();
         draw_bottom();
-        const ImGuiStyle& style = ImGui::GetStyle();
-        const float needed =
-            ImGui::GetCursorPosY() - style.ItemSpacing.y + style.WindowPadding.y;
-        if (needed > ImGui::GetWindowHeight() + 1.0f) refit_ = true;
-        // A fit asked for this frame (the options opened or folded) keeps
-        // the width the window has; one that would run past the foot of
-        // the room lifts the window.
-        if (refit_) {
-            refit_width_ = ImGui::GetWindowWidth();
-            const float height = std::max(needed, ImGui::GetWindowHeight());
-            const ImVec2 at = ImGui::GetWindowPos();
-            const float foot = main->WorkPos.y + main->WorkSize.y;
-            if (at.y + height > foot && at.y > main->WorkPos.y) {
-                lift_ = true;
-                lift_x_ = at.x;
-                lift_y_ = std::max(main->WorkPos.y, foot - height);
-            }
+        foot_height_ = ImGui::GetCursorPosY() - style.ItemSpacing.y - foot_top;
+        if (steps_need >= 0.0f) {
+            fit_height(height, chrome_ + steps_need + style.ItemSpacing.y + foot_height_);
         }
     }
     ImGui::End();
     if (!keep) close_now();
+}
+
+void FindObjectsWindow::fit_height(float height, float need) {
+    const Room room = room_of();
+    const bool fitting = fit_frames_ > 0;
+    const bool by_user = !sized_ && !fitting && std::abs(height - height_seen_) > 0.5f;
+    height_seen_ = height;
+    width_seen_ = ImGui::GetWindowWidth();
+    if (by_user) {
+        // A height the user chose: the window follows the steps while all
+        // of them are in view in it; made shorter, it is left so.
+        in_view_ = need <= height + 0.5f;
+        return;
+    }
+    float to = height;
+    if (fitting) {
+        --fit_frames_;
+        in_view_ = true;
+        to = need;                  // shorter too: the options folded
+    } else if (in_view_ && need > height + 0.5f) {
+        to = need;                  // grown with the steps; never shrunk
+    }
+    to = std::min(to, std::max(room.foot - room.top, 1.0f));
+    if (std::abs(to - height) <= 0.5f) return;
+    want_width_ = ImGui::GetWindowWidth();
+    want_height_ = to;
+    const float lifted = std::max(room.top, room.foot - to);
+    if (!placed_) {
+        // The first size it is given: in the middle of the main window at
+        // that size, inside the room.
+        placed_ = true;
+        const ImVec2 middle = ImGui::GetMainViewport()->GetCenter();
+        lift_ = true;
+        lift_x_ = middle.x - want_width_ * 0.5f;
+        lift_y_ = std::clamp(middle.y - to * 0.5f, room.top, lifted);
+        return;
+    }
+    // Run past the foot of the room, it is lifted so that all of it shows.
+    const ImVec2 at = ImGui::GetWindowPos();
+    if (at.y + to > room.foot && lifted < at.y) {
+        lift_ = true;
+        lift_x_ = at.x;
+        lift_y_ = lifted;
+    }
 }
 
 void FindObjectsWindow::draw_target() {
@@ -1069,6 +1151,14 @@ bool FindObjectsWindow::run_command(const std::string& command) {
     }
     if (verb == "stop") {
         stop_work();
+        return true;
+    }
+    if (verb == "height") {
+        // Made this tall, as by dragging its edge: not a size it asked for.
+        char* stop = nullptr;
+        const float height = std::strtof(rest.c_str(), &stop);
+        if (stop == rest.c_str() || !(height > 0.0f)) return false;
+        user_height_ = height;
         return true;
     }
     if (verb == "set") {

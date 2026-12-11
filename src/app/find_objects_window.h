@@ -71,7 +71,8 @@ public:
     // "second_look:on|off", "views:<n>", "split:<train>,<validate>",
     // "ratio:<n>", "batch:<n>", "epochs:<n>", "mining:<n>",
     // "threshold:<value>", "set:<path>" (Choose...), "default_set",
-    // "save_weights:<path>", "load_weights:<path>".
+    // "save_weights:<path>", "load_weights:<path>", "height:<px>" (the
+    // window made that tall, as by dragging its edge).
     bool run_command(const std::string& command);
 
 private:
@@ -123,6 +124,9 @@ private:
     void draw_options();
     void draw_finding();
     void draw_bottom();
+    // The window's height after a frame that measured ``need``, the height
+    // with all of the steps in view, at ``height``.
+    void fit_height(float height, float need);
     // The training options shown or folded (kept in the settings); the
     // window fits its height again when they change.
     void show_options(bool open);
@@ -140,13 +144,28 @@ private:
     bool open_ = false;
     bool raise_ = false;
     bool focused_ = false;
-    // The window is as tall as what it holds: when that grows past it (the
-    // detector's card after a training), or the options open or fold, the
-    // next frame fits it again.
-    bool refit_ = false;
-    float refit_width_ = 0.0f;
-    // Grown past the foot of the main window's room, it is lifted (once,
-    // where a fit put it there) so that all of it shows.
+    // The steps scroll in a pane of their own when the window is shorter
+    // than they are; the work's bar, what it said and Close stay at its
+    // foot (asked for 2026-12-10: on a small screen the window ran off its
+    // foot). For a few frames after it opens, or the options open or fold,
+    // it is fitted to what it holds (while that settles), no taller than
+    // the screen; while all the steps are in view it grows with them, but
+    // a window the user made shorter than them is left so. Sizes asked for
+    // are set the next frame.
+    int fit_frames_ = 0;
+    bool in_view_ = true;
+    bool sized_ = false;            // its size was set this frame
+    float height_seen_ = 0.0f;      // its height the frame before
+    float width_seen_ = 0.0f;
+    float user_height_ = 0.0f;      // a picture's find:height
+    float chrome_ = 0.0f;           // its title bar and padding
+    float foot_height_ = 0.0f;      // the foot under the steps
+    float want_width_ = 0.0f;
+    float want_height_ = 0.0f;
+    // Placed in the middle of the main window the first time it is sized;
+    // fitted past the foot of the room, it is lifted (once, where a fit
+    // put it there) so that all of it shows.
+    bool placed_ = false;
     bool lift_ = false;
     float lift_x_ = 0.0f;
     float lift_y_ = 0.0f;
