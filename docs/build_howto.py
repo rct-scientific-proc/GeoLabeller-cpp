@@ -2663,8 +2663,10 @@ shot("find_options", ALEX + "; find:open; wait; find:drop:options",
      crop=FIND_DROP, start="objects.geolabel", size=EDITOR)
 shot("find_trained", ALEX + "; " + TRAIN, crop=FIND_WINDOW,
      start="trained.geolabel", size=EDITOR)
+shot("find_group", ALEX + "; " + FIND_SETTINGS + "; wait; find:group:outer; "
+     "find:drop:group", crop=FIND_DROP, start="trained.geolabel", size=EDITOR)
 shot("find_proposals", ALEX + "; " + TRAIN + """
-     select:outer; find:run; wait; find:close
+     find:group:outer; find:run; wait; find:close
      review:columns:5""",
      crop=around("Model Review - proposals.detections.json", margin=0),
      start="proposals.geolabel", size=EDITOR)
@@ -2674,7 +2676,7 @@ shot("find_proposals", ALEX + "; " + TRAIN + """
 def _findobjects(g):
     g.body("""**Labels > Find Objects...** learns the project's classes from
         the labels made so far, then looks for more of them on the images
-        of the selected group that nobody has labelled. What it finds - its
+        of a group that nobody has labelled. What it finds - its
         proposals - opens in Model Review (""" + ref("review") + """), a
         chip each, to be given a class and imported as labels, or ignored.
         An ignored proposal is not lost: the next training learns it as
@@ -2775,14 +2777,19 @@ def _findobjects(g):
             times."""),
     ], first=40)
     g.h2("Finding objects")
-    g.body("""Select a group in the Layers panel, then **Find in Selected
-        Group**: each of the group's images with no label on it is looked
-        at, square by square, and every place the detector is at least
-        **Propose at** sure of becomes a proposal - lower finds more, and
-        more that is not there. When it is done, Model Review opens on the
-        proposals, the surest first, each captioned with the class the
-        detector gave it. Give the ones that are right their class, ignore
-        the rest, and import them (""" + ref("review_import") + ").")
+    g.body("""**Group** lists the groups of the Layers panel, a group's own
+        groups under it, each with its images. Choose the one to look in -
+        it opens at the group selected in the Layers panel, if one is -
+        then **Find Objects**: each image of the group, and of the groups
+        in it, with no label on it is looked at, square by square, and
+        every place the detector is at least **Propose at** sure of becomes
+        a proposal - lower finds more, and more that is not there. When it
+        is done, Model Review opens on the proposals, the surest first,
+        each captioned with the class the detector gave it. Give the ones
+        that are right their class, ignore the rest, and import them (""" +
+           ref("review_import") + ").")
+    g.figure("find_group", """Group, open: the groups of the Layers panel,
+        the one to look in marked. A group with no images is greyed.""")
     g.figure("find_proposals", """The proposals on the outer moorings, in
         Model Review, the surest first: most are the boats and buoys, and a
         few are water beside one - what Ignore is for.""")

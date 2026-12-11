@@ -121,19 +121,6 @@ Ui::Ui(GLFWwindow* window, Settings& settings, raster::TileLoader& loader,
     review_->on_open_dialog = [this] { open_review_dialog(); };
     find_objects_ = std::make_unique<FindObjectsWindow>(session_, settings_, *learning_,
                                                         window_, for_picture_);
-    find_objects_->group_images = [this] {
-        // MainWindow._selected_group_images: the selected group's project
-        // images, sub-groups included, each once.
-        std::vector<const ImageEntry*> out;
-        std::set<const ImageEntry*> seen;
-        for (const LayerId id : session_.tree().layers_in_selected_group()) {
-            const view::Layer* layer = session_.scene().get(id);
-            if (layer == nullptr) continue;
-            const ImageEntry* image = session_.project().image(layer->path);
-            if (image != nullptr && seen.insert(image).second) out.push_back(image);
-        }
-        return out;
-    };
     find_objects_->on_open_review = [this](const std::string& path) {
         review_->open();
         review_->open_file(path, true);

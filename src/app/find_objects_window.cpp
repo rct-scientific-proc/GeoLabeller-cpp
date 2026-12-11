@@ -94,9 +94,8 @@ constexpr const char* kLoadWeightsTip =
 constexpr const char* kThresholdTip =
     "Propose a place where the detector is at least this sure\n"
     "something is there. Lower finds more, with more false alarms.";
-constexpr const char* kGroupTip =
-    "Look at every image of the selected group that is not fully\n"
-    "labelled, then open the proposals in Model Review.";
+constexpr const char* kGroupDropTip = "The group of the Layers panel to look in.";
+constexpr const char* kNoGroupTip = "Choose the group to look in first, in Group.";
 constexpr const char* kReviewTip =
     "The proposals file beside the project, every run's proposals\n"
     "with what was said of them.";
@@ -178,6 +177,10 @@ void FindObjectsWindow::open() {
         learning_.probe();
         status_.clear();
         refresh();
+        // The group selected in the Layers panel, or the only one; else
+        // none, to be chosen.
+        group_ = fo::start_group(session_.tree());
+        seen_tree_ = session_.tree().version();
         // As tall as its steps, for the frames their texts take to settle.
         fit_frames_ = 3;
         in_view_ = true;
@@ -217,6 +220,12 @@ void FindObjectsWindow::follow() {
         seen_serial_ = session_.edit_serial();
         refresh();
     }
+    if (session_.tree().version() != seen_tree_) check_group();
+}
+
+void FindObjectsWindow::check_group() {
+    seen_tree_ = session_.tree().version();
+    if (group_) group_ = fo::group_row(session_.tree(), group_->path);
 }
 
 void FindObjectsWindow::refresh() {
@@ -399,14 +408,25 @@ void FindObjectsWindow::took_update(detection::UpdateResult& result) {
 void FindObjectsWindow::run_group() {
     const std::string path = project_path();
     if (path.empty() || !model_ || !can_learn() || task_) return;
+    if (!group_) {
+        status_ = fo::kChooseGroup;
+        return;
+    }
+    const view::Tree& tree = session_.tree();
+    const view::TreeNode* group = tree.group_at(group_->path);
+    if (group == nullptr) {             // gone since the window last looked
+        status_ = fo::group_gone_text(group_->path);
+        group_.reset();
+        return;
+    }
     const std::vector<const ImageEntry*> images =
-        group_images ? group_images() : std::vector<const ImageEntry*>{};
+        fo::group_images(tree, session_.scene(), session_.project(), group);
     if (images.empty()) {
-        status_ = "No group is selected, or it has no images.";
+        status_ = fo::group_empty_text(group_->path);
         return;
     }
     save_settings();
-    const std::string what = "in the selected group";
+    const std::string what = "in " + group_->path;
     const detection::ScanSources found =
         detection::scan_sources(session_.project(), images, model_->spec(), notes());
     if (found.sources.empty()) {
@@ -608,6 +628,24 @@ float drop_width(const std::string& text) {
            ImGui::GetFrameHeight();
 }
 
+// ``text`` cut in its middle, with dots, to be no wider than ``width``: a
+// path's end says which group it is.
+std::string cut_to(const std::string& text, float width) {
+    if (ImGui::CalcTextSize(text.c_str()).x <= width) return text;
+    std::vector<size_t> starts;         // where each letter starts (UTF-8)
+    for (size_t i = 0; i < text.size(); ++i) {
+        if ((static_cast<unsigned char>(text[i]) & 0xC0) != 0x80) starts.push_back(i);
+    }
+    for (size_t keep = starts.size(); keep-- > 1;) {
+        const size_t tail = keep / 2;
+        const size_t head = keep - tail;
+        const std::string cut = text.substr(0, starts[head]) + "\xE2\x80\xA6" +
+                                (tail ? text.substr(starts[starts.size() - tail]) : std::string());
+        if (ImGui::CalcTextSize(cut.c_str()).x <= width) return cut;
+    }
+    return "\xE2\x80\xA6";
+}
+
 // A drop-down's name, before it on its row.
 void name_before(const char* name) {
     ImGui::AlignTextToFramePadding();
@@ -690,9 +728,10 @@ void FindObjectsWindow::frame() {
     const float unit = unit_of();
     const ImGuiViewport* main = ImGui::GetMainViewport();
     const ImGuiStyle& style = ImGui::GetStyle();
-    // The first time, 600 px wide; a height of 0 keeps it hidden the frame
-    // it is first measured in, and fit_height sizes it.
-    ImGui::SetNextWindowSize(ImVec2(std::min(600.0f * unit, main->Size.x * 0.95f), 0.0f),
+    // The first time, 680 px wide - step 3's row with a group of twenty
+    // letters named in full; a height of 0 keeps it hidden the frame it is
+    // first measured in, and fit_height sizes it.
+    ImGui::SetNextWindowSize(ImVec2(std::min(680.0f * unit, main->Size.x * 0.95f), 0.0f),
                              ImGuiCond_FirstUseEver);
     sized_ = want_height_ > 0.0f;
     if (sized_) {
@@ -1192,13 +1231,23 @@ void FindObjectsWindow::draw_finding() {
     step("3   Find objects");
     const float gap = em * 0.9f;
     const float box = em * 6.5f;
-    const float row = ImGui::CalcTextSize("Propose at").x + style.ItemSpacing.x + box + gap +
-                      primary_width("Find in Selected Group") + style.ItemSpacing.x +
-                      ImGui::CalcTextSize("Open in Model Review").x +
-                      style.FramePadding.x * 2.0f;
-    least_row_ = std::max(least_row_, row);
+    // The row but for the Group drop-down, which is as wide as the group's
+    // name where the row has the room, and cut in its middle where not.
+    const float fixed = ImGui::CalcTextSize("Propose at").x + style.ItemSpacing.x + box + gap +
+                        ImGui::CalcTextSize("Group").x + style.ItemSpacing.x * 2.0f +
+                        primary_width("Find Objects") + style.ItemSpacing.x +
+                        ImGui::CalcTextSize("Open in Model Review").x +
+                        style.FramePadding.x * 2.0f;
+    // (Never narrower than "Choose a group": what it says is not cut.)
+    std::string group = fo::group_text(group_ ? &*group_ : nullptr);
+    const float least_drop = std::min(drop_width(group), drop_width(fo::kNoGroup));
+    least_row_ = std::max(least_row_, fixed + least_drop);
     const float words = ImGui::CalcTextSize("sure or more").x + style.ItemSpacing.x;
     const float room = ImGui::GetContentRegionAvail().x;
+    if (fixed + drop_width(group) > room) {
+        group = cut_to(group, std::max(room - fixed, least_drop) - drop_width(""));
+    }
+    const float row = fixed + drop_width(group);
 
     ImGui::AlignTextToFramePadding();
     ImGui::TextUnformatted("Propose at");
@@ -1218,14 +1267,92 @@ void FindObjectsWindow::draw_finding() {
         ImGui::PopStyleColor();
     }
     ImGui::SameLine(0.0f, gap);
-    if (primary_button("Find in Selected Group", ready && !busy && model_)) run_group();
-    ImGui::SetItemTooltip("%s", kGroupTip);
+    name_before("Group");
+    const std::string group_tip =
+        group_ ? group_->path + "\n" + fo::images_text(group_->layers) +
+                     ", those of the groups in it included."
+               : std::string(kGroupDropTip);
+    if (begin_drop("group", group, group_tip.c_str(), false)) {
+        draw_groups();
+        end_drop();
+    }
+    ImGui::SameLine();
+    if (primary_button("Find Objects", ready && !busy && model_ && group_)) run_group();
+    if (ImGui::IsItemHovered(ImGuiHoveredFlags_ForTooltip | ImGuiHoveredFlags_AllowWhenDisabled)) {
+        const std::string tip =
+            group_ ? "Look at every image of " + group_->name +
+                         " that is not fully\nlabelled, then open the proposals in Model Review."
+                   : std::string(kNoGroupTip);
+        ImGui::SetTooltip("%s", tip.c_str());
+    }
     ImGui::SameLine();
     const std::string path = project_path();
     ImGui::BeginDisabled(path.empty() || !exists(detection::proposals_path(path)));
     if (ImGui::Button("Open in Model Review")) open_in_review();
     ImGui::SetItemTooltip("%s", kReviewTip);
     ImGui::EndDisabled();
+}
+
+void FindObjectsWindow::draw_groups() {
+    const ImGuiStyle& style = ImGui::GetStyle();
+    const float em = ImGui::GetFontSize();
+    const std::vector<view::Tree::GroupRow> rows = session_.tree().group_rows();
+    // A group's own are set in from it; its images at the row's end. As
+    // wide as its widest row, up to a width past which names are cut.
+    const float step_in = em * 1.2f;
+    const float between = em * 1.5f;
+    float names = 0.0f;
+    float counts = 0.0f;
+    for (const view::Tree::GroupRow& row : rows) {
+        names = std::max(names, static_cast<float>(row.depth) * step_in +
+                                    ImGui::CalcTextSize(row.name.c_str()).x);
+        counts = std::max(counts,
+                          ImGui::CalcTextSize(fo::images_text(row.layers).c_str()).x);
+    }
+    const bool scrolls = rows.size() > fo::kGroupRows;
+    // No narrower than the note under it (panel_note), so that the mark on
+    // the chosen row goes from side to side.
+    const float bar = scrolls ? style.ScrollbarSize + style.ItemSpacing.x : 0.0f;
+    const float width =
+        std::max(std::min(names, em * 20.0f) + between + counts, em * 24.0f - bar);
+    const float shown =
+        static_cast<float>(std::clamp<size_t>(rows.size(), 1, fo::kGroupRows));
+    ImGui::BeginChild("##groups",
+                      ImVec2(width + bar,
+                             shown * ImGui::GetTextLineHeightWithSpacing() - style.ItemSpacing.y));
+    const bool appearing = ImGui::IsWindowAppearing();
+    int id = 0;
+    for (const view::Tree::GroupRow& row : rows) {
+        ImGui::PushID(id++);
+        const bool chosen = group_ && group_->path == row.path;
+        const float indent = static_cast<float>(row.depth) * step_in;
+        const std::string count = fo::images_text(row.layers);
+        const float count_width = ImGui::CalcTextSize(count.c_str()).x;
+        // A group with no images is not to be chosen.
+        ImGui::BeginDisabled(row.layers == 0);
+        if (indent > 0.0f) ImGui::SetCursorPosX(ImGui::GetCursorPosX() + indent);
+        const std::string name = cut_to(row.name, width - indent - between - count_width);
+        if (ImGui::Selectable(name.c_str(), chosen, ImGuiSelectableFlags_None,
+                              ImVec2(width - indent, 0.0f))) {
+            group_ = row;
+            ImGui::CloseCurrentPopup();
+        }
+        ImGui::EndDisabled();
+        ImGui::SetItemTooltip("%s", row.path.c_str());
+        if (chosen && appearing) ImGui::SetScrollHereY();
+        ImGui::SameLine(width - count_width);
+        ImGui::PushStyleColor(ImGuiCol_Text,
+                              row.layers ? muted() : style.Colors[ImGuiCol_TextDisabled]);
+        ImGui::TextUnformatted(count.c_str());
+        ImGui::PopStyleColor();
+        ImGui::PopID();
+    }
+    if (rows.empty()) ImGui::TextDisabled("No groups in the Layers panel yet.");
+    ImGui::EndChild();
+    ImGui::Spacing();
+    panel_note("The groups of the Layers panel. A run looks at every image of the group, "
+               "and of the groups in it, that is not fully labelled.",
+               muted());
 }
 
 void FindObjectsWindow::draw_bottom() {
@@ -1288,6 +1415,12 @@ bool FindObjectsWindow::run_command(const std::string& command) {
     if (verb == "update") {
         update_training_set();
         return true;
+    }
+    if (verb == "group") {
+        // Chosen, as in the Group drop-down's list.
+        group_ = fo::group_row(session_.tree(), rest);
+        seen_tree_ = session_.tree().version();
+        return group_.has_value();
     }
     if (verb == "run") {
         run_group();
@@ -1354,8 +1487,9 @@ bool FindObjectsWindow::run_command(const std::string& command) {
         return true;
     }
     if (verb == "drop") {
-        static constexpr const char* kDrops[] = {"square", "classes", "look", "weights",
-                                                 "set", "options", "by_class", "none"};
+        static constexpr const char* kDrops[] = {"square",  "classes",  "look",
+                                                 "weights", "set",      "options",
+                                                 "by_class", "group",   "none"};
         if (std::none_of(std::begin(kDrops), std::end(kDrops),
                          [&rest](const char* name) { return rest == name; })) {
             return false;

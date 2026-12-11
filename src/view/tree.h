@@ -102,6 +102,23 @@ public:
     // selection stands for no group.
     std::optional<bool> selected_group_is_bottom_level() const;
 
+    // -- every group, for a list to choose one from (Find Objects' Group
+    //    drop-down, 2026-12-11) --------------------------------------------------
+    struct GroupRow {
+        std::string path;       // in the tree: "survey/pass 1"
+        std::string name;
+        int depth = 0;          // 0 at the top of the tree
+        int layers = 0;         // under it, its groups' included
+    };
+    // Every group, top to bottom; the plain pictures' root is one of them.
+    std::vector<GroupRow> group_rows() const;
+    // A group's path in the tree, the plain pictures' root part of it; ""
+    // for the root and for what is no group.
+    std::string tree_path(const TreeNode* group) const;
+    // The group at a tree path, null when there is none. A name may hold a
+    // '/' of its own: paths are matched whole, not split.
+    TreeNode* group_at(std::string_view tree_path) const;
+
     // -- for the panel ----------------------------------------------------------
     struct Row {
         TreeNode* node = nullptr;

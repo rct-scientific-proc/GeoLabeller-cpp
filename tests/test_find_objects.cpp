@@ -24,6 +24,8 @@
 #include "scratch.h"
 #include "view/detection_session.h"
 #include "view/find_objects.h"
+#include "view/scene.h"
+#include "view/tree.h"
 
 using namespace geolabeller;
 using namespace geolabeller::testing;
@@ -483,15 +485,15 @@ TEST_CASE("The words of the work", "[find_objects]") {
     CHECK(fo::loaded_weights_text("boats.h5", m, "harbour.detector.h5") ==
           "Loaded the weights in boats.h5 (boat, buoy; 24 m at 128 px) and kept them as "
           "harbour.detector.h5.");
-    CHECK(fo::nothing_to_look_at("in the selected group", 0) ==
-          "Nothing to look at in the selected group: every image is fully labelled, a hard "
+    CHECK(fo::nothing_to_look_at("in survey/pass 1", 0) ==
+          "Nothing to look at in survey/pass 1: every image is fully labelled, a hard "
           "negative source.");
-    CHECK_THAT(fo::nothing_to_look_at("in the selected group", 1),
+    CHECK_THAT(fo::nothing_to_look_at("in survey/pass 1", 1),
                ContainsSubstring("source, or without georeferencing."));
-    CHECK(fo::looking_at(1, "in the selected group") ==
-          "Looking at 1 image in the selected group...");
-    CHECK(fo::looking_at(2, "in the selected group") ==
-          "Looking at 2 images in the selected group...");
+    CHECK(fo::looking_at(1, "in survey/pass 1") ==
+          "Looking at 1 image in survey/pass 1...");
+    CHECK(fo::looking_at(2, "in survey/pass 1") ==
+          "Looking at 2 images in survey/pass 1...");
 
     detection::ScanResult result;
     result.records.resize(2);
@@ -519,4 +521,210 @@ TEST_CASE("The words of the work", "[find_objects]") {
     CHECK(meta["detector"]["pixels"] == 128);
     CHECK(meta["detector"]["trained_at"] == "2026-12-09T10:00:00Z");
     CHECK(meta["detector"]["threshold"] == 0.6);
+}
+
+// -- the group to look in (2026-12-11, Ryan: "a drop down that shows the tree
+//    level groups and the user selects one there") -------------------------------
+
+namespace {
+
+using view::Tree;
+
+// harbour holds two passes - one of them with a night of no images - and
+// an image of its own; river one image; an image in no group; and a plain
+// picture under the root of its own.
+struct Filed {
+    Tree tree;
+    view::Scene scene;
+    Project project;
+    std::vector<view::LayerId> ids;
+
+    view::LayerId add(const std::string& name, const std::string& group, bool nongeo = false,
+                      bool in_project = true) {
+        const std::string path = "D:/t/" + name + ".tif";
+        FileHeader header;
+        header.width = header.height = 400;
+        const view::LayerId id = scene.add(path, name, group, header, false).id;
+        tree.add_layer(id, name, group, nongeo);
+        if (in_project) project.add_image(path, name, group, 400, 400);
+        ids.push_back(id);
+        return id;
+    }
+
+    Filed() {
+        add("own", "harbour");
+        add("one", "harbour/pass 1");
+        add("two", "harbour/pass 1");
+        add("three", "harbour/pass 2");
+        tree.ensure_group("harbour/pass 2/night");
+        add("four", "river");
+        add("loose", "");
+        add("photo", "photos", true);
+    }
+
+    std::vector<std::string> names(const std::vector<const ImageEntry*>& images) const {
+        std::vector<std::string> out;
+        for (const ImageEntry* image : images) out.push_back(image->name);
+        return out;
+    }
+};
+
+std::vector<std::string> said(const std::vector<Tree::GroupRow>& rows) {
+    std::vector<std::string> out;
+    for (const Tree::GroupRow& row : rows) {
+        out.push_back(std::to_string(row.depth) + " " + row.path + " [" + row.name + "] " +
+                      std::to_string(row.layers));
+    }
+    return out;
+}
+
+}  // namespace
+
+TEST_CASE("The tree tells of its groups, top to bottom", "[find_objects][tree]") {
+    Filed f;
+    CHECK(said(f.tree.group_rows()) ==
+          std::vector<std::string>{
+              "0 harbour [harbour] 4",
+              "1 harbour/pass 1 [pass 1] 2",
+              "1 harbour/pass 2 [pass 2] 1",
+              "2 harbour/pass 2/night [night] 0",
+              "0 river [river] 1",
+              "0 Non-Georeferenced [Non-Georeferenced] 1",
+              "1 Non-Georeferenced/photos [photos] 1",
+          });
+    CHECK(Tree().group_rows().empty());
+
+    // A group by its path, and the path of a group.
+    for (const Tree::GroupRow& row : f.tree.group_rows()) {
+        const view::TreeNode* node = f.tree.group_at(row.path);
+        REQUIRE(node != nullptr);
+        CHECK(node->name == row.name);
+        CHECK(f.tree.tree_path(node) == row.path);
+    }
+    for (const char* missing : {"", "pass 1", "harbour/", "harbour/pass", "harb", "night",
+                                "harbour/pass 1/one"}) {
+        CAPTURE(missing);
+        CHECK(f.tree.group_at(missing) == nullptr);
+    }
+    CHECK(f.tree.tree_path(nullptr).empty());
+    CHECK(f.tree.tree_path(&f.tree.root()).empty());
+    CHECK(f.tree.tree_path(f.tree.node_of(f.ids[0])).empty());      // an image: no group
+
+    // A name with a stroke of its own: the path is matched whole.
+    view::TreeNode* odd = f.tree.add_group("2026/12");
+    f.tree.add_group("night", odd);
+    CHECK(f.tree.group_at("2026/12") == odd);
+    CHECK(f.tree.group_at("2026/12/night") == odd->children.front().get());
+    CHECK(f.tree.group_at("2026") == nullptr);
+    CHECK(f.tree.group_at("12") == nullptr);
+    CHECK(f.tree.tree_path(odd->children.front().get()) == "2026/12/night");
+}
+
+TEST_CASE("The Group drop-down says the group chosen", "[find_objects]") {
+    CHECK(fo::group_text(nullptr) == "Choose a group");
+    const auto text = [](const std::string& path, const std::string& name, int depth) {
+        const Tree::GroupRow row{path, name, depth, 1};
+        return fo::group_text(&row);
+    };
+    CHECK(text("harbour/pass 1", "pass 1", 1) == "harbour/pass 1");
+    const std::string fits(fo::kGroupFit, 'a');
+    CHECK(text(fits, fits, 0) == fits);
+    // A path too long for it: the group's name, after dots for the groups
+    // it is in.
+    CHECK(text("survey of the outer harbour/pass 1", "pass 1", 1) == "\xE2\x80\xA6/pass 1");
+    // A name too long by itself: its start and its end.
+    const std::string name = "S2B_MSIL1C_20240101T101010_N0510_R022_T32TQM";
+    CHECK(text(name, name, 0) == "S2B_MSIL1C_202\xE2\x80\xA6" "0_R022_T32TQM");
+    CHECK(text("survey/" + name, name, 1) ==
+          "\xE2\x80\xA6/S2B_MSIL1C_2\xE2\x80\xA6" "0_R022_T32TQM");
+    // Letters, not bytes: 28 two-byte letters fit, 29 are cut to 28.
+    std::string accented;
+    for (std::size_t i = 0; i < fo::kGroupFit; ++i) accented += "\xC3\xA9";
+    CHECK(text(accented, accented, 0) == accented);
+    accented += "\xC3\xA9";
+    const std::string cut = text(accented, accented, 0);
+    CHECK(cut.size() == (fo::kGroupFit - 1) * 2 + 3);
+    CHECK_THAT(cut, ContainsSubstring("\xC3\xA9\xE2\x80\xA6\xC3\xA9"));
+    // A path of 28 letters in more bytes than that is said whole.
+    std::string above, below;
+    for (int i = 0; i < 13; ++i) above += "\xC3\xA9";
+    for (int i = 0; i < 14; ++i) below += "\xC3\xA8";
+    CHECK(text(above + "/" + below, below, 1) == above + "/" + below);
+
+    CHECK(fo::images_text(0) == "no images");
+    CHECK(fo::images_text(1) == "1 image");
+    CHECK(fo::images_text(12) == "12 images");
+    CHECK(std::string(fo::kChooseGroup) == "Choose the group to look in first.");
+    CHECK(fo::group_gone_text("harbour/pass 1") ==
+          "harbour/pass 1 is no longer in the Layers panel: choose another group.");
+    CHECK(fo::group_empty_text("river") == "river has no images.");
+    CHECK(fo::looking_at(1, "in harbour/pass 2") == "Looking at 1 image in harbour/pass 2...");
+}
+
+TEST_CASE("The Group drop-down opens at the group selected in the Layers panel",
+          "[find_objects]") {
+    Filed f;
+    // None selected, several to choose from: none.
+    CHECK_FALSE(fo::start_group(f.tree));
+    f.tree.select_only(f.tree.group_at("harbour/pass 1"));
+    std::optional<Tree::GroupRow> row = fo::start_group(f.tree);
+    REQUIRE(row);
+    CHECK(row->path == "harbour/pass 1");
+    CHECK(row->name == "pass 1");
+    CHECK(row->depth == 1);
+    CHECK(row->layers == 2);
+    // An image selected stands for its group; one in no group for none.
+    f.tree.select_only(f.tree.node_of(f.ids[4]));
+    REQUIRE(fo::start_group(f.tree));
+    CHECK(fo::start_group(f.tree)->path == "river");
+    f.tree.select_only(f.tree.node_of(f.ids[5]));
+    CHECK_FALSE(fo::start_group(f.tree));
+    // A selected group with no images is no start.
+    f.tree.select_only(f.tree.group_at("harbour/pass 2/night"));
+    CHECK_FALSE(fo::start_group(f.tree));
+
+    // The tree's only group with images needs no choosing.
+    Tree one;
+    one.add_layer(1, "a", "harbour");
+    one.ensure_group("harbour/night");
+    REQUIRE(fo::start_group(one));
+    CHECK(fo::start_group(one)->path == "harbour");
+    CHECK_FALSE(fo::start_group(Tree()));
+}
+
+TEST_CASE("A chosen group is checked against the tree as it is now", "[find_objects]") {
+    Filed f;
+    std::optional<Tree::GroupRow> row = fo::group_row(f.tree, "harbour");
+    REQUIRE(row);
+    CHECK(row->layers == 4);
+    CHECK_FALSE(fo::group_row(f.tree, "lake"));
+    CHECK_FALSE(fo::group_row(f.tree, ""));
+    CHECK_FALSE(fo::group_row(f.tree, "harbour/pass 2/night"));     // no images: not to be chosen
+    // An image taken out: the group has the images it has now; its last
+    // taken out, it is chosen no more.
+    f.tree.remove(f.tree.node_of(f.ids[1]));
+    CHECK(fo::group_row(f.tree, "harbour")->layers == 3);
+    CHECK(fo::group_row(f.tree, "harbour/pass 1")->layers == 1);
+    f.tree.remove(f.tree.group_at("river"));
+    CHECK_FALSE(fo::group_row(f.tree, "river"));
+}
+
+TEST_CASE("A group's images are its own and its groups'", "[find_objects]") {
+    Filed f;
+    const auto images = [&](const char* path) {
+        return f.names(fo::group_images(f.tree, f.scene, f.project, f.tree.group_at(path)));
+    };
+    CHECK(images("harbour") == std::vector<std::string>{"own", "one", "two", "three"});
+    CHECK(images("harbour/pass 1") == std::vector<std::string>{"one", "two"});
+    CHECK(images("harbour/pass 2") == std::vector<std::string>{"three"});
+    CHECK(images("harbour/pass 2/night").empty());
+    CHECK(images("river") == std::vector<std::string>{"four"});
+    CHECK(images("Non-Georeferenced") == std::vector<std::string>{"photo"});
+    // No group, or an image's row: none.
+    CHECK(fo::group_images(f.tree, f.scene, f.project, nullptr).empty());
+    CHECK(fo::group_images(f.tree, f.scene, f.project, f.tree.node_of(f.ids[0])).empty());
+    // An image on the map that the project does not hold is not one of them.
+    f.add("stray", "river", false, false);
+    CHECK(f.tree.group_rows()[4].layers == 2);
+    CHECK(images("river") == std::vector<std::string>{"four"});
 }

@@ -50,6 +50,28 @@ std::size_t letters(const std::string& text) {
                       [](unsigned char c) { return (c & 0xC0) != 0x80; }));
 }
 
+// The first ``count`` letters of ``text`` (UTF-8), and its last.
+std::string first_letters(const std::string& text, std::size_t count) {
+    std::size_t at = 0;
+    for (; at < text.size(); ++at) {
+        if ((static_cast<unsigned char>(text[at]) & 0xC0) == 0x80) continue;
+        if (count == 0) break;
+        --count;
+    }
+    return text.substr(0, at);
+}
+
+std::string last_letters(const std::string& text, std::size_t count) {
+    std::size_t at = text.size();
+    while (at > 0 && count > 0) {
+        --at;
+        if ((static_cast<unsigned char>(text[at]) & 0xC0) != 0x80) --count;
+    }
+    return text.substr(at);
+}
+
+constexpr const char* kDots = "\xE2\x80\xA6";     // one letter: an ellipsis
+
 // describe_file, or nothing where it cannot say (a file it throws on is
 // not a training set to use).
 std::optional<ts::FileInfo> described(const std::string& path) {
@@ -497,6 +519,64 @@ bool labels_changed(const geolabeller::detection::DetectorModel& model, const Pr
     const du::Facts facts = du::project_facts(project, settings.spec(), notes);
     return geolabeller::detection::training_signature(facts, settings, classes) != model.signature;
 }
+
+// -- the group to look in -----------------------------------------------------------------
+
+std::string group_text(const Tree::GroupRow* row) {
+    if (row == nullptr) return kNoGroup;
+    if (letters(row->path) <= kGroupFit) return row->path;
+    std::string text = (row->depth > 0 ? std::string(kDots) + "/" : std::string()) + row->name;
+    const std::size_t length = letters(text);
+    if (length > kGroupFit) {
+        const std::size_t tail = (kGroupFit - 1) / 2;
+        text = first_letters(text, kGroupFit - 1 - tail) + kDots + last_letters(text, tail);
+    }
+    return text;
+}
+
+std::string images_text(int count) {
+    return count ? plural(count, "image") : std::string("no images");
+}
+
+std::optional<Tree::GroupRow> group_row(const Tree& tree, const std::string& path) {
+    for (Tree::GroupRow& row : tree.group_rows()) {
+        if (row.path == path && row.layers > 0) return std::move(row);
+    }
+    return std::nullopt;
+}
+
+std::optional<Tree::GroupRow> start_group(const Tree& tree) {
+    std::vector<Tree::GroupRow> rows = tree.group_rows();
+    rows.erase(std::remove_if(rows.begin(), rows.end(),
+                              [](const Tree::GroupRow& row) { return row.layers == 0; }),
+               rows.end());
+    const std::string selected = tree.tree_path(tree.selected_group());
+    for (Tree::GroupRow& row : rows) {
+        if (row.path == selected) return std::move(row);
+    }
+    if (rows.size() == 1) return std::move(rows.front());
+    return std::nullopt;
+}
+
+std::vector<const ImageEntry*> group_images(const Tree& tree, const Scene& scene,
+                                            const Project& project, const TreeNode* group) {
+    // (A scene has one layer a path and a project one image a path: none
+    // comes twice.)
+    std::vector<const ImageEntry*> out;
+    if (group == nullptr || !group->is_group) return out;
+    for (const LayerId id : tree.layers_under(group)) {
+        const Layer* layer = scene.get(id);
+        if (layer == nullptr) continue;
+        if (const ImageEntry* image = project.image(layer->path)) out.push_back(image);
+    }
+    return out;
+}
+
+std::string group_gone_text(const std::string& path) {
+    return path + " is no longer in the Layers panel: choose another group.";
+}
+
+std::string group_empty_text(const std::string& path) { return path + " has no images."; }
 
 // -- what a training or an update starts from ------------------------------------------------
 

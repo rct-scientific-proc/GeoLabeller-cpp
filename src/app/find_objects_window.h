@@ -14,10 +14,14 @@
 // the Default, Update Now) and Options (the split, the hard negatives a
 // label, batch, epochs and mining rounds), with a line under them saying
 // the file and the options in use, or what is wrong with the file. Find
-// objects: the threshold, and a run over the selected group's images
-// nobody has labelled, whose proposals go into <project>.detections.json
-// beside the project and open in Model Review. Nothing goes into the
-// project until a person accepts it there.
+// objects: the threshold; Group, the group of the Layers tree to look in,
+// chosen from a list of the tree's groups (2026-12-11, Ryan: "a drop down
+// that shows the tree level groups and the user selects one there"; it
+// opens at the group the Layers panel has selected, which is what a run
+// looked in until then); and Find Objects, the run over that group's
+// images nobody has labelled, whose proposals go into
+// <project>.detections.json beside the project and open in Model Review.
+// Nothing goes into the project until a person accepts it there.
 //
 // What the boxes hold and the words said are view::findobjects; the work
 // (view/detection_session's jobs) runs on a thread of its own with
@@ -54,8 +58,6 @@ public:
     FindObjectsWindow(const FindObjectsWindow&) = delete;
     FindObjectsWindow& operator=(const FindObjectsWindow&) = delete;
 
-    // The selected group's project images (each once).
-    std::function<std::vector<const ImageEntry*>()> group_images;
     // A run's proposals file, to open in Model Review.
     std::function<void(const std::string&)> on_open_review;
 
@@ -71,9 +73,10 @@ public:
     void closing();
 
     // A picture's steps, "find:<what>": "open", "close", "train",
-    // "update", "run" (in the selected group), "review", "stop",
+    // "update", "group:<its path in the tree>" (the group to look in,
+    // chosen), "run" (in the chosen group), "review", "stop",
     // "drop:<name>" (a drop-down opened: square, classes, look, weights,
-    // set, options or by_class; none closes the one open),
+    // set, options, by_class or group; none closes the one open),
     // "metres:<m>", "pixels:<px>", "class:<name>=on|off",
     // "second_look:on|off", "views:<n>", "split:<train>,<validate>",
     // "ratio:<n>", "batch:<n>", "epochs:<n>", "mining:<n>",
@@ -135,6 +138,10 @@ private:
     void draw_card();
     void draw_options();
     void draw_finding();
+    // What the Group drop-down opens: the tree's groups, one to choose.
+    void draw_groups();
+    // The tree changed: the chosen group as it is now, or none if it went.
+    void check_group();
     void draw_bottom();
     // The window's height after a frame that measured ``need``, the height
     // with all of the steps in view, at ``height``.
@@ -188,6 +195,10 @@ private:
     std::string drop_was_;
     std::uint64_t seen_serial_ = 0;
     std::uint64_t seen_epoch_ = 0;
+    // The group to look in (none: to be chosen), and the tree it was
+    // last checked against.
+    std::optional<view::Tree::GroupRow> group_;
+    std::uint64_t seen_tree_ = 0;
 
     view::findobjects::Fields fields_;
     std::vector<view::findobjects::ClassRow> rows_;

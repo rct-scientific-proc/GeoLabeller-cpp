@@ -25,6 +25,7 @@
 #include "raster/training_set.h"
 #include "view/detection_session.h"
 #include "view/detection_update.h"
+#include "view/tree.h"
 
 namespace geolabeller::view::findobjects {
 
@@ -204,6 +205,40 @@ DetectorCard detector_card(const geolabeller::detection::DetectorModel* model, b
 // The labels or settings have changed since ``model`` was trained.
 bool labels_changed(const geolabeller::detection::DetectorModel& model, const Project& project,
                     const geolabeller::detection::Settings& settings, const geolabeller::detection::Notes& notes);
+
+// -- the group to look in -----------------------------------------------------------------
+
+// Step 3's Group drop-down (2026-12-11, Ryan: "a drop down that shows the
+// tree level groups and the user selects one there"): the Layers tree's
+// groups in a list, one of them chosen, and Find Objects looking in it.
+//
+// It names the chosen group by its path in the tree while the path is no
+// longer than this; its list shows this many rows, more scroll.
+inline constexpr std::size_t kGroupFit = 28;
+inline constexpr std::size_t kGroupRows = 10;
+inline constexpr const char* kNoGroup = "Choose a group";
+
+// What the drop-down shows: kNoGroup with none chosen; the group by its
+// path in the tree while that fits; else by its name - after dots where
+// it is inside another - cut in the middle where the name alone is too
+// long (a folder's name often ends in what tells it from the next).
+std::string group_text(const Tree::GroupRow* row);
+// A group's images, in its row of the list: "12 images", "no images".
+std::string images_text(int count);
+// The group at ``path`` as the tree has it now: nullopt when it is gone,
+// or holds no images (one that cannot be chosen).
+std::optional<Tree::GroupRow> group_row(const Tree& tree, const std::string& path);
+// What the drop-down opens at: the group selected in the Layers panel -
+// what a run looked in before there was a list - or the tree's only group
+// with images; else none, to be chosen.
+std::optional<Tree::GroupRow> start_group(const Tree& tree);
+// The project's images under a group, its groups' included, top to bottom.
+std::vector<const ImageEntry*> group_images(const Tree& tree, const Scene& scene,
+                                            const Project& project, const TreeNode* group);
+// What Find Objects says when it cannot run.
+inline constexpr const char* kChooseGroup = "Choose the group to look in first.";
+std::string group_gone_text(const std::string& path);
+std::string group_empty_text(const std::string& path);
 
 // -- what a training or an update starts from --------------------------------------------
 

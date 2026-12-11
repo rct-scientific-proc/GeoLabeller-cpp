@@ -323,6 +323,63 @@ std::optional<bool> Tree::selected_group_is_bottom_level() const {
     return true;
 }
 
+std::vector<Tree::GroupRow> Tree::group_rows() const {
+    std::vector<GroupRow> rows;
+    // A group's row before its groups' rows; its layers known after them.
+    const auto walk = [&](auto&& self, const TreeNode* node, const std::string& above,
+                          int depth) -> int {
+        int layers = 0;
+        for (const auto& child : node->children) {
+            if (!child->is_group) {
+                ++layers;
+                continue;
+            }
+            const std::string path = above.empty() ? child->name : above + "/" + child->name;
+            const size_t at = rows.size();
+            rows.push_back({path, child->name, depth, 0});
+            const int under = self(self, child.get(), path, depth + 1);
+            rows[at].layers = under;
+            layers += under;
+        }
+        return layers;
+    };
+    walk(walk, root_.get(), std::string(), 0);
+    return rows;
+}
+
+std::string Tree::tree_path(const TreeNode* group) const {
+    if (group == nullptr || !group->is_group) return {};
+    std::vector<const TreeNode*> chain;
+    for (const TreeNode* node = group; node != nullptr && node != root_.get();
+         node = node->parent) {
+        chain.push_back(node);
+    }
+    std::string path;
+    for (auto it = chain.rbegin(); it != chain.rend(); ++it) {
+        if (!path.empty()) path += '/';
+        path += (*it)->name;
+    }
+    return path;
+}
+
+TreeNode* Tree::group_at(std::string_view tree_path) const {
+    if (tree_path.empty()) return nullptr;
+    const auto find = [&](auto&& self, const TreeNode* node,
+                          const std::string& above) -> TreeNode* {
+        for (const auto& child : node->children) {
+            if (!child->is_group) continue;
+            const std::string here = above.empty() ? child->name : above + "/" + child->name;
+            if (here == tree_path) return child.get();
+            if (tree_path.size() > here.size() && tree_path[here.size()] == '/' &&
+                tree_path.substr(0, here.size()) == here) {
+                if (TreeNode* found = self(self, child.get(), here)) return found;
+            }
+        }
+        return nullptr;
+    };
+    return find(find, root_.get(), std::string());
+}
+
 void Tree::walk_rows(TreeNode* node, int depth) {
     for (const auto& child : node->children) {
         rows_.push_back({child.get(), depth});
