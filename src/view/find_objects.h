@@ -57,21 +57,31 @@ struct Fields {
     int test_share() const { return 100 - train_share - validate_share; }
     // "15 % test"
     std::string test_text() const;
-    // The training options in a line, for their folded header: "split 70 /
-    // 15 / 15 · 10x negatives · batch 64 · 100 epochs · mining 1"
+    // The training options in a line, under the buttons that set them:
+    // "split 70 / 15 / 15 · 10x negatives · batch 64 · 100 epochs · mining 1"
     std::string options_text() const;
+    // What the Square drop-down shows: "30 m at 100 px"
+    std::string square_text() const;
+    // What the Second look drop-down shows: "Off", or its views - "8 views"
+    std::string look_text() const;
 };
 
-// The views the second look may take, and how the box says each.
+// The views the second look may take, and how its drop-down says each.
 struct ViewChoice {
     int views;
     const char* text;
 };
 inline constexpr ViewChoice kViewChoices[] = {
-    {8, "8 - any angle (overhead imagery)"},
-    {2, "2 - upright, and mirrored"},
-    {1, "1 - as it is"},
+    {8, "8 views - any angle (overhead imagery)"},
+    {2, "2 views - upright, and mirrored"},
+    {1, "1 view - as it is"},
 };
+
+// The Classes drop-down names the classes it learns while their names are
+// no longer than this, and the detector's card while no longer than that;
+// longer, they are counted.
+inline constexpr std::size_t kClassesFit = 24;
+inline constexpr std::size_t kCardClassesFit = 40;
 
 // -- the settings kept ---------------------------------------------------------
 
@@ -98,6 +108,11 @@ struct ClassRow {
 // ``left_out`` names them.
 std::vector<ClassRow> class_rows(const Project& project,
                                  const std::vector<std::string>& left_out);
+// What the Classes drop-down shows: the classes it learns by name while
+// the names fit (and ``by_name``), else how many of those that can be
+// learnt - "3 of 4"; "None" with none ticked, "None yet" while no class
+// has the labels to be learnt.
+std::string classes_text(const std::vector<ClassRow>& rows, bool by_name = true);
 
 // The settings the boxes and the class list say. A teachable class not
 // ticked is left out; a class the kept settings left out that the list
@@ -128,6 +143,9 @@ struct SetTexts {
 };
 SetTexts set_texts(const Settings& app, const std::string& project_path,
                    double metres, int pixels);
+// The line under Train: the training set's file and the options in use,
+// or what is wrong with the file.
+std::string train_line(const SetTexts& set, const Fields& fields);
 // What a training set holds, in a line: "Holds 12 labels (boat 12); 150
 // hard negatives (140 background, 8 mistakes, 2 ignored); split 100 / 30
 // / 32; 4.2 MB."
@@ -171,6 +189,8 @@ struct DetectorCard {
     std::string when;           // "2026-12-09 10:00 UTC"
     // "12 labels from 1 image · boat · 10 m square at 64 px · second look"
     std::string details;
+    // Its classes' names, where details only counts them (kCardClassesFit).
+    std::string class_names;
     std::string note;           // what to do next, or ""
     // "Test split: 90 labels and 900 hard negatives, proposing at 0.50"
     std::string scored_on;

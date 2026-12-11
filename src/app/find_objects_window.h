@@ -3,15 +3,21 @@
 // Labels > Find Objects...: the Python app's FindObjectsWindow (app/
 // detection/window.py), a window of its own on the desktop.
 //
-// The detector: the square of ground it looks at and the snippet size it
-// is resampled to, the classes it learns (kMinLabels labels each, any left
-// out), the second look, the training set file (Choose..., Default,
-// Update), the split, the hard negatives a label, batch, epochs and mining
-// rounds; Train, Save Weights... and Load Weights...; what it was trained
-// on and how it scored. Finding objects: the threshold, and a run over the
-// selected group's images nobody has labelled, whose proposals go into
-// <project>.detections.json beside the project and open in Model Review.
-// Nothing goes into the project until a person accepts it there.
+// Three steps, each a row of drop-downs (2026-12-11, Ryan: "more towards a
+// modern drop down menu based UI"); a drop-down shows what it is set to and
+// opens the boxes that set it. What to look for: Square (the square of
+// ground it looks at and the snippet size it is resampled to), Classes
+// (those it learns: kMinLabels labels each, any left out) and Second look
+// (off, or its views). Train the detector: the card - what it was trained
+// on and how it scored, By class opening each class's figures - Train,
+// Weights (Load / Save Weights...), Training set (the file: Choose..., Use
+// the Default, Update Now) and Options (the split, the hard negatives a
+// label, batch, epochs and mining rounds), with a line under them saying
+// the file and the options in use, or what is wrong with the file. Find
+// objects: the threshold, and a run over the selected group's images
+// nobody has labelled, whose proposals go into <project>.detections.json
+// beside the project and open in Model Review. Nothing goes into the
+// project until a person accepts it there.
 //
 // What the boxes hold and the words said are view::findobjects; the work
 // (view/detection_session's jobs) runs on a thread of its own with
@@ -66,7 +72,8 @@ public:
 
     // A picture's steps, "find:<what>": "open", "close", "train",
     // "update", "run" (in the selected group), "review", "stop",
-    // "options:on|off" (the training options shown or folded),
+    // "drop:<name>" (a drop-down opened: square, classes, look, weights,
+    // set, options or by_class; none closes the one open),
     // "metres:<m>", "pixels:<px>", "class:<name>=on|off",
     // "second_look:on|off", "views:<n>", "split:<train>,<validate>",
     // "ratio:<n>", "batch:<n>", "epochs:<n>", "mining:<n>",
@@ -116,8 +123,13 @@ private:
 
     // -- drawing ------------------------------------------------------------------------
     // Three steps, top to bottom: what to look for, the detector and its
-    // training (the options folded away), and the run; then the work's
-    // progress and what it said.
+    // training, and the run; then the work's progress and what it said.
+    // A drop-down, by its name in a picture's "drop:<name>": ``preview``
+    // in a box with an arrow - drawn as a button where it holds things to
+    // do (``menu``) - which opens what it holds under it. True while it
+    // is open: draw what it holds, then end_drop().
+    bool begin_drop(const char* name, const std::string& preview, const char* tip, bool menu);
+    void end_drop();
     void draw_target();
     void draw_training();
     void draw_card();
@@ -127,9 +139,6 @@ private:
     // The window's height after a frame that measured ``need``, the height
     // with all of the steps in view, at ``height``.
     void fit_height(float height, float need);
-    // The training options shown or folded (kept in the settings); the
-    // window fits its height again when they change.
-    void show_options(bool open);
     // A box's value changed: held to its range; the hint and the training
     // set's line again if it was the square; the detector's card again.
     void fields_changed(bool square);
@@ -147,7 +156,7 @@ private:
     // The steps scroll in a pane of their own when the window is shorter
     // than they are; the work's bar, what it said and Close stay at its
     // foot (asked for 2026-12-10: on a small screen the window ran off its
-    // foot). For a few frames after it opens, or the options open or fold,
+    // foot). For a few frames after it opens
     // it is fitted to what it holds (while that settles), no taller than
     // the screen; while all the steps are in view it grows with them, but
     // a window the user made shorter than them is left so. Sizes asked for
@@ -169,7 +178,14 @@ private:
     bool lift_ = false;
     float lift_x_ = 0.0f;
     float lift_y_ = 0.0f;
-    bool options_open_ = false;
+    // The widest of the steps' rows, measured as they are drawn: the
+    // window is kept that wide.
+    float least_row_ = 0.0f;
+    // The drop-down a picture's step asked for ("none": closed); the one
+    // open this frame, and the frame before.
+    std::string drop_ask_;
+    std::string drop_now_;
+    std::string drop_was_;
     std::uint64_t seen_serial_ = 0;
     std::uint64_t seen_epoch_ = 0;
 

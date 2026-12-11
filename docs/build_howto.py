@@ -413,6 +413,7 @@ def shot(name: str, script: str = "", start: str | None = None, size=WINDOW,
 
 # In ``around``: every menu that is open, a right-click menu included.
 MENUS = "(menus)"
+DROPS = "(drop-downs)"
 
 
 def around(*names: str, margin: int = 16):
@@ -420,7 +421,8 @@ def around(*names: str, margin: int = 16):
     pixels round them. A name is the start of a window's title ("Import
     Options"; "Layers"), or MENUS. The program says where its windows are
     as it saves a picture, so a dialog that has grown is still shown whole,
-    and one that did not open stops the build."""
+    and one that did not open stops the build. DROPS is the list a
+    drop-down has open."""
     return ("around", names, margin)
 
 
@@ -441,6 +443,8 @@ def box_around(item: Shot, crop) -> tuple[int, int, int, int]:
         if name == MENUS:
             found = [w for w in windows
                      if "##Menu_" in w[4] or w[4].startswith("##Popup_")]
+        elif name == DROPS:
+            found = [w for w in windows if w[4].startswith("##Combo_")]
         else:
             # A title, without the "##id" ImGui lets follow it.
             found = [w for w in windows
@@ -2643,14 +2647,20 @@ def _review_import(g):
 
 
 FIND_WINDOW = around("Find Objects", margin=0)
+# The window and the list one of its drop-downs has open.
+FIND_DROP = around("Find Objects", DROPS, margin=0)
 # A square of 40 m (the boats are 26 to 36 m long) at 64 px, and short
 # training, so that a picture's training is done in a minute or so.
 FIND_SETTINGS = ("find:open; find:metres:40; find:pixels:64; find:epochs:20; "
                  "find:mining:1")
 TRAIN = FIND_SETTINGS + "; find:train; wait; wait; wait"
 
-shot("find_window", ALEX + "; find:open; find:options:on", crop=FIND_WINDOW,
+shot("find_window", ALEX + "; find:open", crop=FIND_WINDOW,
      start="objects.geolabel", size=EDITOR)
+shot("find_square", ALEX + "; find:open; wait; find:drop:square", crop=FIND_DROP,
+     start="objects.geolabel", size=EDITOR)
+shot("find_options", ALEX + "; find:open; wait; find:drop:options",
+     crop=FIND_DROP, start="objects.geolabel", size=EDITOR)
 shot("find_trained", ALEX + "; " + TRAIN, crop=FIND_WINDOW,
      start="trained.geolabel", size=EDITOR)
 shot("find_proposals", ALEX + "; " + TRAIN + """
@@ -2671,47 +2681,83 @@ def _findobjects(g):
         ground with nothing on it. Like the rest of the learning, it needs
         nothing installed.""")
     g.figure("find_window", """The window on the moorings project before any
-        training, its training options open: 54 vessels and 10 buoys
-        labelled on moorings.tif, and two images of the outer moorings
-        beside it that nobody has labelled.""")
+        training: 54 vessels and 10 buoys labelled on moorings.tif, and two
+        images of the outer moorings beside it that nobody has
+        labelled.""")
     g.body("""The window goes in three steps, top to bottom: **What to look
-        for**, **Train the detector**, and **Find objects**. The bar at the
-        bottom, with **Stop** at its end, shows the work in hand, and the
-        line under it what the last of it did.""")
+        for**, **Train the detector**, and **Find objects**. Each step is a
+        row of drop-downs. A drop-down shows what it is set to; click it
+        and the boxes that set it open under it, and a click anywhere else,
+        or Esc, closes them. The bar at the bottom, with **Stop** at its
+        end, shows the work in hand, and the line under it what the last of
+        it did. On a screen too short for the three steps they scroll, and
+        the bar stays in view.""")
     g.h2("What to look for")
+    g.figure("find_square", """Square, open: the side of the square of
+        ground, the pixels it is resampled to, and what the two come to on
+        the labelled images.""")
     g.table([
-        ("Square, resampled to", """How much ground each snippet covers, in
-            metres, and its size in pixels once cut. The square should take
-            in the largest object with some water round it: one and a half
-            times its length suits. An object should come out at 60 pixels
-            or so. The line under it says what that is on the labelled
-            images, and what the labels measured in the Snippet Editor say
-            of the objects' length."""),
-        ("Classes", """Each class, with its labels. A class needs 10 labels
-            to be learnt: one with fewer is greyed, and says how many more
-            it needs. Untick a class to leave it out."""),
+        ("Square", """How much ground each snippet covers, in metres, and
+            its size in pixels once cut - "30 m at 100 px". The square
+            should take in the largest object with some water round it: one
+            and a half times its length suits. An object should come out at
+            60 pixels or so. The line under the two boxes says what that is
+            on the labelled images, and what the labels measured in the
+            Snippet Editor say of the objects' length."""),
+        ("Classes", """The classes it learns, by name while the names fit,
+            else how many of them. Open, it lists each class with its
+            labels. A class needs 10 labels to be learnt: one with fewer is
+            greyed, and says how many it needs. Untick a class to leave it
+            out."""),
         ("Second look", """Names each proposal's class again from its own
-            snippet, enlarged: better at telling classes apart."""),
-        ("Views", """The turns of a snippet the second look learns from and
-            looks at: 8 for objects at any angle, as on overhead imagery, 2
-            for objects always upright."""),
+            snippet, enlarged: better at telling classes apart. **Off**, or
+            the turns of a snippet it learns from and looks at: 8 views for
+            objects at any angle, as on overhead imagery, 2 for objects
+            always upright, 1 for the snippet as it is."""),
     ], first=40)
     g.tip("""An image with any label counts as fully labelled: all of it
         away from the labels is learnt as ground with nothing on it. Label
         every object on an image before training, or none of them.""")
-    g.h2("Training options")
-    g.body("""Under the buttons of the second step, folded away until
-        clicked open; folded, the line says what they are set to. They
-        open by themselves when the training set cannot be used as the
+    g.h2("Training")
+    g.body("""**Train** brings the training set up to date with the project's
+        labels - only what is new is cut - learns from it, and mines its
+        mistakes. The bar and the line under it say what it is doing;
+        **Stop** ends it, as does **Close**. The detector is kept beside the
+        project, as <project>.detector.h5, and read back when the window
+        next opens.""")
+    g.body("""The card above the buttons says where the detector stands -
+        **Trained**, **Out of date** when the labels or the settings have
+        changed since, or **Not trained yet** - when and on what it was
+        trained, and how it did on the test split: its average precision
+        (how well its sureness puts the objects before the empty ground,
+        the one figure to compare detectors by), the share of the labels it
+        found, its precision, the share of the hard negatives it took for
+        objects, and the share of the classes it got right, with the second
+        look. For two classes or more, **By class** opens the same for each
+        class. Hold the pointer on a figure for what it means.""")
+    g.figure("find_trained", """After Train, with a 40 m square at 64
+        pixels.""")
+    g.body("""Beside Train are three drop-downs, and under them a line that
+        says the training set's file and the options in use - or, in
+        amber, what is wrong with the file when it cannot be used as the
         square stands.""")
     g.table([
+        ("Weights", """**Save Weights...** keeps the detector in a file of
+            your choosing. **Load Weights...** uses one saved before, from
+            this project or another, in place of the one beside the
+            project."""),
         ("Training set", """The file the snippets are cut into, kept beside
             the project as <project>.training-<metres>m-<pixels>px.h5, one
-            for each square. **Choose...** keeps them in another file, or
-            adds to one made before; **Default** goes back to the one beside
-            the project; **Update** cuts the snippets of the labels added
-            since, without training. The line under it says what the file
-            holds."""),
+            for each square. Open, it says the file's name and what it
+            holds. **Choose...** keeps the snippets in another file, or
+            adds to one made before; **Use the Default** goes back to the
+            one beside the project; **Update Now** cuts the snippets of the
+            labels added since, without training."""),
+        ("Options", """How it learns from the training set, below."""),
+    ], first=40)
+    g.h2("Training options")
+    g.figure("find_options", """Options, open.""")
+    g.table([
         ("Split", """Each new snippet goes to train, validate or test at
             random, each class near these shares, a linked object's views
             together. It learns on train, keeps the pass that did best on
@@ -2728,28 +2774,6 @@ def _findobjects(g):
             adds them as hard negatives, and learns again; this many
             times."""),
     ], first=40)
-    g.h2("Training")
-    g.body("""**Train** brings the training set up to date with the project's
-        labels - only what is new is cut - learns from it, and mines its
-        mistakes. The bar and the line under it say what it is doing;
-        **Stop** ends it, as does **Close**. The detector is kept beside the
-        project, as <project>.detector.h5, and read back when the window
-        next opens.""")
-    g.body("""The card above the buttons says where the detector stands -
-        **Trained**, **Out of date** when the labels or the settings have
-        changed since, or **Not trained yet** - when and on what it was
-        trained, and how it did on the test split: its average precision
-        (how well its sureness puts the objects before the empty ground,
-        the one figure to compare detectors by), the share of the labels it
-        found, its precision, the share of the hard negatives it took for
-        objects, and the share of the classes it got right, with the second
-        look and, for two classes or more, class by class. Hold the pointer
-        on a figure for what it means.""")
-    g.figure("find_trained", """After Train, with a 40 m square at 64
-        pixels.""")
-    g.body("""**Save Weights...** keeps the detector in a file of your
-        choosing. **Load Weights...** uses one saved before, from this
-        project or another, in place of the one beside the project.""")
     g.h2("Finding objects")
     g.body("""Select a group in the Layers panel, then **Find in Selected
         Group**: each of the group's images with no label on it is looked

@@ -27,8 +27,21 @@ using fo::Job;
 namespace {
 
 constexpr const char* kToleranceKey = "model_review/tolerance";
-// The training options shown (true) or folded.
-constexpr const char* kOptionsKey = "detection/options_open";
+// The Classes drop-down shows this many rows; more scroll.
+constexpr std::size_t kClassRows = 8;
+
+constexpr const char* kSquareDropTip =
+    "The square of ground the detector looks at, and the snippet\n"
+    "size it is resampled to.";
+constexpr const char* kWeightsTip =
+    "Use a detector saved before, or keep this one in a file.";
+constexpr const char* kSetTip = "The file the snippets it learns from are kept in.";
+constexpr const char* kOptionsTip =
+    "How it learns from the training set: the split, the hard\n"
+    "negatives, the batch, the epochs and the mining rounds.";
+constexpr const char* kByClassTip =
+    "Each class's labels in the test split, the share of them it\n"
+    "found, and the share of what it proposed that was right.";
 
 constexpr const char* kSquareTip =
     "The side of the square of ground the detector looks at. About\n"
@@ -41,11 +54,8 @@ constexpr const char* kClassesTip =
     "The classes it learns. A class needs 10 labels; untick one to leave it out.";
 constexpr const char* kSecondLookTip =
     "Name each proposal's class again from its own snippet,\n"
-    "enlarged - better at telling classes apart.";
-constexpr const char* kViewsTip =
-    "The turns of a snippet it learns from and looks at. 8 for\n"
-    "objects at any angle, as on overhead imagery; 2 when objects\n"
-    "are always upright.";
+    "enlarged - better at telling classes apart - and the turns\n"
+    "of a snippet it learns from and looks at.";
 constexpr const char* kChooseTip =
     "Keep the training set in another file, or add to one made\n"
     "before. A file holds snippets of one square and size.";
@@ -129,7 +139,6 @@ FindObjectsWindow::FindObjectsWindow(view::Session& session, Settings& settings,
       window_(window),
       for_picture_(for_picture) {
     fields_ = fo::fields_of(fo::stored_settings(store()));
-    options_open_ = store().flag(kOptionsKey, false);
 }
 
 FindObjectsWindow::~FindObjectsWindow() {
@@ -235,13 +244,9 @@ void FindObjectsWindow::refill_classes() {
 }
 
 void FindObjectsWindow::show_set() {
+    // A training set that cannot be used is said under Train (draw_training),
+    // not left inside its drop-down.
     set_ = fo::set_texts(store(), project_path(), fields_.metres, fields_.pixels);
-    // A training set that cannot be used is shown, not left folded away
-    // (for now: what was chosen is kept).
-    if (set_.problem && !options_open_) {
-        options_open_ = true;
-        fit_frames_ = 2;
-    }
 }
 
 void FindObjectsWindow::show_model() {
@@ -572,14 +577,51 @@ void step(const char* title) {
     if (bold_font()) ImGui::PopFont();
 }
 
-// The form of a step: names in a column of their own, what they set beside
-// them.
-bool begin_form(const char* id) {
-    if (!ImGui::BeginTable(id, 2, ImGuiTableFlags_None)) return false;
+// The boxes a drop-down opens: names in a column of their own, what they
+// set beside them, as wide as they are (what it opens fits what it holds).
+bool begin_panel_form(const char* id) {
+    if (!ImGui::BeginTable(id, 2, ImGuiTableFlags_SizingFixedFit)) return false;
     ImGui::TableSetupColumn("##name", ImGuiTableColumnFlags_WidthFixed,
                             ImGui::GetFontSize() * 7.5f);
-    ImGui::TableSetupColumn("##value", ImGuiTableColumnFlags_WidthStretch);
+    ImGui::TableSetupColumn("##value", ImGuiTableColumnFlags_WidthFixed);
     return true;
+}
+
+// Text in what a drop-down opens, wrapped at a width of its own: what it
+// opens is as wide as what it holds, so there is no edge to wrap at.
+void panel_note(const std::string& text, const ImVec4& colour) {
+    if (text.empty()) return;
+    ImGui::PushStyleColor(ImGuiCol_Text, colour);
+    ImGui::PushTextWrapPos(ImGui::GetCursorPosX() + ImGui::GetFontSize() * 24.0f);
+    ImGui::TextUnformatted(text.c_str());
+    ImGui::PopTextWrapPos();
+    ImGui::PopStyleColor();
+}
+
+// The room at the side of what a drop-down opens.
+float panel_pad() { return ImGui::GetFontSize() * 0.35f; }
+
+// How wide a drop-down showing ``text`` is: the text, its padding, and the
+// square its arrow is in.
+float drop_width(const std::string& text) {
+    return ImGui::CalcTextSize(text.c_str()).x + ImGui::GetStyle().FramePadding.x * 2.0f +
+           ImGui::GetFrameHeight();
+}
+
+// A drop-down's name, before it on its row.
+void name_before(const char* name) {
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextUnformatted(name);
+    ImGui::SameLine();
+}
+
+float named_width(const char* name, const std::string& text) {
+    return ImGui::CalcTextSize(name).x + ImGui::GetStyle().ItemSpacing.x + drop_width(text);
+}
+
+// How wide primary_button(label) is.
+float primary_width(const char* label) {
+    return ImGui::CalcTextSize(label).x + ImGui::GetStyle().FramePadding.x * 6.0f;
 }
 
 void form_row(const char* name) {
@@ -630,13 +672,6 @@ ImVec4 state_colour(fo::DetectorState state) {
 
 }  // namespace
 
-void FindObjectsWindow::show_options(bool open) {
-    if (open == options_open_) return;
-    options_open_ = open;
-    store().set_flag(kOptionsKey, open);
-    fit_frames_ = 2;
-}
-
 void FindObjectsWindow::fields_changed(bool square) {
     fields_.hold();
     if (square) {
@@ -672,13 +707,17 @@ void FindObjectsWindow::frame() {
         ImGui::SetNextWindowPos(ImVec2(lift_x_, lift_y_));
         lift_ = false;
     }
-    // Never shorter than its foot and a few rows of the steps.
+    // Never shorter than its foot and a few rows of the steps, nor narrower
+    // than the widest of their rows (the scroll bar's room beside it).
     if (foot_height_ > 0.0f) {
         ImGui::SetNextWindowSizeConstraints(
-            ImVec2(0.0f, chrome_ + foot_height_ + style.ItemSpacing.y +
-                             ImGui::GetFrameHeightWithSpacing() * 4.0f),
+            ImVec2(least_row_ + style.ScrollbarSize + style.WindowPadding.x * 2.0f,
+                   chrome_ + foot_height_ + style.ItemSpacing.y +
+                       ImGui::GetFrameHeightWithSpacing() * 4.0f),
             ImVec2(FLT_MAX, FLT_MAX));
     }
+    least_row_ = 0.0f;
+    drop_now_.clear();
     // Its own window on the desktop, never merged into the main one.
     ImGuiWindowClass own;
     own.ViewportFlagsOverrideSet = ImGuiViewportFlags_NoAutoMerge;
@@ -709,6 +748,12 @@ void FindObjectsWindow::frame() {
             steps_need = ImGui::GetCursorPosY() - style.ItemSpacing.y;
         }
         ImGui::EndChild();
+        // A drop-down closed with a value half typed: it is taken.
+        if (drop_was_ != drop_now_ && (drop_was_ == "square" || drop_was_ == "options")) {
+            fields_changed(drop_was_ == "square");
+        }
+        drop_was_ = drop_now_;
+        if (drop_ask_ == "none") drop_ask_.clear();
         const float foot_top = ImGui::GetCursorPosY();
         draw_bottom();
         foot_height_ = ImGui::GetCursorPosY() - style.ItemSpacing.y - foot_top;
@@ -764,110 +809,231 @@ void FindObjectsWindow::fit_height(float height, float need) {
     }
 }
 
+bool FindObjectsWindow::begin_drop(const char* name, const std::string& preview,
+                                   const char* tip, bool menu) {
+    const std::string id = std::string("##drop_") + name;
+    if (drop_ask_ == name) {
+        // A picture's step. A combo box's list is a popup named after it.
+        ImGui::OpenPopupEx(ImHashStr("##ComboPopup", 0, ImGui::GetID(id.c_str())));
+        drop_ask_.clear();
+    }
+    if (menu) {
+        // One that holds things to do reads as a button.
+        const ImGuiStyle& style = ImGui::GetStyle();
+        ImGui::PushStyleColor(ImGuiCol_FrameBg, style.Colors[ImGuiCol_Button]);
+        ImGui::PushStyleColor(ImGuiCol_FrameBgHovered, style.Colors[ImGuiCol_ButtonHovered]);
+        ImGui::PushStyleColor(ImGuiCol_FrameBgActive, style.Colors[ImGuiCol_ButtonActive]);
+    }
+    // What it opens hides what is under it: the steps' text is dense.
+    ImVec4 back = ImGui::GetStyle().Colors[ImGuiCol_PopupBg];
+    back.w = 1.0f;
+    ImGui::PushStyleColor(ImGuiCol_PopupBg, back);
+    const bool open = ImGui::BeginCombo(id.c_str(), preview.c_str(),
+                                        ImGuiComboFlags_WidthFitPreview |
+                                            ImGuiComboFlags_HeightLargest);
+    ImGui::PopStyleColor(menu ? 4 : 1);
+    if (!open) {
+        ImGui::SetItemTooltip("%s", tip);
+        return false;
+    }
+    drop_now_ = name;
+    if (drop_ask_ == "none") ImGui::CloseCurrentPopup();
+    // Room at its side: a combo box's list has next to none. (Only the
+    // one side: a list is as wide as what it holds, and its entries are
+    // as wide as it - room added after them would widen it every frame.)
+    ImGui::Indent(panel_pad());
+    return true;
+}
+
+void FindObjectsWindow::end_drop() {
+    ImGui::Unindent(panel_pad());
+    ImGui::EndCombo();
+}
+
 void FindObjectsWindow::draw_target() {
     const float em = ImGui::GetFontSize();
     const bool busy = task_ != nullptr;
     step("1   What to look for");
-    ImGui::BeginDisabled(busy);
-    if (begin_form("##target")) {
-        form_row("Square");
-        ImGui::SetNextItemWidth(em * 8.0f);
-        bool square =
-            committed(ImGui::InputDouble("##metres", &fields_.metres, 0.5, 5.0, "%.1f m"));
-        ImGui::SetItemTooltip("%s", kSquareTip);
-        ImGui::SameLine();
-        ImGui::TextUnformatted("resampled to");
-        ImGui::SameLine();
-        ImGui::SetNextItemWidth(em * 7.0f);
-        square = committed(ImGui::InputInt("##pixels", &fields_.pixels, 4, 16)) || square;
-        ImGui::SetItemTooltip("%s", kPixelsTip);
-        if (square) fields_changed(true);
-        if (!hint_.empty()) {
-            form_row("");
-            wrapped_in(hint_, muted());
-        }
+    const float gap = em * 0.9f;
+    const std::string square = fields_.square_text();
+    const std::string look = fields_.look_text();
+    const auto row = [&](const std::string& classes) {
+        return named_width("Square", square) + gap + named_width("Classes", classes) + gap +
+               named_width("Second look", look);
+    };
+    // The classes by name while the row fits the window; else counted.
+    const std::string counted = fo::classes_text(rows_, false);
+    std::string classes = fo::classes_text(rows_);
+    if (row(classes) > ImGui::GetContentRegionAvail().x) classes = counted;
+    least_row_ = std::max(least_row_, row(counted));
 
-        form_row("Classes");
-        // A tick box a row, two to six rows; more scroll.
-        const float rows_height =
-            ImGui::GetFrameHeightWithSpacing() *
-                static_cast<float>(std::clamp<size_t>(rows_.size(), 2, 6)) -
-            ImGui::GetStyle().ItemSpacing.y + ImGui::GetStyle().WindowPadding.y * 2.0f;
-        if (ImGui::BeginChild("##classes", ImVec2(0.0f, rows_height), ImGuiChildFlags_Borders)) {
-            bool ticked_changed = false;
-            for (fo::ClassRow& row : rows_) {
-                ImGui::BeginDisabled(!row.teachable);
-                ImGui::PushID(row.name.c_str());
-                ticked_changed = ImGui::Checkbox(row.text.c_str(), &row.ticked) || ticked_changed;
-                ImGui::PopID();
-                ImGui::EndDisabled();
+    name_before("Square");
+    if (begin_drop("square", square, kSquareDropTip, false)) {
+        ImGui::BeginDisabled(busy);
+        if (begin_panel_form("##square_form")) {
+            form_row("Ground");
+            ImGui::SetNextItemWidth(em * 8.0f);
+            bool changed = committed(
+                ImGui::InputDouble("##metres", &fields_.metres, 0.5, 5.0, "%.1f m"));
+            ImGui::SetItemTooltip("%s", kSquareTip);
+            ImGui::SameLine();
+            ImGui::TextUnformatted("a side");
+            form_row("Resampled to");
+            ImGui::SetNextItemWidth(em * 8.0f);
+            changed = committed(ImGui::InputInt("##pixels", &fields_.pixels, 4, 16)) || changed;
+            ImGui::SetItemTooltip("%s", kPixelsTip);
+            ImGui::SameLine();
+            ImGui::TextUnformatted("px a side");
+            if (changed) fields_changed(true);
+            ImGui::EndTable();
+        }
+        ImGui::EndDisabled();
+        panel_note(hint_, muted());
+        end_drop();
+    }
+
+    ImGui::SameLine(0.0f, gap);
+    name_before("Classes");
+    if (begin_drop("classes", classes, kClassesTip, false)) {
+        // A tick box a class, eight of them in view; more scroll.
+        const ImGuiStyle& style = ImGui::GetStyle();
+        const bool scrolls = rows_.size() > kClassRows;
+        if (scrolls) {
+            float widest = 0.0f;
+            for (const fo::ClassRow& r : rows_) {
+                widest = std::max(widest, ImGui::CalcTextSize(r.text.c_str()).x);
             }
-            if (rows_.empty()) ImGui::TextDisabled("No labels yet.");
-            if (ticked_changed) show_model();
+            ImGui::BeginChild("##rows",
+                              ImVec2(widest + ImGui::GetFrameHeight() + style.ItemInnerSpacing.x +
+                                         style.ScrollbarSize + style.ItemSpacing.x,
+                                     ImGui::GetFrameHeightWithSpacing() *
+                                             static_cast<float>(kClassRows) -
+                                         style.ItemSpacing.y));
         }
-        ImGui::EndChild();
-        ImGui::SetItemTooltip("%s", kClassesTip);
+        bool ticked_changed = false;
+        ImGui::BeginDisabled(busy);
+        for (fo::ClassRow& r : rows_) {
+            ImGui::BeginDisabled(!r.teachable);
+            ImGui::PushID(r.name.c_str());
+            ticked_changed = ImGui::Checkbox(r.text.c_str(), &r.ticked) || ticked_changed;
+            ImGui::PopID();
+            ImGui::EndDisabled();
+        }
+        ImGui::EndDisabled();
+        if (rows_.empty()) ImGui::TextDisabled("No labels yet.");
+        if (scrolls) ImGui::EndChild();
+        if (ticked_changed) show_model();
+        ImGui::Spacing();
+        panel_note("A class is learnt once it has " + std::to_string(detection::kMinLabels) +
+                       " labels. Untick one to leave it out.",
+                   muted());
+        end_drop();
+    }
 
-        form_row("Second look");
-        if (ImGui::Checkbox("Name each proposal's class again", &fields_.second_look)) {
+    ImGui::SameLine(0.0f, gap);
+    name_before("Second look");
+    if (begin_drop("look", look, kSecondLookTip, false)) {
+        panel_note("Name each proposal's class again from its own snippet, enlarged: "
+                   "better at telling classes apart. It learns from, and looks at, "
+                   "these turns of a snippet.",
+                   muted());
+        ImGui::Separator();
+        ImGui::BeginDisabled(busy);
+        if (ImGui::MenuItem("Off", nullptr, !fields_.second_look)) {
+            fields_.second_look = false;
             show_model();
         }
-        ImGui::SetItemTooltip("%s", kSecondLookTip);
-        form_row("Views");
-        ImGui::BeginDisabled(!fields_.second_look);
-        ImGui::SetNextItemWidth(-FLT_MIN);
-        const char* current = fo::kViewChoices[0].text;
         for (const fo::ViewChoice& c : fo::kViewChoices) {
-            if (c.views == fields_.views) current = c.text;
-        }
-        if (ImGui::BeginCombo("##views", current)) {
-            for (const fo::ViewChoice& c : fo::kViewChoices) {
-                if (ImGui::Selectable(c.text, c.views == fields_.views)) {
-                    fields_.views = c.views;
-                    show_model();
-                }
+            if (ImGui::MenuItem(c.text, nullptr,
+                                fields_.second_look && c.views == fields_.views)) {
+                fields_.second_look = true;
+                fields_.views = c.views;
+                show_model();
             }
-            ImGui::EndCombo();
         }
-        ImGui::SetItemTooltip("%s", kViewsTip);
         ImGui::EndDisabled();
-        ImGui::EndTable();
+        end_drop();
     }
-    ImGui::EndDisabled();
 }
 
 void FindObjectsWindow::draw_training() {
+    const ImGuiStyle& style = ImGui::GetStyle();
     const bool busy = task_ != nullptr;
-    const bool ready = can_learn() && !project_path().empty();
+    const bool saved = !project_path().empty();
+    const bool ready = can_learn() && saved;
     step("2   Train the detector");
     draw_card();
     ImGui::Spacing();
+    least_row_ = std::max(least_row_,
+                          primary_width("Train") + drop_width("Weights") +
+                              drop_width("Training set") + drop_width("Options") +
+                              style.ItemSpacing.x * 3.0f);
     if (primary_button("Train", ready && !busy)) train();
     ImGui::SetItemTooltip("%s", kTrainTip);
+
     ImGui::SameLine();
-    ImGui::BeginDisabled(!ready || busy);
-    if (ImGui::Button("Load Weights...")) {
-        if (const auto picked = ask_open_file(window_, {{"Detector weights", "h5"}},
-                                              folder_of(project_path()))) {
-            status_ = "Reading " + file_name(*picked) + "...";
-            load_model(*picked, Job::Weights);
+    if (begin_drop("weights", "Weights", kWeightsTip, true)) {
+        if (ImGui::MenuItem("Load Weights...", nullptr, false, ready && !busy)) {
+            if (const auto picked = ask_open_file(window_, {{"Detector weights", "h5"}},
+                                                  folder_of(project_path()))) {
+                status_ = "Reading " + file_name(*picked) + "...";
+                load_model(*picked, Job::Weights);
+            }
         }
+        ImGui::SetItemTooltip("%s", kLoadWeightsTip);
+        if (ImGui::MenuItem("Save Weights...", nullptr, false, ready && !busy && model_)) {
+            const std::string start =
+                fo::weights_path(project_path(), model_->metres, model_->pixels);
+            if (const auto picked = ask_save_file(window_, {{"Detector weights", "h5"}},
+                                                  folder_of(start), file_name(start))) {
+                save_weights(*picked);
+            }
+        }
+        ImGui::SetItemTooltip("%s", kSaveWeightsTip);
+        end_drop();
     }
-    ImGui::SetItemTooltip("%s", kLoadWeightsTip);
-    ImGui::EndDisabled();
+
     ImGui::SameLine();
-    ImGui::BeginDisabled(!ready || busy || !model_);
-    if (ImGui::Button("Save Weights...")) {
-        const std::string start =
-            fo::weights_path(project_path(), model_->metres, model_->pixels);
-        if (const auto picked = ask_save_file(window_, {{"Detector weights", "h5"}},
-                                              folder_of(start), file_name(start))) {
-            save_weights(*picked);
+    if (begin_drop("set", "Training set", kSetTip, true)) {
+        // The file and what it holds, then what can be done with it.
+        if (set_.name.empty()) {
+            panel_note("Save the project first: the training set is kept beside it.", muted());
+        } else {
+            bold_text(set_.name.c_str());
+            ImGui::SetItemTooltip("%s",
+                                  fo::training_set_path(store(), project_path(), fields_.metres,
+                                                        fields_.pixels)
+                                      .c_str());
+            panel_note(set_.label, set_.problem ? kAmber : muted());
         }
+        ImGui::Separator();
+        if (ImGui::MenuItem("Choose...", nullptr, false, saved && !busy)) {
+            const std::string now = fo::training_set_path(store(), project_path(),
+                                                          fields_.metres, fields_.pixels);
+            if (const auto picked = ask_save_file(window_, {{"Training sets", "h5"}},
+                                                  folder_of(now), file_name(now))) {
+                choose_training_set(*picked);
+            }
+        }
+        ImGui::SetItemTooltip("%s", kChooseTip);
+        if (ImGui::MenuItem("Use the Default", nullptr, false,
+                            saved && !busy &&
+                                fo::chosen_sets(store()).contains(project_path()))) {
+            default_training_set();
+        }
+        ImGui::SetItemTooltip("%s", kDefaultTip);
+        if (ImGui::MenuItem("Update Now", nullptr, false, ready && !busy)) update_training_set();
+        ImGui::SetItemTooltip("%s", kUpdateTip);
+        end_drop();
     }
-    ImGui::SetItemTooltip("%s", kSaveWeightsTip);
-    ImGui::EndDisabled();
-    draw_options();
+
+    ImGui::SameLine();
+    if (begin_drop("options", "Options", kOptionsTip, true)) {
+        draw_options();
+        end_drop();
+    }
+    // The file and the options in use; in amber, what is wrong with the file.
+    wrapped_in(fo::train_line(set_, fields_), set_.problem ? kAmber : muted());
 }
 
 void FindObjectsWindow::draw_card() {
@@ -894,10 +1060,56 @@ void FindObjectsWindow::draw_card() {
             ImGui::PopStyleColor();
         }
         plain_wrapped(card.details);
+        if (!card.class_names.empty()) {
+            ImGui::SetItemTooltip("%s", card.class_names.c_str());
+        }
         wrapped_in(card.note, card.state == fo::DetectorState::OutOfDate ? kAmber : muted());
         if (!card.figures.empty()) {
             ImGui::Spacing();
-            wrapped_in(card.scored_on, muted());
+            // What was scored; at the line's end By class, which opens
+            // each class's figures - the card is as tall however many.
+            const bool by_class = !card.classes.empty();
+            const float line_start = ImGui::GetCursorPosX();
+            const float line_end = line_start + ImGui::GetContentRegionAvail().x;
+            const float drop_at = line_end - drop_width("By class");
+            if (by_class) ImGui::AlignTextToFramePadding();
+            ImGui::PushStyleColor(ImGuiCol_Text, muted());
+            ImGui::PushTextWrapPos(by_class ? drop_at - style.ItemSpacing.x : 0.0f);
+            ImGui::TextUnformatted(card.scored_on.c_str());
+            ImGui::PopTextWrapPos();
+            ImGui::PopStyleColor();
+            if (by_class) {
+                ImGui::SameLine(drop_at, 0.0f);
+                if (begin_drop("by_class", "By class", kByClassTip, true)) {
+                    const ImGuiTableFlags flags =
+                        ImGuiTableFlags_SizingFixedFit | ImGuiTableFlags_BordersInnerH;
+                    ImGui::PushStyleVar(ImGuiStyleVar_CellPadding,
+                                        ImVec2(style.CellPadding.x * 2.5f, style.CellPadding.y));
+                    if (ImGui::BeginTable("##per_class", 4, flags)) {
+                        ImGui::TableSetupColumn("Class");
+                        ImGui::TableSetupColumn("Test labels");
+                        ImGui::TableSetupColumn("Found");
+                        ImGui::TableSetupColumn("Precision");
+                        ImGui::PushStyleColor(ImGuiCol_Text, muted());
+                        ImGui::TableHeadersRow();
+                        ImGui::PopStyleColor();
+                        for (const fo::ClassFigures& row : card.classes) {
+                            ImGui::TableNextRow();
+                            ImGui::TableNextColumn();
+                            ImGui::TextUnformatted(row.name.c_str());
+                            ImGui::TableNextColumn();
+                            ImGui::TextUnformatted(row.labels.c_str());
+                            ImGui::TableNextColumn();
+                            ImGui::TextUnformatted(row.found.c_str());
+                            ImGui::TableNextColumn();
+                            ImGui::TextUnformatted(row.precision.c_str());
+                        }
+                        ImGui::EndTable();
+                    }
+                    ImGui::PopStyleVar();
+                    end_drop();
+                }
+            }
             const int n = static_cast<int>(card.figures.size());
             if (ImGui::BeginTable("##figures", n, ImGuiTableFlags_SizingStretchSame)) {
                 ImGui::TableNextRow();
@@ -918,32 +1130,6 @@ void FindObjectsWindow::draw_card() {
                 }
                 ImGui::EndTable();
             }
-            if (!card.classes.empty()) {
-                ImGui::Spacing();
-                const ImGuiTableFlags flags =
-                    ImGuiTableFlags_SizingStretchProp | ImGuiTableFlags_BordersInnerH;
-                if (ImGui::BeginTable("##per_class", 4, flags)) {
-                    ImGui::TableSetupColumn("Class", ImGuiTableColumnFlags_WidthStretch, 2.0f);
-                    ImGui::TableSetupColumn("Test labels", ImGuiTableColumnFlags_WidthStretch, 1.0f);
-                    ImGui::TableSetupColumn("Found", ImGuiTableColumnFlags_WidthStretch, 1.0f);
-                    ImGui::TableSetupColumn("Precision", ImGuiTableColumnFlags_WidthStretch, 1.0f);
-                    ImGui::PushStyleColor(ImGuiCol_Text, muted());
-                    ImGui::TableHeadersRow();
-                    ImGui::PopStyleColor();
-                    for (const fo::ClassFigures& row : card.classes) {
-                        ImGui::TableNextRow();
-                        ImGui::TableNextColumn();
-                        ImGui::TextUnformatted(row.name.c_str());
-                        ImGui::TableNextColumn();
-                        ImGui::TextUnformatted(row.labels.c_str());
-                        ImGui::TableNextColumn();
-                        ImGui::TextUnformatted(row.found.c_str());
-                        ImGui::TableNextColumn();
-                        ImGui::TextUnformatted(row.precision.c_str());
-                    }
-                    ImGui::EndTable();
-                }
-            }
         }
     }
     ImGui::EndChild();
@@ -952,59 +1138,7 @@ void FindObjectsWindow::draw_card() {
 void FindObjectsWindow::draw_options() {
     const float em = ImGui::GetFontSize();
     const bool busy = task_ != nullptr;
-    const bool saved = !project_path().empty();
-    const bool ready = can_learn() && saved;
-    ImGui::Spacing();
-    ImGui::SetNextItemOpen(options_open_, ImGuiCond_Always);
-    const bool open = ImGui::TreeNodeEx("Training options##options",
-                                        ImGuiTreeNodeFlags_NoTreePushOnOpen |
-                                            ImGuiTreeNodeFlags_FramePadding);
-    ImGui::SetItemTooltip("The file the snippets are kept in, and how it learns from them.");
-    if (open != options_open_) show_options(open);
-    if (!open) {
-        // What they are, folded.
-        ImGui::SameLine();
-        ImGui::PushStyleColor(ImGuiCol_Text, muted());
-        ImGui::TextUnformatted(fields_.options_text().c_str());
-        ImGui::PopStyleColor();
-        return;
-    }
-    if (!begin_form("##options_form")) return;
-    form_row("Training set");
-    ImGui::TextUnformatted(set_.name.c_str());
-    if (!set_.name.empty()) {
-        ImGui::SetItemTooltip("%s",
-                              fo::training_set_path(store(), project_path(), fields_.metres,
-                                                    fields_.pixels)
-                                  .c_str());
-    }
-    form_row("");
-    ImGui::BeginDisabled(!saved || busy);
-    if (ImGui::Button("Choose...")) {
-        const std::string now = fo::training_set_path(store(), project_path(), fields_.metres,
-                                                      fields_.pixels);
-        if (const auto picked = ask_save_file(window_, {{"Training sets", "h5"}},
-                                              folder_of(now), file_name(now))) {
-            choose_training_set(*picked);
-        }
-    }
-    ImGui::SetItemTooltip("%s", kChooseTip);
-    ImGui::EndDisabled();
-    ImGui::SameLine();
-    ImGui::BeginDisabled(!saved || busy || !fo::chosen_sets(store()).contains(project_path()));
-    if (ImGui::Button("Default")) default_training_set();
-    ImGui::SetItemTooltip("%s", kDefaultTip);
-    ImGui::EndDisabled();
-    ImGui::SameLine();
-    ImGui::BeginDisabled(!ready || busy);
-    if (ImGui::Button("Update")) update_training_set();
-    ImGui::SetItemTooltip("%s", kUpdateTip);
-    ImGui::EndDisabled();
-    if (!set_.label.empty()) {
-        form_row("");
-        wrapped_in(set_.label, set_.problem ? kAmber : muted());
-    }
-
+    if (!begin_panel_form("##options_form")) return;
     ImGui::BeginDisabled(busy);
     form_row("Split");
     ImGui::SetNextItemWidth(em * 6.5f);
@@ -1052,23 +1186,38 @@ void FindObjectsWindow::draw_options() {
 
 void FindObjectsWindow::draw_finding() {
     const float em = ImGui::GetFontSize();
+    const ImGuiStyle& style = ImGui::GetStyle();
     const bool busy = task_ != nullptr;
     const bool ready = can_learn() && !project_path().empty();
     step("3   Find objects");
-    if (!begin_form("##finding")) return;
-    form_row("Propose at");
-    ImGui::SetNextItemWidth(em * 6.5f);
+    const float gap = em * 0.9f;
+    const float box = em * 6.5f;
+    const float row = ImGui::CalcTextSize("Propose at").x + style.ItemSpacing.x + box + gap +
+                      primary_width("Find in Selected Group") + style.ItemSpacing.x +
+                      ImGui::CalcTextSize("Open in Model Review").x +
+                      style.FramePadding.x * 2.0f;
+    least_row_ = std::max(least_row_, row);
+    const float words = ImGui::CalcTextSize("sure or more").x + style.ItemSpacing.x;
+    const float room = ImGui::GetContentRegionAvail().x;
+
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextUnformatted("Propose at");
+    ImGui::SameLine();
+    ImGui::SetNextItemWidth(box);
     ImGui::BeginDisabled(busy);
     if (committed(ImGui::InputDouble("##threshold", &fields_.threshold, 0.05, 0.1, "%.2f"))) {
         fields_.hold();
     }
     ImGui::SetItemTooltip("%s", kThresholdTip);
     ImGui::EndDisabled();
-    ImGui::SameLine();
-    ImGui::PushStyleColor(ImGuiCol_Text, muted());
-    ImGui::TextUnformatted("sure or more");
-    ImGui::PopStyleColor();
-    form_row("");
+    // Said in full where the row has the room.
+    if (row + words <= room) {
+        ImGui::SameLine();
+        ImGui::PushStyleColor(ImGuiCol_Text, muted());
+        ImGui::TextUnformatted("sure or more");
+        ImGui::PopStyleColor();
+    }
+    ImGui::SameLine(0.0f, gap);
     if (primary_button("Find in Selected Group", ready && !busy && model_)) run_group();
     ImGui::SetItemTooltip("%s", kGroupTip);
     ImGui::SameLine();
@@ -1077,7 +1226,6 @@ void FindObjectsWindow::draw_finding() {
     if (ImGui::Button("Open in Model Review")) open_in_review();
     ImGui::SetItemTooltip("%s", kReviewTip);
     ImGui::EndDisabled();
-    ImGui::EndTable();
 }
 
 void FindObjectsWindow::draw_bottom() {
@@ -1205,8 +1353,14 @@ bool FindObjectsWindow::run_command(const std::string& command) {
         fields_changed(false);
         return true;
     }
-    if (verb == "options") {
-        show_options(rest == "on");
+    if (verb == "drop") {
+        static constexpr const char* kDrops[] = {"square", "classes", "look", "weights",
+                                                 "set", "options", "by_class", "none"};
+        if (std::none_of(std::begin(kDrops), std::end(kDrops),
+                         [&rest](const char* name) { return rest == name; })) {
+            return false;
+        }
+        drop_ask_ = rest;
         return true;
     }
     const std::optional<double> number = number_in(rest);

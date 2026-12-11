@@ -43,6 +43,13 @@ std::string file_name(const std::string& path) {
     return to_utf8(from_utf8(path).filename());
 }
 
+// The letters in ``text`` (UTF-8): what Python's len() counts.
+std::size_t letters(const std::string& text) {
+    return static_cast<std::size_t>(
+        std::count_if(text.begin(), text.end(),
+                      [](unsigned char c) { return (c & 0xC0) != 0x80; }));
+}
+
 // describe_file, or nothing where it cannot say (a file it throws on is
 // not a training set to use).
 std::optional<ts::FileInfo> described(const std::string& path) {
@@ -94,6 +101,14 @@ std::string Fields::options_text() const {
            " / " + std::to_string(test_share()) + dot + fixed(ratio, 0) + "x negatives" + dot +
            "batch " + std::to_string(batch) + dot + plural(epochs, "epoch") + dot + "mining " +
            std::to_string(mining);
+}
+
+std::string Fields::square_text() const {
+    return general(metres) + " m at " + std::to_string(pixels) + " px";
+}
+
+std::string Fields::look_text() const {
+    return second_look ? plural(views, "view") : "Off";
 }
 
 // -- the settings kept --------------------------------------------------------------------
@@ -244,6 +259,28 @@ SetTexts set_texts(const Settings& app, const std::string& project_path, double 
     return out;
 }
 
+std::string classes_text(const std::vector<ClassRow>& rows, bool by_name) {
+    std::size_t teachable = 0;
+    std::size_t ticked = 0;
+    std::string names;
+    for (const ClassRow& row : rows) {
+        if (!row.teachable) continue;
+        ++teachable;
+        if (!row.ticked) continue;
+        ++ticked;
+        names += (names.empty() ? "" : ", ") + row.name;
+    }
+    if (teachable == 0) return "None yet";
+    if (ticked == 0) return "None";
+    if (by_name && letters(names) <= kClassesFit) return names;
+    return std::to_string(ticked) + " of " + std::to_string(teachable);
+}
+
+std::string train_line(const SetTexts& set, const Fields& fields) {
+    const std::string what = set.problem ? set.label : fields.options_text();
+    return set.name.empty() ? what : set.name + " \xC2\xB7 " + what;
+}
+
 std::string describe_held(const ts::FileInfo& info) {
     std::int64_t total = 0;
     std::string each;
@@ -384,9 +421,15 @@ DetectorCard detector_card(const geolabeller::detection::DetectorModel* model, b
         return std::trunc(*n) == *n ? plural(static_cast<std::int64_t>(*n), word)
                                     : general(*n) + " " + word + "s";
     };
+    // Its classes by name while the names fit a line; else how many, the
+    // names kept for the line's tooltip.
     std::string classes;
     for (const std::string& name : model->classes) {
         classes += (classes.empty() ? "" : ", ") + name;
+    }
+    if (letters(classes) > kCardClassesFit) {
+        card.class_names = classes;
+        classes = std::to_string(model->classes.size()) + " classes";
     }
     card.details = count("labels", "label") + " from " + count("images", "image") + " \xC2\xB7 " +
                    classes + " \xC2\xB7 " + general(model->metres) + " m square at " +

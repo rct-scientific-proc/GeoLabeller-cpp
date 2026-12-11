@@ -31,6 +31,7 @@ namespace fo = geolabeller::view::findobjects;
 namespace ts = geolabeller::raster::trainingset;
 using Catch::Matchers::ContainsSubstring;
 using Catch::Matchers::EndsWith;
+using Catch::Matchers::StartsWith;
 
 namespace {
 
@@ -291,6 +292,20 @@ TEST_CASE("The detector's card says where it stands, on what it was trained, how
           "12 labels from 1 image \xC2\xB7 boat \xC2\xB7 10 m square at 64 px");
     CHECK(plain.note.empty());
     CHECK(plain.figures.empty());
+    CHECK(plain.class_names.empty());
+
+    // Classes whose names do not fit a line are counted, their names kept
+    // for the line's tooltip.
+    detection::DetectorModel many = fake_model();
+    many.classes.clear();
+    for (int k = 0; k < 9; ++k) many.classes.push_back("class " + std::to_string(k));
+    const fo::DetectorCard counted = fo::detector_card(&many, true, false);
+    CHECK(counted.details ==
+          "12 labels from 1 image \xC2\xB7 9 classes \xC2\xB7 10 m square at 64 px");
+    CHECK_THAT(counted.class_names, StartsWith("class 0, class 1, "));
+    many.classes = {std::string(19, 'a'), std::string(19, 'b')};     // 40 with the ", "
+    CHECK_THAT(fo::detector_card(&many, true, false).details,
+               ContainsSubstring(std::string(19, 'a') + ", " + std::string(19, 'b')));
 
     m.classes = {"boat", "buoy"};
     m.scores = Json{{"detector", {{"labels", 90}, {"hard_negatives", 900},
@@ -331,12 +346,73 @@ TEST_CASE("The detector's card says where it stands, on what it was trained, how
     CHECK(sparse.scored_on == "Test split: 4 labels and 0 hard negatives");
 }
 
-TEST_CASE("The training options in a line, for their folded header", "[find_objects]") {
+TEST_CASE("The training options in a line, under the buttons that set them",
+          "[find_objects]") {
     fo::Fields f;
     CHECK(f.options_text() == "split 70 / 15 / 15 \xC2\xB7 10x negatives \xC2\xB7 batch 64 "
                               "\xC2\xB7 100 epochs \xC2\xB7 mining 1");
     f.epochs = 1;
     CHECK_THAT(f.options_text(), ContainsSubstring("1 epoch \xC2\xB7"));
+}
+
+TEST_CASE("A drop-down shows what it is set to", "[find_objects]") {
+    fo::Fields f;
+    CHECK(f.square_text() == "30 m at 100 px");
+    f.metres = 24.5;
+    f.pixels = 128;
+    CHECK(f.square_text() == "24.5 m at 128 px");
+
+    CHECK(f.look_text() == "8 views");
+    f.views = 1;
+    CHECK(f.look_text() == "1 view");
+    f.second_look = false;
+    CHECK(f.look_text() == "Off");
+    // Its menu says the views the same way.
+    CHECK(std::string(fo::kViewChoices[0].text) == "8 views - any angle (overhead imagery)");
+    CHECK(std::string(fo::kViewChoices[2].text) == "1 view - as it is");
+
+    // The classes it learns by name while the names fit, else counted.
+    const auto row = [](const char* name, bool teachable, bool ticked) {
+        fo::ClassRow r;
+        r.name = name;
+        r.teachable = teachable;
+        r.ticked = ticked;
+        return r;
+    };
+    CHECK(fo::classes_text({}) == "None yet");
+    CHECK(fo::classes_text({row("buoy", false, false)}) == "None yet");
+    CHECK(fo::classes_text({row("boat", true, false), row("buoy", true, false)}) == "None");
+    const std::vector<fo::ClassRow> two = {row("boat", true, true), row("buoy", true, true),
+                                           row("wreck", true, false),
+                                           row("pier", false, false)};
+    CHECK(fo::classes_text(two) == "boat, buoy");
+    CHECK(fo::classes_text(two, false) == "2 of 3");
+    CHECK(fo::classes_text({row("container ship", true, true),
+                            row("fishing boat", true, true), row("buoy", true, true),
+                            row("wreck", true, false)}) == "3 of 4");
+    const std::string fits(fo::kClassesFit, 'a');
+    CHECK(fo::classes_text({row(fits.c_str(), true, true)}) == fits);
+    CHECK(fo::classes_text({row((fits + "a").c_str(), true, true)}) == "1 of 1");
+    // Letters are counted, not bytes: 24 of two bytes each still fit.
+    std::string accented;
+    for (std::size_t k = 0; k < fo::kClassesFit; ++k) accented += "\xC3\xA9";
+    CHECK(fo::classes_text({row(accented.c_str(), true, true)}) == accented);
+}
+
+TEST_CASE("The line under Train says the file and the options, or what is wrong",
+          "[find_objects]") {
+    const fo::Fields f;
+    fo::SetTexts set;
+    CHECK(fo::train_line(set, f) == f.options_text());      // unsaved: no file to name
+    set.name = "harbour.training-30m-100px.h5 (default)";
+    set.label = "Not made yet: Train or Update cuts the snippets into it.";
+    CHECK(fo::train_line(set, f) ==
+          "harbour.training-30m-100px.h5 (default) \xC2\xB7 " + f.options_text());
+    set.name = "elsewhere.h5";
+    set.label = "It holds 24 m squares at 128 px, not the square set above: set the "
+                "square back, or choose another file.";
+    set.problem = true;
+    CHECK(fo::train_line(set, f) == "elsewhere.h5 \xC2\xB7 " + set.label);
 }
 
 TEST_CASE("The labels have changed since the detector was trained", "[find_objects]") {
