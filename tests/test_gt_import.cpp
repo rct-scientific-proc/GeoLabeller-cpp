@@ -33,6 +33,7 @@
 #include "exactly.h"
 #include "json_compare.h"
 #include "scratch.h"
+#include "windows_values.h"
 
 using namespace geolabeller;
 using namespace geolabeller::testing;
@@ -329,6 +330,9 @@ Json lists_json(const std::vector<ProjectList>& lists) {
             case ProjectList::NextWaypointId:
                 out.push_back("next_waypoint_id");
                 break;
+            // An import has no business with it: named, so that one which
+            // touched it would differ from the Python app's list.
+            case ProjectList::ModelReview: out.push_back("model_review"); break;
         }
     }
     return out;
@@ -401,6 +405,7 @@ TEST_CASE("The preview says of a plan what the Python app's window says",
 TEST_CASE("The labels of a plan are added where and as the Python app adds "
           "them",
           "[gt_import]") {
+    WINDOWS_MATHS();
     for (const Case& one : all_cases()) {
         const Json& expected = *one.expected;
         const Project gt = project_from_json(one.gt);
@@ -457,6 +462,7 @@ TEST_CASE("The labels of a plan are added where and as the Python app adds "
 TEST_CASE("The whole import - labels, duplicates settled, message - leaves "
           "the project the Python app leaves, and is one step to undo",
           "[gt_import]") {
+    WINDOWS_MATHS();
     size_t steps = 0;
     size_t asked_times = 0;
     for (const Case& one : all_cases()) {

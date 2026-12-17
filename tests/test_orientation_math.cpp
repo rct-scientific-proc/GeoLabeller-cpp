@@ -21,6 +21,7 @@
 
 #include "core/orientation_math.h"
 #include "fixture_values.h"
+#include "windows_values.h"
 
 using namespace geolabeller;
 using namespace geolabeller::testing;
@@ -92,6 +93,7 @@ TEST_CASE("A CRS has a way to the ground where Python finds one") {
 }
 
 TEST_CASE("A drawn vector has the angle Python gives, to the last bit") {
+    WINDOWS_MATHS();
     int without_length = 0;
     for (const Json& entry : fixture().data["principal"]) {
         INFO("line: " << entry["line"].dump());
@@ -111,6 +113,7 @@ TEST_CASE("A drawn vector has the angle Python gives, to the last bit") {
 }
 
 TEST_CASE("A drawn line has the true heading and the length Python measures") {
+    WINDOWS_MATHS();
     int measured = 0;
     int headed = 0;
     int unmeasured = 0;

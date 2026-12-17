@@ -21,6 +21,7 @@
 #include "raster/chip_store.h"
 #include "raster/snippet_loader.h"
 #include "raster_fixture.h"
+#include "windows_values.h"
 
 using namespace geolabeller;
 using namespace geolabeller::testing;
@@ -130,6 +131,7 @@ TEST_CASE("a chip is scaled to 64 px as Pillow's box filter scales it",
 
 TEST_CASE("the store's files are named and its chips keyed as the Python "
           "app's", "[learn][store]") {
+    WINDOWS_PATHS();
     const Json data = json_file(rules_dir() + "pixels.json");
     CHECK(data["pixel_rule"].get<int>() == raster::kChipStorePixelRule);
     REQUIRE(data["files"].size() == 60);

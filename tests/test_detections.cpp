@@ -23,6 +23,7 @@
 #include "core/review_outcomes.h"
 #include "fixture_values.h"
 #include "scratch.h"
+#include "windows_values.h"
 
 using namespace geolabeller;
 using namespace geolabeller::testing;
@@ -88,6 +89,7 @@ std::vector<Json> records_of(const Json& items) {
 }  // namespace
 
 TEST_CASE("the proposals and detector paths are the Python app's", "[detections]") {
+    WINDOWS_PATHS();
     REQUIRE(cases()["paths"].size() == 6);
     for (const Json& c : cases()["paths"]) {
         const std::string project = c["project"].get<std::string>();

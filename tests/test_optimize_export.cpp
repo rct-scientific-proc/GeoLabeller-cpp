@@ -17,6 +17,7 @@
 #include "json_compare.h"
 #include "raster/optimize_export.h"
 #include "raster_fixture.h"
+#include "windows_values.h"
 
 using namespace geolabeller;
 using namespace geolabeller::testing;
@@ -370,6 +371,7 @@ TEST_CASE("The dialog's preview shows the folders and names to be made",
 
 TEST_CASE("An optimized copy holds what the Python app's copy holds",
           "[optimize_export][convert]") {
+    WINDOWS_MESSAGES();
     const World& w = world();
     for (const Json& entry : cases()["conversions"]) {
         const std::string source = entry["source"].get<std::string>();
@@ -441,6 +443,7 @@ TEST_CASE("An optimized copy holds what the Python app's copy holds",
 
 TEST_CASE("The images are optimized in turn, as the Python worker does",
           "[optimize_export][worker]") {
+    WINDOWS_MESSAGES();
     const World& w = world();
     for (const Json& run : cases()["workers"]) {
         const std::string folder =

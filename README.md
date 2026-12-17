@@ -115,9 +115,9 @@ debugger.
 ## Linux (experimental)
 
 The same sources and the same vcpkg manifest build and run on Linux with
-GCC. This is a trial, not a release: there is no Linux package, and some
-tests do not pass there yet (below). Tried on Ubuntu 26.04 under WSL 2 with
-GCC 15.2, CMake 4.2 and Ninja 1.13.
+GCC. This is a trial, not a release: there is no Linux package, and the
+tests whose expected values are Windows' own are skipped there (below).
+Tried on Ubuntu 26.04 under WSL 2 with GCC 15.2, CMake 4.2 and Ninja 1.13.
 
 The system packages the trial machine was given (vcpkg builds the libraries
 themselves; these are the compiler, the build tools its ports call, and the
@@ -161,11 +161,17 @@ What is different on Linux:
   it is not installed).
 - A path is one spelling, capitals and all, as the file system has it; on
   Windows two spellings of one file are one image.
-- 608 of the 640 test cases pass. The other 32 compare with what the Python
-  app gave on Windows: paths spelled the Windows way, Windows' rules for
-  file names and its error sentences, and the last digit of results that
-  come from the C maths library. One case of its own checks relocating
-  against what the Python app's functions give on Linux.
+- A project made on Windows opens: imagery that lies beside the project
+  file as it did there is found without a word (tried with the demo
+  project, its paths spelled with either slash). The project file keeps
+  the paths it was saved with until it is saved again.
+- 608 of the 640 test cases run, and pass. The other 32 are skipped, each
+  with its reason (`tests/windows_values.h`): they compare with what the
+  Python app gave on Windows, and the values are Windows' own - paths
+  spelled its way, its rules for file names and its error sentences, and
+  the last digit of results that come from the C maths library. One case
+  that runs only off Windows checks relocating against what the Python
+  app's functions give on Linux.
 
 ## Run
 

@@ -24,6 +24,7 @@
 
 #include "fixture_values.h"
 #include "view/axis_ruler.h"
+#include "windows_values.h"
 
 using namespace geolabeller;
 using namespace geolabeller::testing;
@@ -372,6 +373,7 @@ TEST_CASE("An image's ground metres a stored pixel are the ones Python "
 
 TEST_CASE("A view pixel covers what Python's canvas says and in its unit",
           "[rulers]") {
+    WINDOWS_MATHS();
     int on_map = 0, through_image = 0, in_pixels = 0;
     for (const Json& scene : cases()["scenes"]) {
         Built built;

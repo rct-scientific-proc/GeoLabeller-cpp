@@ -24,6 +24,7 @@
 #include "core/relocate.h"
 #include "json_compare.h"
 #include "scratch.h"
+#include "windows_values.h"
 
 using namespace geolabeller;
 using namespace geolabeller::testing;
@@ -485,6 +486,7 @@ TEST_CASE("A stored path is taken apart as Python's pathlib takes it apart",
 
 TEST_CASE("Two paths share the tail, and give the rule, the Python app finds",
           "[relocate][paths]") {
+    WINDOWS_PATHS();
     const Json fixture = read_json(kFixtures + "paths.json");
     std::vector<std::string> paths;
     for (const Json& one : fixture["parsed"]) {
@@ -528,6 +530,7 @@ TEST_CASE("Two paths share the tail, and give the rule, the Python app finds",
 
 TEST_CASE("One file is not given to two images, however its path is spelled",
           "[relocate][paths]") {
+    WINDOWS_PATHS();
     // An index written by hand, and a verifier that goes by a table: each
     // image is one spelling of a file and no other. No real verifier tells
     // two spellings apart; what this pins is which spellings are one file
@@ -571,6 +574,8 @@ TEST_CASE("One file is not given to two images, however its path is spelled",
 
 TEST_CASE("The scenarios' folder trees are made on this machine",
           "[relocate][disk]") {
+    WINDOWS_VALUES("the folder trees hold junctions, which only it "
+                   "has.");
     REQUIRE(scenarios().size() >= 10);
     int with_junctions = 0;
     for (const auto& scenario : scenarios()) {
@@ -583,6 +588,7 @@ TEST_CASE("The scenarios' folder trees are made on this machine",
 
 TEST_CASE("A candidate is the image, or is not, as the Python app judges",
           "[relocate][disk]") {
+    WINDOWS_PATHS();
     const auto with = scenarios_with("verify");
     REQUIRE(with.size() >= 4);
     int yes = 0;
@@ -634,6 +640,7 @@ TEST_CASE("The missing images are listed, with the progress reported",
 }
 
 TEST_CASE("A path's tail is looked for under a folder", "[relocate][disk]") {
+    WINDOWS_PATHS();
     const auto with = scenarios_with("resolve");
     REQUIRE(with.size() >= 4);
     int found = 0;
@@ -655,6 +662,7 @@ TEST_CASE("A path's tail is looked for under a folder", "[relocate][disk]") {
 
 TEST_CASE("A rule from one located file is applied to the others",
           "[relocate][disk]") {
+    WINDOWS_PATHS();
     const auto with = scenarios_with("rules");
     REQUIRE(with.size() >= 4);
     int applied = 0;
@@ -690,6 +698,7 @@ TEST_CASE("A rule from one located file is applied to the others",
 
 TEST_CASE("A folder is walked into the index the Python app builds",
           "[relocate][disk]") {
+    WINDOWS_PATHS();
     // The paths under one name come in the order the walk met them, and
     // the walk takes a folder's entries in the order the file system
     // lists them: by name on NTFS, where these fixtures were made.
@@ -723,6 +732,7 @@ TEST_CASE("A folder is walked into the index the Python app builds",
 
 TEST_CASE("Each missing image is matched against the index",
           "[relocate][disk]") {
+    WINDOWS_PATHS();
     const auto with = scenarios_with("match");
     REQUIRE(with.size() >= 8);
     std::map<std::string, int> statuses;
@@ -761,6 +771,7 @@ TEST_CASE("Each missing image is matched against the index",
 
 TEST_CASE("Imagery beside the project is found without a word",
           "[relocate][disk]") {
+    WINDOWS_PATHS();
     const auto with = scenarios_with("silently");
     REQUIRE(with.size() >= 9);
     int relocated_in_all = 0;
@@ -807,6 +818,7 @@ TEST_CASE("Imagery beside the project is found without a word",
 
 TEST_CASE("The Locate Missing Images window, a folder searched",
           "[relocate][disk]") {
+    WINDOWS_PATHS();
     const auto with = scenarios_with("search");
     REQUIRE(with.size() >= 9);
     for (const Scenario* scenario : with) {
@@ -845,6 +857,7 @@ TEST_CASE("The Locate Missing Images window, a folder searched",
 
 TEST_CASE("The Locate Missing Images window, one file located by hand",
           "[relocate][disk]") {
+    WINDOWS_PATHS();
     const auto with = scenarios_with("located");
     REQUIRE(with.size() >= 8);
     int found_in_all = 0;

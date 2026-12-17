@@ -24,6 +24,7 @@
 #include "core/project_io.h"
 #include "exactly.h"
 #include "json_compare.h"
+#include "windows_values.h"
 
 using namespace geolabeller;
 using namespace geolabeller::testing;
@@ -203,6 +204,7 @@ std::vector<std::string> ids_of(const std::vector<Stop>& stops) {
 
 TEST_CASE("A length is Python's hypot, and the runtime's is numpy's",
           "[known_objects]") {
+    WINDOWS_MATHS();
     const Json numbers = read_json(kFixtures + "numbers.json");
     REQUIRE(numbers["hypot"].size() > 1000);
     size_t differ = 0;
@@ -228,6 +230,7 @@ TEST_CASE("A length is Python's hypot, and the runtime's is numpy's",
 
 TEST_CASE("Map metres and degrees are the canvas's to the last digit",
           "[known_objects]") {
+    WINDOWS_MATHS();
     const Json numbers = read_json(kFixtures + "numbers.json");
     CHECK_THAT(kWorldWidth, IsExactly(numbers["world_width"].get<double>()));
     REQUIRE(numbers["to_mercator"].size() > 200);
@@ -250,6 +253,7 @@ TEST_CASE("Map metres and degrees are the canvas's to the last digit",
 
 TEST_CASE("A path is compared by one spelling, lowered as Windows does",
           "[known_objects]") {
+    WINDOWS_PATHS();
     const Json numbers = read_json(kFixtures + "numbers.json");
     REQUIRE(numbers["path_key"].size() > 20);
     for (const Json& one : numbers["path_key"]) {
@@ -291,6 +295,7 @@ TEST_CASE("Medians, and longitudes brought to one side of 180 degrees",
 
 TEST_CASE("The views that agree on an object's place are Python's clump",
           "[known_objects]") {
+    WINDOWS_MATHS();
     const Json clumps = read_json(kFixtures + "clumps.json");
     CHECK(clumps["numpy_from"].get<size_t>() == kClumpRuntimeHypotFrom);
     CHECK(clumps["clump_reach"].get<double>() == kClumpReach);
@@ -318,6 +323,8 @@ TEST_CASE("The views that agree on an object's place are Python's clump",
 
 TEST_CASE("The objects of a project are the Python app's, in its order",
           "[known_objects]") {
+    WINDOWS_VALUES("paths in its spelling, and the last digit of its "
+                   "C runtime's maths.");
     const std::string name =
         GENERATE_COPY(std::string("survey"), std::string("random"));
     CAPTURE(name);
@@ -346,6 +353,7 @@ TEST_CASE("The objects of a project are the Python app's, in its order",
 TEST_CASE("A label with no ground place of its own is where its image "
           "puts its pixel",
           "[known_objects]") {
+    WINDOWS_PATHS();
     const Project project = load_fixture("derived");
     const Json expected = read_json(kFixtures + "derived.objects.json");
     const ObjectIndex index = ObjectIndex::of(project);
@@ -381,6 +389,7 @@ TEST_CASE("Objects are found by the area they lie in", "[known_objects]") {
 
 TEST_CASE("The stops on an image are the Python app's, in its order",
           "[known_objects]") {
+    WINDOWS_MATHS();
     const std::string name =
         GENERATE_COPY(std::string("survey"), std::string("random"));
     CAPTURE(name);
@@ -449,6 +458,7 @@ TEST_CASE("The window a stop is shown in is the Python app's",
 
 TEST_CASE("An index of objects made by hand finds, skips and orders them",
           "[known_objects]") {
+    WINDOWS_PATHS();
     // tests/test_known_objects.py, IndexAndStopsTest
     const std::vector<ObjectPtr> objects = {
         object_at("n", 100.0, 900.0),

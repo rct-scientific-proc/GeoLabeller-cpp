@@ -16,6 +16,7 @@
 #include "json_compare.h"
 #include "raster/subimage_export.h"
 #include "raster_fixture.h"
+#include "windows_values.h"
 
 using namespace geolabeller;
 using namespace geolabeller::testing;
@@ -135,6 +136,7 @@ TEST_CASE("A part of an image keeps the image's own transform",
 
 TEST_CASE("Every label gets the sub-image the Python app cuts for it",
           "[subimage_export][export]") {
+    WINDOWS_MESSAGES();
     const World& w = world();
     for (const Json& run : cases()["runs"]) {
         const std::string name = run["name"].get<std::string>();

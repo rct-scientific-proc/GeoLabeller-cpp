@@ -36,6 +36,7 @@
 #include "raster/training_set.h"
 #include "raster_fixture.h"
 #include "scratch.h"
+#include "windows_values.h"
 
 using namespace geolabeller;
 using namespace geolabeller::testing;
@@ -571,6 +572,7 @@ TEST_CASE("The training set's constants are the Python app's",
 TEST_CASE("The training set's file is one a size, named as the Python app "
           "names it",
           "[training_set]") {
+    WINDOWS_PATHS();
     for (const Json& c : cases()["default_path"]) {
         INFO(c.dump());
         CHECK(ts::default_path(c["project"].get<std::string>(),
@@ -660,6 +662,7 @@ TEST_CASE("A new training set is written as the Python app writes it",
 TEST_CASE("A file that is not a training set of the size asked is refused in "
           "the Python app's words",
           "[training_set]") {
+    WINDOWS_PATHS();
     const Json& r = cases()["refusals"];
     std::filesystem::path dir = work_dir("refusals");
     for (const Json& c : r["cases"]) {

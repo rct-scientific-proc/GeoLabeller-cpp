@@ -21,6 +21,7 @@
 #include "raster/snippet_read.h"
 #include "raster/source.h"
 #include "raster_fixture.h"
+#include "windows_values.h"
 
 using namespace geolabeller;
 using namespace geolabeller::testing;
@@ -398,6 +399,7 @@ TEST_CASE("The picture of a whole image is the one the Python app reads",
 
 TEST_CASE("The hover snippet is planned as the Python app plans it",
           "[snippet_read][hover]") {
+    WINDOWS_MATHS();
     Sources sources;
     int planned = 0;
     for (const Json& entry : cases()["hover"]) {
