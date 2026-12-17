@@ -19,6 +19,7 @@
 #include "app/timing.h"
 #include "core/kml_export.h"
 #include "core/paths.h"
+#include "core/platform.h"
 #include "core/tool_settings.h"
 #include "core/version.h"
 
@@ -153,8 +154,7 @@ std::pair<std::string, bool> Ui::editor_save_state() const {
     }
     if (!name.empty()) {
         const std::time_t now = std::time(nullptr);
-        std::tm when{};
-        localtime_s(&when, &now);
+        const std::tm when = local_calendar(now);
         char at[16];
         std::strftime(at, sizeof at, "%H:%M:%S", &when);
         return {"\xE2\x9C\x93 All changes saved to " + name + " at " + at + ".",
@@ -226,8 +226,7 @@ void Ui::offer_recovery() {
             // Declined is not thrown away: set aside under a dated name,
             // the few latest kept, for File > Open Recovery...
             const std::time_t now = std::time(nullptr);
-            std::tm when{};
-            localtime_s(&when, &now);
+            const std::tm when = local_calendar(now);
             char stamp[32];
             std::strftime(stamp, sizeof stamp, "%Y%m%d-%H%M%S", &when);
             const std::filesystem::path folder = file.parent_path();

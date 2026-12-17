@@ -28,6 +28,7 @@
 
 #include "core/json.h"
 #include "core/paths.h"
+#include "core/platform.h"
 #include "core/python_random.h"
 #include "core/sha256.h"
 #include "fixture_values.h"
@@ -72,11 +73,11 @@ std::string copy_of(const std::string& fixture,
 // For check_training_set_from_cpp.py: a copy of ``path`` as ``name`` in
 // the folder GEOLABELLER_TRAINING_SET_KEEP names, when it names one.
 void keep(const std::string& path, const std::string& name) {
-    const wchar_t* folder = _wgetenv(L"GEOLABELLER_TRAINING_SET_KEEP");
-    if (folder == nullptr || *folder == L'\0') return;
-    std::filesystem::create_directories(folder);
+    const auto folder = environment_path("GEOLABELLER_TRAINING_SET_KEEP");
+    if (!folder) return;
+    std::filesystem::create_directories(*folder);
     std::filesystem::copy_file(
-        from_utf8(path), std::filesystem::path(folder) / from_utf8(name),
+        from_utf8(path), *folder / from_utf8(name),
         std::filesystem::copy_options::overwrite_existing);
 }
 
@@ -676,7 +677,7 @@ TEST_CASE("A file that is not a training set of the size asked is refused in "
         } else if (c["data"].is_array()) {
             std::string bytes;
             for (const Json& b : c["data"]) bytes += static_cast<char>(b.get<int>());
-            std::FILE* file = _wfopen(target.c_str(), L"wb");
+            std::FILE* file = open_file(target, "wb");
             REQUIRE(file != nullptr);
             std::fwrite(bytes.data(), 1, bytes.size(), file);
             std::fclose(file);

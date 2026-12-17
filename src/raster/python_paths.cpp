@@ -164,6 +164,11 @@ std::string as_native(const Parsed& path) {
         }
     }
     if (text.empty()) text = ".";
+#ifndef _WIN32
+    // Off Windows the system's own separator is "/", and a path written
+    // with "\" would name no file: str(path) as Python gives it there.
+    std::replace(text.begin(), text.end(), '\\', '/');
+#endif
     return text;
 }
 

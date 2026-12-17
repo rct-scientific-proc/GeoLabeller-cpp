@@ -1,7 +1,5 @@
 #include "core/relocate.h"
 
-#include <windows.h>
-
 #include <algorithm>
 #include <exception>
 #include <filesystem>
@@ -12,6 +10,7 @@
 
 #include "core/canonical_path.h"
 #include "core/paths.h"
+#include "core/platform.h"
 #include "core/python_lower.h"
 #include "core/reseat.h"
 
@@ -176,10 +175,6 @@ std::string windows_join(std::string_view path,
     return result.drive + result.root + result.rest;
 }
 
-std::string windows_join(std::string_view path, const std::string& name) {
-    return windows_join(path, std::vector<std::string>{name});
-}
-
 // str(PureWindowsPath(*parts)): the parts joined and written the Windows
 // way. Parts of a POSIX path come out with the root "\".
 std::string windows_text(const std::vector<std::string>& parts) {
@@ -207,9 +202,99 @@ std::string windows_normal(std::string_view path) {
     return normal;
 }
 
+// posixpath.join: ``paths`` after ``path``, an absolute one starting over.
+std::string posix_join(std::string_view path,
+                       const std::vector<std::string>& paths) {
+    std::string result(path);
+    for (const std::string& p : paths) {
+        if (p.starts_with('/')) {
+            result = p;
+        } else if (result.empty() || result.ends_with('/')) {
+            result += p;
+        } else {
+            result += '/';
+            result += p;
+        }
+    }
+    return result;
+}
+
+// posixpath.normpath.
+std::string posix_normal(std::string_view path) {
+    if (path.empty()) return ".";
+    const Split split = posix_split(path);
+    std::vector<std::string> kept;
+    for (std::string& piece : split_on(split.rest, '/')) {
+        if (piece.empty() || piece == ".") continue;
+        if (piece != ".." || (split.root.empty() && kept.empty()) ||
+            (!kept.empty() && kept.back() == "..")) {
+            kept.push_back(std::move(piece));
+        } else if (!kept.empty()) {
+            kept.pop_back();
+        }
+    }
+    std::string normal = split.root;
+    for (size_t i = 0; i < kept.size(); ++i) {
+        if (i > 0) normal += '/';
+        normal += kept[i];
+    }
+    return normal.empty() ? "." : normal;
+}
+
+// str(PurePosixPath(*parts)).
+std::string posix_text(const std::vector<std::string>& parts) {
+    if (parts.empty()) return ".";
+    const std::string joined = posix_join(
+        parts.front(),
+        std::vector<std::string>(parts.begin() + 1, parts.end()));
+    const ParsedPath parsed = parsed_as(joined, false);
+    std::string text = parsed.root;
+    for (size_t i = 0; i < parsed.tail.size(); ++i) {
+        if (i > 0) text += '/';
+        text += parsed.tail[i];
+    }
+    return text.empty() ? "." : text;
+}
+
+// -- os.path and PurePath: this system's own ---------------------------------
+//
+// The Python app asks os.path, which is ntpath on Windows and posixpath
+// elsewhere. So does this.
+
+#ifdef _WIN32
+constexpr bool kWindowsPaths = true;
+#else
+constexpr bool kWindowsPaths = false;
+#endif
+
+// os.path.join.
+std::string os_join(std::string_view path, const std::vector<std::string>& paths) {
+    return kWindowsPaths ? windows_join(path, paths) : posix_join(path, paths);
+}
+
+std::string os_join(std::string_view path, const std::string& name) {
+    return os_join(path, std::vector<std::string>{name});
+}
+
+// str(PurePath(*parts)).
+std::string os_text(const std::vector<std::string>& parts) {
+    return kWindowsPaths ? windows_text(parts) : posix_text(parts);
+}
+
 // os.path.abspath: against the current folder, ".." and doubled
 // separators settled.
 std::string absolute_path(const std::string& path) {
+    if (!kWindowsPaths) {
+        if (path.starts_with('/')) return posix_normal(path);
+        try {
+            std::error_code error;
+            const std::filesystem::path here =
+                std::filesystem::current_path(error);
+            if (!error) return posix_normal(posix_join(to_utf8(here), {path}));
+        } catch (const std::exception&) {
+        }
+        return posix_normal(path);
+    }
     const std::string normal = windows_normal(path);
     try {
         std::error_code error;
@@ -219,35 +304,6 @@ std::string absolute_path(const std::string& path) {
     } catch (const std::exception&) {
     }
     return normal;
-}
-
-// os.path.normcase: Windows' own lower-casing, separators as "\". Two
-// spellings of one file on this machine come out the same.
-std::string windows_normcase(std::string_view path) {
-    std::string text(path);
-    std::replace(text.begin(), text.end(), '/', '\\');
-    if (text.empty()) return text;
-    const int size = static_cast<int>(text.size());
-    const int wide_size =
-        MultiByteToWideChar(CP_UTF8, 0, text.data(), size, nullptr, 0);
-    if (wide_size <= 0) return text;
-    std::wstring wide(static_cast<size_t>(wide_size), L'\0');
-    MultiByteToWideChar(CP_UTF8, 0, text.data(), size, wide.data(), wide_size);
-    const int lower_size =
-        LCMapStringEx(LOCALE_NAME_INVARIANT, LCMAP_LOWERCASE, wide.data(),
-                      wide_size, nullptr, 0, nullptr, nullptr, 0);
-    if (lower_size <= 0) return text;
-    std::wstring lower(static_cast<size_t>(lower_size), L'\0');
-    LCMapStringEx(LOCALE_NAME_INVARIANT, LCMAP_LOWERCASE, wide.data(),
-                  wide_size, lower.data(), lower_size, nullptr, nullptr, 0);
-    const int out_size = WideCharToMultiByte(CP_UTF8, 0, lower.data(),
-                                             lower_size, nullptr, 0, nullptr,
-                                             nullptr);
-    if (out_size <= 0) return text;
-    std::string out(static_cast<size_t>(out_size), '\0');
-    WideCharToMultiByte(CP_UTF8, 0, lower.data(), lower_size, out.data(),
-                        out_size, nullptr, nullptr);
-    return out;
 }
 
 // -- the disk ----------------------------------------------------------------
@@ -393,7 +449,7 @@ std::optional<std::string> resolve_against_dir(const std::string& missing_path,
     const std::vector<std::string> parts = parse_path(missing_path).parts();
     std::optional<std::string> best;
     for (size_t count = 1; count < parts.size(); ++count) {
-        std::string candidate = windows_join(
+        std::string candidate = os_join(
             base_dir,
             std::vector<std::string>(
                 parts.end() - static_cast<std::ptrdiff_t>(count), parts.end()));
@@ -481,7 +537,7 @@ std::optional<PrefixRule> infer_prefix_rule(std::string_view old_path,
     if (shared == 0) return std::nullopt;
     const auto prefix = [shared](const std::vector<std::string>& parts) {
         if (parts.size() <= shared) return std::string();
-        return windows_text(std::vector<std::string>(
+        return os_text(std::vector<std::string>(
             parts.begin(), parts.end() - static_cast<std::ptrdiff_t>(shared)));
     };
     return PrefixRule{prefix(old_parts), prefix(new_parts)};
@@ -496,7 +552,7 @@ std::optional<std::string> apply_prefix_rule(std::string_view missing_path,
     for (size_t i = 0; i < old_parts.size(); ++i) {
         if (part_key(parts[i]) != part_key(old_parts[i])) return std::nullopt;
     }
-    std::string candidate = windows_join(
+    std::string candidate = os_join(
         rule.new_prefix,
         std::vector<std::string>(
             parts.begin() + static_cast<std::ptrdiff_t>(old_parts.size()),
@@ -527,13 +583,13 @@ BasenameIndex build_basename_index(
             ++seen;
             const std::string key = python_lower(name);
             if (wanted_names.count(key) != 0) {
-                index[key].push_back(windows_join(folder, name));
+                index[key].push_back(os_join(folder, name));
                 ++matches;
             }
         }
         if (progress) progress(seen, matches);
         for (auto name = folders.rbegin(); name != folders.rend(); ++name) {
-            std::string inner = windows_join(folder, *name);
+            std::string inner = os_join(folder, *name);
             // A link to a folder is not followed; a junction is.
             if (!on_disk(inner, Wanted::Link)) {
                 waiting.push_back(std::move(inner));
@@ -633,7 +689,7 @@ std::vector<Resolution> match_missing(
     std::map<std::string, std::vector<size_t>> claims;
     for (size_t i = 0; i < results.size(); ++i) {
         if (results[i].status == ResolutionStatus::Found) {
-            claims[windows_normcase(*results[i].new_path)].push_back(i);
+            claims[path_normcase(*results[i].new_path)].push_back(i);
         }
     }
     for (const auto& [file, claimants] : claims) {

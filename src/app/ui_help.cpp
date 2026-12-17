@@ -7,13 +7,10 @@
 #include <fstream>
 #include <sstream>
 
-#include <windows.h>
-
-#include <shellapi.h>
-
 #include "app/ui_parts.h"
 #include "core/debug_log.h"
 #include "core/paths.h"
+#include "core/platform.h"
 #include "core/version.h"
 
 namespace geolabeller::app {
@@ -61,10 +58,8 @@ void Ui::open_document(const char* name, const std::string& title,
         session_.say("Would open " + shown, 4000);
         return;
     }
-    const HINSTANCE result = ShellExecuteW(
-        nullptr, L"open", path.c_str(), nullptr, nullptr, SW_SHOWNORMAL);
-    if (reinterpret_cast<INT_PTR>(result) <= 32) {
-        // No program registered for it, or the shell refused: say where
+    if (!open_with_system(path)) {
+        // No program registered for it, or the system refused: say where
         // the file is so it can be opened by hand.
         message(title, "Could not open the document. It is at:\n\n" + shown);
         return;

@@ -1,7 +1,8 @@
 cmake_minimum_required(VERSION 3.26)
 
-# The dependencies are built release-only (triplets/x64-windows-geolabeller),
-# so there is no Debug configuration: RelWithDebInfo is the one to develop in.
+# The dependencies are built release-only (triplets/x64-windows-geolabeller,
+# and x64-linux-geolabeller on Linux), so there is no Debug configuration:
+# RelWithDebInfo is the one to develop in.
 set(CMAKE_CONFIGURATION_TYPES "RelWithDebInfo;Release" CACHE STRING "" FORCE)
 
 # GeoLabeller Slim's own version. Until 3.0.3 it was the number of the
@@ -26,6 +27,12 @@ if(MSVC)
     # development build as well: CMake's RelWithDebInfo default keeps it
     # all and links incrementally, which more than doubles the executable.
     add_link_options(/OPT:REF /OPT:ICF /INCREMENTAL:NO)
+else()
+    # GCC and Clang (Linux). The same thinning of library code nothing
+    # calls: each function in a section of its own, the unused ones dropped
+    # when the executable is linked.
+    add_compile_options(-Wall -ffunction-sections -fdata-sections)
+    add_link_options(-Wl,--gc-sections)
 endif()
 
 find_package(glfw3 CONFIG REQUIRED)

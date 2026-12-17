@@ -16,6 +16,7 @@
 #include "core/geo.h"
 #include "core/identity.h"
 #include "core/paths.h"
+#include "core/platform.h"
 #include "core/project_io.h"
 #include "core/settings.h"
 #include "view/session.h"
@@ -1697,7 +1698,7 @@ TEST_CASE("A folder's images are added under groups named as its folders",
     std::filesystem::create_directories(dir / "pass1");
     std::filesystem::create_directories(dir / "pass2" / "north");
     const auto touch = [](const std::filesystem::path& file) {
-        FILE* out = _wfopen(file.c_str(), L"wb");
+        FILE* out = open_file(file, "wb");
         REQUIRE(out != nullptr);
         std::fclose(out);
     };
@@ -1798,18 +1799,25 @@ TEST_CASE("Images found elsewhere take their new paths", "[session]") {
     b.session.set_classes({"vessel"});
     const LabelId on_a = b.label(a, 300.0, 400.0);
     const std::string old_path = b.layer(a).path;
-    const std::string new_path = canonical_path("D:/elsewhere/g/a.tif");
+    // A place that is a full path on this system: relocating settles a
+    // path against the current folder when it is not one.
+#ifdef _WIN32
+    const std::string elsewhere = "D:/elsewhere";
+#else
+    const std::string elsewhere = "/elsewhere";
+#endif
+    const std::string new_path = canonical_path(elsewhere + "/g/a.tif");
     b.files[new_path] = b.files[old_path];
     REQUIRE(b.session.history().can_undo());
 
     Resolution found;
     found.old_path = old_path;
     found.status = ResolutionStatus::Found;
-    found.new_path = "D:/elsewhere/g/a.tif";
+    found.new_path = elsewhere + "/g/a.tif";
     Resolution unknown;
     unknown.old_path = "C:/imagery/none.tif";
     unknown.status = ResolutionStatus::Found;
-    unknown.new_path = "D:/elsewhere/none.tif";
+    unknown.new_path = elsewhere + "/none.tif";
     REQUIRE(b.session.relocate_images({found, unknown}) ==
             std::make_pair(1, 1));
     REQUIRE(b.session.status() ==

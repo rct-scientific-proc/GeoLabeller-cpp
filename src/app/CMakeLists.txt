@@ -9,17 +9,21 @@ target_link_libraries(applib PUBLIC
     core raster view render learn
     glfw glad::glad imgui::imgui nfd::nfd nlohmann_json::nlohmann_json)
 
-# The icon and the file's version, as Windows shows them.
-set(GEOLABELLER_ICON "${CMAKE_SOURCE_DIR}/packaging/geolabel_icon.ico")
-configure_file("${CMAKE_CURRENT_SOURCE_DIR}/GeoLabeller.rc.in"
-               "${CMAKE_CURRENT_BINARY_DIR}/GeoLabeller.rc" @ONLY)
-
-add_executable(geolabeller WIN32 main.cpp
-               "${CMAKE_CURRENT_BINARY_DIR}/GeoLabeller.rc")
+if(WIN32)
+    # The icon and the file's version, as Windows shows them.
+    set(GEOLABELLER_ICON "${CMAKE_SOURCE_DIR}/packaging/geolabel_icon.ico")
+    configure_file("${CMAKE_CURRENT_SOURCE_DIR}/GeoLabeller.rc.in"
+                   "${CMAKE_CURRENT_BINARY_DIR}/GeoLabeller.rc" @ONLY)
+    add_executable(geolabeller WIN32 main.cpp
+                   "${CMAKE_CURRENT_BINARY_DIR}/GeoLabeller.rc")
+    # A windowed program (no console window), entered through main() all
+    # the same.
+    target_link_options(geolabeller PRIVATE /ENTRY:mainCRTStartup)
+else()
+    add_executable(geolabeller main.cpp)
+endif()
 set_target_properties(geolabeller PROPERTIES OUTPUT_NAME "GeoLabeller")
 target_link_libraries(geolabeller PRIVATE applib learn)
-# A windowed program (no console window), entered through main() all the same.
-target_link_options(geolabeller PRIVATE /ENTRY:mainCRTStartup)
 geolabeller_runtime_data(geolabeller)
 geolabeller_documents(geolabeller)
 geolabeller_licenses(geolabeller)
@@ -36,18 +40,20 @@ install(FILES ${GEOLABELLER_MODELS} DESTINATION "models")
 # redistributable of this compiler's year, and an install for one user
 # needs no administrator to get it. The C runtime proper (the
 # api-ms-win-crt-* names) is part of Windows 10 and later.
-set(CMAKE_INSTALL_SYSTEM_RUNTIME_LIBS_SKIP TRUE)
-set(CMAKE_INSTALL_UCRT_LIBRARIES FALSE)
-include(InstallRequiredSystemLibraries)
-set(GEOLABELLER_RUNTIME_LIBS ${CMAKE_INSTALL_SYSTEM_RUNTIME_LIBS})
-# Not ones a plain C++ program loads: the Concurrency Runtime and C++/CX.
-list(FILTER GEOLABELLER_RUNTIME_LIBS EXCLUDE REGEX "(concrt|vccorlib)[0-9]*[.]dll$")
-if(GEOLABELLER_RUNTIME_LIBS)
-    install(PROGRAMS ${GEOLABELLER_RUNTIME_LIBS} DESTINATION ".")
-else()
-    message(WARNING
-        "The Visual C++ runtime DLLs were not found (the compiler's Redist "
-        "folder): an installed copy will need Microsoft's redistributable.")
+if(MSVC)
+    set(CMAKE_INSTALL_SYSTEM_RUNTIME_LIBS_SKIP TRUE)
+    set(CMAKE_INSTALL_UCRT_LIBRARIES FALSE)
+    include(InstallRequiredSystemLibraries)
+    set(GEOLABELLER_RUNTIME_LIBS ${CMAKE_INSTALL_SYSTEM_RUNTIME_LIBS})
+    # Not ones a plain C++ program loads: the Concurrency Runtime and C++/CX.
+    list(FILTER GEOLABELLER_RUNTIME_LIBS EXCLUDE REGEX "(concrt|vccorlib)[0-9]*[.]dll$")
+    if(GEOLABELLER_RUNTIME_LIBS)
+        install(PROGRAMS ${GEOLABELLER_RUNTIME_LIBS} DESTINATION ".")
+    else()
+        message(WARNING
+            "The Visual C++ runtime DLLs were not found (the compiler's Redist "
+            "folder): an installed copy will need Microsoft's redistributable.")
+    endif()
 endif()
 # Of what vcpkg leaves in share/proj and share/gdal, only the data read at
 # run time: not the CMake files for building against the libraries, the

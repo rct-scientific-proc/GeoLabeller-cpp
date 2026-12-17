@@ -5,6 +5,7 @@
 #include <catch2/catch_test_macros.hpp>
 
 #include "core/paths.h"
+#include "core/platform.h"
 #include "core/sha256.h"
 #include "core/version.h"
 
@@ -44,7 +45,11 @@ TEST_CASE("The executable's folder holds the PROJ and GDAL data", "[core]") {
 
 TEST_CASE("The operating system is named with its build", "[core]") {
     const std::string system = operating_system();
+#ifdef _WIN32
     CHECK(system.rfind("Windows", 0) == 0);
+#else
+    CHECK(system.find("Linux") != std::string::npos);
+#endif
     CHECK(system.find('(') != std::string::npos);
     CHECK(system.find("0.0.0") == std::string::npos);
 }
@@ -53,10 +58,9 @@ TEST_CASE("The settings folder can be pointed elsewhere", "[core]") {
     // A test run must never read or write the user's own settings.
     const std::filesystem::path elsewhere =
         std::filesystem::temp_directory_path() / "geolabeller-test-settings";
-    REQUIRE(_wputenv_s(L"GEOLABELLER_SETTINGS_DIR",
-                       elsewhere.wstring().c_str()) == 0);
+    REQUIRE(set_environment("GEOLABELLER_SETTINGS_DIR", elsewhere));
     CHECK(settings_dir() == elsewhere);
-    REQUIRE(_wputenv_s(L"GEOLABELLER_SETTINGS_DIR", L"") == 0);
+    REQUIRE(set_environment("GEOLABELLER_SETTINGS_DIR", {}));
     CHECK(settings_dir() != elsewhere);
     CHECK(settings_dir().filename() == "GeoLabellerCpp");
 }

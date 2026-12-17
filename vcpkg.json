@@ -17,7 +17,7 @@
     { "name": "proj", "default-features": false, "features": ["tiff"] },
     "nlohmann-json",
     "pugixml",
-    "nativefiledialog-extended",
+    { "name": "nativefiledialog-extended", "default-features": false },
     "glm",
     "spdlog",
     "picosha2",

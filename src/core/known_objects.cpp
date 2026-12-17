@@ -1,7 +1,5 @@
 #include "core/known_objects.h"
 
-#include <windows.h>
-
 #include <algorithm>
 #include <cmath>
 #include <limits>
@@ -10,34 +8,11 @@
 
 #include "core/canonical_path.h"
 #include "core/hypot.h"
+#include "core/platform.h"
 
 namespace geolabeller {
 
 namespace {
-
-std::wstring widen(const std::string& text) {
-    const int size = MultiByteToWideChar(
-        CP_UTF8, 0, text.data(), static_cast<int>(text.size()), nullptr, 0);
-    std::wstring wide(static_cast<size_t>(std::max(size, 0)), L'\0');
-    if (size > 0) {
-        MultiByteToWideChar(CP_UTF8, 0, text.data(),
-                            static_cast<int>(text.size()), wide.data(), size);
-    }
-    return wide;
-}
-
-std::string narrow(const std::wstring& wide) {
-    const int size = WideCharToMultiByte(
-        CP_UTF8, 0, wide.data(), static_cast<int>(wide.size()), nullptr, 0,
-        nullptr, nullptr);
-    std::string text(static_cast<size_t>(std::max(size, 0)), '\0');
-    if (size > 0) {
-        WideCharToMultiByte(CP_UTF8, 0, wide.data(),
-                            static_cast<int>(wide.size()), text.data(), size,
-                            nullptr, nullptr);
-    }
-    return text;
-}
 
 // Python's a % b for b > 0: the remainder takes the divisor's sign.
 double python_mod(double a, double b) {
@@ -141,23 +116,9 @@ std::optional<KnownObject> make_object(
 }  // namespace
 
 std::string path_key(std::string_view path) {
-    std::string text = canonical_path(path);
-    if (text.empty()) return text;
-    std::replace(text.begin(), text.end(), '/', '\\');
-    const std::wstring wide = widen(text);
-    // The call Python's os.path.normcase makes.
-    const int size =
-        LCMapStringEx(LOCALE_NAME_INVARIANT, LCMAP_LOWERCASE, wide.data(),
-                      static_cast<int>(wide.size()), nullptr, 0, nullptr,
-                      nullptr, 0);
-    if (size <= 0) return text;
-    std::wstring lowered(static_cast<size_t>(size), L'\0');
-    const int mapped =
-        LCMapStringEx(LOCALE_NAME_INVARIANT, LCMAP_LOWERCASE, wide.data(),
-                      static_cast<int>(wide.size()), lowered.data(), size,
-                      nullptr, nullptr, 0);
-    lowered.resize(static_cast<size_t>(std::max(mapped, 0)));
-    return narrow(lowered);
+    // os.path.normcase of the one spelling: on Windows "\" between the
+    // parts and the system's own lower-casing, elsewhere the path as it is.
+    return path_normcase(canonical_path(path));
 }
 
 MapPoint to_mercator(const LatLon& place) {

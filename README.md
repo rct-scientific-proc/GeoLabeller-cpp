@@ -112,6 +112,61 @@ build time and disk), and MSVC cannot link debug code against release
 libraries. RelWithDebInfo has full debug information and steps well in the
 debugger.
 
+## Linux (experimental)
+
+The same sources and the same vcpkg manifest build and run on Linux with
+GCC. This is a trial, not a release: there is no Linux package, and some
+tests do not pass there yet (below). Tried on Ubuntu 26.04 under WSL 2 with
+GCC 15.2, CMake 4.2 and Ninja 1.13.
+
+The system packages the trial machine was given (vcpkg builds the libraries
+themselves; these are the compiler, the build tools its ports call, and the
+X11 and OpenGL headers GLFW needs):
+
+```sh
+sudo apt install build-essential ninja-build cmake pkg-config git curl zip unzip tar \
+    autoconf automake libtool autoconf-archive libltdl-dev bison flex nasm \
+    python3 python3-venv \
+    libgl-dev libglu1-mesa-dev libegl-dev libx11-dev libxrandr-dev \
+    libxinerama-dev libxcursor-dev libxi-dev libxext-dev libxkbcommon-dev
+```
+
+Then, from this folder:
+
+```sh
+git clone https://github.com/microsoft/vcpkg ~/vcpkg
+~/vcpkg/bootstrap-vcpkg.sh -disableMetrics
+export VCPKG_ROOT=~/vcpkg
+cmake --preset linux              # first time: builds the dependencies
+cmake --build --preset linux-dev  # RelWithDebInfo
+out/build-linux/bin/RelWithDebInfo/geolabeller_tests
+```
+
+The dependencies take about a quarter of an hour the first time (ONNX
+Runtime is half of it). Under WSL, keep
+the Windows folders out of `PATH` for the configure
+(`PATH=/usr/local/bin:/usr/bin:/bin cmake --preset linux`): CMake searches
+every `PATH` folder for each library, and the Windows ones are slow to reach.
+
+What is different on Linux:
+
+- Settings are kept in `$XDG_CONFIG_HOME/GeoLabellerCpp`
+  (`~/.config/GeoLabellerCpp`). The Python app's settings are not brought
+  over at the first start: that reads the Windows registry.
+- The file dialogs are the desktop's own, asked for through
+  xdg-desktop-portal; Help's documents open with `xdg-open`. Neither has
+  been tried by hand yet: the trial ran the tests, the console modes and
+  pictures of the window (`--screenshot`).
+- The window is lettered in DejaVu Sans (Noto Sans or Liberation Sans when
+  it is not installed).
+- A path is one spelling, capitals and all, as the file system has it; on
+  Windows two spellings of one file are one image.
+- 608 of the 640 test cases pass. The other 32 compare with what the Python
+  app gave on Windows: paths spelled the Windows way, Windows' rules for
+  file names and its error sentences, and the last digit of results that
+  come from the C maths library. One case of its own checks relocating
+  against what the Python app's functions give on Linux.
+
 ## Run
 
 ```powershell

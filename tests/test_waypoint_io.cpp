@@ -279,7 +279,14 @@ TEST_CASE("A file that cannot be opened is refused in Python's sentence") {
     const std::filesystem::path missing = scratch_file("no such file.gpx");
     CHECK(refusal(missing) == sentence("missing", missing));
     const std::filesystem::path folder = scratch_file("x").parent_path();
+#ifdef _WIN32
     CHECK(refusal(folder) == sentence("folder", folder));
+#else
+    // Windows refuses a folder opened as a file with "Permission denied";
+    // elsewhere the system says what it is, and Python passes that on.
+    CHECK(refusal(folder) ==
+          "Could not read " + to_utf8(folder) + ": Is a directory");
+#endif
 
     // The file's name is given as it was asked for, beyond ASCII too.
     const std::filesystem::path odd =

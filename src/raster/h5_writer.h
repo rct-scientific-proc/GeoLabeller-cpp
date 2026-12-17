@@ -152,7 +152,10 @@ public:
     // made before anything is written.
     H5DatasetWriter(const std::string& path, int height, int width,
                     int channels, std::vector<std::string> classes,
-                    const Storage& storage = {});
+                    const Storage& storage);
+    // The same, with Storage as it is by default.
+    H5DatasetWriter(const std::string& path, int height, int width,
+                    int channels, std::vector<std::string> classes);
     // Closes the file without writing what is still buffered: close()
     // writes it.
     ~H5DatasetWriter();

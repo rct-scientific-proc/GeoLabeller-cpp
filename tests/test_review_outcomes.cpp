@@ -85,6 +85,11 @@ TEST_CASE("Notes are written into a review file byte for byte as Python writes t
     int n = 0;
     for (const Json& one : cases) {
         INFO(one["name"].get<std::string>());
+#ifndef _WIN32
+        // Only Windows refuses to put a file in a read-only file's place;
+        // elsewhere the folder says who may, and os.replace goes through.
+        if (one["read_only"].get<bool>()) continue;
+#endif
         const std::filesystem::path folder = root / ("case_" + std::to_string(n++));
         std::filesystem::create_directories(folder);
         const std::filesystem::path path = folder / "review.json";

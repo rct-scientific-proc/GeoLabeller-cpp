@@ -2,8 +2,6 @@
 // Python app's app/relocate.py (tests/oracle/make_relocate_fixtures.py made
 // the fixtures): Python's str.lower(), stored paths of both systems taken
 // apart, and scenarios played on a real folder tree.
-#include <windows.h>
-
 #include <algorithm>
 #include <cstdlib>
 #include <filesystem>
@@ -122,11 +120,17 @@ public:
                 root_ / from_utf8(junction["path"].get<std::string>());
             const std::filesystem::path target =
                 root_ / from_utf8(junction["target"].get<std::string>());
+#ifdef _WIN32
             const std::wstring command = L"cmd /c mklink /J \"" +
                                          link.wstring() + L"\" \"" +
                                          target.wstring() + L"\" >nul 2>&1";
             junctions_made_ = _wsystem(command.c_str()) == 0 && junctions_made_;
             junctions_.push_back(link);
+#else
+            (void)link;
+            (void)target;
+            junctions_made_ = false;
+#endif
         }
     }
 
@@ -1045,3 +1049,70 @@ TEST_CASE("Relocating is refused where the Python app would raise",
     CHECK(wanted_names({project.image(recorded)}) ==
           std::set<std::string>{"a.tif"});
 }
+
+#ifndef _WIN32
+
+// Off Windows the Python app's os.path is posixpath: paths are joined with
+// "/", a prefix is written as PurePosixPath writes it, and a link to a
+// folder is not walked into. The fixtures above were made on Windows, so
+// this side has a case of its own: what the app's matching functions gave
+// under Python 3.14 on Ubuntu for this small tree (they need only the
+// standard library), the tree's folder written here as ``root``.
+TEST_CASE("Off Windows paths are joined and files found the POSIX way",
+          "[relocate][disk]") {
+    const std::filesystem::path made = scratch_root() / "relocate_posix";
+    std::error_code ignored;
+    std::filesystem::remove_all(made, ignored);
+    for (const char* relative : {"new/pass/a.tif", "new/pass/B.TIF",
+                                 "new/other/a.tif", "new/pass/deep/c.tif"}) {
+        const std::filesystem::path file = made / relative;
+        std::filesystem::create_directories(file.parent_path());
+        std::ofstream(file, std::ios::binary).flush();
+    }
+    const std::string root = to_utf8(std::filesystem::canonical(made));
+    std::filesystem::create_directory_symlink(from_utf8(root + "/new/pass"),
+                                              from_utf8(root + "/new/link"));
+
+    // One file located by hand gives the rule, from a path stored on
+    // either system.
+    const auto rule =
+        infer_prefix_rule("/old/data/pass/a.tif", root + "/new/pass/a.tif");
+    REQUIRE(rule);
+    CHECK(rule->old_prefix == "/old/data");
+    CHECK(rule->new_prefix == root + "/new");
+    const auto windows_rule = infer_prefix_rule("D:\\old\\data\\pass\\a.tif",
+                                                root + "/new/pass/a.tif");
+    REQUIRE(windows_rule);
+    CHECK(windows_rule->old_prefix == "D:\\/old/data");
+    CHECK(windows_rule->new_prefix == root + "/new");
+    CHECK_FALSE(infer_prefix_rule("/old/data/pass/a.tif",
+                                  root + "/new/pass/deep/c.tif"));
+
+    // The rule applied to the others.
+    CHECK(apply_prefix_rule("/old/data/pass/deep/c.tif", *rule) ==
+          root + "/new/pass/deep/c.tif");
+    CHECK_FALSE(apply_prefix_rule("/old/data/pass/deep/zz.tif", *rule));
+    CHECK(apply_prefix_rule("d:/OLD/data/pass/deep/c.tif", *windows_rule) ==
+          root + "/new/pass/deep/c.tif");
+    CHECK_FALSE(apply_prefix_rule("d:/OLD/data/pass/deep/zz.tif", *windows_rule));
+    // B.TIF is not b.tif to this file system: the stored name finds nothing.
+    CHECK_FALSE(apply_prefix_rule("/old/data/pass/b.tif", *rule));
+
+    // A path's tail looked for under a folder.
+    CHECK(resolve_against_dir("/elsewhere/x/pass/a.tif", root + "/new") ==
+          root + "/new/pass/a.tif");
+    CHECK(resolve_against_dir("E:\\elsewhere\\x\\pass\\deep\\c.tif",
+                              root + "/new") == root + "/new/pass/deep/c.tif");
+    CHECK_FALSE(resolve_against_dir("/elsewhere/x/pass/none.tif", root + "/new"));
+
+    // The folder walked: every file once, the link not gone through.
+    BasenameIndex index = build_basename_index(root, {"a.tif", "b.tif", "c.tif"});
+    for (auto& [name, paths] : index) std::sort(paths.begin(), paths.end());
+    CHECK(index ==
+          BasenameIndex{{"a.tif", {root + "/new/other/a.tif", root + "/new/pass/a.tif"}},
+                        {"b.tif", {root + "/new/pass/B.TIF"}},
+                        {"c.tif", {root + "/new/pass/deep/c.tif"}}});
+    std::filesystem::remove_all(made, ignored);
+}
+
+#endif  // !_WIN32

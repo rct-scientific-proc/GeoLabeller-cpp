@@ -12,7 +12,7 @@
 #include <random>
 #include <string>
 
-#include <process.h>
+#include "core/platform.h"
 
 namespace geolabeller::testing {
 
@@ -25,7 +25,7 @@ inline const std::string& run_token() {
         std::random_device random;
         char text[16];
         std::snprintf(text, sizeof text, "%08x", static_cast<unsigned>(random()));
-        return std::to_string(_getpid()) + "-" + text;
+        return std::to_string(geolabeller::process_id()) + "-" + text;
     }();
     return token;
 }

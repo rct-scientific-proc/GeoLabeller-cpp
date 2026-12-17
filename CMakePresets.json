@@ -11,16 +11,36 @@
         "VCPKG_TARGET_TRIPLET": "x64-windows-geolabeller",
         "VCPKG_OVERLAY_TRIPLETS": "${sourceDir}/triplets"
       }
+    },
+    {
+      "name": "linux",
+      "displayName": "Linux x64 (GCC + Ninja + vcpkg)",
+      "generator": "Ninja Multi-Config",
+      "binaryDir": "${sourceDir}/out/build-linux",
+      "toolchainFile": "$env{VCPKG_ROOT}/scripts/buildsystems/vcpkg.cmake",
+      "cacheVariables": {
+        "VCPKG_TARGET_TRIPLET": "x64-linux-geolabeller",
+        "VCPKG_HOST_TRIPLET": "x64-linux-geolabeller",
+        "VCPKG_OVERLAY_TRIPLETS": "${sourceDir}/triplets"
+      }
     }
   ],
   "buildPresets": [
     { "name": "dev", "configurePreset": "windows", "configuration": "RelWithDebInfo" },
-    { "name": "release", "configurePreset": "windows", "configuration": "Release" }
+    { "name": "release", "configurePreset": "windows", "configuration": "Release" },
+    { "name": "linux-dev", "configurePreset": "linux", "configuration": "RelWithDebInfo" },
+    { "name": "linux-release", "configurePreset": "linux", "configuration": "Release" }
   ],
   "testPresets": [
     {
       "name": "dev",
       "configurePreset": "windows",
+      "configuration": "RelWithDebInfo",
+      "output": { "outputOnFailure": true }
+    },
+    {
+      "name": "linux-dev",
+      "configurePreset": "linux",
       "configuration": "RelWithDebInfo",
       "output": { "outputOnFailure": true }
     }

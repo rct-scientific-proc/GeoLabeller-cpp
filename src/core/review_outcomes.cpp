@@ -9,14 +9,10 @@
 
 #include "core/hypot.h"
 #include "core/paths.h"
+#include "core/platform.h"
 #include "core/python_lower.h"
 #include "core/python_text.h"
 #include "core/review_source.h"
-
-// Last, and its "near" and "far" taken back: Chip::near is a field.
-#include <windows.h>
-#undef near
-#undef far
 
 namespace geolabeller {
 
@@ -38,31 +34,10 @@ std::optional<double> number(const Json* value) {
     return n;
 }
 
-// A path as a Windows OSError names it: backslashes, in repr's quotes.
+// A path as an OSError of this system names it (backslashes on Windows),
+// in repr's quotes.
 std::string shown(std::filesystem::path path) {
     return python_repr(to_utf8(path.make_preferred()));
-}
-
-// What FormatMessage says for ``error``, as Python words a WinError: no
-// trailing full stop or line end.
-std::string windows_text(const std::error_code& error) {
-    std::string text = error.message();
-    while (!text.empty() &&
-           (static_cast<unsigned char>(text.back()) <= ' ' || text.back() == '.')) {
-        text.pop_back();
-    }
-    return "[WinError " + std::to_string(error.value()) + "] " + text;
-}
-
-// os.replace(source, target): MoveFileExW with MOVEFILE_REPLACE_EXISTING,
-// as Python calls it. Not std::filesystem::rename, which replaces a
-// read-only file - Python refuses one, and the window says why.
-std::error_code replace_file(const std::filesystem::path& source,
-                             const std::filesystem::path& target) {
-    if (MoveFileExW(source.c_str(), target.c_str(), MOVEFILE_REPLACE_EXISTING)) {
-        return {};
-    }
-    return {static_cast<int>(GetLastError()), std::system_category()};
 }
 
 }  // namespace
@@ -209,7 +184,7 @@ void write_file_whole(const std::filesystem::path& path,
         discard();
         throw ReviewFileError(
             failed.value() == 5 ? "PermissionError" : "OSError",
-            windows_text(failed) + ": " + shown(temporary) + " -> " + shown(path));
+            os_error_words(failed) + ": " + shown(temporary) + " -> " + shown(path));
     }
 }
 
@@ -262,7 +237,7 @@ void replace_file_or_throw(const std::filesystem::path& source,
     if (failed) {
         throw ReviewFileError(
             failed.value() == 5 ? "PermissionError" : "OSError",
-            windows_text(failed) + ": " + shown(source) + " -> " + shown(target));
+            os_error_words(failed) + ": " + shown(source) + " -> " + shown(target));
     }
 }
 

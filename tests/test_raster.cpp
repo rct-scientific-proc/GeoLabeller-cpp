@@ -5,7 +5,6 @@
 #include <cstdint>
 #include <filesystem>
 #include <fstream>
-#include <process.h>
 #include <string>
 #include <vector>
 

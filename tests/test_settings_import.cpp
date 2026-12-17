@@ -16,10 +16,12 @@
 
 #include <catch2/catch_test_macros.hpp>
 
-#include <process.h>
+#ifdef _WIN32
 #include <windows.h>
+#endif
 
 #include "core/json.h"
+#include "core/platform.h"
 #include "core/settings.h"
 #include "core/settings_import.h"
 #include "scratch.h"
@@ -38,6 +40,8 @@ Json sessions() {
     text << in.rdbuf();
     return Json::parse(text.str())["sessions"];
 }
+
+#ifdef _WIN32
 
 std::wstring wide(const std::string& text) {
     const int size = MultiByteToWideChar(CP_UTF8, 0, text.data(),
@@ -61,7 +65,7 @@ std::vector<BYTE> bytes_of(const std::string& hex) {
 class ThrowawayKey {
 public:
     explicit ThrowawayKey(int session)
-        : path_(kTestRoot + "\\SettingsImport_" + std::to_string(_getpid()) + "_" +
+        : path_(kTestRoot + "\\SettingsImport_" + std::to_string(process_id()) + "_" +
                 std::to_string(session)) {
         remove();
     }
@@ -124,6 +128,8 @@ Json found_json(const ForeignSetting& found) {
     return out;
 }
 
+#endif  // _WIN32
+
 ForeignSetting foreign_of(const Json& found) {
     ForeignSetting out;
     out.key = found["key"].get<std::string>();
@@ -162,6 +168,8 @@ nlohmann::json numbers_as_doubles(const Json& value) {
 
 }  // namespace
 
+#ifdef _WIN32
+
 TEST_CASE("The registry is read as QSettings wrote it", "[settings_import]") {
     const Json all = sessions();
     REQUIRE(all.size() >= 20);
@@ -188,6 +196,8 @@ TEST_CASE("The registry is read as QSettings wrote it", "[settings_import]") {
                 numbers_as_doubles(session["expected"]));
     }
 }
+
+#endif  // _WIN32
 
 TEST_CASE("What the Python app wrote becomes the C++ app's settings",
           "[settings_import]") {
@@ -249,8 +259,13 @@ TEST_CASE("The settings brought over are read as the app reads them", "[settings
 }
 
 TEST_CASE("No Python settings is nothing brought", "[settings_import]") {
+#ifdef _WIN32
     const ThrowawayKey key(-1);     // made by nobody: not there
     REQUIRE(read_registry_settings(key.path()).empty());
+#else
+    // No registry here: nothing is found, whatever is asked for.
+    REQUIRE(read_registry_settings(kTestRoot).empty());
+#endif
     REQUIRE(imported_settings({}).empty());
     Settings settings;
     settings.merge(Json::object());

@@ -5,6 +5,7 @@
 // compared by what the file holds once read back (h5_describe.cpp, which
 // reads through the HDF5 library and not through the export's code), and
 // the main window's part.
+#include <cctype>
 #include <cstdlib>
 #include <filesystem>
 #include <fstream>
@@ -19,6 +20,7 @@
 
 #include "core/canonical_path.h"
 #include "core/paths.h"
+#include "core/platform.h"
 #include "core/project.h"
 #include "core/project_io.h"
 #include "core/python_random.h"
@@ -89,6 +91,29 @@ const World& world() {
         return w;
     }();
     return made;
+}
+
+// HDF5 ends its "unable to open file" sentence with the flags it gave the
+// system's open(), which each system numbers its own way: off Windows
+// (where the expected sentences were made) they are not compared.
+std::string without_open_flags(std::string text) {
+#ifndef _WIN32
+    const std::string key = "o_flags = ";
+    for (size_t at = text.find(key); at != std::string::npos;
+         at = text.find(key, at + key.size())) {
+        size_t end = at + key.size();
+        while (end < text.size() &&
+               std::isxdigit(static_cast<unsigned char>(text[end]))) {
+            ++end;
+        }
+        text.replace(at + key.size(), end - at - key.size(), "?");
+    }
+#endif
+    return text;
+}
+
+Json without_open_flags(const Json& value) {
+    return Json::parse(without_open_flags(value.dump()));
 }
 
 std::string tokenised(const std::string& text) {
@@ -633,7 +658,8 @@ TEST_CASE("An HDF5 export writes the file the Python one writes", "[h5]") {
             c.value("seed", std::uint64_t{0}));
 
         CHECK(differences(summary_json(result), c["summary"]) == "");
-        CHECK(tokenised(result.error) == c["error"].get<std::string>());
+        CHECK(without_open_flags(tokenised(result.error)) ==
+              without_open_flags(c["error"].get<std::string>()));
         // A file refused is left exactly as it was found, to the byte: an
         // append refused for a class used to adopt the file's foreign
         // columns first (3.0.0).
@@ -643,9 +669,9 @@ TEST_CASE("An HDF5 export writes the file the Python one writes", "[h5]") {
         CHECK(progress == c["progress"]);
         CHECK(reads == c["reads"].get<std::int64_t>());
         CHECK(differences(
-                  message_json(view::h5_finished_message(
-                      result, c.value("rejected", std::int64_t{0}))),
-                  c["message"]) == "");
+                  without_open_flags(message_json(view::h5_finished_message(
+                      result, c.value("rejected", std::int64_t{0})))),
+                  without_open_flags(c["message"])) == "");
         std::error_code ignored;
         const bool exists =
             std::filesystem::exists(from_utf8(out_path), ignored) &&
@@ -656,12 +682,10 @@ TEST_CASE("An HDF5 export writes the file the Python one writes", "[h5]") {
                           c["settings"]) == "");
         // For tests/oracle/check_h5_from_cpp.py: a copy of every file this
         // wrote, as it stood after the case, for h5py and the Python app.
-        if (const wchar_t* keep = _wgetenv(L"GEOLABELLER_H5_KEEP");
-            keep != nullptr && *keep != L'\0' &&
-            std::filesystem::exists(from_utf8(out_path), ignored)) {
+        if (const auto keep = environment_path("GEOLABELLER_H5_KEEP");
+            keep && std::filesystem::exists(from_utf8(out_path), ignored)) {
             std::filesystem::copy_file(
-                from_utf8(out_path),
-                std::filesystem::path(keep) / from_utf8(name + ".h5"),
+                from_utf8(out_path), *keep / from_utf8(name + ".h5"),
                 std::filesystem::copy_options::overwrite_existing);
         }
     }

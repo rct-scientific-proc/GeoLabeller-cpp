@@ -2,7 +2,13 @@
 
 #define GLFW_INCLUDE_NONE
 #include <GLFW/glfw3.h>
+// The window's own handle, for the dialog to stand above: Win32's on
+// Windows, X11's elsewhere (nfd_glfw3.h reads whichever is exposed).
+#ifdef _WIN32
 #define GLFW_EXPOSE_NATIVE_WIN32
+#else
+#define GLFW_EXPOSE_NATIVE_X11
+#endif
 #include <GLFW/glfw3native.h>
 #include <nfd.h>
 #include <nfd_glfw3.h>

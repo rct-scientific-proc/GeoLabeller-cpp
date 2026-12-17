@@ -75,10 +75,13 @@ built from is the one named.
         configure_file("${extra}" "${out_dir}/${name}" COPYONLY)
         string(APPEND index "  ${what}\n      ${name}\n      ${where}\n")
     endforeach()
-    string(APPEND index
+    if(MSVC)
+        # Only the Windows build ships it.
+        string(APPEND index
 "
 The Microsoft Visual C++ runtime (the msvcp140 and vcruntime140 files beside
 the program) is Microsoft's, and is redistributed under Microsoft's terms.
 ")
+    endif()
     file(WRITE "${out_dir}/THIRD-PARTY-NOTICES.txt" "${index}")
 endfunction()

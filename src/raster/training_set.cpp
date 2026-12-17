@@ -16,6 +16,7 @@
 
 #include "core/numbers.h"
 #include "core/paths.h"
+#include "core/platform.h"
 #include "core/python_random.h"
 #include "core/python_text.h"
 #include "raster/h5_library.h"
@@ -517,8 +518,7 @@ double float_attribute(hid_t file, const char* name) {
 // time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
 std::string utc_now() {
     const std::time_t now = std::time(nullptr);
-    std::tm parts{};
-    gmtime_s(&parts, &now);
+    const std::tm parts = utc_calendar(now);
     char text[32] = {};
     std::strftime(text, sizeof text, "%Y-%m-%dT%H:%M:%SZ", &parts);
     return text;

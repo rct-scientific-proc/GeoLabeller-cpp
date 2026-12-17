@@ -1451,6 +1451,12 @@ void H5DatasetWriter::Impl::flush_masks() {
 
 H5DatasetWriter::H5DatasetWriter(const std::string& path, int height,
                                  int width, int channels,
+                                 std::vector<std::string> classes)
+    : H5DatasetWriter(path, height, width, channels, std::move(classes),
+                      Storage{}) {}
+
+H5DatasetWriter::H5DatasetWriter(const std::string& path, int height,
+                                 int width, int channels,
                                  std::vector<std::string> classes,
                                  const Storage& storage)
     : impl_(std::make_unique<Impl>()) {

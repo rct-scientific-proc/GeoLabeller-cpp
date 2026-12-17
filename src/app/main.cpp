@@ -31,7 +31,9 @@
 #include <system_error>
 #include <vector>
 
+#ifdef _WIN32
 #include <windows.h>
+#endif
 
 #include <nlohmann/json.hpp>
 
@@ -51,6 +53,7 @@ using geolabeller::raster::ImageHeader;
 // A windowed program has no console of its own. Started from one, write to
 // it - unless the output is already going to a file or a pipe.
 void use_parent_console() {
+#ifdef _WIN32
     const HANDLE out = GetStdHandle(STD_OUTPUT_HANDLE);
     const bool redirected = out != nullptr && out != INVALID_HANDLE_VALUE &&
                             GetFileType(out) != FILE_TYPE_UNKNOWN;
@@ -58,6 +61,8 @@ void use_parent_console() {
         std::freopen("CONOUT$", "w", stdout);
         std::freopen("CONOUT$", "w", stderr);
     }
+#endif
+    // Elsewhere a program started from a terminal already writes to it.
 }
 
 nlohmann::ordered_json header_json(const ImageHeader& h) {

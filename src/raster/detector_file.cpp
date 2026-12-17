@@ -13,13 +13,11 @@
 
 #include "core/identity.h"
 #include "core/paths.h"
+#include "core/platform.h"
 #include "core/python_json.h"
 #include "core/python_text.h"
 #include "core/version.h"
 #include "raster/h5_library.h"
-
-// Last: MoveFileExW, as os.replace calls it.
-#include <windows.h>
 
 namespace geolabeller::raster::detectorfile {
 
@@ -547,21 +545,13 @@ NotHdf5 kind_of(const std::string& path) {
     return NotHdf5::kOldDetector;
 }
 
-// os.replace(source, target): MoveFileExW with MOVEFILE_REPLACE_EXISTING.
-void replace_file(const std::filesystem::path& source,
-                  const std::filesystem::path& target) {
-    if (MoveFileExW(source.c_str(), target.c_str(), MOVEFILE_REPLACE_EXISTING)) {
-        return;
-    }
-    const std::error_code failed(static_cast<int>(GetLastError()),
-                                 std::system_category());
-    std::string text = failed.message();
-    while (!text.empty() &&
-           (static_cast<unsigned char>(text.back()) <= ' ' || text.back() == '.')) {
-        text.pop_back();
-    }
-    throw DetectorFileError("[WinError " + std::to_string(failed.value()) + "] " +
-                            text + ": " + python_repr(to_utf8(source)) + " -> " +
+// os.replace(source, target), or the OSError Python raises for it.
+void replace_or_throw(const std::filesystem::path& source,
+                      const std::filesystem::path& target) {
+    const std::error_code failed = replace_file(source, target);
+    if (!failed) return;
+    throw DetectorFileError(os_error_words(failed) + ": " +
+                            python_repr(to_utf8(source)) + " -> " +
                             python_repr(to_utf8(target)));
 }
 
@@ -705,7 +695,7 @@ void save(const DetectorModel& model, const std::string& path,
         throw;
     }
     try {
-        replace_file(temporary, target);
+        replace_or_throw(temporary, target);
     } catch (...) {
         discard();
         throw;

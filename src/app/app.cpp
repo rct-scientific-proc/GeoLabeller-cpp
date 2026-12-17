@@ -6,6 +6,7 @@
 #include <memory>
 #include <string>
 #include <system_error>
+#include <vector>
 
 #include <glad/glad.h>
 #define GLFW_INCLUDE_NONE
@@ -53,6 +54,75 @@ void files_dropped(GLFWwindow* window, int count, const char** paths) {
     std::vector<std::string> dropped;
     for (int i = 0; i < count; ++i) dropped.emplace_back(paths[i]);
     ui->files_dropped(std::move(dropped));
+}
+
+// A font as the system keeps it: the regular file, and its bold.
+struct FontFiles {
+    const char* regular;
+    const char* bold;
+};
+
+// The window's font, in the order of preference. On Windows Segoe UI, the
+// font the Python app's Qt uses there. Elsewhere the fonts a desktop has
+// as a matter of course, in the folders the distributions keep them in.
+std::vector<FontFiles> window_fonts() {
+#ifdef _WIN32
+    return {{"C:\\Windows\\Fonts\\segoeui.ttf", "C:\\Windows\\Fonts\\segoeuib.ttf"}};
+#else
+    return {
+        {"/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"},
+        {"/usr/share/fonts/dejavu-sans-fonts/DejaVuSans.ttf",
+         "/usr/share/fonts/dejavu-sans-fonts/DejaVuSans-Bold.ttf"},
+        {"/usr/share/fonts/dejavu/DejaVuSans.ttf",
+         "/usr/share/fonts/dejavu/DejaVuSans-Bold.ttf"},
+        {"/usr/share/fonts/TTF/DejaVuSans.ttf",
+         "/usr/share/fonts/TTF/DejaVuSans-Bold.ttf"},
+        {"/usr/share/fonts/truetype/noto/NotoSans-Regular.ttf",
+         "/usr/share/fonts/truetype/noto/NotoSans-Bold.ttf"},
+        {"/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+         "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf"},
+    };
+#endif
+}
+
+// A font with the signs the window's own may lack (the save line's check
+// mark, the Grid's arrows), merged into it.
+std::vector<const char*> symbol_fonts() {
+#ifdef _WIN32
+    return {"C:\\Windows\\Fonts\\seguisym.ttf"};
+#else
+    // DejaVu Sans has them itself; beside another font it fills them in.
+    return {"/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+            "/usr/share/fonts/dejavu-sans-fonts/DejaVuSans.ttf",
+            "/usr/share/fonts/dejavu/DejaVuSans.ttf",
+            "/usr/share/fonts/TTF/DejaVuSans.ttf"};
+#endif
+}
+
+// The font the map's rulers are lettered in: Arial, as the Python app's
+// are, or the font drawn to its measure.
+std::vector<const char*> ruler_fonts() {
+#ifdef _WIN32
+    return {"C:\\Windows\\Fonts\\arial.ttf"};
+#else
+    return {"/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+            "/usr/share/fonts/liberation-sans/LiberationSans-Regular.ttf",
+            "/usr/share/fonts/liberation/LiberationSans-Regular.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+            "/usr/share/fonts/dejavu-sans-fonts/DejaVuSans.ttf",
+            "/usr/share/fonts/dejavu/DejaVuSans.ttf",
+            "/usr/share/fonts/TTF/DejaVuSans.ttf"};
+#endif
+}
+
+// The first of ``files`` that is there, or null.
+const char* first_there(const std::vector<const char*>& files) {
+    for (const char* file : files) {
+        std::error_code ignored;
+        if (std::filesystem::exists(file, ignored)) return file;
+    }
+    return nullptr;
 }
 
 }  // namespace
@@ -139,23 +209,34 @@ int run(const Options& options) {
     style.WindowMenuButtonPosition = ImGuiDir_None;
     style.ScaleAllSizes(scale_x);
     style.FontScaleDpi = scale_x;
-    const char* system_font = "C:\\Windows\\Fonts\\segoeui.ttf";
-    if (std::filesystem::exists(system_font)) {
-        io.Fonts->AddFontFromFileTTF(system_font, 17.0f);
-        // What Segoe UI has no glyph for (the save line's check mark, the
-        // Grid's arrows) from Segoe UI Symbol, as Qt falls back to it.
-        const char* symbol_font = "C:\\Windows\\Fonts\\seguisym.ttf";
-        if (std::filesystem::exists(symbol_font)) {
+    const FontFiles* system_font = nullptr;
+    const std::vector<FontFiles> known_fonts = window_fonts();
+    for (const FontFiles& font : known_fonts) {
+        std::error_code ignored;
+        if (std::filesystem::exists(font.regular, ignored)) {
+            system_font = &font;
+            break;
+        }
+    }
+    if (system_font != nullptr) {
+        io.Fonts->AddFontFromFileTTF(system_font->regular, 17.0f);
+        // What the font has no glyph for (the save line's check mark, the
+        // Grid's arrows) from the symbol font, as Qt falls back to it.
+        const char* symbol_font = first_there(symbol_fonts());
+        if (symbol_font != nullptr &&
+            std::string(symbol_font) == system_font->regular) {
+            symbol_font = nullptr;      // the window's font is that font
+        }
+        if (symbol_font != nullptr) {
             ImFontConfig merge;
             merge.MergeMode = true;
             io.Fonts->AddFontFromFileTTF(symbol_font, 17.0f, &merge);
         }
         // Its bold, for what Python sets in bold (Model Review's panel
         // names, the Details lines' <b> parts).
-        const char* bold_file = "C:\\Windows\\Fonts\\segoeuib.ttf";
-        if (std::filesystem::exists(bold_file)) {
-            bold_font() = io.Fonts->AddFontFromFileTTF(bold_file, 17.0f);
-            if (std::filesystem::exists(symbol_font)) {
+        if (std::filesystem::exists(system_font->bold)) {
+            bold_font() = io.Fonts->AddFontFromFileTTF(system_font->bold, 17.0f);
+            if (symbol_font != nullptr) {
                 ImFontConfig merge;
                 merge.MergeMode = true;
                 io.Fonts->AddFontFromFileTTF(symbol_font, 17.0f, &merge);
@@ -167,8 +248,7 @@ int run(const Options& options) {
     // The map's rulers are lettered in the font the Python app letters
     // them in; without it, in the window's own.
     ImFont* ruler_font = nullptr;
-    const char* ruler_font_file = "C:\\Windows\\Fonts\\arial.ttf";
-    if (std::filesystem::exists(ruler_font_file)) {
+    if (const char* ruler_font_file = first_there(ruler_fonts())) {
         ruler_font = io.Fonts->AddFontFromFileTTF(ruler_font_file, 13.0f);
     }
 

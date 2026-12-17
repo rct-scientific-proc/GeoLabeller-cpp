@@ -2,7 +2,8 @@
 
 // Internal to the raster library: not for the app to include.
 //
-// Paths as the Python app's pathlib and os.path handle them on Windows.
+// Paths as the Python app's pathlib and os.path handle them on Windows
+// (a drive, either separator read); off Windows they are written with "/".
 // The exports build the names of the files they write with Path(...) /
 // part, and say what went wrong in Python's words; a copy written here
 // goes to the same place under the same name, and a failure reads the
@@ -35,7 +36,8 @@ Parsed parse_path(const std::string& path);
 Parsed join_paths(const std::string& first,
                   const std::vector<std::string>& more);
 
-// str(path): "\" between the parts. as_posix(): "/" between them.
+// str(path): the system's separator between the parts ("\" on Windows,
+// "/" elsewhere). as_posix(): "/" between them, everywhere.
 std::string as_native(const Parsed& path);
 std::string as_posix(const Parsed& path);
 

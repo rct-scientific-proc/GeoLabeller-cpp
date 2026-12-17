@@ -11,12 +11,11 @@
 #include <thread>
 #include <utility>
 
-#include <process.h>
-
 #include "core/canonical_path.h"
 #include "core/json.h"
 #include "core/known_objects.h"
 #include "core/paths.h"
+#include "core/platform.h"
 #include "core/python_text.h"
 #include "core/sha256.h"
 #include "raster/pillow_resample.h"
@@ -76,7 +75,7 @@ void save(const std::filesystem::path& file,
     }
     const std::string stem_text = to_utf8(file.stem());
     const auto tmp = file.parent_path() /
-                     from_utf8(stem_text + "." + std::to_string(_getpid()) +
+                     from_utf8(stem_text + "." + std::to_string(process_id()) +
                                "-" +
                                std::to_string(std::hash<std::thread::id>()(
                                    std::this_thread::get_id())) +

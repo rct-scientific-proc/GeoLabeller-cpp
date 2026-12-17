@@ -6,13 +6,27 @@
 #include <stdexcept>
 #include <unordered_set>
 
+#ifdef _MSC_VER
 #include <intrin.h>
+#endif
 
 namespace geolabeller {
 
 // -- Python's Mersenne Twister ------------------------------------------------
 
 namespace {
+
+// The 128-bit product of two 64-bit numbers: the low half, the high half in
+// ``high``.
+std::uint64_t multiply_128(std::uint64_t a, std::uint64_t b, std::uint64_t& high) {
+#ifdef _MSC_VER
+    return _umul128(a, b, &high);
+#else
+    const unsigned __int128 product = static_cast<unsigned __int128>(a) * b;
+    high = static_cast<std::uint64_t>(product >> 64);
+    return static_cast<std::uint64_t>(product);
+#endif
+}
 
 constexpr size_t kN = 624;
 constexpr size_t kM = 397;
@@ -342,11 +356,11 @@ std::uint64_t NumpyGenerator::bounded(std::uint64_t max) {
     // bounded_lemire_uint64: the 128-bit product's high half.
     const std::uint64_t excluded = max + 1;
     std::uint64_t high = 0;
-    std::uint64_t leftover = _umul128(next_u64(), excluded, &high);
+    std::uint64_t leftover = multiply_128(next_u64(), excluded, high);
     if (leftover < excluded) {
         const std::uint64_t threshold = (0xffffffffffffffffULL - max) % excluded;
         while (leftover < threshold) {
-            leftover = _umul128(next_u64(), excluded, &high);
+            leftover = multiply_128(next_u64(), excluded, high);
         }
     }
     return high;
