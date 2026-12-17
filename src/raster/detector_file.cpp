@@ -252,16 +252,6 @@ std::string text_of(const Value& value) {
     }
 }
 
-// The value as JSON, for python_float_of and python_int_of.
-Json json_of(const Value& value) {
-    switch (value.kind) {
-        case Value::Kind::kText: return value.text;
-        case Value::Kind::kWhole: return value.whole;
-        case Value::Kind::kReal: return value.real;
-        default: return nullptr;
-    }
-}
-
 // float(attrs[name])
 double real_of(const Value& value) {
     if (value.kind == Value::Kind::kWhole || value.kind == Value::Kind::kReal) {

@@ -75,7 +75,8 @@ std::string utc_now() {
     const std::time_t now =
         std::chrono::system_clock::to_time_t(std::chrono::system_clock::now());
     const std::tm utc = utc_calendar(now);
-    char text[32];
+    // Room for six ints of any length, which is what GCC checks for.
+    char text[80];
     std::snprintf(text, sizeof text, "%04d-%02d-%02dT%02d:%02d:%02dZ",
                   utc.tm_year + 1900, utc.tm_mon + 1, utc.tm_mday, utc.tm_hour,
                   utc.tm_min, utc.tm_sec);

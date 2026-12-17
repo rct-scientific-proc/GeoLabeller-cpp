@@ -46,7 +46,9 @@ std::string debug_line(std::string_view text, std::int64_t unix_seconds) {
         shifted_month < 10 ? shifted_month + 3 : shifted_month - 9;
     const std::int64_t year = year_of_era + era * 400 + (month <= 2 ? 1 : 0);
 
-    char stamp[64];
+    // Room for six numbers of any length: GCC checks the format against
+    // what a long long could hold, not what a date does.
+    char stamp[160];
     std::snprintf(stamp, sizeof(stamp),
                   "[%04lld-%02lld-%02lld %02lld:%02lld:%02lldZ DEBUG]: ",
                   static_cast<long long>(year), static_cast<long long>(month),

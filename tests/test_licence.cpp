@@ -75,7 +75,7 @@ TEST_CASE("The program names its licence, its owner and its source", "[licence]"
 
 TEST_CASE("The README says which licence, and what came before", "[licence]") {
     const std::string readme = words_of(repository_text("README.md"));
-    for (const std::string words :
+    for (const std::string& words :
          {std::string("either version 3 of the License, or (at your option) any later "
                       "version"),
           std::string("WITHOUT ANY WARRANTY"), std::string(kCopyright),
