@@ -1,6 +1,28 @@
 # GeoLabeller Slim release notes
 
 Newest first. Before 3.0.0 this program was the C++ draft of GeoLabeller.
+Versions 3.0.0 to 3.0.3 carried the number of the release of GeoLabeller
+(the Python app) they went out with; from 3.0.4 the numbers are Slim's own.
+
+## 3.0.4 (2026-12-17) - Free software under the GPL, released from its own page
+
+- GeoLabeller Slim is now free software under the GNU General Public
+  License, version 3 or (at your option) any later version, as GeoLabeller
+  (the Python app) is: anyone may use it, change it and pass it on, on the
+  same terms. Its source code is published at
+  https://github.com/rct-scientific-proc/GeoLabeller-cpp. Versions 3.0.0
+  to 3.0.3 were released under a licence agreement of their own and remain
+  under it.
+- The installer shows the General Public License on its licence page.
+  Help > About says whose the program is, that it comes with no warranty
+  and where its source code is; License... there shows the licence, and
+  Third-Party Notices... begins with the program's own.
+- Its installers are on that repository's release page from this version
+  on, no longer beside the Python app's, and its version number is its
+  own: a version of Slim no longer goes with the Python app's version of
+  the same number. It still installs beside the Python app, and the two
+  open the same project files.
+- Nothing else is changed: the program works as 3.0.3 did.
 
 ## 3.0.3 (2026-12-11) - Find Objects: drop-downs and a Group list
 
