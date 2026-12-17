@@ -644,8 +644,8 @@ part("Getting started")
 @chapter("slim", "What GeoLabeller Slim is")
 def _slim(g):
     g.body(f"""This is the guide to GeoLabeller Slim, GeoLabeller written in
-        C++. It is released beside GeoLabeller, the Python app, with the same
-        version number, and it does the same work: imagery on a map, labels
+        C++. It does the same work as GeoLabeller, the Python app: imagery
+        on a map, labels
         placed on it, the labels of one object linked across images, and
         ways of working through a group of images one at a time. It has the
         Snippet Editor, where masks, headings, sizes, ratings and review
@@ -658,6 +658,10 @@ def _slim(g):
         a little over half the size of the Python app's. It reads and writes
         the same project files (.geolabel) as the Python app, so a project
         can go back and forth between the two.""")
+    g.body(f"""It is free software, under the GNU General Public License,
+        version 3 or later: anyone may use it, change it and pass it on,
+        on the same terms. Its source code and its installers are at
+        github.com/rct-scientific-proc/GeoLabeller-cpp ({ref("help")}).""")
     if NOT_YET:
         g.h2("What is not in it yet")
         g.bullets([f"{name}: {what}." for name, what in NOT_YET.items()])
@@ -3284,7 +3288,10 @@ def _help(g):
         running is marked.""", width=150.0)
     g.h2("About and Third-Party Notices")
     g.figure("about", "Help > About.")
-    g.body("""About names the version and the libraries the build uses, the
+    g.body("""About says whose the program is, that it is free software
+        under the GNU General Public License and comes with no warranty,
+        and where its source code is; **License...** shows the licence.
+        Below that it names the version and the libraries the build uses, the
         graphics driver and the version of Windows it runs on, the folder
         the program is installed in and the file its settings are kept in.
         (The picture was taken by a run that keeps no settings, and shows

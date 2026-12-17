@@ -327,16 +327,13 @@ void Ui::draw_licence() {
         licence.raise = false;
     }
     bool open = true;
-    if (ImGui::Begin("License", &open,
+    if (ImGui::Begin(kLicenceName, &open,
                      ImGuiWindowFlags_NoDocking | ImGuiWindowFlags_NoCollapse)) {
         const float footer = ImGui::GetFrameHeightWithSpacing();
         ImGui::BeginChild("##text", ImVec2(0.0f, -footer), ImGuiChildFlags_Borders,
                           ImGuiWindowFlags_HorizontalScrollbar);
         if (licence.lines.empty()) {
-            ImGui::TextWrapped(
-                "The licence was not found at:\n\n%s\n\nIt ships with the installed "
-                "application.",
-                licence.file.c_str());
+            ImGui::TextWrapped("%s", licence_missing_text(licence.file).c_str());
         } else {
             // As it is written: the text is laid out by its own line breaks.
             for (const std::string& line : licence.lines) ImGui::TextUnformatted(line.c_str());

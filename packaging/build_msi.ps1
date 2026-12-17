@@ -22,34 +22,29 @@
     are kept under.
 
 .PARAMETER AboutUrl
-    The link Add/Remove Programs shows. None when left out.
+    The link Add/Remove Programs shows: where the program and its source
+    are. This repository's page when left out.
 
 .PARAMETER LicenseRtf
     A licence, as RTF, for the installer to ask to be accepted. Left out,
-    ..\LICENSE.txt is made into one.
+    ..\LICENSE.txt (the GNU General Public License) is made into one.
 
 .PARAMETER SkipBuild
     Package what out\build already holds.
 
-.PARAMETER PythonDir
-    The Python app's repository, whose VERSION this build's version must
-    equal: the two installers carry one number. ..\python by default.
+.NOTES
+    It is a product of its own, installed beside the Python app. The name
+    is also in src\core\version.h and packaging\GeoLabeller.wxs.
 
-.PARAMETER AllowVersionMismatch
-    Package a build whose version is not the Python app's (one that has
-    not caught up with a newer Python release yet), saying so.
-
-    It is a product of its own, installed beside the Python app: both
-    installers go on every release page (Ryan, 2026-12-08). The name is
-    also in src\core\version.h and packaging\GeoLabeller.wxs.
+    The version is the CMake project's, and Slim's own: until 3.0.3 it
+    had to equal the Python app's (-PythonDir, -AllowVersionMismatch),
+    when both installers went on one release page.
 #>
 param(
     [string]$Manufacturer = "RCT Scientific Processing",
-    [string]$AboutUrl = "",
+    [string]$AboutUrl = "https://github.com/rct-scientific-proc/GeoLabeller-cpp",
     [string]$LicenseRtf = "",
-    [switch]$SkipBuild,
-    [string]$PythonDir = "",
-    [switch]$AllowVersionMismatch
+    [switch]$SkipBuild
 )
 
 $ProductName = "GeoLabeller Slim"
@@ -73,27 +68,6 @@ if ($cmakeLists -notmatch 'project\(\s*GeoLabeller\s+VERSION\s+(\d+\.\d+\.\d+)')
 }
 $Version = $Matches[1]
 Write-Host "$ProductName $Version" -ForegroundColor Cyan
-
-# It is numbered as the Python release it matches, so the two installers
-# carry one number. The Python app's VERSION file says which.
-if (-not $PythonDir) { $PythonDir = Join-Path (Split-Path -Parent $Root) "python" }
-$pythonVersionFile = Join-Path $PythonDir "VERSION"
-if (Test-Path $pythonVersionFile) {
-    $pythonVersion = (Get-Content $pythonVersionFile -Raw).Trim() -replace '^v', ''
-    if ($pythonVersion -ne $Version) {
-        $said = "This is $Version but the Python app is $pythonVersion " +
-                "($pythonVersionFile). Bring this up to that release and " +
-                "set project(GeoLabeller VERSION ...) in CMakeLists.txt to match."
-        if (-not $AllowVersionMismatch) {
-            throw "$said Or pass -AllowVersionMismatch to package it as it is."
-        }
-        Write-Host "WARNING: $said Packaged anyway (-AllowVersionMismatch)." -ForegroundColor Yellow
-    } else {
-        Write-Host "  The same version as the Python app ($pythonVersionFile)" -ForegroundColor Green
-    }
-} else {
-    Write-Host "WARNING: $pythonVersionFile not found: the version is not checked against the Python app's." -ForegroundColor Yellow
-}
 
 # WiX is pinned to 5: version 6 and later ask for the Open Source
 # Maintenance Fee EULA to be accepted, which is a licensing decision and

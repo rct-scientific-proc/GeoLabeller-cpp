@@ -4,9 +4,10 @@ cmake_minimum_required(VERSION 3.26)
 # so there is no Debug configuration: RelWithDebInfo is the one to develop in.
 set(CMAKE_CONFIGURATION_TYPES "RelWithDebInfo;Release" CACHE STRING "" FORCE)
 
-# The version is the Python app's release this one matches (its VERSION
-# file): the two installers carry one number. packaging/build_msi.ps1 will
-# not package a build whose number differs.
+# GeoLabeller Slim's own version. Until 3.0.3 it was the number of the
+# Python release it matched, and both installers went on one release page;
+# from 3.0.4 Slim is released from its own repository, when it is ready.
+# docs/RELEASE_NOTES.md must name it (a test, and the release workflow).
 project(GeoLabeller VERSION 3.0.3 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
@@ -73,24 +74,11 @@ endfunction()
 # The documents the Help menu opens, in <exe folder>/docs: the C++ app's
 # own release notes and How-To (docs/build_howto.py makes the guide from
 # pictures of the running program), and the ICD kept with the Python app,
-# whose repository sits beside this one (GeoLabeller_global/python): the
-# project file the ICD describes is the same for both.
+# whose repository sits beside this one (GeoLabeller_global/python, a clone
+# of https://github.com/rct-scientific-proc/GeoLabeller): the project file
+# the ICD describes is the same for both.
 set(GEOLABELLER_PYTHON_DIR "${CMAKE_SOURCE_DIR}/../python" CACHE PATH
     "The Python app's repository, for the ICD the C++ app ships")
-# The Python app moves on first; say so when this draft's number is no
-# longer its.
-if(EXISTS "${GEOLABELLER_PYTHON_DIR}/VERSION")
-    file(STRINGS "${GEOLABELLER_PYTHON_DIR}/VERSION" python_version LIMIT_COUNT 1)
-    string(STRIP "${python_version}" python_version)
-    string(REGEX REPLACE "^v" "" python_version "${python_version}")
-    if(NOT python_version STREQUAL PROJECT_VERSION)
-        message(WARNING "This draft is ${PROJECT_VERSION}, the Python app "
-                "beside it is ${python_version} (${GEOLABELLER_PYTHON_DIR}/"
-                "VERSION). Bring the draft up to that release and set "
-                "project(GeoLabeller VERSION ...) to match: "
-                "packaging/build_msi.ps1 will not package it until then.")
-    endif()
-endif()
 # The program's own licence travels with the documents: About > License...
 # reads it from docs/ beside the executable.
 set(GEOLABELLER_DOCUMENTS "${CMAKE_SOURCE_DIR}/docs/RELEASE_NOTES.md"

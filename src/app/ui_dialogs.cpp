@@ -29,10 +29,6 @@ namespace geolabeller::app {
 
 namespace {
 
-// As LICENSE.txt says it.
-constexpr const char* kCopyright =
-    "Copyright (C) 2026 RCT Scientific Processing. All rights reserved.";
-
 std::string trimmed(const std::string& text) {
     size_t first = 0;
     size_t last = text.size();
@@ -930,6 +926,7 @@ std::vector<std::string> Ui::about_lines() const {
         return std::string(text ? reinterpret_cast<const char*>(text) : "?");
     };
     return {
+        std::string("License: ") + kLicenceId,
         "GDAL " + versions.gdal + " (" +
             std::to_string(versions.drivers.size()) + " formats)",
         "PROJ " + versions.proj,
@@ -959,7 +956,13 @@ void Ui::draw_about() {
     const std::string title = geolabeller::app_title();
     const std::vector<std::string> lines = about_lines();
     ImGui::TextUnformatted(title.c_str());
+    // The notices the licence asks a program to show: whose it is, that
+    // there is no warranty, and where the licence and the source are.
     ImGui::TextUnformatted(kCopyright);
+    for (const char* line : kLegalNotice) ImGui::TextUnformatted(line);
+    ImGui::TextUnformatted("Source code:");
+    ImGui::SameLine();
+    ImGui::TextLinkOpenURL(kSourceUrl);
     ImGui::Separator();
     // Not wrapped text: a window that sizes itself to its content has no
     // width to wrap to on its first frame, and is placed by that frame.
@@ -979,7 +982,7 @@ void Ui::draw_about() {
         done = true;
         show_licence();
     }
-    ImGui::SetItemTooltip("Read the licence GeoLabeller is used under");
+    ImGui::SetItemTooltip("Read the GNU General Public License, version 3");
     ImGui::SameLine();
     if (ImGui::Button("Third-Party Notices...")) {
         // Its own window, which this one would sit in front of.

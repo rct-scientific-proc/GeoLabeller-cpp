@@ -1,26 +1,46 @@
 # GeoLabeller Slim, the C++ GeoLabeller
 
-**Private.** This repository is private (`rct-scientific-proc/GeoLabeller-cpp`
-on GitHub). The Python app is a separate, public repository: never copy
-this code into it or push it there.
+GeoLabeller Slim is
+[GeoLabeller](https://github.com/rct-scientific-proc/GeoLabeller) written in
+C++: a desktop program for viewing georeferenced (and non-georeferenced)
+raster imagery and building point-annotation datasets for machine learning.
+It does what GeoLabeller, the Python app, does, reading imagery from GeoTIFF
+files only. It needs no Python, and its installer is a little over half the
+size. It reads and writes the same project files (format 5.3) and is
+installed as a program of its own, so the two can be used side by side.
+
+It is free software, under the GNU General Public License, version 3 or
+later: see [License](#license).
+
+## Installation
+
+**Windows**: download `GeoLabeller-Slim-X.Y.Z-win64.msi` from the
+[latest release](../../releases/latest). It upgrades an existing install in
+place. Versions up to 3.0.3 are on the
+[release pages of the Python app](https://github.com/rct-scientific-proc/GeoLabeller/releases),
+where both installers went until 3.0.4.
+
+The rest of this page is for building it from source.
+
+## This repository
 
 It is kept beside the Python app's repository, which it uses as the
 reference its tests are made from and whose ICD it ships:
 
 ```
 GeoLabeller_global/
-  python/     the Python app (public: rct-scientific-proc/GeoLabeller)
-  cpp/        this repository
+  python/     the Python app (rct-scientific-proc/GeoLabeller)
+  cpp/        this repository (rct-scientific-proc/GeoLabeller-cpp)
 ```
+
+It builds without the Python app beside it; Help > ICD then has nothing to
+open, and CMake says so.
 
 Until 2026-12-08 this code lived in a `cpp/` folder on a local branch
 (`cpp-port`) of the Python repository; its history came across whole.
-
-It is released as **GeoLabeller Slim**, beside the Python app
-("GeoLabeller"): both installers go on every release page of the public
-repository, under one version number (Ryan, 2026-12-08). It reads and
-writes the same project files as the Python app (format 5.3) and is
-installed as a program of its own, so the two can be used side by side.
+Until 3.0.3 it was released beside the Python app, both installers on one
+release page under one version number. From 3.0.4 it is released here,
+under its own version number.
 
 The plans are in [PLAN.md](PLAN.md) and
 [PLAN-SNIPPETS-AND-REVIEW.md](PLAN-SNIPPETS-AND-REVIEW.md); what it does and
@@ -156,8 +176,8 @@ nothing and runs nothing. What it makes:
   is the drafts' own, so an installed draft is upgraded in place. The
   name is also in `src/core/version.h` and `src/app/GeoLabeller.rc.in`.
 - **The same pages as the Python app's installer** (welcome, licence,
-  who it is for, where, shortcuts). The licence is `LICENSE.txt`, made
-  into RTF; `-LicenseRtf <file>` gives another.
+  who it is for, where, shortcuts). The licence is `LICENSE.txt` (the
+  GNU General Public License), made into RTF.
 - **The Visual C++ runtime beside the executable** (`msvcp140*.dll`,
   `vcruntime140*.dll`), so the machine need not have Microsoft's
   redistributable, and an install for one user needs no administrator.
@@ -165,15 +185,21 @@ nothing and runs nothing. What it makes:
   from what vcpkg installed ([packaging/notices.cmake](packaging/notices.cmake)).
   A new dependency is picked up by itself.
 
-The version is the one in `project(GeoLabeller VERSION ...)`, and it is the
-Python app's: it is numbered as the Python release it matches
-(`..\python\VERSION`), so the two installers carry one number. CMake warns
-when they differ, and `build_msi.ps1` stops (`-AllowVersionMismatch`
-packages a build that has not caught up yet, saying so).
+The version is the one in `project(GeoLabeller VERSION ...)`, and it is
+Slim's own. `docs/RELEASE_NOTES.md` must name it, newest first: a test
+fails otherwise, since Help > Release Notes opens on the running version.
 
-The release workflow ([.github/workflows/release.yml](.github/workflows/release.yml),
-run by hand) builds the same installer on GitHub and, with `publish`,
-attaches it to the public repository's release of that version.
+## Releasing
+
+Set the version in `CMakeLists.txt`, add its section at the top of
+`docs/RELEASE_NOTES.md`, rebuild the How-To, commit, and push a tag
+`vX.Y.Z`. The release workflow
+([.github/workflows/release.yml](.github/workflows/release.yml)) then
+builds, tests and packages on GitHub, and publishes the installer and its
+`.sha256` on this repository's release page, with where the source is. Run
+by hand, it does everything but publish. The same installer can be built
+at the desk with `packaging\build_msi.ps1` and attached with
+`gh release create`.
 
 ## Layout
 
@@ -230,3 +256,34 @@ writes and reads a GeoTIFF in each.
   headers, so the choice can be revisited without touching the app.
 - **Settings go through `settings_dir()`**, so a test never reads or writes
   the user's own.
+
+## License
+
+Copyright (C) 2026 RCT Scientific Processing
+
+GeoLabeller Slim is free software: you can redistribute it and/or modify it
+under the terms of the GNU General Public License as published by the Free
+Software Foundation, either version 3 of the License, or (at your option)
+any later version.
+
+GeoLabeller Slim is distributed in the hope that it will be useful, but
+WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY
+or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+more details: [LICENSE.txt](LICENSE.txt), or <https://www.gnu.org/licenses/>.
+
+This is the license from version 3.0.4 on. Versions 3.0.0 to 3.0.3 were
+released under a licence agreement of their own, without their source, and
+remain under that agreement.
+
+The source code is at <https://github.com/rct-scientific-proc/GeoLabeller-cpp>;
+each release's is on its release page, beside the installer.
+
+The installer also carries other people's software: the libraries built
+into the program (GDAL, PROJ, ONNX Runtime, Dear ImGui and others), parts of
+Python, NumPy, Pillow and PyTorch rewritten in C++, the ResNet18 weights
+from torchvision, and Microsoft's Visual C++ runtime. Each is under its own
+licence. The `licenses` folder beside the program lists them all, with
+their licence texts and where they come from (Help > About > Third-Party
+Notices... shows it), and [vcpkg.json](vcpkg.json) pins the versions the
+libraries are built from. The license does not apply to what you make with
+GeoLabeller Slim - projects, labels and exports are yours.

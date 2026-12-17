@@ -1,63 +1,62 @@
-# Build the installer of GeoLabeller Slim, the C++ GeoLabeller, and, only
-# when asked, attach it to the public repository's release beside the
-# Python app's (PLAN-SNIPPETS-AND-REVIEW.md, section 8 item 5; decision 8;
-# Ryan, 2026-12-08: both installers on every release page).
+# Build the installer of GeoLabeller Slim, the C++ GeoLabeller, and publish
+# it as a GitHub Release of this repository.
 #
-# This repository is private. The public one (rct-scientific-proc/
-# GeoLabeller) cannot see the C++ code, so the installer is built here and
-# uploaded there. The two are checked out side by side, as on the
-# development machine: cpp/ is this repository, python/ the Python app at
-# the tag given. Its VERSION is the version; CMakeLists.txt must say the
-# same (CMake warns and packaging/build_msi.ps1 refuses otherwise), and
-# docs/RELEASE_NOTES.md must have its heading.
+# To cut a release, declare the version first, then tag it:
+#     set project(GeoLabeller VERSION X.Y.Z ...) in CMakeLists.txt
+#     add "## X.Y.Z (date) - title" at the top of docs/RELEASE_NOTES.md
+#     rebuild the How-To (docs/build_howto.py), commit "Release X.Y.Z"
+#     git tag -a vX.Y.Z -m "<the notes>"
+#     git push origin master vX.Y.Z
 #
-# Run by hand only (Actions > Release > Run workflow). By default it keeps
-# the MSI as a build artifact for 30 days: nothing is published. A switch
-# changes that:
+# A pushed tag builds, tests, packages and publishes: the MSI and its
+# .sha256 on the release page, with where the source is. The tag (minus the
+# leading "v") must be the version CMakeLists.txt gives, which becomes the
+# MSI's ProductVersion - what lets Windows Installer upgrade an install in
+# place - so it must increase with every release.
 #
-#   publish    attaches GeoLabeller-Slim-X.Y.Z-win64.msi and its .sha256 to
-#              the public repository's release of python_ref, which must
-#              be a vX.Y.Z tag whose release already exists (the Python
-#              repository's own workflow makes it when the tag is pushed).
-#              An asset of the same name there (an earlier upload of this
-#              one) stops it, unless replace is set as well.
+# Run by hand (Actions > Release > Run workflow) it does everything but
+# publish: the MSI is kept as a build artifact for 30 days, which is how the
+# pipeline is tried before a tag.
 #
-# The upload needs a secret of this repository, PUBLIC_RELEASE_TOKEN: a
-# fine-grained token for rct-scientific-proc/GeoLabeller alone, with
-# "Contents: read and write" and nothing else. GITHUB_TOKEN cannot write to
-# another repository.
+# Until 3.0.3 the installer went on the release page of the Python app's
+# repository (rct-scientific-proc/GeoLabeller), beside the Python app's,
+# under one version number. From 3.0.4 GeoLabeller Slim is free software
+# (GPL-3.0-or-later) and is released here, by itself (Ryan, 2026-12-17).
 #
-# Cost: a private repository pays for Actions minutes, and a Windows minute
-# counts as two. The first run builds GDAL, PROJ and ONNX Runtime from
-# source (~1 h); later runs restore them from the vcpkg binary cache, which
-# is saved as soon as the configure step has built them, so a failing test
-# does not throw that hour away.
+# The Python app's repository is still checked out beside this one, as on
+# the development machine (cpp/ and python/): the ICD the program ships
+# (Help > ICD) is kept there, since the project file it describes is the
+# same for both.
+#
+# Cost: the first run builds GDAL, PROJ and ONNX Runtime from source
+# (~1 h); later runs restore them from the vcpkg binary cache, which is
+# saved as soon as the configure step has built them, so a failing test
+# does not throw that hour away. A public repository's Actions minutes are
+# free; while this one is private they are paid for, a Windows minute
+# counting as two.
 name: Release
 
 on:
+  push:
+    tags:
+      - "v*.*.*"
   workflow_dispatch:
     inputs:
       python_ref:
-        description: "The Python app's tag (or branch, when not publishing) to build beside, e.g. v2.11.7"
-        required: true
-      publish:
-        description: "Attach the MSI to the public release of python_ref. Off: a build artifact only."
-        type: boolean
-        default: false
-      replace:
-        description: "With publish: replace an earlier upload of this MSI on that release."
-        type: boolean
-        default: false
+        description: "The Python app's branch or tag to take the ICD from"
+        required: false
+        default: master
 
+# The job creates a release, which needs write access to repository contents.
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: release
   cancel-in-progress: false
 
 env:
-  PUBLIC_REPOSITORY: rct-scientific-proc/GeoLabeller
+  PYTHON_REPOSITORY: rct-scientific-proc/GeoLabeller
   # vcpkg.json's builtin-baseline: the ports it is built and tested with.
   VCPKG_COMMIT: a06f181f28277b10436c3d239af078d6d0c1bc32
 
@@ -73,29 +72,29 @@ jobs:
         with:
           path: cpp
 
-      - name: Check out the Python app beside it
+      - name: Check out the Python app beside it (for the ICD)
         uses: actions/checkout@v4
         with:
-          repository: ${{ env.PUBLIC_REPOSITORY }}
-          ref: ${{ inputs.python_ref }}
+          repository: ${{ env.PYTHON_REPOSITORY }}
+          ref: ${{ inputs.python_ref || 'master' }}
           path: python
 
-      - name: Check the version
+      - name: Resolve version
         id: version
         shell: pwsh
         run: |
-          $version = (Get-Content python/VERSION -Raw).Trim() -replace '^v', ''
-          if ($version -notmatch '^\d+\.\d+\.\d+$') {
-            throw "python/VERSION says '$version', not X.Y.Z."
-          }
           $cmake = Get-Content cpp/CMakeLists.txt -Raw
           if ($cmake -notmatch 'project\(\s*GeoLabeller\s+VERSION\s+(\d+\.\d+\.\d+)') {
             throw "Could not read the version from cpp/CMakeLists.txt."
           }
-          if ($Matches[1] -ne $version) {
-            throw ("The C++ app is $($Matches[1]) but the Python app at " +
-                   "${{ inputs.python_ref }} is $version. Set project(GeoLabeller " +
-                   "VERSION ...) in CMakeLists.txt to match and commit.")
+          $version = $Matches[1]
+          if ($env:GITHUB_REF_TYPE -eq 'tag') {
+            $tagged = $env:GITHUB_REF_NAME -replace '^v', ''
+            if ($tagged -ne $version) {
+              throw ("The tag is $($env:GITHUB_REF_NAME) but CMakeLists.txt says " +
+                     "$version. Set project(GeoLabeller VERSION ...) to match, " +
+                     "commit, then move the tag.")
+            }
           }
           # Help > Release Notes shows docs/RELEASE_NOTES.md; it must name
           # the version it ships with (tests/test_release_notes.cpp too).
@@ -103,10 +102,8 @@ jobs:
           if ($notes -notmatch ("(?m)^## " + [regex]::Escape($version) + " \(")) {
             throw "cpp/docs/RELEASE_NOTES.md has no entry for $version."
           }
-          if ('${{ inputs.publish }}' -eq 'true' -and
-              '${{ inputs.python_ref }}' -ne "v$version") {
-            throw ("Publishing needs python_ref to be the release's tag, " +
-                   "v$version (got '${{ inputs.python_ref }}').")
+          if (-not (Test-Path python/docs/GeoLabeller-ICD.pdf)) {
+            throw "No docs/GeoLabeller-ICD.pdf in $env:PYTHON_REPOSITORY: Help > ICD would have nothing to open."
           }
           "version=$version" | Out-File -FilePath $env:GITHUB_OUTPUT -Encoding utf8 -Append
           Write-Host "GeoLabeller Slim $version"
@@ -167,9 +164,9 @@ jobs:
         shell: pwsh
         run: |
           Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass -Force
-          ./packaging/build_msi.ps1 -AboutUrl "https://github.com/$env:PUBLIC_REPOSITORY"
+          ./packaging/build_msi.ps1 -AboutUrl "https://github.com/$env:GITHUB_REPOSITORY"
           if (-not $?) { throw "build_msi.ps1 failed" }
-          # The checksum beside it, as the Python build writes its own.
+          # The checksum beside it, as the Python app's build writes its own.
           $msi = @(Get-ChildItem out/package/*.msi)
           if ($msi.Count -ne 1) { throw "Expected one MSI in out/package, found $($msi.Count)" }
           $hash = Get-FileHash -Algorithm SHA256 $msi[0].FullName
@@ -178,6 +175,8 @@ jobs:
           "{0}  ({1:N1} MB)  SHA-256 {2}" -f $msi[0].Name, ($msi[0].Length / 1MB), $hash.Hash |
             Write-Host
 
+      # Kept for every run, including manual ones, so a build can be
+      # downloaded and tested before any release exists.
       - name: Keep the installer as a build artifact
         uses: actions/upload-artifact@v4
         with:
@@ -188,31 +187,68 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Attach it to the public release
-        if: inputs.publish
+      # Only tag pushes publish. gh is preinstalled on GitHub runners.
+      - name: Publish the GitHub Release
+        if: github.ref_type == 'tag'
         working-directory: cpp
         shell: pwsh
         env:
-          GH_TOKEN: ${{ secrets.PUBLIC_RELEASE_TOKEN }}
+          GH_TOKEN: ${{ github.token }}
         run: |
-          if (-not $env:GH_TOKEN) { throw "The secret PUBLIC_RELEASE_TOKEN is not set." }
-          $tag = '${{ inputs.python_ref }}'
-          $existing = gh release view $tag --repo $env:PUBLIC_REPOSITORY --json assets --jq '.assets[].name'
-          if ($LASTEXITCODE -ne 0) {
-            throw "No release $tag in $env:PUBLIC_REPOSITORY: push the tag there first."
-          }
-          $files = @(Get-ChildItem out/package/*.msi, out/package/*.msi.sha256 |
-                     ForEach-Object { $_.FullName })
-          $clash = @($files | ForEach-Object { Split-Path -Leaf $_ } |
-                     Where-Object { $existing -contains $_ })
-          $clobber = @()
-          if ($clash.Count -gt 0) {
-            if ('${{ inputs.replace }}' -ne 'true') {
-              throw ("The release already has $($clash -join ', '). Run again " +
-                     "with replace to put this build in its place.")
+          # @() forces an array even when a single file matches, and PowerShell
+          # expands an array into separate arguments for a native command - so
+          # do NOT splat with @files here, which breaks on a scalar.
+          $files = @(
+            Get-ChildItem out/package/*.msi, out/package/*.msi.sha256 |
+              ForEach-Object { $_.FullName }
+          )
+          Write-Host "Attaching $($files.Count) file(s):"
+          $files | ForEach-Object { Write-Host "  $_" }
+          # Where the source is, beside the installer, as the GNU General
+          # Public License asks of whoever gives out the program (6 d).
+          # --generate-notes puts its own after this.
+          $repository = $env:GITHUB_REPOSITORY
+          $tag = $env:GITHUB_REF_NAME
+          $notes = "GeoLabeller Slim is free software under the " +
+            "GNU General Public License, version 3 or later. " +
+            "The source code of this version is under Assets below. " +
+            "The libraries built into it are listed, each with its " +
+            "licence and where it comes from, in the licenses folder " +
+            "the installer puts beside the program (Help > About > " +
+            "Third-Party Notices...); [vcpkg.json](https://github.com/" +
+            "$repository/blob/$tag/vcpkg.json) pins the versions it is " +
+            "built from."
+          $notes += "`n`nWhat this version changed is in " +
+            "[RELEASE_NOTES.md](https://github.com/$repository/blob/" +
+            "$tag/docs/RELEASE_NOTES.md), and in the program under " +
+            "Help > Release Notes. GeoLabeller, the Python app this is " +
+            "the C++ version of, is at https://github.com/" +
+            "$($env:PYTHON_REPOSITORY): the two can be installed side " +
+            "by side and open the same project files."
+          # The API answered 503 for twenty minutes during an incident on
+          # 2026-08-17 and took two of the Python app's releases with it,
+          # after their installers had been built. The build is the
+          # expensive part, so wait an outage out here.
+          $delays = @(15, 30, 60, 120, 240)
+          for ($attempt = 0; ; $attempt++) {
+            gh release create $tag `
+              --repo $repository `
+              --title "GeoLabeller Slim $tag" `
+              --notes $notes `
+              --generate-notes `
+              $files
+            if ($LASTEXITCODE -eq 0) { break }
+
+            # An attempt can create the release and still fail while uploading,
+            # after which every later create fails with "already exists" - so
+            # try attaching to it before deciding this attempt got nowhere.
+            Write-Host "Create failed; trying to attach to an existing release."
+            gh release upload $tag $files --repo $repository --clobber
+            if ($LASTEXITCODE -eq 0) { break }
+
+            if ($attempt -ge $delays.Count) {
+              throw "gh release create failed after $($attempt + 1) attempts"
             }
-            $clobber = @('--clobber')
+            Write-Host "Retrying in $($delays[$attempt])s."
+            Start-Sleep -Seconds $delays[$attempt]
           }
-          gh release upload $tag $files --repo $env:PUBLIC_REPOSITORY @clobber
-          if ($LASTEXITCODE -ne 0) { throw "gh release upload failed" }
-          Write-Host "Attached to https://github.com/$env:PUBLIC_REPOSITORY/releases/tag/$tag"

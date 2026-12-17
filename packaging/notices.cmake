@@ -17,10 +17,16 @@ function(geolabeller_notices share_dir extras_dir out_dir)
     list(SORT copyrights CASE INSENSITIVE)
     file(MAKE_DIRECTORY "${out_dir}")
     set(index
-"GeoLabeller - third-party notices
+"GeoLabeller Slim - third-party notices
 
-This program is built from the libraries below. Each is used under its own
-licence, whose text is in the file named beside it, in this folder.
+GeoLabeller Slim itself is free software under the GNU General Public
+License, version 3 or later: Help > About > License... shows it, and its
+source code is at https://github.com/rct-scientific-proc/GeoLabeller-cpp
+
+It is built from the libraries below. Each is used under its own licence,
+whose text is in the file named beside it, in this folder. Where a library
+comes from - its source code too - is the address under it; the version
+built from is the one named.
 
 ")
     foreach(copyright IN LISTS copyrights)
