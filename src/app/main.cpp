@@ -1,4 +1,4 @@
-// GeoLabeller Slim: the C++ GeoLabeller. See cpp/PLAN.md.
+// GeoLabeller Slim: the C++ GeoLabeller. See README.md.
 //
 //   GeoLabeller.exe [project.geolabel | image.tif]
 //                                               open the window

@@ -42,11 +42,11 @@ Until 3.0.3 it was released beside the Python app, both installers on one
 release page under one version number. From 3.0.4 it is released here,
 under its own version number.
 
-The plans are in [PLAN.md](PLAN.md) and
-[PLAN-SNIPPETS-AND-REVIEW.md](PLAN-SNIPPETS-AND-REVIEW.md); what it does and
-does not do is in [docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md) (the app
-shows it under Help > Release Notes). The list for running it beside the
-Python app is [docs/SIGNOFF.md](docs/SIGNOFF.md). In short: projects, the
+What it does and does not do is in
+[docs/RELEASE_NOTES.md](docs/RELEASE_NOTES.md) (the app shows it under
+Help > Release Notes), and how to use it in the How-To
+([docs/GeoLabeller-HowTo.pdf](docs/GeoLabeller-HowTo.pdf), Help > How-To).
+In short: projects, the
 map and layer tree, labelling, the cycle modes, the project tools and the
 exchange formats; the Snippet Editor, the Snippet Panel and Suggest
 Confidence Ratings; Model Review with its learning; and the HDF5 export.
@@ -144,7 +144,7 @@ out\build\bin\RelWithDebInfo\GeoLabeller.exe --about --screenshot about.png
 - `--timing`, with `--screenshot` and `--do "step;step"`, writes to stderr
   how long the open took, how long each step took to settle, and what the
   parts of its frames cost in milliseconds. It is how a large project is
-  measured ([docs/SIGNOFF.md](docs/SIGNOFF.md) has the figures).
+  measured.
 
 The How-To (`docs/GeoLabeller-HowTo.pdf`) is made by
 `..\python\.venv\Scripts\python.exe docs\build_howto.py` from pictures the built
@@ -220,7 +220,7 @@ GeoLabeller-cpp/
   models/                       resnet18_trunk.onnx, the network Model Review and Find
                                 Objects work on, and make_resnet18_trunk.py, which made
                                 it from the Python app's own (weights at half precision)
-  docs/                         the release notes, sign-off list and How-To
+  docs/                         the release notes and How-To
     build_howto.py              makes the How-To from pictures of the running program
   packaging/                    the installer
 ```
@@ -272,8 +272,8 @@ or FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
 more details: [LICENSE.txt](LICENSE.txt), or <https://www.gnu.org/licenses/>.
 
 This is the license from version 3.0.4 on. Versions 3.0.0 to 3.0.3 were
-released under a licence agreement of their own, without their source, and
-remain under that agreement.
+released under a licence agreement of their own, which their installers
+show, and remain under that agreement.
 
 The source code is at <https://github.com/rct-scientific-proc/GeoLabeller-cpp>;
 each release's is on its release page, beside the installer.

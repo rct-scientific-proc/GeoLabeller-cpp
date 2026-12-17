@@ -16,7 +16,7 @@ px each way) gives 512 numbers for each 32 x 32 cell of it. It is the
 Python app's Find Objects trunk (app.detection.features.load_trunk), and
 Model Review's network is it with the cells of a 64 px chip averaged
 (app.model_review.learner._resnet18's global pooling): one file serves
-both (PLAN-FIND-OBJECTS.md, decision 1).
+both.
 
 Every weight is rounded to half precision and stored so; the graph widens
 each back to 32 bits (a Cast straight after it), and ONNX Runtime folds

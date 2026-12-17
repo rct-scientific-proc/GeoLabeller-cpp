@@ -21,7 +21,7 @@ struct Preview {
 // 2-98 percentile stretch per band. No-data pixels are transparent.
 //
 // A first look only: the real display path (Display Settings, colour
-// tables, background loading) is Phase 2 of cpp/PLAN.md.
+// tables, background loading) is not this.
 std::optional<Preview> read_preview(const std::string& path, int max_side,
                                     std::string* error = nullptr);
 

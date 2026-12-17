@@ -13,8 +13,8 @@ bytes, so the two cannot drift apart unseen.
 The cells come from the Python app's own Find Objects code,
 app.detection.features.feature_map on load_trunk's network - ImageNet's
 weights rounded to half precision, as models/make_resnet18_trunk.py stores
-them. The C++ cells must come within 1e-4 (PLAN-FIND-OBJECTS.md, decision
-2). Run it again when models/resnet18_trunk.onnx is made again: cases.json
+them. The C++ cells must come within 1e-4, not to the last digit. Run it
+again when models/resnet18_trunk.onnx is made again: cases.json
 names the model's SHA-256, and the C++ test refuses a model it was not
 written for.
 """

@@ -1,8 +1,8 @@
 // ResNet18's cells - the trunk Find Objects describes places with - run
 // by ONNX Runtime from models/resnet18_trunk.onnx, against the Python app's
 // own (tests/oracle/make_trunk_fixtures.py: features.feature_map on
-// load_trunk's network, the same half-precision weights). Within 1e-4
-// (PLAN-FIND-OBJECTS.md, decision 2).
+// load_trunk's network, the same half-precision weights). Within 1e-4,
+// not to the last digit.
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
