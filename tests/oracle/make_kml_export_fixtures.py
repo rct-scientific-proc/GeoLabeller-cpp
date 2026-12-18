@@ -111,7 +111,7 @@ def survey() -> L.LabelProject:
     a = placed(p, north, "vessel", 1024.5, 768.25, "white hull",
                length_m=41.5, width_m=8.0, orientation_px_rad=-2.35,
                orientation_deg=135.25, confidence=4, review="accepted")
-    a.attribution = {"created": {"by": "ryan", "at": "2026-11-01T10:00:00Z"},
+    a.attribution = {"created": {"by": "ruth", "at": "2026-11-01T10:00:00Z"},
                      "class": {"by": "ana", "at": "2026-11-02T09:30:00Z"}}
     placed(p, north, "buoy", 10.0, 3000.0, review="rejected")
     # No ground position of its own: where its pixel falls by the image.

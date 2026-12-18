@@ -144,7 +144,7 @@ def add(project, cls, x, y, path, confidence=0, review="", suggested=False,
         label.attribution[ratings.SUGGESTED_KEY] = {
             "by": "model", "at": "2026-11-24T10:00:00"}
     if other:
-        label.attribution["confidence"] = {"by": "ryan",
+        label.attribution["confidence"] = {"by": "ruth",
                                            "at": "2026-11-24T09:00:00"}
     return label
 

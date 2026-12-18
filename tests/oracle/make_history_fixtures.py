@@ -212,7 +212,7 @@ def set_label(label_id, field, value) -> dict:
 
 def a_mask(name="hull", runs="5000,10,4990", size=100) -> dict:
     return {"name": name, "x0": 0, "y0": 0, "width": size, "height": size,
-            "rle": runs, "by": "ryan", "at": "2026-11-01T10:05:00Z"}
+            "rle": runs, "by": "ruth", "at": "2026-11-01T10:05:00Z"}
 
 
 # -- a session ----------------------------------------------------------------------
@@ -540,7 +540,7 @@ def label_edits(s):
         set_label(1, "review", "accepted"),
         set_label(1, "attribution", {
             "size": {"by": "ana", "at": "2026-11-02T09:30:00Z"},
-            "created": {"by": "ryan", "at": "2026-11-01T10:00:00Z"}}),
+            "created": {"by": "ruth", "at": "2026-11-01T10:00:00Z"}}),
     ], labels=[1]))
 
 
@@ -1393,13 +1393,13 @@ def edits_outside_the_history(s):
          "the same label: no step")
 def fields_in_another_order(s):
     small(s)
-    ryan = {"by": "ryan", "at": "2026-11-01T10:00:00Z"}
+    ruth = {"by": "ruth", "at": "2026-11-01T10:00:00Z"}
     ana = {"at": "2026-11-02T09:30:00Z", "by": "ana"}
     mask = a_mask()
-    s.outside(set_label(1, "attribution", {"created": ryan, "class": ana}),
+    s.outside(set_label(1, "attribution", {"created": ruth, "class": ana}),
               set_label(1, "masks", [mask, a_mask("shadow")]))
     turned = {"class": {"by": "ana", "at": "2026-11-02T09:30:00Z"},
-              "created": ryan}
+              "created": ruth}
     s.edit("Stamp", [set_label(1, "attribution", turned),
                      set_label(1, "masks", [dict(reversed(mask.items())),
                                             a_mask("shadow")])],
@@ -1408,7 +1408,7 @@ def fields_in_another_order(s):
     # With something else changed as well, it is a step like any other,
     # and each side keeps the order it had.
     s.edit("Stamp", [set_label(1, "attribution",
-                               {"created": ryan, "class": ana}),
+                               {"created": ruth, "class": ana}),
                      set_label(1, "masks", [mask, a_mask("shadow")]),
                      set_label(1, "confidence", 3)], labels=[1])
     assert s.h.undo_name() == "Stamp"
@@ -1652,7 +1652,7 @@ class Generated(Session):
 
     def by(self) -> dict:
         self.stamp += 1
-        return {"by": self.rng.choice(["ryan", "ana"]),
+        return {"by": self.rng.choice(["ruth", "ana"]),
                 "at": f"2026-12-01T10:{self.stamp // 60 % 60:02d}:"
                       f"{self.stamp % 60:02d}Z"}
 

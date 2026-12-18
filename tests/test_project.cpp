@@ -89,7 +89,7 @@ TEST_CASE("What the file stores is kept to the last digit", "[project]") {
     CHECK(found.label->review == "accepted");
     CHECK(found.label->masks.size() == 1);
     CHECK(found.label->masks[0]["rle"] == "3145728,14,4082,14,9437310");
-    CHECK(found.label->attribution["created"]["by"] == "ryan");
+    CHECK(found.label->attribution["created"]["by"] == "ruth");
     CHECK(*found.label->orientation_px_rad == -2.356194490192345);
     CHECK(found.image->name == "tile_014");
 

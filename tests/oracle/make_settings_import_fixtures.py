@@ -192,7 +192,7 @@ LEFT_BEHIND = [
     ("confidence_review/backbone", "resnet18"),
 ]
 
-TEXTS = ["Ryan", "Zoë Müller", "测试 user", "@home", "@@twice", "a, b, c",
+TEXTS = ["Ruth", "Zoë Müller", "测试 user", "@home", "@@twice", "a, b, c",
          "", "  spaced  ", "café/labels", "@Invalid()", "true", "True", "12",
          "FALSE", " 12", "1e3", "inf"]
 
@@ -343,7 +343,7 @@ def expected_settings(values):
 
 def session_with_setters(rng, folders):
     """Everything, as the app writes it, through its own setters."""
-    identity.set_user(rng.choice(["Ryan", "Zoë Müller", "测试 user"]))
+    identity.set_user(rng.choice(["Ruth", "Zoë Müller", "测试 user"]))
     for kind in ("project", "imagery", "export", "review"):
         folder = rng.choice(folders)
         recent.remember_dir(kind, folder)

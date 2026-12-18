@@ -122,7 +122,7 @@ def attempt(fn, *args):
 def ledger_cases():
     base = {"image": "scene_01.tif", "x": 120.5, "y": 64.25,
             "predicted": "vessel", "score": 0.875, "became": "vessel",
-            "source": "round3.json", "label_id": 12, "by": "Ryan",
+            "source": "round3.json", "label_id": 12, "by": "Ruth",
             "at": "2026-10-27T10:00:00Z", "group": "north"}
     records = [base, {**base, "label_x": 1.0, "label_y": 2.0}]
     for key in ("image", "x", "y", "predicted", "became"):
@@ -168,7 +168,7 @@ def ledger_cases():
                               **_wrap(attempt(ledger.Verdict.from_dict,
                                               record), verdict_out)})
 
-    note = {"became": "vessel", "label_id": 7, "by": "Ryan",
+    note = {"became": "vessel", "label_id": 7, "by": "Ruth",
             "at": "2026-10-27T10:00:00Z", "label_x": 10.5, "label_y": 20.25}
     notes = [note, {**note, "became": " buoy "}, {**note, "became": "  "},
              {**note, "became": 5}, {**note, "became": None},
@@ -219,7 +219,7 @@ def ledger_cases():
         v = ledger.Verdict(image="scene_01.tif", pixel_x=120.5,
                            pixel_y=64.25, predicted="vessel", score=0.875,
                            became="vessel", source="round3.json",
-                           label_id=12, by="Ryan",
+                           label_id=12, by="Ruth",
                            at="2026-10-27T10:00:00Z", group="north",
                            label_x=10.5, label_y=20.25)
         for key, value in change.items():
@@ -566,7 +566,7 @@ def match_records():
     add("\u00e9t\u00e9.TIF", 3, 4, "\u00e9pave")
     add("wide.tif", 5, 5)                             # its width read
     add("half.tif", 100, 100,
-        review={"became": "buoy", "label_id": 3, "by": "Ryan",
+        review={"became": "buoy", "label_id": 3, "by": "Ruth",
                 "at": "2026-10-27T10:00:00Z", "label_x": 101.5,
                 "label_y": 99.0})
     add("half.tif", 120, 100, image_width=1000, image_height=800,

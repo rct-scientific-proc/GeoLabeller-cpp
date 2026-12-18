@@ -3298,7 +3298,7 @@
     {
      "key": "identity/user",
      "type": 1,
-     "data": "5200790061006e000000"
+     "data": "52007500740068000000"
     },
     {
      "key": "import/duplicate_policy",
@@ -3504,7 +3504,7 @@
     },
     {
      "kind": "text",
-     "text": "Ryan",
+     "text": "Ruth",
      "key": "identity/user"
     },
     {
@@ -3697,7 +3697,7 @@
     "clean/include_linked": false,
     "cycle/stop_at_objects": true,
     "h5_export/last_options": "{\"height\": 64, \"width\": 64, \"overlap\": 0.5, \"channels\": 3, \"pixel_dtype\": \"uint8\", \"split_value\": 1, \"chunk\": 32, \"positive_offset\": 8, \"compression\": null, \"examples_scope\": \"all\", \"negatives_scope\": \"visible\", \"object_ids\": [], \"split_negatives\": false, \"negative_ratio\": [0.7, 0.15, 0.15], \"out_path\": \"C:/GIS/work/exports/data.h5\"}",
-    "user/name": "Ryan",
+    "user/name": "Ruth",
     "import/duplicate_policy": "keep_old",
     "import/duplicate_px": 0.0,
     "model_review/accept": 2.0,
@@ -4525,7 +4525,7 @@
     {
      "key": "model_review/accept",
      "type": 1,
-     "data": "5200790061006e000000"
+     "data": "52007500740068000000"
     },
     {
      "key": "model_review/chip_size",
@@ -4545,7 +4545,7 @@
     {
      "key": "model_review/context",
      "type": 1,
-     "data": "5200790061006e000000"
+     "data": "52007500740068000000"
     },
     {
      "key": "model_review/details",
@@ -4741,7 +4741,7 @@
     },
     {
      "kind": "text",
-     "text": "Ryan",
+     "text": "Ruth",
      "key": "model_review/accept"
     },
     {
@@ -4761,7 +4761,7 @@
     },
     {
      "kind": "text",
-     "text": "Ryan",
+     "text": "Ruth",
      "key": "model_review/context"
     },
     {
@@ -5504,7 +5504,7 @@
     {
      "key": "model_review/columns",
      "type": 1,
-     "data": "5200790061006e000000"
+     "data": "52007500740068000000"
     },
     {
      "key": "model_review/context",
@@ -5695,7 +5695,7 @@
     },
     {
      "kind": "text",
-     "text": "Ryan",
+     "text": "Ruth",
      "key": "model_review/columns"
     },
     {
@@ -6493,7 +6493,7 @@
     {
      "key": "labels/warn_move_other_image",
      "type": 1,
-     "data": "5200790061006e000000"
+     "data": "52007500740068000000"
     },
     {
      "key": "model_review/accept",
@@ -6694,7 +6694,7 @@
     },
     {
      "kind": "text",
-     "text": "Ryan",
+     "text": "Ruth",
      "key": "labels/warn_move_other_image"
     },
     {
@@ -9809,7 +9809,7 @@
     {
      "key": "snippet_editor/advance_after_rating",
      "type": 1,
-     "data": "5200790061006e000000"
+     "data": "52007500740068000000"
     },
     {
      "key": "snippet_editor/context_on",
@@ -9997,7 +9997,7 @@
     },
     {
      "kind": "text",
-     "text": "Ryan",
+     "text": "Ruth",
      "key": "snippet_editor/advance_after_rating"
     },
     {

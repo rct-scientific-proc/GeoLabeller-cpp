@@ -114,7 +114,7 @@ def dump_cases():
 # -- write-back -----------------------------------------------------------------------
 
 def verdict(image="scene_01.tif", x=120.5, y=64.25, predicted="vessel",
-            became="vessel", label_id=12, by="Ryan",
+            became="vessel", label_id=12, by="Ruth",
             at="2026-10-27T10:00:00Z", label_x=121.0, label_y=65.5,
             **more):
     return ledger.Verdict(image=image, pixel_x=x, pixel_y=y,
@@ -291,7 +291,7 @@ def write_cases():
                 became=rng.choice(["vessel", "buoy", "ignore"]),
                 label_id=rng.choice([None, rng.randint(1, 900)]),
                 label_x=rng.uniform(0, 5000), label_y=rng.uniform(0, 5000),
-                by=rng.choice(["", "Ryan"]),
+                by=rng.choice(["", "Ruth"]),
                 at=rng.choice(["", "2026-10-27T10:00:00Z"]))))
         if rng.random() < 0.6:
             anchors[i] = (image, float(x) + rng.choice([0, 0.3, -0.7]),

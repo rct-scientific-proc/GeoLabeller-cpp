@@ -73,11 +73,11 @@ def survey() -> L.LabelProject:
     a.length_m, a.width_m = 41.5, 8.0
     a.orientation_px_rad, a.orientation_deg = -2.356194490192345, 135.25
     a.confidence, a.review = 4, "accepted"
-    a.attribution = {"created": {"by": "ryan", "at": "2026-11-01T10:00:00Z"},
+    a.attribution = {"created": {"by": "ruth", "at": "2026-11-01T10:00:00Z"},
                      "class": {"by": "ana", "at": "2026-11-02T09:30:00Z"}}
     a.masks = [{"name": "hull", "x0": 0, "y0": 0, "width": 4096,
                 "height": 3072, "rle": "3145728,14,4082,14,9437310",
-                "by": "ryan", "at": "2026-11-01T10:05:00Z"}]
+                "by": "ruth", "at": "2026-11-01T10:05:00Z"}]
     b = p.add_label("buoy", 10.0, 3000.0, None, None, "tile_014",
                     "survey/north", utm.path)
     b.lat, b.lon = utm.pixel_to_latlon(b.pixel_x, b.pixel_y)
@@ -258,7 +258,7 @@ tolerant = {
     "ratings_not_ratings": project_with(
         {**GOOD, "confidence": 6, "review": "maybe",
          "orientation_derived": 1, "attribution": {
-             "created": {"by": "  ryan \n todd ", "at": "2026-01-01T00:00:00Z"},
+             "created": {"by": "  ruth \n hall ", "at": "2026-01-01T00:00:00Z"},
              "class": {"by": ""}, "size": "nobody", "review": {"by": "ana"}}}),
     "stale_counters": project_with(
         {**GOOD, "id": 41}, _next_id=3,

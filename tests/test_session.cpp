@@ -230,7 +230,7 @@ TEST_CASE("A picture without georeferencing goes among the plain pictures",
 TEST_CASE("A click in Label mode places a label where it lands", "[session]") {
     Bench b;
     const LayerId a = b.add("a", "", 10.0, 50.0);
-    b.session.set_user("  ryan ");
+    b.session.set_user("  ruth ");
     b.session.set_classes({"vessel", "buoy"});
     REQUIRE(b.session.current_class() == "vessel");
     b.session.set_mode(Mode::Label);
@@ -243,7 +243,7 @@ TEST_CASE("A click in Label mode places a label where it lands", "[session]") {
     REQUIRE(label.pixel_y == Approx(700.25).margin(1e-4));
     REQUIRE(*label.lon == Approx(10.0 + 250.5 * kStep).margin(1e-8));
     REQUIRE(*label.lat == Approx(50.0 - 700.25 * kStep).margin(1e-8));
-    REQUIRE(label.attribution["created"]["by"] == "ryan");
+    REQUIRE(label.attribution["created"]["by"] == "ruth");
     REQUIRE_THAT(b.session.status(), StartsWith("Added label: vessel at ("));
     REQUIRE_THAT(b.session.status(), ContainsSubstring(") on a"));
 
@@ -251,7 +251,7 @@ TEST_CASE("A click in Label mode places a label where it lands", "[session]") {
     REQUIRE(markers.size() == 1);
     REQUIRE(markers.front().id == label.id);
     REQUIRE(markers.front().caption == "vessel");
-    REQUIRE(markers.front().tooltip == "Labelled by ryan");
+    REQUIRE(markers.front().tooltip == "Labelled by ruth");
     REQUIRE(markers.front().colour == Colour{255, 50, 50});
     REQUIRE(b.session.label_at(b.screen_of(a, 250.5, 700.25).x,
                                b.screen_of(a, 250.5, 700.25).y) == label.id);
