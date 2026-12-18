@@ -24,7 +24,10 @@ fail() {
 }
 
 if [ "${1:-}" != "--inside" ]; then
-    image="${GEOLABELLER_EL8_IMAGE:-quay.io/pypa/manylinux_2_28_x86_64:latest}"
+    # A dated tag, not "latest": another compiler would have vcpkg build
+    # every library again. .github/workflows/release.yml names the same
+    # image; the two are moved on together.
+    image="${GEOLABELLER_EL8_IMAGE:-quay.io/pypa/manylinux_2_28_x86_64:2026.12.11-1}"
     keep="${GEOLABELLER_EL8_DIR:-$source_dir/out/el8}"
     python_dir="${GEOLABELLER_PYTHON_DIR:-$(dirname "$source_dir")/python}"
     [ -f "$python_dir/docs/GeoLabeller-ICD.pdf" ] ||

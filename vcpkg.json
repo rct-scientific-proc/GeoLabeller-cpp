@@ -18,6 +18,12 @@
     "nlohmann-json",
     "pugixml",
     { "name": "nativefiledialog-extended", "default-features": false },
+    {
+      "$comment": "Linux: the file dialogs speak D-Bus through the machine's own libdbus, so this one is only linked against. Without dbus's default systemd feature, libsystemd and what it needs (libcap, libmount, libxcrypt) are not built: they do not build on RHEL 8, and nothing of them reaches the program.",
+      "name": "dbus",
+      "default-features": false,
+      "platform": "linux"
+    },
     "glm",
     "spdlog",
     "picosha2",
