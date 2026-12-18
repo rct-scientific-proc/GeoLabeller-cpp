@@ -21,7 +21,8 @@
       "cacheVariables": {
         "VCPKG_TARGET_TRIPLET": "x64-linux-geolabeller",
         "VCPKG_HOST_TRIPLET": "x64-linux-geolabeller",
-        "VCPKG_OVERLAY_TRIPLETS": "${sourceDir}/triplets"
+        "VCPKG_OVERLAY_TRIPLETS": "${sourceDir}/triplets",
+        "VCPKG_OVERLAY_PORTS": "${sourceDir}/ports"
       }
     }
   ],

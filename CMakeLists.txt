@@ -61,6 +61,10 @@ else()
     endif()
 endif()
 
+# ports/ holds one of vcpkg's ports with a line of our own (Linux): it is
+# compared with vcpkg's at every configure, so it cannot fall behind.
+include(ports/check.cmake)
+
 find_package(glfw3 CONFIG REQUIRED)
 find_package(glad CONFIG REQUIRED)
 find_package(imgui CONFIG REQUIRED)
