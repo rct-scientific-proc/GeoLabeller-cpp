@@ -46,6 +46,9 @@ rm -rf "$stage" "$archive" "$archive.sha256"
 cmake --install "$build_dir" --config Release --prefix "$stage" > "$out_dir/install.log"
 program="$stage/GeoLabeller"
 [ -x "$program" ] || fail "the Release configuration is not built (cmake --build --preset linux-release)"
+# When the program was linked (the install keeps a file's time): the date
+# of everything in the archive, taken before strip writes the file anew.
+built="$(date -u -r "$program" +%Y-%m-%dT%H:%M:%SZ)"
 strip --strip-unneeded "$program"
 
 # Everything the program reads beside itself. A document left out was
@@ -97,11 +100,11 @@ printf '%s\n' "$readme" > "$stage/README.txt"
 # libraries' error messages: a release is built where they say nothing.
 home_paths="$(strings "$program" | grep -c "^/home/\|[^A-Za-z]/home/[a-z]" || true)"
 
-# The same archive from the same files: sorted, owned by nobody in
-# particular, dated by the program.
-tar --sort=name --owner=0 --group=0 --numeric-owner \
-    --mtime="$(date -u -r "$program" +%Y-%m-%dT%H:%M:%SZ)" \
-    -C "$out_dir" -czf "$archive" "$name"
+# The same archive, byte for byte, from the same build: sorted, owned by
+# nobody in particular, dated by the program, and with no time of its own
+# in the gzip header (gzip -n: before 1.10 a pipe was stamped with now).
+tar --sort=name --owner=0 --group=0 --numeric-owner --mtime="$built" \
+    -C "$out_dir" -cf - "$name" | gzip -n -9 > "$archive"
 (cd "$out_dir" && sha256sum "$name.tar.gz" > "$name.tar.gz.sha256")
 
 size="$(du -m "$archive" | cut -f1)"
