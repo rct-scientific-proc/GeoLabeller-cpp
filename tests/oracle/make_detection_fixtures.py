@@ -42,7 +42,7 @@ import os
 import sys
 import tempfile
 from datetime import datetime, timezone
-from pathlib import Path
+from pathlib import Path, PureWindowsPath
 from types import SimpleNamespace
 from unittest import mock
 
@@ -938,8 +938,13 @@ def detector_files(work: Path):
     outcome("list.pt", FILES / "list.pt")
     torch.save({"format": 7, "metres": 1}, FILES / "format7.pt")
     outcome("format7.pt", FILES / "format7.pt")
+    # The text names the path that was asked for. It is recorded from this
+    # repository's root, spelled as Windows spells it, so the fixture holds
+    # no folder of the machine it was made on: the test makes the text for
+    # its own path and checks the shape of this one.
+    missing = PureWindowsPath(*(FILES / "missing.h5").relative_to(CPP).parts)
     expected["missing.h5"] = {"error": "FileNotFoundError",
-                              "text": "no file " + str(FILES / "missing.h5")}
+                              "text": "no file " + str(missing)}
     dump(FILES / "expected.json", expected)
 
 

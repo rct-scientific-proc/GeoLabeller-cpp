@@ -139,7 +139,7 @@ endfunction()
 # The documents the Help menu opens, in <exe folder>/docs: the C++ app's
 # own release notes and How-To (docs/build_howto.py makes the guide from
 # pictures of the running program), and the ICD kept with the Python app,
-# whose repository sits beside this one (GeoLabeller_global/python, a clone
+# whose repository sits beside this one (../python, a clone
 # of https://github.com/rct-scientific-proc/GeoLabeller): the project file
 # the ICD describes is the same for both.
 set(GEOLABELLER_PYTHON_DIR "${CMAKE_SOURCE_DIR}/../python" CACHE PATH

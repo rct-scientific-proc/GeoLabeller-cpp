@@ -2703,6 +2703,6 @@
  },
  "missing.h5": {
   "error": "FileNotFoundError",
-  "text": "no file C:\\Users\\ryant\\Desktop\\code\\GeoLabeller_global\\cpp\\tests\\fixtures\\detection\\files\\missing.h5"
+  "text": "no file tests\\fixtures\\detection\\files\\missing.h5"
  }
 }
