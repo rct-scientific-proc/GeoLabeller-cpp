@@ -16,8 +16,8 @@
 //     relinked) gets one;
 //   - every proposal a person ignored in Model Review is a hard negative
 //     row;
-//   - on a fully labelled image (any label a person placed: Ryan,
-//     2026-12-09) the ground away from every label is background: hard
+//   - on a fully labelled image (any label a person placed) the ground
+//     away from every label is background: hard
 //     negative rows cut at random places more than kKeepAway of a snippet
 //     from any label, in squares of kBackgroundSquare resampled pixels (one
 //     run of the network reads a square), as many in all as ``ratio``
@@ -144,8 +144,8 @@ std::string image_mark(const ImageEntry& image, const PerAxis& scale,
 std::string image_mark_text(const ImageEntry& image, const PerAxis& scale,
                             const DisplaySettings* display);
 
-// Every object on the image is labelled (Ryan, 2026-12-09: any label means
-// all are) - unless every label on it came from the detector's own
+// Every object on the image is labelled (any label means all are) -
+// unless every label on it came from the detector's own
 // proposals (``imported``), which say only what the detector found; or the
 // user marked it a hard negative source (no objects at all).
 bool is_complete(const ImageEntry& image, const std::set<LabelId>& imported);

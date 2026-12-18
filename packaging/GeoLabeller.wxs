@@ -20,9 +20,7 @@
 
   It is a product of its own, installed beside the Python app and not
   instead of it - its own name, UpgradeCode, folder and registry key - so
-  the two can be installed together and used on the same project files
-  (Ryan, 2026-12-08, which replaced the earlier plan of this one taking
-  the Python app's place).
+  the two can be installed together and used on the same project files.
   The UpgradeCode is the one every draft of it had, so an install of a
   draft is upgraded in place.
 

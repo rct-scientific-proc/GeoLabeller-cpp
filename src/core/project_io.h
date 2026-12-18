@@ -4,7 +4,7 @@
 // between this program and the Python app. A file written here is read by
 // the Python app with nothing lost, and the other way round.
 //
-// Only the current format is read (Ryan, 2026-12-07). A project in an
+// Only the current format is read. A project in an
 // older format is opened and saved once in the Python app first.
 
 #include <filesystem>

@@ -190,10 +190,10 @@ std::vector<Mistake> surest_mistakes(std::vector<Mistake> pool, const PerAxis& r
 // (surest_mistakes, after each tile: one dropped is not taken back),
 // written top to bottom. A mistake's snippet and description are cut from
 // the tile that found it, as the scan saw it. An image that cannot be read
-// is passed by. Returns how many rows were added. (2026-12-10, Ryan:
-// mining always trains on the most confident errors; before, an image
-// kept the first it met in tile order, and once full its other tiles were
-// not looked at.)
+// is passed by. Returns how many rows were added. (From 3.0.2 mining
+// always trains on the most confident errors; before, an image kept the
+// first it met in tile order, and once full its other tiles were not
+// looked at.)
 std::int64_t mine(const learn::Trunk& trunk, const HeadWeights& detector,
                   raster::trainingset::TrainingSet& training_set,
                   const view::detection::Facts& facts,

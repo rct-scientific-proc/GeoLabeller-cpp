@@ -180,7 +180,7 @@ public:
     // into the review file its chip is in as that file is opened, and the
     // entry goes from here once the file holds it (Session::
     // drop_review_memory). Until then it is written back at every save
-    // (3.0.0, Ryan: "Keep them until moved"). A Rename Class renames what an entry became,
+    // (from 3.0.0: they are kept until moved). A Rename Class renames what an entry became,
     // a re-seat moves the entries on its image, and Combine keeps both
     // projects' entries.
     std::vector<Verdict> model_review;

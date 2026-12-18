@@ -8,7 +8,7 @@
 //      "score": 0.97,
 //      "review": {"became": "vessel", "label_id": 12,
 //                 "label_x": 1820.0, "label_y": 644.5,
-//                 "by": "Ryan", "at": "2026-10-27T10:00:00Z"}}
+//                 "by": "Sam", "at": "2026-10-27T10:00:00Z"}}
 //
 // "became" is a class name, or "ignore". "label_x" / "label_y" is where
 // the label was when the note was written, in pixels at the project's

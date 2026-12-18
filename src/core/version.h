@@ -10,7 +10,7 @@ namespace geolabeller {
 const char* version();
 
 // The product's name. It is a program of its own, installed beside the
-// Python app ("GeoLabeller"), under a different name (Ryan, 2026-12-08).
+// Python app ("GeoLabeller"), under a different name.
 // The same name is in packaging/GeoLabeller.wxs (ProductName), packaging/
 // build_msi.ps1 ($ProductFile, the MSI's file name) and src/app/
 // GeoLabeller.rc.in (what Windows says of the file): change them together.

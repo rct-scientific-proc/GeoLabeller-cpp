@@ -14,7 +14,7 @@ C++ can be given the same one.
 
 Everything comes from the Python app's own code (app.detection.features,
 scan and classify) on load_trunk's network. Descriptions must come within
-1e-4 in C++ (Ryan, 2026-12-09: by accuracy, not to the last digit); places,
+1e-4 in C++ (by accuracy, not to the last digit); places,
 reads, bytes and
 the peaks of given probabilities exactly.
 """

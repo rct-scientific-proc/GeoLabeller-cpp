@@ -98,8 +98,8 @@ std::vector<std::string> class_order(const Project& project);
 std::vector<std::string> taught_classes(const Project& project,
                                         const Settings& settings);
 
-// is_complete: every object on the image is labelled (Ryan, 2026-12-09:
-// any label means all are) - unless every label on it came from the
+// is_complete: every object on the image is labelled (any label means all
+// are) - unless every label on it came from the
 // detector's own proposals (``notes``' imported), which say only what the
 // detector found; or the user marked it a hard negative source (no
 // objects at all).

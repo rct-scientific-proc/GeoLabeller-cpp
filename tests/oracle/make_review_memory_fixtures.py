@@ -13,8 +13,8 @@ test run needs no Python; run this again only when those modules change.
 Projects of formats 5.0 to 5.2 kept the Model Review verdicts in the
 project file ("model_review"); 5.3 moved them into the review file. The
 app still reads the entry, to move it into the review file when that file
-is next opened, and writes it back at every save until then (3.0.0, Ryan:
-"Keep them until moved"; 2.9.4 to 2.11.7 never wrote it, so a project
+is next opened, and writes it back at every save until then (from 3.0.0;
+2.9.4 to 2.11.7 never wrote it, so a project
 saved before its review file was opened lost it). Until then, Rename
 Class renames what the verdicts became, Combine Projects keeps both
 projects' entries (the second's label ids shifted as its labels are), and

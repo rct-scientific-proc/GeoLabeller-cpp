@@ -8,7 +8,7 @@
 // (view/detection_session) on a thread of its own.
 //
 // The words follow the Python app's; they are tested here on their own
-// (Ryan, 2026-12-09: the two apps need not match exactly).
+// (the two apps need not match exactly).
 
 #include <cstdint>
 #include <map>
@@ -208,9 +208,8 @@ bool labels_changed(const geolabeller::detection::DetectorModel& model, const Pr
 
 // -- the group to look in -----------------------------------------------------------------
 
-// Step 3's Group drop-down (2026-12-11, Ryan: "a drop down that shows the
-// tree level groups and the user selects one there"): the Layers tree's
-// groups in a list, one of them chosen, and Find Objects looking in it.
+// Step 3's Group drop-down: the Layers tree's groups in a list, one of
+// them chosen, and Find Objects looking in it.
 //
 // It names the chosen group by its path in the tree while the path is no
 // longer than this; its list shows this many rows, more scroll.

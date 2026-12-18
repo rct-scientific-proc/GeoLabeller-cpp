@@ -83,7 +83,7 @@ bool memory_held(const Verdict& note, const Verdict& entry);
 MigratedMemory migrate_memory(std::vector<Chip>& chips, const std::vector<Verdict>& memory,
                               double tolerance);
 
-// The last of _note_places (3.0.0, Ryan: "Keep them until moved"): the
+// The last of _note_places (from 3.0.0 they are kept until moved): the
 // entries the file now holds go from the project's memory - those it held
 // already, and, once ``written``, those moved in - and the rest stay, to be
 // written back at every save until their own file is opened. The places

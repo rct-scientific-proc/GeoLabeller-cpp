@@ -20,8 +20,8 @@ CMakeUserPresets.json
 # them again from the running program at every build.
 /docs/howto/shots/
 
-# Working papers - the plans and the sign-off list - are kept on the
-# development machine only, not in the repository (Ryan, 2026-12-17).
+# Working papers - the plans and the sign-off list - are not kept in the
+# repository.
 /PLAN*.md
 /docs/SIGNOFF.md
 

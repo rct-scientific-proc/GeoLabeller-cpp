@@ -3,9 +3,8 @@
 // Labels > Find Objects...: the Python app's FindObjectsWindow (app/
 // detection/window.py), a window of its own on the desktop.
 //
-// Three steps, each a row of drop-downs (2026-12-11, Ryan: "more towards a
-// modern drop down menu based UI"); a drop-down shows what it is set to and
-// opens the boxes that set it. What to look for: Square (the square of
+// Three steps, each a row of drop-downs; a drop-down shows what it is set to
+// and opens the boxes that set it. What to look for: Square (the square of
 // ground it looks at and the snippet size it is resampled to), Classes
 // (those it learns: kMinLabels labels each, any left out) and Second look
 // (off, or its views). Train the detector: the card - what it was trained
@@ -15,10 +14,9 @@
 // label, batch, epochs and mining rounds), with a line under them saying
 // the file and the options in use, or what is wrong with the file. Find
 // objects: the threshold; Group, the group of the Layers tree to look in,
-// chosen from a list of the tree's groups (2026-12-11, Ryan: "a drop down
-// that shows the tree level groups and the user selects one there"; it
-// opens at the group the Layers panel has selected, which is what a run
-// looked in until then); and Find Objects, the run over that group's
+// chosen from a list of the tree's groups (it opens at the group the
+// Layers panel has selected, which is what a run looked in before 3.0.3);
+// and Find Objects, the run over that group's
 // images nobody has labelled, whose proposals go into
 // <project>.detections.json beside the project and open in Model Review.
 // Nothing goes into the project until a person accepts it there.

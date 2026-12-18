@@ -29,12 +29,11 @@
 # Until 3.0.3 the installer went on the release page of the Python app's
 # repository (rct-scientific-proc/GeoLabeller), beside the Python app's,
 # under one version number. From 3.0.4 GeoLabeller Slim is free software
-# (GPL-3.0-or-later) and is released here, by itself (Ryan, 2026-12-17).
+# (GPL-3.0-or-later) and is released here, by itself.
 #
-# The Python app's repository is still checked out beside this one, as on
-# the development machine (cpp/ and python/): the ICD the program ships
-# (Help > ICD) is kept there, since the project file it describes is the
-# same for both.
+# The Python app's repository is checked out beside this one (cpp/ and
+# python/): the ICD the program ships (Help > ICD) is kept there, since the
+# project file it describes is the same for both.
 #
 # Cost: the first run builds GDAL, PROJ and ONNX Runtime from source
 # (~1 h, on each system); later runs restore them from the vcpkg binary

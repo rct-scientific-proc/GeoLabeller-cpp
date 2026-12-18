@@ -352,7 +352,7 @@ TEST_CASE("mine adds the Python app's mistakes, and passes by an image it "
 
 TEST_CASE("surest_mistakes keeps the surest, none within reach of a surer one",
           "[detection_session]") {
-    // 2026-12-10 (Ryan: mining always trains on the most confident errors).
+    // Mining always trains on the most confident errors (from 3.0.2).
     const PerAxis reach{10.0, 20.0};
     const auto m = [](double score, double x, double y) {
         ds::Mistake out;

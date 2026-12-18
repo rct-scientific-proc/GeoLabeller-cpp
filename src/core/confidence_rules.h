@@ -16,7 +16,7 @@
 // the model would be trained on its own guesses, and grow surer without
 // growing righter. Rejected labels are neither learned from nor rated.
 //
-// The rules (Ryan, 2026-11-24): a class needs kConfidenceMinRated rated
+// The rules: a class needs kConfidenceMinRated rated
 // labels; a rating is learned only from kConfidenceMinPerRating examples
 // of it; and there must be two ratings to tell apart. Every view is rated
 // from its own snippet.

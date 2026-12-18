@@ -5,7 +5,7 @@
 // the Python app's app/detection/snippet.py (its reading half is
 // raster/resampled.h).
 //
-// Ryan, 2026-12-09: the square is cut from the GeoTIFF's original pixels
+// The square is cut from the GeoTIFF's original pixels
 // and resampled to the snippet size, so images of different resolutions
 // show the network an object of a given size on the ground at one size.
 // Each image is resampled by one factor (scale_of), not each snippet on its

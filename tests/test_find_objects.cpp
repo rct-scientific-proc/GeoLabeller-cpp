@@ -1,8 +1,8 @@
 // view/find_objects: what the Find Objects window's boxes hold, the
 // settings and training set file it keeps, its classes and the words it
 // says - the Python app's tests/test_find_objects_window.py, in the
-// window's own terms (Ryan, 2026-12-09: the two apps need not match
-// exactly, so the words are checked here, not against the Python app).
+// window's own terms (the two apps need not match exactly, so the words
+// are checked here, not against the Python app).
 
 #include <catch2/catch_test_macros.hpp>
 #include <catch2/matchers/catch_matchers_string.hpp>
@@ -523,8 +523,7 @@ TEST_CASE("The words of the work", "[find_objects]") {
     CHECK(meta["detector"]["threshold"] == 0.6);
 }
 
-// -- the group to look in (2026-12-11, Ryan: "a drop down that shows the tree
-//    level groups and the user selects one there") -------------------------------
+// -- the group to look in -----------------------------------------------------------------
 
 namespace {
 

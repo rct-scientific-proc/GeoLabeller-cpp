@@ -16,7 +16,7 @@
 // corrections not accepted asks whether to keep them, and so does a new
 // project or leaving the program (settle).
 //
-// The one model, ResNet18 (Ryan, 2026-12-08: no Model box), comes from
+// The one model, ResNet18 (there is no Model box), comes from
 // Learning; the snippets it learns from are read into the C++ app's own
 // chip store.
 
