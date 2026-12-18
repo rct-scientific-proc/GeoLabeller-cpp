@@ -115,12 +115,13 @@ debugger.
 ## Linux (experimental)
 
 The same sources and the same vcpkg manifest build and run on Linux with
-GCC. This is a trial, not a release: no Linux package is published yet
-(`packaging/build_tarball.sh` makes one, below), and the tests whose
-expected values are Windows' own are skipped there. Tried on Ubuntu 26.04
-under WSL 2 with GCC 15.2, CMake 4.2 and Ninja 1.13. It has also been built
-and run on RHEL 8, with a newer GCC than the system's own 8.5, which has no
-C++20.
+GCC. No release has carried a Linux package yet: the release workflow now
+builds one beside the MSI (below). The tests whose expected values are
+Windows' own are skipped there. Tried on Ubuntu 26.04 under WSL 2 with GCC
+15.2, CMake 4.2 and Ninja 1.13, and on AlmaLinux 8 (RHEL 8's level) with
+GCC 14, in the container the package is built in. It has also been built
+and run on RHEL 8 itself, with a newer GCC than the system's own 8.5, which
+has no C++20.
 
 The system packages the trial machine was given (vcpkg builds the libraries
 themselves; these are the compiler, the build tools its ports call, and the
@@ -146,7 +147,10 @@ out/build-linux/bin/RelWithDebInfo/geolabeller_tests
 ```
 
 The dependencies take about a quarter of an hour the first time (ONNX
-Runtime is half of it). Under WSL, keep
+Runtime is half of it). The `linux` preset has vcpkg build one port from
+`ports/` instead of its own, so that the file dialogs' D-Bus library comes
+without libsystemd and what that needs, none of which the program uses
+(`ports/README.md`). Under WSL, keep
 the Windows folders out of `PATH` for the configure
 (`PATH=/usr/local/bin:/usr/bin:/bin cmake --preset linux`): CMake searches
 every `PATH` folder for each library, and the Windows ones are slow to reach.
@@ -182,6 +186,33 @@ What is different on Linux:
 Linux's counterpart of the MSI is one folder that runs where it is
 unpacked: nothing is installed, and no administrator is needed.
 
+A Linux program runs where glibc is no older than the one it was built
+against, so the package is built on the oldest system it is to serve:
+RHEL 8's level, glibc 2.28. Nobody has to build on RHEL 8 for that. The
+manylinux_2_28 image is AlmaLinux 8 with GCC 14 in it, and
+
+```sh
+packaging/linux/build_in_container.sh
+```
+
+runs the whole build inside it with podman: vcpkg at the manifest's
+baseline, the Release configuration, the tests, the package. It wants the
+Python app's repository beside this one, for the ICD
+(`GEOLABELLER_PYTHON_DIR` says where else). The first run builds every
+library, about twenty minutes on the trial machine; what it built is kept
+in `out/el8` for the next. The archive is left in `out/package`:
+`GeoLabeller-Slim-<version>-linux-x86_64.tar.gz`, with a `.sha256` beside
+it. The release workflow builds the same archive in the same image and
+puts it on the release page beside the MSI.
+
+Tried in a fresh AlmaLinux 8 container and on Ubuntu 26.04, the archive
+asks the machine for glibc 2.28 or newer and its own `libdbus`, and for no
+other library: the C++ runtime is linked into the program. The folders
+its libraries remember are the container's, not anyone's desk.
+
+On the desk's own system, the script the container runs last makes a
+package for that system and newer ones:
+
 ```sh
 cmake --preset linux
 cmake --build --preset linux-release
@@ -190,17 +221,17 @@ packaging/build_tarball.sh        # out/package/GeoLabeller-Slim-<version>-linux
 
 The script lays the folder out with the install rules, strips the program,
 writes a README into it saying what the machine needs, and packs it with a
-`.sha256` beside the archive. The folder holds everything the program
-reads (the model, the PROJ and GDAL data, the font, the documents, the
-notices). The C++ runtime is linked into the program, so what is left to
-the machine is the C library (glibc), dbus, and a desktop with OpenGL 3.3.
-The Release configuration is built with link-time optimisation.
+`.sha256` beside the archive; the same build gives the same archive, byte
+for byte. The folder holds everything the program reads (the model, the
+PROJ and GDAL data, the font, the documents, the notices). The C++ runtime
+is linked into the program where the compiler has a static one (on Fedora
+and RHEL that is the `libstdc++-static` package), so what is left to the
+machine is the C library (glibc), dbus, and a desktop with OpenGL 3.3. The
+Release configuration is built with link-time optimisation.
 
-A Linux program runs where glibc is no older than the one it was built
-against, so a package for others is built on the oldest system it is to
-serve: RHEL 8 (glibc 2.28) is the aim. `GEOLABELLER_GLIBC_MAX=2.28
-packaging/build_tarball.sh` refuses a build that needs a newer one. The
-ICD is kept with the Python app: configure with
+`GEOLABELLER_GLIBC_MAX=2.28 packaging/build_tarball.sh` refuses a build
+that needs a newer glibc than that: the container build sets it. The ICD
+is kept with the Python app: configure with
 `-DGEOLABELLER_PYTHON_DIR=<its repository>` when that is not beside this
 one, or the script stops for want of it.
 
@@ -293,11 +324,13 @@ Set the version in `CMakeLists.txt`, add its section at the top of
 `docs/RELEASE_NOTES.md`, rebuild the How-To, commit, and push a tag
 `vX.Y.Z`. The release workflow
 ([.github/workflows/release.yml](.github/workflows/release.yml)) then
-builds, tests and packages on GitHub, and publishes the installer and its
-`.sha256` on this repository's release page, with where the source is. Run
-by hand, it does everything but publish. The same installer can be built
-at the desk with `packaging\build_msi.ps1` and attached with
-`gh release create`.
+builds, tests and packages on GitHub, on Windows and in a RHEL 8-level
+Linux container side by side, and publishes the installer and the Linux
+archive, each with its `.sha256`, on this repository's release page, with
+where the source is: both or neither. Run by hand, it does everything but
+publish. The same packages can be built at the desk with
+`packaging\build_msi.ps1` and `packaging/linux/build_in_container.sh`, and
+attached with `gh release create`.
 
 ## Layout
 
@@ -306,6 +339,7 @@ GeoLabeller-cpp/
   CMakeLists.txt, CMakePresets.json
   vcpkg.json                    the dependencies
   triplets/                     how they are built (see below)
+  ports/                        one of vcpkg's ports with a line of our own (Linux)
   src/
     core/                       no OpenGL, no ImGui, no GDAL
     raster/                     the only code that includes GDAL or PROJ
@@ -320,7 +354,7 @@ GeoLabeller-cpp/
                                 it from the Python app's own (weights at half precision)
   docs/                         the release notes and How-To
     build_howto.py              makes the How-To from pictures of the running program
-  packaging/                    the installer
+  packaging/                    the installer, and the Linux package
 ```
 
 [.gitignore](.gitignore) keeps imagery (`*.tif`) out, apart from the small

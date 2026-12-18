@@ -1,5 +1,6 @@
-# Build the installer of GeoLabeller Slim, the C++ GeoLabeller, and publish
-# it as a GitHub Release of this repository.
+# Build GeoLabeller Slim, the C++ GeoLabeller, for Windows (an installer)
+# and for Linux (a folder that runs where it is unpacked, as a .tar.gz),
+# and publish both as a GitHub Release of this repository.
 #
 # To cut a release, declare the version first, then tag it:
 #     set project(GeoLabeller VERSION X.Y.Z ...) in CMakeLists.txt
@@ -8,15 +9,22 @@
 #     git tag -a vX.Y.Z -m "<the notes>"
 #     git push origin master vX.Y.Z
 #
-# A pushed tag builds, tests, packages and publishes: the MSI and its
-# .sha256 on the release page, with where the source is. The tag (minus the
-# leading "v") must be the version CMakeLists.txt gives, which becomes the
-# MSI's ProductVersion - what lets Windows Installer upgrade an install in
-# place - so it must increase with every release.
+# A pushed tag builds, tests, packages and publishes: the MSI, the Linux
+# archive and a .sha256 for each on the release page, with where the source
+# is. The two are built side by side, and the page gets both or neither.
+# The tag (minus the leading "v") must be the version CMakeLists.txt gives,
+# which becomes the MSI's ProductVersion - what lets Windows Installer
+# upgrade an install in place - so it must increase with every release.
 #
 # Run by hand (Actions > Release > Run workflow) it does everything but
-# publish: the MSI is kept as a build artifact for 30 days, which is how the
-# pipeline is tried before a tag.
+# publish: the MSI and the Linux archive are kept as build artifacts for 30
+# days, which is how the pipeline is tried before a tag.
+#
+# The Linux archive is built inside the manylinux_2_28 image: AlmaLinux 8
+# (glibc 2.28, as RHEL 8) with GCC 14 in it. A Linux program runs where
+# glibc is no older than the one it was built against, so this is what
+# lets one archive serve RHEL 8 and everything newer.
+# packaging/linux/build_in_container.sh does the same build at a desk.
 #
 # Until 3.0.3 the installer went on the release page of the Python app's
 # repository (rct-scientific-proc/GeoLabeller), beside the Python app's,
@@ -29,11 +37,11 @@
 # same for both.
 #
 # Cost: the first run builds GDAL, PROJ and ONNX Runtime from source
-# (~1 h); later runs restore them from the vcpkg binary cache, which is
-# saved as soon as the configure step has built them, so a failing test
-# does not throw that hour away. A public repository's Actions minutes are
-# free; while this one is private they are paid for, a Windows minute
-# counting as two.
+# (~1 h, on each system); later runs restore them from the vcpkg binary
+# cache, which is saved as soon as the configure step has built them, so a
+# failing test does not throw that hour away. A public repository's Actions
+# minutes are free; while this one is private they are paid for, a Windows
+# minute counting as two.
 name: Release
 
 on:
@@ -187,10 +195,149 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      # Only tag pushes publish. gh is preinstalled on GitHub runners.
-      - name: Publish the GitHub Release
-        if: github.ref_type == 'tag'
+  linux-package:
+    name: Linux package
+    runs-on: ubuntu-latest
+    # AlmaLinux 8 (glibc 2.28, as RHEL 8) with GCC 14. A dated tag, not
+    # "latest": another compiler would have vcpkg build every library
+    # again. packaging/linux/build_in_container.sh names the same image;
+    # the two are moved on together.
+    container: quay.io/pypa/manylinux_2_28_x86_64:2026.12.11-1
+    timeout-minutes: 300
+    defaults:
+      run:
+        shell: bash
+    env:
+      # The image has more than one compiler on its PATH; GCC is meant.
+      CC: gcc
+      CXX: g++
+      VCPKG_DISABLE_METRICS: 1
+
+    # Paths are given from the workspace, never from the runner context:
+    # inside a container the folders have other names than runner.temp
+    # says.
+    steps:
+      - name: Check out the C++ app
+        uses: actions/checkout@v4
+        with:
+          path: cpp
+
+      - name: Check out the Python app beside it (for the ICD)
+        uses: actions/checkout@v4
+        with:
+          repository: ${{ env.PYTHON_REPOSITORY }}
+          ref: ${{ inputs.python_ref || 'master' }}
+          path: python
+
+      - name: Add the build tools the image lacks
+        run: cpp/packaging/linux/el8_tools.sh
+
+      # The tag, the release notes and the ICD are checked by the Windows
+      # job; nothing is published unless both jobs pass.
+      - name: Resolve version
+        id: version
+        run: |
+          version="$(sed -n 's/^project(GeoLabeller VERSION \([0-9][0-9.]*\).*/\1/p' cpp/CMakeLists.txt)"
+          if [ -z "$version" ]; then
+            echo "::error::Could not read the version from cpp/CMakeLists.txt."
+            exit 1
+          fi
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "GeoLabeller Slim $version"
+
+      # vcpkg at the manifest's baseline, in full: a baseline is looked up
+      # in its git history.
+      - name: Set up vcpkg
+        run: |
+          root="$GITHUB_WORKSPACE/vcpkg"
+          git clone --quiet https://github.com/microsoft/vcpkg "$root"
+          git -C "$root" checkout --quiet "$VCPKG_COMMIT"
+          "$root/bootstrap-vcpkg.sh" -disableMetrics
+          cache="$GITHUB_WORKSPACE/vcpkg-binary-cache"
+          mkdir -p "$cache"
+          echo "VCPKG_ROOT=$root" >> "$GITHUB_ENV"
+          echo "VCPKG_BINARY_SOURCES=clear;files,$cache,readwrite" >> "$GITHUB_ENV"
+
+      - name: Restore the built libraries
+        id: vcpkg-cache
+        uses: actions/cache/restore@v4
+        with:
+          path: vcpkg-binary-cache
+          key: vcpkg-el8-${{ env.VCPKG_COMMIT }}-${{ hashFiles('cpp/vcpkg.json', 'cpp/triplets/**') }}
+          restore-keys: vcpkg-el8-${{ env.VCPKG_COMMIT }}-
+
+      # The configure step is where vcpkg builds (or restores) every library.
+      - name: Configure
         working-directory: cpp
+        run: cmake --preset linux
+
+      - name: Keep the built libraries
+        if: steps.vcpkg-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: vcpkg-binary-cache
+          key: vcpkg-el8-${{ env.VCPKG_COMMIT }}-${{ hashFiles('cpp/vcpkg.json', 'cpp/triplets/**') }}
+
+      # The tests of the configuration that is packaged, first: no archive
+      # from a build that fails them. They are given settings of their own.
+      - name: Test
+        working-directory: cpp
+        run: |
+          cmake --build --preset linux-release --target geolabeller_tests
+          GEOLABELLER_SETTINGS_DIR="$(mktemp -d)" out/build-linux/bin/Release/geolabeller_tests
+
+      # GEOLABELLER_GLIBC_MAX: the script refuses a program that asks for
+      # a newer glibc than RHEL 8 has.
+      - name: Build the package
+        working-directory: cpp
+        run: |
+          cmake --build --preset linux-release
+          GEOLABELLER_GLIBC_MAX=2.28 packaging/build_tarball.sh
+
+      # The archive as a user gets it: checked against its .sha256,
+      # unpacked somewhere else, and started with nothing of the build in
+      # its environment.
+      - name: Try the package where nothing was built
+        run: |
+          (cd cpp/out/package && sha256sum -c ./*.tar.gz.sha256)
+          there="$(mktemp -d)"
+          tar -xzf cpp/out/package/*.tar.gz -C "$there"
+          cd "$there"/GeoLabeller-Slim-*
+          env -i HOME="$there/home" ./GeoLabeller --version
+          env -i HOME="$there/home" ./GeoLabeller --learn-check
+
+      # Kept for every run, including manual ones, so a build can be
+      # downloaded and tested before any release exists.
+      - name: Keep the archive as a build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: GeoLabeller-Slim-${{ steps.version.outputs.version }}-linux
+          path: |
+            cpp/out/package/*.tar.gz
+            cpp/out/package/*.tar.gz.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+  # Only tag pushes publish, and only when both packages were built and
+  # passed their tests: the release page gets both or neither. A job that
+  # failed for no fault of the code can be run again by itself (Re-run
+  # failed jobs); this one then follows.
+  publish:
+    name: Publish the GitHub Release
+    if: github.ref_type == 'tag'
+    needs: [windows-msi, linux-package]
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+
+    steps:
+      - name: Fetch the packages
+        uses: actions/download-artifact@v4
+        with:
+          path: packages
+          merge-multiple: true
+
+      # gh and PowerShell are preinstalled on GitHub runners.
+      - name: Publish the GitHub Release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
@@ -199,12 +346,17 @@ jobs:
           # expands an array into separate arguments for a native command - so
           # do NOT splat with @files here, which breaks on a scalar.
           $files = @(
-            Get-ChildItem out/package/*.msi, out/package/*.msi.sha256 |
+            Get-ChildItem packages/*.msi, packages/*.msi.sha256,
+                          packages/*.tar.gz, packages/*.tar.gz.sha256 |
               ForEach-Object { $_.FullName }
           )
           Write-Host "Attaching $($files.Count) file(s):"
           $files | ForEach-Object { Write-Host "  $_" }
-          # Where the source is, beside the installer, as the GNU General
+          if ($files.Count -ne 4) {
+            throw ("Expected the MSI, the Linux archive and a .sha256 for " +
+                   "each, found $($files.Count) file(s).")
+          }
+          # Where the source is, beside the packages, as the GNU General
           # Public License asks of whoever gives out the program (6 d).
           # --generate-notes puts its own after this.
           $repository = $env:GITHUB_REPOSITORY
@@ -214,10 +366,16 @@ jobs:
             "The source code of this version is under Assets below. " +
             "The libraries built into it are listed, each with its " +
             "licence and where it comes from, in the licenses folder " +
-            "the installer puts beside the program (Help > About > " +
+            "beside the program (Help > About > " +
             "Third-Party Notices...); [vcpkg.json](https://github.com/" +
             "$repository/blob/$tag/vcpkg.json) pins the versions it is " +
             "built from."
+          $notes += "`n`nOn Windows, run the .msi. On Linux, unpack the " +
+            ".tar.gz anywhere and start GeoLabeller in the folder: " +
+            "nothing is installed. It needs a 64-bit Intel or AMD " +
+            "system with glibc 2.28 or newer (RHEL 8 and later) and a " +
+            "desktop with OpenGL 3.3; the README in the folder has " +
+            "the rest."
           $notes += "`n`nWhat this version changed is in " +
             "[RELEASE_NOTES.md](https://github.com/$repository/blob/" +
             "$tag/docs/RELEASE_NOTES.md), and in the program under " +
