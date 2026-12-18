@@ -9,7 +9,7 @@ set(VCPKG_LIBRARY_LINKAGE static)
 # never Debug - a Debug app cannot link release C++ libraries.
 set(VCPKG_BUILD_TYPE release)
 
-# GDAL for GeoTIFF only (Ryan, 2026-12-07: "GDAL with geotiff support").
+# GDAL for GeoTIFF only.
 # The port switches every optional driver on; these come after its own
 # options on the command line, so they win. What is left is GDAL's
 # mandatory set: GTiff, COG, VRT, MEM, and the vector formats it always
