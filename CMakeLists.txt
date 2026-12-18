@@ -33,6 +33,18 @@ else()
     # when the executable is linked.
     add_compile_options(-Wall -ffunction-sections -fdata-sections)
     add_link_options(-Wl,--gc-sections)
+    if(CMAKE_CXX_COMPILER_ID STREQUAL "GNU" AND CMAKE_CXX_COMPILER_VERSION VERSION_LESS 15)
+        # Two false alarms of GCC before 15 (the image the Linux package is
+        # built in has GCC 14). "Possibly dangling reference" wherever a
+        # function that returns a reference is handed a temporary string:
+        # here such functions return their own argument, or a fixture that
+        # is kept. And a std::string made from a literal "reading past" it,
+        # seen when linking with optimisation across files. GCC 15 gives
+        # neither, and still warns of real ones.
+        add_compile_options($<$<COMPILE_LANGUAGE:CXX>:-Wno-dangling-reference>
+                            -Wno-stringop-overread)
+        add_link_options(-Wno-stringop-overread)
+    endif()
     # The C++ runtime inside the executable. A machine then needs a C
     # library no older than the one built against (glibc is the minimum a
     # package states), and not this compiler's libstdc++ as well. Where the
