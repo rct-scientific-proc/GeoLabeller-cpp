@@ -56,20 +56,31 @@ void files_dropped(GLFWwindow* window, int count, const char** paths) {
     ui->files_dropped(std::move(dropped));
 }
 
-// A font as the system keeps it: the regular file, and its bold.
+// A font: the regular file, and its bold.
 struct FontFiles {
-    const char* regular;
-    const char* bold;
+    std::string regular;
+    std::string bold;
 };
 
+#ifndef _WIN32
+// The folder of fonts that comes with the program off Windows: DejaVu Sans
+// in fonts/ beside the executable (packaging/fonts), so that the window
+// reads the same on a desktop that has other fonts, or few.
+std::string own_fonts() {
+    return geolabeller::to_utf8(geolabeller::executable_dir() / "fonts");
+}
+#endif
+
 // The window's font, in the order of preference. On Windows Segoe UI, the
-// font the Python app's Qt uses there. Elsewhere the fonts a desktop has
-// as a matter of course, in the folders the distributions keep them in.
+// font the Python app's Qt uses there. Elsewhere the program's own, then
+// the fonts a desktop has as a matter of course, in the folders the
+// distributions keep them in.
 std::vector<FontFiles> window_fonts() {
 #ifdef _WIN32
     return {{"C:\\Windows\\Fonts\\segoeui.ttf", "C:\\Windows\\Fonts\\segoeuib.ttf"}};
 #else
     return {
+        {own_fonts() + "/DejaVuSans.ttf", own_fonts() + "/DejaVuSans-Bold.ttf"},
         {"/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
          "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"},
         {"/usr/share/fonts/dejavu-sans-fonts/DejaVuSans.ttf",
@@ -88,12 +99,13 @@ std::vector<FontFiles> window_fonts() {
 
 // A font with the signs the window's own may lack (the save line's check
 // mark, the Grid's arrows), merged into it.
-std::vector<const char*> symbol_fonts() {
+std::vector<std::string> symbol_fonts() {
 #ifdef _WIN32
     return {"C:\\Windows\\Fonts\\seguisym.ttf"};
 #else
     // DejaVu Sans has them itself; beside another font it fills them in.
-    return {"/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+    return {own_fonts() + "/DejaVuSans.ttf",
+            "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
             "/usr/share/fonts/dejavu-sans-fonts/DejaVuSans.ttf",
             "/usr/share/fonts/dejavu/DejaVuSans.ttf",
             "/usr/share/fonts/TTF/DejaVuSans.ttf"};
@@ -102,13 +114,14 @@ std::vector<const char*> symbol_fonts() {
 
 // The font the map's rulers are lettered in: Arial, as the Python app's
 // are, or the font drawn to its measure.
-std::vector<const char*> ruler_fonts() {
+std::vector<std::string> ruler_fonts() {
 #ifdef _WIN32
     return {"C:\\Windows\\Fonts\\arial.ttf"};
 #else
     return {"/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
             "/usr/share/fonts/liberation-sans/LiberationSans-Regular.ttf",
             "/usr/share/fonts/liberation/LiberationSans-Regular.ttf",
+            own_fonts() + "/DejaVuSans.ttf",
             "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
             "/usr/share/fonts/dejavu-sans-fonts/DejaVuSans.ttf",
             "/usr/share/fonts/dejavu/DejaVuSans.ttf",
@@ -116,13 +129,13 @@ std::vector<const char*> ruler_fonts() {
 #endif
 }
 
-// The first of ``files`` that is there, or null.
-const char* first_there(const std::vector<const char*>& files) {
-    for (const char* file : files) {
+// The first of ``files`` that is there, or "".
+std::string first_there(const std::vector<std::string>& files) {
+    for (const std::string& file : files) {
         std::error_code ignored;
-        if (std::filesystem::exists(file, ignored)) return file;
+        if (std::filesystem::exists(geolabeller::from_utf8(file), ignored)) return file;
     }
-    return nullptr;
+    return {};
 }
 
 }  // namespace
@@ -213,33 +226,33 @@ int run(const Options& options) {
     const std::vector<FontFiles> known_fonts = window_fonts();
     for (const FontFiles& font : known_fonts) {
         std::error_code ignored;
-        if (std::filesystem::exists(font.regular, ignored)) {
+        if (std::filesystem::exists(geolabeller::from_utf8(font.regular), ignored)) {
             system_font = &font;
             break;
         }
     }
     if (system_font != nullptr) {
-        io.Fonts->AddFontFromFileTTF(system_font->regular, 17.0f);
+        io.Fonts->AddFontFromFileTTF(system_font->regular.c_str(), 17.0f);
         // What the font has no glyph for (the save line's check mark, the
         // Grid's arrows) from the symbol font, as Qt falls back to it.
-        const char* symbol_font = first_there(symbol_fonts());
-        if (symbol_font != nullptr &&
-            std::string(symbol_font) == system_font->regular) {
-            symbol_font = nullptr;      // the window's font is that font
+        std::string symbol_font = first_there(symbol_fonts());
+        if (symbol_font == system_font->regular) {
+            symbol_font.clear();        // the window's font is that font
         }
-        if (symbol_font != nullptr) {
+        if (!symbol_font.empty()) {
             ImFontConfig merge;
             merge.MergeMode = true;
-            io.Fonts->AddFontFromFileTTF(symbol_font, 17.0f, &merge);
+            io.Fonts->AddFontFromFileTTF(symbol_font.c_str(), 17.0f, &merge);
         }
         // Its bold, for what Python sets in bold (Model Review's panel
         // names, the Details lines' <b> parts).
-        if (std::filesystem::exists(system_font->bold)) {
-            bold_font() = io.Fonts->AddFontFromFileTTF(system_font->bold, 17.0f);
-            if (symbol_font != nullptr) {
+        std::error_code ignored;
+        if (std::filesystem::exists(geolabeller::from_utf8(system_font->bold), ignored)) {
+            bold_font() = io.Fonts->AddFontFromFileTTF(system_font->bold.c_str(), 17.0f);
+            if (!symbol_font.empty()) {
                 ImFontConfig merge;
                 merge.MergeMode = true;
-                io.Fonts->AddFontFromFileTTF(symbol_font, 17.0f, &merge);
+                io.Fonts->AddFontFromFileTTF(symbol_font.c_str(), 17.0f, &merge);
             }
         }
     } else {
@@ -248,8 +261,9 @@ int run(const Options& options) {
     // The map's rulers are lettered in the font the Python app letters
     // them in; without it, in the window's own.
     ImFont* ruler_font = nullptr;
-    if (const char* ruler_font_file = first_there(ruler_fonts())) {
-        ruler_font = io.Fonts->AddFontFromFileTTF(ruler_font_file, 13.0f);
+    if (const std::string ruler_font_file = first_there(ruler_fonts());
+        !ruler_font_file.empty()) {
+        ruler_font = io.Fonts->AddFontFromFileTTF(ruler_font_file.c_str(), 13.0f);
     }
 
     ImGui_ImplGlfw_InitForOpenGL(window, true);

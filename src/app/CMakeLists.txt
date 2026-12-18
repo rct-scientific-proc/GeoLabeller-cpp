@@ -35,6 +35,10 @@ geolabeller_licenses(geolabeller)
 install(TARGETS geolabeller RUNTIME DESTINATION ".")
 # The network Model Review learns on.
 install(FILES ${GEOLABELLER_MODELS} DESTINATION "models")
+# The window's font, off Windows.
+if(GEOLABELLER_FONTS)
+    install(FILES ${GEOLABELLER_FONTS} DESTINATION "fonts")
+endif()
 # The Visual C++ runtime the executable is linked against (msvcp140*.dll,
 # vcruntime140*.dll), beside it: the machine need not have Microsoft's
 # redistributable of this compiler's year, and an install for one user

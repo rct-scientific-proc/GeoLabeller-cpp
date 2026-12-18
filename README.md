@@ -115,9 +115,12 @@ debugger.
 ## Linux (experimental)
 
 The same sources and the same vcpkg manifest build and run on Linux with
-GCC. This is a trial, not a release: there is no Linux package, and the
-tests whose expected values are Windows' own are skipped there (below).
-Tried on Ubuntu 26.04 under WSL 2 with GCC 15.2, CMake 4.2 and Ninja 1.13.
+GCC. This is a trial, not a release: no Linux package is published yet
+(`packaging/build_tarball.sh` makes one, below), and the tests whose
+expected values are Windows' own are skipped there. Tried on Ubuntu 26.04
+under WSL 2 with GCC 15.2, CMake 4.2 and Ninja 1.13. It has also been built
+and run on RHEL 8, with a newer GCC than the system's own 8.5, which has no
+C++20.
 
 The system packages the trial machine was given (vcpkg builds the libraries
 themselves; these are the compiler, the build tools its ports call, and the
@@ -157,8 +160,9 @@ What is different on Linux:
   xdg-desktop-portal; Help's documents open with `xdg-open`. Neither has
   been tried by hand yet: the trial ran the tests, the console modes and
   pictures of the window (`--screenshot`).
-- The window is lettered in DejaVu Sans (Noto Sans or Liberation Sans when
-  it is not installed).
+- The window is lettered in DejaVu Sans, which comes with the program
+  (`fonts/` beside it, from `packaging/fonts`), so it reads the same on a
+  desktop with other fonts or few.
 - A path is one spelling, capitals and all, as the file system has it; on
   Windows two spellings of one file are one image.
 - A project made on Windows opens: imagery that lies beside the project
@@ -172,6 +176,39 @@ What is different on Linux:
   the last digit of results that come from the C maths library. One case
   that runs only off Windows checks relocating against what the Python
   app's functions give on Linux.
+
+### The Linux package
+
+Linux's counterpart of the MSI is one folder that runs where it is
+unpacked: nothing is installed, and no administrator is needed.
+
+```sh
+cmake --preset linux
+cmake --build --preset linux-release
+packaging/build_tarball.sh        # out/package/GeoLabeller-Slim-<version>-linux-x86_64.tar.gz
+```
+
+The script lays the folder out with the install rules, strips the program,
+writes a README into it saying what the machine needs, and packs it with a
+`.sha256` beside the archive. The folder holds everything the program
+reads (the model, the PROJ and GDAL data, the font, the documents, the
+notices). The C++ runtime is linked into the program, so what is left to
+the machine is the C library (glibc), dbus, and a desktop with OpenGL 3.3.
+The Release configuration is built with link-time optimisation.
+
+A Linux program runs where glibc is no older than the one it was built
+against, so a package for others is built on the oldest system it is to
+serve: RHEL 8 (glibc 2.28) is the aim. `GEOLABELLER_GLIBC_MAX=2.28
+packaging/build_tarball.sh` refuses a build that needs a newer one. The
+ICD is kept with the Python app: configure with
+`-DGEOLABELLER_PYTHON_DIR=<its repository>` when that is not beside this
+one, or the script stops for want of it.
+
+Where the time goes decides what a build can do for speed. In Find
+Objects about nine tenths of it is inside ONNX Runtime's convolution
+kernels, which are written by hand for each processor family and chosen
+when the program runs (AVX2, AVX-512). Compiler flags do not reach them,
+so the package is built for any 64-bit processor and loses nothing by it.
 
 ## Run
 

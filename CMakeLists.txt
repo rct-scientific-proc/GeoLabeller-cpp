@@ -33,6 +33,19 @@ else()
     # when the executable is linked.
     add_compile_options(-Wall -ffunction-sections -fdata-sections)
     add_link_options(-Wl,--gc-sections)
+    # The C++ runtime inside the executable. A machine then needs a C
+    # library no older than the one built against (glibc is the minimum a
+    # package states), and not this compiler's libstdc++ as well.
+    add_link_options(-static-libstdc++ -static-libgcc)
+    # The configuration that is packaged, optimised across source files
+    # (link-time optimisation) as well as within them.
+    include(CheckIPOSupported)
+    check_ipo_supported(RESULT GEOLABELLER_LTO OUTPUT GEOLABELLER_LTO_WHY)
+    if(GEOLABELLER_LTO)
+        set(CMAKE_INTERPROCEDURAL_OPTIMIZATION_RELEASE ON)
+    else()
+        message(STATUS "No link-time optimisation: ${GEOLABELLER_LTO_WHY}")
+    endif()
 endif()
 
 find_package(glfw3 CONFIG REQUIRED)
@@ -62,6 +75,14 @@ find_path(PICOSHA2_INCLUDE_DIR "picosha2.h" REQUIRED)
 # learn::default_model_path().
 set(GEOLABELLER_MODELS "${CMAKE_SOURCE_DIR}/models/resnet18_trunk.onnx")
 
+# The window's font off Windows, where no one font is on every desktop:
+# DejaVu Sans, read from <exe folder>/fonts (app/app.cpp). Windows has
+# Segoe UI.
+if(NOT WIN32)
+    set(GEOLABELLER_FONTS "${CMAKE_SOURCE_DIR}/packaging/fonts/DejaVuSans.ttf"
+                          "${CMAKE_SOURCE_DIR}/packaging/fonts/DejaVuSans-Bold.ttf")
+endif()
+
 # PROJ needs proj.db and GDAL its data files at run time. They are copied
 # to <exe folder>/share, where raster::init_beside_executable() looks.
 set(GEOLABELLER_SHARE "${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/share")
@@ -76,6 +97,14 @@ function(geolabeller_runtime_data target)
         COMMAND ${CMAKE_COMMAND} -E copy_if_different
                 ${GEOLABELLER_MODELS} "$<TARGET_FILE_DIR:${target}>/models"
         VERBATIM)
+    if(GEOLABELLER_FONTS)
+        add_custom_command(TARGET ${target} POST_BUILD
+            COMMAND ${CMAKE_COMMAND} -E make_directory
+                    "$<TARGET_FILE_DIR:${target}>/fonts"
+            COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                    ${GEOLABELLER_FONTS} "$<TARGET_FILE_DIR:${target}>/fonts"
+            VERBATIM)
+    endif()
 endfunction()
 
 # The documents the Help menu opens, in <exe folder>/docs: the C++ app's

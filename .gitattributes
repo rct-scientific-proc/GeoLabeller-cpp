@@ -2,3 +2,7 @@
 *.bin binary
 *.h5 binary
 *.pt binary
+*.ttf binary
+# Read on Linux, by Linux tools: LF whatever the checkout otherwise does.
+*.sh text eol=lf
+packaging/linux/README.txt text eol=lf

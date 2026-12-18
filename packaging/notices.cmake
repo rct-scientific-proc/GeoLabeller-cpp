@@ -66,6 +66,11 @@ built from is the one named.
     # What ships that vcpkg did not build (packaging/notices): each file's
     # first line says what it is, its second where it comes from.
     file(GLOB extras "${extras_dir}/*.txt")
+    if(NOT WIN32)
+        # What only the Linux package brings (its fonts).
+        file(GLOB linux_extras "${extras_dir}/linux/*.txt")
+        list(APPEND extras ${linux_extras})
+    endif()
     list(SORT extras)
     foreach(extra IN LISTS extras)
         get_filename_component(name "${extra}" NAME)
