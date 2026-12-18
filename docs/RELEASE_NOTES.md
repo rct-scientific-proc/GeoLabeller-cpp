@@ -4,6 +4,25 @@ Newest first. Before 3.0.0 this program was the C++ draft of GeoLabeller.
 Versions 3.0.0 to 3.0.3 carried the number of the release of GeoLabeller
 (the Python app) they went out with; from 3.0.4 the numbers are Slim's own.
 
+## 3.0.5 (2026-12-17) - A package for Linux
+
+- GeoLabeller Slim now comes for Linux as well as Windows. The release
+  page has `GeoLabeller-Slim-3.0.5-linux-x86_64.tar.gz` beside the Windows
+  installer: unpack it anywhere and start `GeoLabeller` in the folder.
+  Nothing is installed and no administrator is needed; to remove it,
+  delete the folder.
+- It runs on a 64-bit Intel or AMD system with glibc 2.28 or newer, which
+  is RHEL 8 and later and the other distributions of the last years, with
+  a desktop that has OpenGL 3.3. The README in the folder says what else
+  the machine needs: the desktop's file chooser service for the Open and
+  Save windows, and xdg-open for the documents under Help.
+- A project made on Windows opens on Linux: imagery that lies beside the
+  project file as it did on Windows is found without a word. On Linux the
+  settings are kept in `~/.config/GeoLabellerCpp`, and the Python app's
+  settings are not brought over at the first start, as they are on
+  Windows.
+- Nothing is changed on Windows: the program works as 3.0.4 did.
+
 ## 3.0.4 (2026-12-17) - Free software under the GPL, released from its own page
 
 - GeoLabeller Slim is now free software under the GNU General Public

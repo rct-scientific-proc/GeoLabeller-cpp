@@ -658,6 +658,12 @@ def _slim(g):
         a little over half the size of the Python app's. It reads and writes
         the same project files (.geolabel) as the Python app, so a project
         can go back and forth between the two.""")
+    g.body("""It comes for Windows, as an installer, and for Linux, as one
+        folder that runs where it is unpacked: nothing is installed there.
+        The Linux folder needs a system no older than RHEL 8 (glibc 2.28)
+        and a desktop; the README in it has the rest. The pictures in this
+        guide were taken on Windows, and the program is the same on
+        both.""")
     g.body(f"""It is free software, under the GNU General Public License,
         version 3 or later: anyone may use it, change it and pass it on,
         on the same terms. Its source code and its installers are at
@@ -674,10 +680,11 @@ def _slim(g):
         opened and saved once in the Python app first.""",
         "Imagery is read from GeoTIFF files (.tif, .tiff).",
         """It installs as a program of its own, GeoLabeller Slim, beside the
-        Python app, and neither replaces the other. The first time it starts,
-        it takes what the Python app knows - the user name, the recent
-        projects, the folders, the switches in the menus - and from then on
-        each keeps its own settings.""",
+        Python app, and neither replaces the other. The first time it starts
+        on Windows, it takes what the Python app knows - the user name, the
+        recent projects, the folders, the switches in the menus - and from
+        then on each keeps its own settings. On Linux it starts with
+        settings of its own.""",
     ])
     g.h2("About this guide")
     g.body("""Every picture was taken from the running program by the script

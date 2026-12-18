@@ -9,7 +9,7 @@ set(CMAKE_CONFIGURATION_TYPES "RelWithDebInfo;Release" CACHE STRING "" FORCE)
 # Python release it matched, and both installers went on one release page;
 # from 3.0.4 Slim is released from its own repository, when it is ready.
 # docs/RELEASE_NOTES.md must name it (a test, and the release workflow).
-project(GeoLabeller VERSION 3.0.4 LANGUAGES C CXX)
+project(GeoLabeller VERSION 3.0.5 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
