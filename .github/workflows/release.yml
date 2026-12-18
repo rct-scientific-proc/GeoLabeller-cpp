@@ -229,7 +229,7 @@ jobs:
           path: python
 
       - name: Add the build tools the image lacks
-        run: cpp/packaging/linux/el8_tools.sh
+        run: cpp/packaging/linux/container_tools.sh
 
       # The tag, the release notes and the ICD are checked by the Windows
       # job; nothing is published unless both jobs pass.
@@ -262,8 +262,8 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: vcpkg-binary-cache
-          key: vcpkg-el8-${{ env.VCPKG_COMMIT }}-${{ hashFiles('cpp/vcpkg.json', 'cpp/triplets/**') }}
-          restore-keys: vcpkg-el8-${{ env.VCPKG_COMMIT }}-
+          key: vcpkg-linux-${{ env.VCPKG_COMMIT }}-${{ hashFiles('cpp/vcpkg.json', 'cpp/triplets/**') }}
+          restore-keys: vcpkg-linux-${{ env.VCPKG_COMMIT }}-
 
       # The configure step is where vcpkg builds (or restores) every library.
       - name: Configure
@@ -275,7 +275,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: vcpkg-binary-cache
-          key: vcpkg-el8-${{ env.VCPKG_COMMIT }}-${{ hashFiles('cpp/vcpkg.json', 'cpp/triplets/**') }}
+          key: vcpkg-linux-${{ env.VCPKG_COMMIT }}-${{ hashFiles('cpp/vcpkg.json', 'cpp/triplets/**') }}
 
       # The tests of the configuration that is packaged, first: no archive
       # from a build that fails them. They are given settings of their own.

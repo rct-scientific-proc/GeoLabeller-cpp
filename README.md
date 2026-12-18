@@ -69,7 +69,7 @@ Versions up to 3.0.3 are on the
 
 | | Windows | Linux |
 |---|---|---|
-| Compiler (C++20) | Visual Studio Build Tools 2026 with "Desktop development with C++" | GCC 14 or 15 |
+| Compiler (C++20) | Visual Studio Build Tools 2026 with "Desktop development with C++" | GCC 14 or newer |
 | CMake | 3.26 or later | 3.26 or later |
 | Generator | Visual Studio | Ninja 1.10 or later |
 | Dependencies | [vcpkg](https://github.com/microsoft/vcpkg) | vcpkg |
@@ -143,7 +143,7 @@ sudo dnf install gcc gcc-c++ make cmake ninja-build pkgconf-pkg-config git curl 
 
 An older release of the Fedora family may have a GCC without C++20 and a
 Ninja before 1.10, and keep some of these packages in a repository that is
-off by default. [packaging/linux/el8_tools.sh](packaging/linux/el8_tools.sh)
+off by default. [packaging/linux/container_tools.sh](packaging/linux/container_tools.sh)
 shows what the release build adds on AlmaLinux 8, in an image that already
 has GCC 14.
 
@@ -158,8 +158,8 @@ cmake --build --preset linux-dev  # RelWithDebInfo
 out/build-linux/bin/RelWithDebInfo/geolabeller_tests
 ```
 
-The build is tested on Ubuntu 26.04 with GCC 15 and on AlmaLinux 8 with
-GCC 14.
+The build is tested on Ubuntu 26.04 with GCC 15, on Fedora 45 with GCC 16
+and on AlmaLinux 8 with GCC 14.
 
 - The `linux` preset has vcpkg build one port from [ports/](ports/README.md)
   instead of its own, so the file dialogs' D-Bus library is built without
@@ -266,7 +266,7 @@ packaging/linux/build_in_container.sh
 The script runs the whole build with podman in the manylinux_2_28 image
 (AlmaLinux 8 with GCC 14): vcpkg at the manifest's baseline, the Release
 configuration, the tests and the package. The first run builds every
-library. What it built is kept in `out/el8` for the next run. The archive
+library. What it built is kept in `out/container` for the next run. The archive
 is left in `out/package` with a `.sha256` beside it. The script takes the
 ICD from the Python app's repository at `../python`; set
 `GEOLABELLER_PYTHON_DIR` to use another folder.

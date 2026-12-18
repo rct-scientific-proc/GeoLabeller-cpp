@@ -24,4 +24,4 @@ fi
 # started the container, not to the container's root.
 git config --global --add safe.directory '*'
 
-echo "el8_tools.sh: $(gcc --version | head -1); CMake $(cmake --version | head -1 | cut -d' ' -f3); Ninja $(ninja --version)"
+echo "container_tools.sh: $(gcc --version | head -1); CMake $(cmake --version | head -1 | cut -d' ' -f3); Ninja $(ninja --version)"

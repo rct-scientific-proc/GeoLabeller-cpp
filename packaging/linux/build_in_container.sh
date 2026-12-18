@@ -9,10 +9,10 @@
 # Needs podman (CONTAINER=docker for docker) and the network. The Python
 # app's repository is looked for beside this one, for the ICD
 # (GEOLABELLER_PYTHON_DIR says where else). vcpkg, what it downloads and
-# the libraries it builds are kept in out/el8 (GEOLABELLER_EL8_DIR), so the
-# long first run is spent once. The build is in out/build-el8, apart from a
-# build made on the desk's own system, and the archive is left in
-# out/package.
+# the libraries it builds are kept in out/container
+# (GEOLABELLER_CONTAINER_DIR), so the long first run is spent once. The
+# build is in out/build-container, apart from a build made on the desk's
+# own system, and the archive is left in out/package.
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -27,8 +27,8 @@ if [ "${1:-}" != "--inside" ]; then
     # A dated tag, not "latest": another compiler would have vcpkg build
     # every library again. .github/workflows/release.yml names the same
     # image; the two are moved on together.
-    image="${GEOLABELLER_EL8_IMAGE:-quay.io/pypa/manylinux_2_28_x86_64:2026.12.11-1}"
-    keep="${GEOLABELLER_EL8_DIR:-$source_dir/out/el8}"
+    image="${GEOLABELLER_CONTAINER_IMAGE:-quay.io/pypa/manylinux_2_28_x86_64:2026.12.11-1}"
+    keep="${GEOLABELLER_CONTAINER_DIR:-$source_dir/out/container}"
     python_dir="${GEOLABELLER_PYTHON_DIR:-$(dirname "$source_dir")/python}"
     [ -f "$python_dir/docs/GeoLabeller-ICD.pdf" ] ||
         fail "no docs/GeoLabeller-ICD.pdf in $python_dir (GEOLABELLER_PYTHON_DIR says where the Python app's repository is)"
@@ -45,7 +45,7 @@ fi
 
 # From here on: inside the container, as its root, in /work/cpp.
 cd "$source_dir"
-packaging/linux/el8_tools.sh
+packaging/linux/container_tools.sh
 
 # The image has more than one compiler on its PATH; GCC is the one meant.
 export CC=gcc CXX=g++
@@ -66,11 +66,11 @@ if [ "$(git -C "$VCPKG_ROOT" rev-parse HEAD)" != "$baseline" ] || [ ! -x "$VCPKG
 fi
 
 # The configure step is where vcpkg builds (or restores) every library.
-cmake --preset linux -B out/build-el8
-cmake --build out/build-el8 --config Release
+cmake --preset linux -B out/build-container
+cmake --build out/build-container --config Release
 
 # No package from a build that fails the tests. They are given settings of
 # their own, as everywhere.
-GEOLABELLER_SETTINGS_DIR="$(mktemp -d)" out/build-el8/bin/Release/geolabeller_tests
+GEOLABELLER_SETTINGS_DIR="$(mktemp -d)" out/build-container/bin/Release/geolabeller_tests
 
-GEOLABELLER_GLIBC_MAX=2.28 packaging/build_tarball.sh out/build-el8 out/package
+GEOLABELLER_GLIBC_MAX=2.28 packaging/build_tarball.sh out/build-container out/package
