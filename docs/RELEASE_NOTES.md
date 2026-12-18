@@ -12,7 +12,7 @@ Versions 3.0.0 to 3.0.3 carried the number of the release of GeoLabeller
   Nothing is installed and no administrator is needed; to remove it,
   delete the folder.
 - It runs on a 64-bit Intel or AMD system with glibc 2.28 or newer, which
-  is RHEL 8 and later and the other distributions of the last years, with
+  is Fedora 29 and later and the other distributions of the last years, with
   a desktop that has OpenGL 3.3. The README in the folder says what else
   the machine needs: the desktop's file chooser service for the Open and
   Save windows, and xdg-open for the documents under Help.

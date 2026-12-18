@@ -14,8 +14,9 @@ The file dialogs on Linux speak D-Bus to the desktop's file chooser
 (xdg-desktop-portal) through the machine's own `libdbus`: vcpkg's dbus is
 only linked against, and none of it is in the package. Its default
 `systemd` feature has libsystemd built, with libcap, libmount and
-libxcrypt, which do not build on RHEL 8's level and reach the program
-nowhere. vcpkg leaves a default feature out only when nobody asks for it:
+libxcrypt, which do not build on AlmaLinux 8, where the package is built,
+and reach the program nowhere. vcpkg leaves a default feature out only
+when nobody asks for it:
 the top manifest says so (`vcpkg.json`, the `dbus` entry), and this port
 has to say so as well, since it is the one that brings dbus in.
 

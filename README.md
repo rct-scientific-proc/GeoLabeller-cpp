@@ -44,7 +44,7 @@ GeoLabeller-Slim-X.Y.Z-linux-x86_64/GeoLabeller
 Nothing is installed. To remove the program, delete the folder. It needs:
 
 - a 64-bit Intel or AMD processor
-- glibc 2.28 or newer (RHEL 8 and later; `ldd --version` shows yours)
+- glibc 2.28 or newer (Fedora 29 and later; `ldd --version` shows yours)
 - a desktop (X11, or Wayland with XWayland) with OpenGL 3.3 and D-Bus
 - `xdg-desktop-portal` for the Open and Save windows, which GNOME and KDE
   desktops run
@@ -118,7 +118,9 @@ full debug information.
 ### Linux
 
 Install the compiler, the build tools vcpkg's ports call, and the X11 and
-OpenGL headers. On Debian and Ubuntu:
+OpenGL headers.
+
+On Debian, Ubuntu and their relatives (`apt`):
 
 ```sh
 sudo apt install build-essential ninja-build cmake pkg-config git curl zip unzip tar \
@@ -128,9 +130,22 @@ sudo apt install build-essential ninja-build cmake pkg-config git curl zip unzip
     libxinerama-dev libxcursor-dev libxi-dev libxext-dev libxkbcommon-dev
 ```
 
-[packaging/linux/el8_tools.sh](packaging/linux/el8_tools.sh) has the
-package names for RHEL 8 and its relatives. The system GCC of RHEL 8 (8.5)
-has no C++20, so use a newer GCC toolset there.
+On Fedora and its relatives (`dnf`, or `yum` where that is the command:
+the package names are the same):
+
+```sh
+sudo dnf install gcc gcc-c++ make cmake ninja-build pkgconf-pkg-config git curl zip unzip tar patch \
+    autoconf automake libtool autoconf-archive libtool-ltdl-devel bison flex nasm \
+    perl python3 libstdc++-static \
+    mesa-libGL-devel mesa-libGLU-devel mesa-libEGL-devel libX11-devel libXrandr-devel \
+    libXinerama-devel libXcursor-devel libXi-devel libXext-devel libxkbcommon-devel
+```
+
+An older release of the Fedora family may have a GCC without C++20 and a
+Ninja before 1.10, and keep some of these packages in a repository that is
+off by default. [packaging/linux/el8_tools.sh](packaging/linux/el8_tools.sh)
+shows what the release build adds on AlmaLinux 8, in an image that already
+has GCC 14.
 
 Then, from the repository's root:
 
@@ -241,8 +256,8 @@ install or run the program.
 ### The Linux package
 
 A Linux program runs where glibc is no older than the one it was built
-against, so the package is built on the oldest system it supports: the
-level of RHEL 8, glibc 2.28.
+against, so the package is built against the oldest glibc it supports,
+2.28.
 
 ```sh
 packaging/linux/build_in_container.sh
@@ -268,7 +283,7 @@ packaging/build_tarball.sh        # out/package/GeoLabeller-Slim-<version>-linux
 - The folder holds everything the program reads: the model, the PROJ and
   GDAL data, the font, the documents and the notices.
 - The C++ runtime is linked into the program where the compiler has a
-  static one (on Fedora and RHEL, the `libstdc++-static` package). What is
+  static one (on Fedora, the `libstdc++-static` package). What is
   left to the machine is glibc, D-Bus and a desktop with OpenGL 3.3.
 - The same build gives the same archive, byte for byte.
 - `GEOLABELLER_GLIBC_MAX=2.28 packaging/build_tarball.sh` refuses a build

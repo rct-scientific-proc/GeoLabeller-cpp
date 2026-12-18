@@ -660,8 +660,8 @@ def _slim(g):
         can go back and forth between the two.""")
     g.body("""It comes for Windows, as an installer, and for Linux, as one
         folder that runs where it is unpacked: nothing is installed there.
-        The Linux folder needs a system no older than RHEL 8 (glibc 2.28)
-        and a desktop; the README in it has the rest. The pictures in this
+        The Linux folder needs a system with glibc 2.28 or newer (Fedora 29
+        and later) and a desktop; the README in it has the rest. The pictures in this
         guide were taken on Windows, and the program is the same on
         both.""")
     g.body(f"""It is free software, under the GNU General Public License,

@@ -14,7 +14,7 @@
 # one it was built against, so the package is built on the oldest system
 # it is to serve. GEOLABELLER_GLIBC_MAX=2.28 makes this script fail when
 # the program needs a newer glibc than that: the check that a package
-# meant for RHEL 8 was not built on something newer by mistake.
+# meant for glibc 2.28 was not built on something newer by mistake.
 set -euo pipefail
 
 here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"

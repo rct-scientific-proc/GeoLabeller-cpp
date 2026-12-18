@@ -48,7 +48,7 @@ else()
     # The C++ runtime inside the executable. A machine then needs a C
     # library no older than the one built against (glibc is the minimum a
     # package states), and not this compiler's libstdc++ as well. Where the
-    # static runtime is not installed (libstdc++-static on Fedora and RHEL)
+    # static runtime is not installed (libstdc++-static on Fedora)
     # the build goes on without, and the package's README says what the
     # machine must have.
     include(CheckCXXSourceCompiles)

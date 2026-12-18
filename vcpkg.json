@@ -19,7 +19,7 @@
     "pugixml",
     { "name": "nativefiledialog-extended", "default-features": false },
     {
-      "$comment": "Linux: the file dialogs speak D-Bus through the machine's own libdbus, so this one is only linked against. Without dbus's default systemd feature, libsystemd and what it needs (libcap, libmount, libxcrypt) are not built: they do not build on RHEL 8, and nothing of them reaches the program. vcpkg leaves a default feature out only when nobody asks for it, so the port that brings dbus in says the same: ports/nativefiledialog-extended.",
+      "$comment": "Linux: the file dialogs speak D-Bus through the machine's own libdbus, so this one is only linked against. Without dbus's default systemd feature, libsystemd and what it needs (libcap, libmount, libxcrypt) are not built: they do not build on AlmaLinux 8, where the package is built, and nothing of them reaches the program. vcpkg leaves a default feature out only when nobody asks for it, so the port that brings dbus in says the same: ports/nativefiledialog-extended.",
       "name": "dbus",
       "default-features": false,
       "platform": "linux"

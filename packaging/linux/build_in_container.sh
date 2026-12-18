@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The Linux package built at a desk the way the release workflow builds it:
 # inside the manylinux_2_28 image (AlmaLinux 8 with GCC 14). The program
-# then asks for glibc 2.28, RHEL 8's, whatever system the desk has, and the
+# then asks for glibc 2.28, whatever system the desk has, and the
 # folders its libraries remember are the container's, not the desk's.
 #
 #     packaging/linux/build_in_container.sh

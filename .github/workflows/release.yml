@@ -21,9 +21,9 @@
 # days, which is how the pipeline is tried before a tag.
 #
 # The Linux archive is built inside the manylinux_2_28 image: AlmaLinux 8
-# (glibc 2.28, as RHEL 8) with GCC 14 in it. A Linux program runs where
-# glibc is no older than the one it was built against, so this is what
-# lets one archive serve RHEL 8 and everything newer.
+# (glibc 2.28) with GCC 14 in it. A Linux program runs where glibc is no
+# older than the one it was built against, so this is what lets one
+# archive serve every system with glibc 2.28 or newer.
 # packaging/linux/build_in_container.sh does the same build at a desk.
 #
 # Until 3.0.3 the installer went on the release page of the Python app's
@@ -197,7 +197,7 @@ jobs:
   linux-package:
     name: Linux package
     runs-on: ubuntu-latest
-    # AlmaLinux 8 (glibc 2.28, as RHEL 8) with GCC 14. A dated tag, not
+    # AlmaLinux 8 (glibc 2.28) with GCC 14. A dated tag, not
     # "latest": another compiler would have vcpkg build every library
     # again. packaging/linux/build_in_container.sh names the same image;
     # the two are moved on together.
@@ -286,7 +286,7 @@ jobs:
           GEOLABELLER_SETTINGS_DIR="$(mktemp -d)" out/build-linux/bin/Release/geolabeller_tests
 
       # GEOLABELLER_GLIBC_MAX: the script refuses a program that asks for
-      # a newer glibc than RHEL 8 has.
+      # a newer glibc than 2.28.
       - name: Build the package
         working-directory: cpp
         run: |
@@ -372,7 +372,7 @@ jobs:
           $notes += "`n`nOn Windows, run the .msi. On Linux, unpack the " +
             ".tar.gz anywhere and start GeoLabeller in the folder: " +
             "nothing is installed. It needs a 64-bit Intel or AMD " +
-            "system with glibc 2.28 or newer (RHEL 8 and later) and a " +
+            "system with glibc 2.28 or newer (Fedora 29 and later) and a " +
             "desktop with OpenGL 3.3; the README in the folder has " +
             "the rest."
           $notes += "`n`nWhat this version changed is in " +
