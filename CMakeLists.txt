@@ -35,8 +35,21 @@ else()
     add_link_options(-Wl,--gc-sections)
     # The C++ runtime inside the executable. A machine then needs a C
     # library no older than the one built against (glibc is the minimum a
-    # package states), and not this compiler's libstdc++ as well.
-    add_link_options(-static-libstdc++ -static-libgcc)
+    # package states), and not this compiler's libstdc++ as well. Where the
+    # static runtime is not installed (libstdc++-static on Fedora and RHEL)
+    # the build goes on without, and the package's README says what the
+    # machine must have.
+    include(CheckCXXSourceCompiles)
+    set(CMAKE_REQUIRED_LINK_OPTIONS -static-libstdc++ -static-libgcc)
+    check_cxx_source_compiles(
+        "#include <string>\nint main(int n, char**) { return std::string(n, 'a').size() == 1 ? 0 : 1; }"
+        GEOLABELLER_STATIC_RUNTIME)
+    unset(CMAKE_REQUIRED_LINK_OPTIONS)
+    if(GEOLABELLER_STATIC_RUNTIME)
+        add_link_options(-static-libstdc++ -static-libgcc)
+    else()
+        message(STATUS "No static C++ runtime here: the program will use the machine's libstdc++")
+    endif()
     # The configuration that is packaged, optimised across source files
     # (link-time optimisation) as well as within them.
     include(CheckIPOSupported)
