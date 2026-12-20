@@ -71,7 +71,7 @@ failures = 0
 for number, source in enumerate(sources):
     data = json.loads(source.read_text(encoding="utf-8"))
     current = source
-    if data.get("version") != "5.3":
+    if data.get("version") not in ("5.3", "5.4"):
         # An older format: the Python app brings it up to date first.
         current = work / f"{number}_current.geolabel"
         L.LabelProject.load(source).save(current)

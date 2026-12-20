@@ -109,7 +109,8 @@ std::vector<std::string> keys_of(const Json& data) {
 TEST_CASE("The old review memory is written back until it is moved", "[review]") {
     // The memory is kept until it is moved. Until 3.0.0 it was never
     // written, and a project saved before its review file was opened lost
-    // it. The format stays 5.3: the entry is where 5.2 wrote it.
+    // it. It took no format number of its own: the entry is where 5.2
+    // wrote it.
     const Json& load = fixture()["load"];
     Project project = loaded("memory.geolabel");
     REQUIRE(project.model_review.size() == 10);

@@ -338,28 +338,6 @@ std::optional<std::string> moved_path(
     return best->second + std::string(group_path.substr(best->first.size()));
 }
 
-bool move_groups(
-    DisplayByGroup& by_group,
-    const std::vector<std::pair<std::string, std::string>>& moves,
-    const std::function<bool(const std::string&)>& still_filed) {
-    bool changed = false;
-    std::vector<std::string> keys;
-    for (const auto& entry : by_group) keys.push_back(entry.first);
-    for (const std::string& key : keys) {
-        const auto target = moved_path(key, moves);
-        if (!target || *target == key) continue;
-        if (by_group.find(*target) == by_group.end()) {
-            by_group[*target] = by_group[key];
-            changed = true;
-        }
-        if (!still_filed || !still_filed(key)) {
-            by_group.erase(key);
-            changed = true;
-        }
-    }
-    return changed;
-}
-
 DisplayByGroup display_settings_from_json(const Json& data) {
     DisplayByGroup out;
     if (!data.is_object()) return out;

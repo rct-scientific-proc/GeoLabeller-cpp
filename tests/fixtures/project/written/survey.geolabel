@@ -1,5 +1,5 @@
 {
-  "version": "5.3",
+  "version": "5.4",
   "classes": [
     "vessel",
     "buoy",
@@ -583,5 +583,12 @@
         }
       ]
     }
+  },
+  "group_splits": {
+    "pictures": "test",
+    "survey": "train",
+    "survey/custom": "none",
+    "survey/north": "validate",
+    "\u00c5land/pass": "test"
   }
 }

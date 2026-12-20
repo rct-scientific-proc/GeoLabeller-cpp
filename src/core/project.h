@@ -2,7 +2,7 @@
 
 // The project: images, the labels on them, classes, waypoints and display
 // settings. The C++ counterpart of the Python app's app/labels.py, and it
-// holds every field that file format 5.3 carries - also the ones only the
+// holds every field that file format 5.4 carries - also the ones only the
 // Snippet Editor edits (masks, headings, sizes, ratings, reviews), so a
 // project opened and saved here loses nothing the Python app wrote.
 
@@ -19,6 +19,7 @@
 
 #include "core/display_settings.h"
 #include "core/geo.h"
+#include "core/group_splits.h"
 #include "core/json.h"
 #include "core/review_ledger.h"
 
@@ -171,6 +172,11 @@ public:
     std::vector<std::string> mask_names;        // presets, Snippet Editor
     std::vector<Waypoint> waypoints;
     DisplayByGroup display_settings;
+    // Which set each group's images are for - train, validate or test -
+    // by project group path (format 5.4): only groups that say something
+    // of their own; sub-groups inherit (core/group_splits.h). For the
+    // software that trains on the project's labels.
+    SplitsByGroup group_splits;
     LabelId next_id = 1;
     std::int64_t next_waypoint_id = 1;
 

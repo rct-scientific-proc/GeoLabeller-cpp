@@ -115,7 +115,8 @@ TEST_CASE("Files a script wrote load as the Python app loads them",
         std::string("stale_counters"), std::string("group_names_disagree"),
         std::string("duplicate_image_entries"),
         std::string("legacy_mask_runs"), std::string("odd_display_settings"),
-        std::string("presets_as_numbers"));
+        std::string("presets_as_numbers"), std::string("odd_group_splits"),
+        std::string("group_splits_not_an_object"), std::string("format_5_3"));
     CAPTURE(name);
     const Project project = load_fixture("tolerant/" + name + ".json");
     Json mine = project_to_json(project);
@@ -164,7 +165,8 @@ TEST_CASE("A file of the wrong kind is refused in the Python app's sentence",
     }
 }
 
-TEST_CASE("Only the current format is read", "[project]") {
+TEST_CASE("Only the current format and the one before it are read",
+          "[project]") {
     Json old_format = Json::object();
     old_format["version"] = "4.9";
     old_format["classes"] = Json::array();
@@ -175,20 +177,26 @@ TEST_CASE("Only the current format is read", "[project]") {
     } catch (const ProjectFileError& error) {
         const std::string sentence = error.what();
         CHECK(sentence.find("4.9") != std::string::npos);
-        CHECK(sentence.find("5.3") != std::string::npos);
+        CHECK(sentence.find("5.4") != std::string::npos);
         CHECK(sentence.find("Python") != std::string::npos);
     }
     old_format.erase("version");                    // none: format 1.0
     CHECK_THROWS_AS(project_from_json(old_format), ProjectFileError);
     old_format["version"] = "6.0";
     CHECK_THROWS_AS(project_from_json(old_format), ProjectFileError);
+    old_format["version"] = "5.2";
+    CHECK_THROWS_AS(project_from_json(old_format), ProjectFileError);
+    // 5.3 has every field of 5.4 but the train / validate / test sets.
     old_format["version"] = "5.3";
     CHECK_NOTHROW(project_from_json(old_format));
+    old_format["version"] = kProjectFormat;
+    CHECK_NOTHROW(project_from_json(old_format));
+    CHECK(std::string(kProjectFormat) == "5.4");
 
     const auto broken = scratch_file("broken.geolabel");
     {
         std::ofstream out(broken);
-        out << "{\"version\": \"5.3\", ";
+        out << "{\"version\": \"5.4\", ";
     }
     CHECK_THROWS_AS(load_project(broken), ProjectFileError);
     CHECK_THROWS_AS(load_project(scratch_file("not there.geolabel")),

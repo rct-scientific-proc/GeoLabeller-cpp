@@ -978,8 +978,8 @@ bad_label["images"][0]["labels"][0]["pixel_x"] = "left"
 for name, data in (
         ("a list.json", [1, 2, 3]),
         ("bad label.geolabel", bad_label),
-        ("no classes.json", {"version": "5.3", "classes": 7, "images": []}),
-        ("bad image.json", {"version": "5.3", "classes": [],
+        ("no classes.json", {"version": "5.4", "classes": 7, "images": []}),
+        ("bad image.json", {"version": "5.4", "classes": [],
                             "images": [{"path": 5, "name": "a"}]})):
     box, told_plainly = refusal(name, json.dumps(data))
     assert not told_plainly

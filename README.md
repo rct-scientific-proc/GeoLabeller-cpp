@@ -6,7 +6,7 @@ for machine learning. It runs on Windows and Linux.
 
 It is the C++ version of
 [GeoLabeller](https://github.com/rct-scientific-proc/GeoLabeller), a Python
-app. It reads and writes the same project files (format 5.3), needs no
+app. It reads and writes the same project files (format 5.4), needs no
 Python, and installs as a program of its own, so the two can be used side
 by side. It reads imagery from GeoTIFF files only.
 

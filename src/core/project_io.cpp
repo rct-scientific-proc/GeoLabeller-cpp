@@ -569,10 +569,15 @@ Json project_to_json(const Project& project) {
         }
         d["display_settings"] = std::move(settings);
     }
+    // Train / validate / test by group, from 5.4: likewise only groups
+    // that say something of their own.
+    if (!project.group_splits.empty()) {
+        d["group_splits"] = group_splits_to_json(project.group_splits);
+    }
     // Model Review verdicts of 5.0 to 5.2 not yet moved into their review
     // file: written back until they are (Python 3.0.0; 2.9.4 to 2.11.7
     // dropped them at the first save). Where 5.2 wrote them, so the format
-    // stays 5.3: a reader of 5.0 and later knows the key, and 2.9.4 and
+    // stayed 5.3: a reader of 5.0 and later knows the key, and 2.9.4 and
     // later read it to move it.
     if (!project.model_review.empty()) {
         Json memory = Json::array();
@@ -595,18 +600,19 @@ Project project_from_json(const Json& data) {
     static const Json first_format = "1.0";
     const Json& version = get(data, "version", first_format);
     if (!version.is_string()) {
-        refuse(top, "version", version, "text such as \"5.3\"");
+        refuse(top, "version", version, "text such as \"5.4\"");
     }
     const std::string& format = version.get_ref<const std::string&>();
-    if (format != kProjectFormat) {
-        // Compared as text, as every reader of the format does.
-        if (format < kProjectFormat) {
-            throw ProjectFileError(
-                "The file is in project format " + format +
-                "; this program reads format " + kProjectFormat +
-                ". Open it in the Python GeoLabeller and save it, and it "
-                "will open here.");
-        }
+    // Compared as text, as every reader of the format does.
+    if (format < kOldestProjectFormat) {
+        throw ProjectFileError(
+            "The file is in project format " + format +
+            "; this program reads formats " + kOldestProjectFormat + " and " +
+            kProjectFormat +
+            ". Open it in the Python GeoLabeller and save it, and it "
+            "will open here.");
+    }
+    if (format > kProjectFormat) {
         throw ProjectFileError(
             "The file is in project format " + format +
             ", which is newer than this program reads (" + kProjectFormat +
@@ -625,6 +631,8 @@ Project project_from_json(const Json& data) {
                                "a mask name preset");
     project.display_settings =
         display_settings_from_json(get(data, "display_settings"));
+    // Train / validate / test by group arrived in 5.4; a 5.3 file has none.
+    project.group_splits = group_splits_from_json(get(data, "group_splits"));
     // Model Review's memory, formats 5.0 to 5.2: read to be moved into the
     // review file it belongs to (Python 2.9.4), and written back until it
     // is (3.0.0). Records that cannot be read are left out; what gets past
@@ -845,6 +853,11 @@ Project combine_projects(const Project& first, const Project& second) {
     combined.display_settings = second.display_settings;
     for (const auto& [group, settings] : first.display_settings) {
         combined.display_settings[group] = settings;
+    }
+    // Train / validate / test by group, the same way.
+    combined.group_splits = second.group_splits;
+    for (const auto& [group, split] : first.group_splits) {
+        combined.group_splits[group] = split;
     }
     // Both projects' review memories: every verdict either gave. The
     // second's entries name the labels they made by id, and those ids were

@@ -1,11 +1,12 @@
 #pragma once
 
-// Reading and writing the .geolabel project file, format 5.3: the contract
+// Reading and writing the .geolabel project file, format 5.4: the contract
 // between this program and the Python app. A file written here is read by
 // the Python app with nothing lost, and the other way round.
 //
-// Only the current format is read. A project in an
-// older format is opened and saved once in the Python app first.
+// The current format is read, and 5.3, which differs from it only in
+// having no "group_splits". A project in an older format is opened and
+// saved once in the Python app first.
 
 #include <filesystem>
 #include <stdexcept>
@@ -16,7 +17,9 @@
 
 namespace geolabeller {
 
-inline constexpr const char* kProjectFormat = "5.3";
+inline constexpr const char* kProjectFormat = "5.4";
+// The oldest format read: every field of it is a field of the current one.
+inline constexpr const char* kOldestProjectFormat = "5.3";
 
 // The file cannot be taken in as a project. what() is the one sentence the
 // user is shown, after "Failed to open project:".

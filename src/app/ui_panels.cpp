@@ -7,6 +7,7 @@
 
 #include "app/ui.h"
 #include "core/goto_location.h"
+#include "core/group_splits.h"
 #include "core/paths.h"
 
 namespace geolabeller::app {
@@ -18,6 +19,8 @@ using view::TreeNode;
 namespace {
 
 constexpr const char* kNodePayload = "GEOLABELLER_NODE";
+// A group's right-click menu of the sets its images may be for.
+constexpr const char* kSplitMenu = "Train / Validate / Test";
 constexpr ImU32 kLinkedObject = IM_COL32(100, 160, 215, 255);    // steel blue
 constexpr ImU32 kSingleObject = IM_COL32(120, 165, 240, 255);    // cornflower
 
@@ -150,6 +153,14 @@ void Ui::layer_row(const view::Tree::Row& row) {
     if (node->is_group) {
         text += "  (" + std::to_string(node->shown_count) + "/" +
                 std::to_string(node->layer_count) + ")";
+        // The set its images are for, its own or a group's above it.
+        if (!node->nongeo_root && !session_.project().group_splits.empty()) {
+            const std::string split = split_of(session_.project().group_splits,
+                                               tree.project_group(node));
+            if (!split.empty()) {
+                text += "  [" + std::string(split_title(split)) + "]";
+            }
+        }
     } else if (layer != nullptr && layer->missing) {
         text += "  (not found)";
     }
@@ -400,6 +411,28 @@ void Ui::layer_row_menu() {
             const std::string path = tree.project_group(node);
             if (!path.empty() && menu_item("Display Settings...")) {
                 display_settings(path);
+            }
+            if (!path.empty() && begin_menu(kSplitMenu)) {
+                // Ticked: what applies to the group, its own choice or the
+                // one it takes from a group above it - which the last line
+                // then names.
+                const GivenSplit given =
+                    resolve_split(session_.project().group_splits, path);
+                const std::string_view current =
+                    is_split(given.split) ? std::string_view(given.split)
+                                          : kSplitNone;
+                for (const std::string_view choice : kSplitChoices) {
+                    if (choice == kSplitNone) ImGui::Separator();
+                    if (menu_item(std::string(split_title(choice)).c_str(),
+                                  nullptr, choice == current)) {
+                        session_.set_group_split(path, choice);
+                    }
+                }
+                if (current != kSplitNone && given.group != path) {
+                    ImGui::Separator();
+                    ImGui::TextDisabled("Set by \"%s\"", given.group.c_str());
+                }
+                ImGui::EndMenu();
             }
         }
         ImGui::Separator();

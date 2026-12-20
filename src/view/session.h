@@ -280,6 +280,12 @@ public:
     void set_group_display(std::string_view group_path,
                            const std::optional<DisplaySettings>& settings,
                            bool as_given = false);
+    // The set a group's images are for when a classifier is trained on the
+    // project - "train", "validate" or "test", or "none" for no set - kept
+    // in the project by group path (core/group_splits.h). Sub-groups
+    // follow unless given their own. Like a group's Display Settings it is
+    // not a step of the undo history. False when nothing changed.
+    bool set_group_split(std::string_view group_path, std::string_view split);
     // The images the files of which are not where the project says.
     std::vector<std::string> missing_images() const;
     const HeaderReader& header_reader() const { return read_header_; }

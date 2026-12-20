@@ -441,7 +441,7 @@ bad = json.loads(json.dumps(one_data))
 bad["images"][0]["labels"][1]["lat"] = "north"
 for which, first_data, second_data in (
         ("first", [1, 2], one_data), ("second", one_data, bad),
-        ("second", one_data, {"version": "5.3", "classes": [],
+        ("second", one_data, {"version": "5.4", "classes": [],
                               "images": [{"name": "a"}]})):
     run = run_combine(first_data, second_data)
     assert run["failed"][1].startswith("Failed to combine projects: ")

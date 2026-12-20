@@ -1688,11 +1688,16 @@ bool Ui::run_command(const std::string& command) {
     if (verb == "menu") {
         // A menu left open for the picture: "menu:File", and a menu inside
         // one, "menu:View/Cycling" - or "menu:Change Class", of the
-        // right-click menu that is up.
+        // right-click menu that is up. A "/" with a space before it is part
+        // of a menu's own name ("menu:Train / Validate / Test").
         script_menus_.clear();
         size_t at = 0;
         while (at <= rest.size()) {
             size_t end = rest.find('/', at);
+            while (end != std::string::npos && end > 0 &&
+                   rest[end - 1] == ' ') {
+                end = rest.find('/', end + 1);
+            }
             if (end == std::string::npos) end = rest.size();
             if (end > at) script_menus_.push_back(rest.substr(at, end - at));
             at = end + 1;

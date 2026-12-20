@@ -11,7 +11,7 @@
   {
     "name": "class as an index",
     "file": {
-      "version": "5.3",
+      "version": "5.4",
       "classes": [
         "vessel"
       ],
@@ -51,7 +51,7 @@
   {
     "name": "id is text that is no number",
     "file": {
-      "version": "5.3",
+      "version": "5.4",
       "classes": [
         "vessel"
       ],
@@ -91,7 +91,7 @@
   {
     "name": "id missing",
     "file": {
-      "version": "5.3",
+      "version": "5.4",
       "classes": [
         "vessel"
       ],
@@ -130,7 +130,7 @@
   {
     "name": "pixel is null",
     "file": {
-      "version": "5.3",
+      "version": "5.4",
       "classes": [
         "vessel"
       ],
@@ -170,7 +170,7 @@
   {
     "name": "pixel is a bool",
     "file": {
-      "version": "5.3",
+      "version": "5.4",
       "classes": [
         "vessel"
       ],
@@ -210,7 +210,7 @@
   {
     "name": "pixel is a list",
     "file": {
-      "version": "5.3",
+      "version": "5.4",
       "classes": [
         "vessel"
       ],
@@ -252,7 +252,7 @@
   {
     "name": "masks not a list",
     "file": {
-      "version": "5.3",
+      "version": "5.4",
       "classes": [
         "vessel"
       ],
@@ -293,7 +293,7 @@
   {
     "name": "mask rle a number",
     "file": {
-      "version": "5.3",
+      "version": "5.4",
       "classes": [
         "vessel"
       ],
@@ -343,7 +343,7 @@
   {
     "name": "label not an object",
     "file": {
-      "version": "5.3",
+      "version": "5.4",
       "classes": [],
       "images": [
         {
@@ -372,7 +372,7 @@
   {
     "name": "image path missing",
     "file": {
-      "version": "5.3",
+      "version": "5.4",
       "classes": [],
       "images": [
         {
@@ -386,7 +386,7 @@
   {
     "name": "image name null",
     "file": {
-      "version": "5.3",
+      "version": "5.4",
       "classes": [],
       "images": [
         {
@@ -401,7 +401,7 @@
   {
     "name": "affine too short",
     "file": {
-      "version": "5.3",
+      "version": "5.4",
       "classes": [],
       "images": [
         {
@@ -425,7 +425,7 @@
   {
     "name": "affine holds text",
     "file": {
-      "version": "5.3",
+      "version": "5.4",
       "classes": [],
       "images": [
         {
@@ -452,7 +452,7 @@
   {
     "name": "width is a fraction",
     "file": {
-      "version": "5.3",
+      "version": "5.4",
       "classes": [],
       "images": [
         {
@@ -479,7 +479,7 @@
   {
     "name": "labels not a list",
     "file": {
-      "version": "5.3",
+      "version": "5.4",
       "classes": [],
       "images": [
         {
@@ -508,7 +508,7 @@
   {
     "name": "class name a number",
     "file": {
-      "version": "5.3",
+      "version": "5.4",
       "classes": [
         "a",
         2
@@ -520,7 +520,7 @@
   {
     "name": "classes not a list",
     "file": {
-      "version": "5.3",
+      "version": "5.4",
       "classes": "vessel",
       "images": []
     },
@@ -529,7 +529,7 @@
   {
     "name": "waypoint off the globe",
     "file": {
-      "version": "5.3",
+      "version": "5.4",
       "classes": [],
       "images": [],
       "waypoints": [
@@ -546,7 +546,7 @@
   {
     "name": "waypoint latitude text",
     "file": {
-      "version": "5.3",
+      "version": "5.4",
       "classes": [],
       "images": [],
       "waypoints": [
@@ -563,16 +563,16 @@
   {
     "name": "version a number",
     "file": {
-      "version": 5.3,
+      "version": 5.4,
       "classes": [],
       "images": []
     },
-    "sentence": "The project: version is the number 5.3, not text such as \"5.3\"."
+    "sentence": "The project: version is the number 5.4, not text such as \"5.4\"."
   },
   {
     "name": "next id is text",
     "file": {
-      "version": "5.3",
+      "version": "5.4",
       "classes": [],
       "images": [],
       "_next_id": "soon"

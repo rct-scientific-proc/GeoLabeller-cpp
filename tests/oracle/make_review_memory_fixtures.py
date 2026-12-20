@@ -26,7 +26,7 @@ What it writes:
   notalist.geolabel   the same with "model_review" an object
   second.geolabel     a second project with a memory, to combine
   kept.geolabel       memory.geolabel as the app saves it: its memory
-                      written back, the format still 5.3
+                      written back, under no format number of its own
   emptied.geolabel    the same with its memory all moved: no entry
   memory.json         what the app read from each, and what Rename Class,
                       Combine Projects and each re-seat made of the memory

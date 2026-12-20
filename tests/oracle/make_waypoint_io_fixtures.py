@@ -894,7 +894,7 @@ nested("an error far down a long file", "<gpx>", "<a>é</a>\n", 3000,
 
 
 def project(waypoints, **top) -> str:
-    return json.dumps({"version": "5.3", "classes": [], "images": [],
+    return json.dumps({"version": "5.4", "classes": [], "images": [],
                        "waypoints": waypoints, **top}, ensure_ascii=False)
 
 
@@ -1070,7 +1070,7 @@ BASES = {
         '  <x:note x:kind="a">n</x:note>\n </wpt>\n'
         ' <wpt lat="x" lon="1"/>\n</gpx>\n').encode("utf-8"),
     "project": (
-        '{\n "version": "5.3",\n "waypoints": [\n'
+        '{\n "version": "5.4",\n "waypoints": [\n'
         '  {"id": 1, "name": "Piér ' + BS + '"A' + BS + '" ' + BS + 'u00e9'
         + BS + 'n", "lat": 40.5, "lon": -7.325e1},\n'
         '  {"name": null, "lat": "1", "lon": true, "x": [1, 2.5, false, {}]}\n'

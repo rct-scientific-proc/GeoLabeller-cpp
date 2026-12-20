@@ -173,6 +173,11 @@ def survey() -> L.LabelProject:
         "survey/local": DisplaySettings().with_stretch(Stretch(low=0.5,
                                                                high=99.5)),
     }
+    # Train / validate / test by group (5.4): given out of order, a group
+    # under a set that is in none, and a name past ASCII, which sorts last.
+    p.group_splits = {"survey/north": "validate", "pictures": "test",
+                      "\u00c5land/pass": "test", "survey": "train",
+                      "survey/custom": "none"}
     return p
 
 
@@ -207,6 +212,10 @@ def second() -> L.LabelProject:
     p.add_waypoint(40.0, -74.0)
     p.display_settings = {"survey/south": DisplaySettings(bands=(3, 2, 1)),
                           "survey": DisplaySettings(mode=MODE_SINGLE, band=1)}
+    # Combined with the survey: its "survey" wins, this "survey/south" and
+    # "wrecks" fill in.
+    p.group_splits = {"survey": "test", "survey/south": "train",
+                      "wrecks": "validate"}
     return p
 
 
@@ -231,7 +240,7 @@ IMAGE = {"path": "D:/gt/a.tif", "name": "a", "group": "gt",
 
 
 def project_with(label: dict, image: dict | None = None, **top) -> dict:
-    return {"version": "5.3", "classes": ["vessel"],
+    return {"version": "5.4", "classes": ["vessel"],
             "images": [{**IMAGE, **(image or {}), "labels": [label]}],
             **top}
 
@@ -264,13 +273,13 @@ tolerant = {
         {**GOOD, "id": 41}, _next_id=3,
         waypoints=[{"id": 9, "name": "nine", "lat": 1.5, "lon": 2.5}]),
     "group_names_disagree": {
-        "version": "5.3", "classes": ["vessel"],
+        "version": "5.4", "classes": ["vessel"],
         "images": [{**IMAGE, "labels": [
             {**GOOD, "id": 2, "unique_id": "u-2", "group_id": ""},
             {**GOOD, "id": 5, "unique_id": "u-5", "group_id": "second"},
             {**GOOD, "id": 3, "unique_id": "u-3", "group_id": "first"}]}]},
     "duplicate_image_entries": {
-        "version": "5.3", "classes": ["vessel"],
+        "version": "5.4", "classes": ["vessel"],
         "images": [
             {**IMAGE, "path": "D:/gt/a.tif", "labels": [GOOD],
              "affine_coeffs": None, "crs_epsg": None},
@@ -293,6 +302,15 @@ tolerant = {
             "d": 12}),
     "presets_as_numbers": project_with(GOOD, descriptions=["a", 5, 2.5],
                                        mask_names=["hull", 3]),
+    # Only the four words say anything; every other entry is left out.
+    "odd_group_splits": project_with(
+        GOOD, group_splits={
+            "z/y": "test", "a": "train", "b": "Train", "c": 3, "d": None,
+            "e": "none", "f": ["test"], "g": "", "h": "validate",
+            "i": {"set": "train"}, "j": True, "k": "holdout"}),
+    "group_splits_not_an_object": project_with(GOOD, group_splits=["a"]),
+    # The format before group_splits: read as it is, saved as the current.
+    "format_5_3": {**project_with(GOOD), "version": "5.3"},
 }
 for name, data in tolerant.items():
     source = OUT / "tolerant" / f"{name}.json"
@@ -314,32 +332,32 @@ refused_cases = {
     "mask rle a number": project_with(
         {**GOOD, "masks": [{"name": "hull", "x0": 0, "y0": 0, "width": 1000,
                             "height": 500, "rle": 5}]}),
-    "label not an object": {"version": "5.3", "classes": [],
+    "label not an object": {"version": "5.4", "classes": [],
                             "images": [{**IMAGE, "labels": ["label"]}]},
-    "image path missing": {"version": "5.3", "classes": [], "images": [
+    "image path missing": {"version": "5.4", "classes": [], "images": [
         {"name": "a", "labels": []}]},
-    "image name null": {"version": "5.3", "classes": [], "images": [
+    "image name null": {"version": "5.4", "classes": [], "images": [
         {"path": "D:/a.tif", "name": None, "labels": []}]},
-    "affine too short": {"version": "5.3", "classes": [], "images": [
+    "affine too short": {"version": "5.4", "classes": [], "images": [
         {**IMAGE, "affine_coeffs": [1, 2, 3], "labels": []}]},
-    "affine holds text": {"version": "5.3", "classes": [], "images": [
+    "affine holds text": {"version": "5.4", "classes": [], "images": [
         {**IMAGE, "affine_coeffs": [1, 0, "x", 0, 1, 0], "labels": []}]},
-    "width is a fraction": {"version": "5.3", "classes": [], "images": [
+    "width is a fraction": {"version": "5.4", "classes": [], "images": [
         {**IMAGE, "original_width": 10.5, "labels": []}]},
-    "labels not a list": {"version": "5.3", "classes": [], "images": [
+    "labels not a list": {"version": "5.4", "classes": [], "images": [
         {**IMAGE, "labels": {"a": 1}}]},
-    "class name a number": {"version": "5.3", "classes": ["a", 2],
+    "class name a number": {"version": "5.4", "classes": ["a", 2],
                             "images": []},
-    "classes not a list": {"version": "5.3", "classes": "vessel",
+    "classes not a list": {"version": "5.4", "classes": "vessel",
                            "images": []},
-    "waypoint off the globe": {"version": "5.3", "classes": [], "images": [],
+    "waypoint off the globe": {"version": "5.4", "classes": [], "images": [],
                                "waypoints": [{"id": 1, "name": "x",
                                               "lat": 91.0, "lon": 0.0}]},
-    "waypoint latitude text": {"version": "5.3", "classes": [], "images": [],
+    "waypoint latitude text": {"version": "5.4", "classes": [], "images": [],
                                "waypoints": [{"id": 1, "name": "x",
                                               "lat": "north", "lon": 0.0}]},
-    "version a number": {"version": 5.3, "classes": [], "images": []},
-    "next id is text": {"version": "5.3", "classes": [], "images": [],
+    "version a number": {"version": 5.4, "classes": [], "images": []},
+    "next id is text": {"version": "5.4", "classes": [], "images": [],
                         "_next_id": "soon"},
 }
 refused = []

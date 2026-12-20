@@ -111,10 +111,31 @@ std::optional<std::string> moved_path(
 // moved group's old path goes to the same place under its new path. True
 // when anything changed. ``still_filed(path)`` says whether images are
 // still filed at or under an old path; its entry then stays there as well.
+// An entry already at the destination stays, and the one that came is
+// dropped. For whatever the project keeps by group path: ``by_group`` is a
+// std::map from a group path to it.
+template <typename ByGroup>
 bool move_groups(
-    DisplayByGroup& by_group,
+    ByGroup& by_group,
     const std::vector<std::pair<std::string, std::string>>& moves,
-    const std::function<bool(const std::string&)>& still_filed = {});
+    const std::function<bool(const std::string&)>& still_filed = {}) {
+    bool changed = false;
+    std::vector<std::string> keys;
+    for (const auto& entry : by_group) keys.push_back(entry.first);
+    for (const std::string& key : keys) {
+        const auto target = moved_path(key, moves);
+        if (!target || *target == key) continue;
+        if (by_group.find(*target) == by_group.end()) {
+            by_group[*target] = by_group[key];
+            changed = true;
+        }
+        if (!still_filed || !still_filed(key)) {
+            by_group.erase(key);
+            changed = true;
+        }
+    }
+    return changed;
+}
 
 // The "display_settings" entry of a project file, parsed. Tolerant:
 // anything unreadable is the default.

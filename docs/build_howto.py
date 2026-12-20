@@ -676,8 +676,9 @@ def _slim(g):
             of the work there.""")
     g.h2("Before starting")
     g.bullets([
-        """It reads project files of format 5.3 only. An older project is
-        opened and saved once in the Python app first.""",
+        """It reads project files of formats 5.3 and 5.4, and saves format
+        5.4. An older project is opened and saved once in the Python app
+        first.""",
         "Imagery is read from GeoTIFF files (.tif, .tiff).",
         """It installs as a program of its own, GeoLabeller Slim, beside the
         Python app, and neither replaces the other. The first time it starts
@@ -835,6 +836,13 @@ shot("remove_question", SEEN + "; rowmenu:harbour; pick:Remove",
      crop=around("Remove from Project"), **FULL)
 shot("set_location", SEEN + "; rowmenu:harbour; pick:Set Location...; "
      "type:Hudson approaches", crop=around("Set Location"), **FULL)
+SPLIT_MENU = "menu:Train / Validate / Test"
+shot("split_menu", SEEN + "; rowmenu:harbour; " + SPLIT_MENU,
+     crop=around("Layers", MENUS, margin=0), **FULL)
+shot("split_rows", SEEN + f"; rowmenu:harbour; {SPLIT_MENU}; pick:Train; "
+     f"rowmenu:radar; {SPLIT_MENU}; pick:Validate; "
+     f"rowmenu:chart; {SPLIT_MENU}; pick:Test; leave",
+     crop=around("Layers", margin=0), **FULL)
 
 
 @chapter("layers", "The Layers panel")
@@ -885,6 +893,9 @@ def _layers(g):
         ("Display Settings...", f"""A group's row: the bands and the
             brightness the group's images are drawn with
             ({ref("display")})."""),
+        ("Train / Validate / Test", """A group's row: the set the group's
+            images are for when a classifier is trained on the project.
+            See the end of this chapter."""),
         ("Preload Group", """A group's row: reads a picture of every image
             in the group now and keeps it in memory, so that each is drawn
             at once when it is shown. Worth doing before stepping through a
@@ -906,6 +917,37 @@ def _layers(g):
     g.tip("""Remove is not undone by Ctrl+Z. The project file is not touched
         until it is saved, so closing without saving brings the images
         back.""", "Note")
+    g.h2("Train, validate or test: the set a group is for")
+    g.body("""Software that trains a classifier on a project's labels has to
+        be told which images to train on, which to validate on and which to
+        keep back for the test. A group says so: right-click it > **Train /
+        Validate / Test**, and pick **Train**, **Validate**, **Test** or
+        **None**. The tick is on the set the group is in now.""")
+    g.row(["split_menu", "split_rows"], """The menu on the harbour group;
+        and the panel once harbour is in the train set, radar in the
+        validate set and chart in the test set.""")
+    g.table([
+        ("The row", """A group in a set ends with it in square brackets:
+            harbour (2/4) [Train]."""),
+        ("Groups inside it", """Are in the same set, and their rows say so.
+            One of them can be given another set of its own, or None to be
+            in no set while the group above it is in one. While it only
+            follows the group above, its menu ends with that group's name:
+            Set by "survey"."""),
+        ("Images", """An image is in the set of its group. Dragged into
+            another group, it is in that group's set."""),
+        ("Dragging a group", """A set given to a group goes with it. A group
+            that only followed the one above it follows the group it is
+            dropped into instead."""),
+        ("Remove", "Takes the group's set with it."),
+        ("Ctrl+Z", "Does not take a set back; the menu does."),
+        ("The project file", f"""The sets are saved with the project (its
+            group_splits field, in the ICD: {ref("help")}), where the
+            training software reads them. The Python GeoLabeller shows and
+            changes them in the same way. Nothing else in this program goes
+            by them: an HDF5 export still asks for the split of its own
+            batch ({ref("exporting")})."""),
+    ], first=40)
 
 
 shot("map_menu", SEEN + "; rclick:150,300@pass_1", crop=around(MENUS, margin=70),
@@ -3404,8 +3446,9 @@ def _menus(g):
          "Waypoint..., Remove Waypoint", ref("waypoints").capitalize() + "."),
         ("Layers panel: New Group, Zoom to Layer, Select all children, "
          "Unselect all children, Expand All, Collapse All, Set Location..., "
-         "Display Settings..., Preload Group, Free Group, Turn on layers, "
-         "Turn off layers, Remove", ref("layers").capitalize() + "."),
+         "Display Settings..., Train / Validate / Test, Preload Group, Free "
+         "Group, Turn on layers, Turn off layers, Remove",
+         ref("layers").capitalize() + "."),
         ("Labeled Images panel: Select all, Unselect all, Zoom to Label, "
          "Zoom to Layer", ref("panels").capitalize() + "."),
         ("Labeled Images panel, an object's row: Export Object Snippets...",

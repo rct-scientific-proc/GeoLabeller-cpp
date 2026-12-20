@@ -236,7 +236,7 @@ TEST_CASE("A review session runs as the Python window runs it", "[review]") {
     const Json& all = fixture("session.json");
     Session s;
     s.project = project_named(all["project"].get<std::string>());
-    // The old memory, read from the 5.3 file as Python reads 5.0 to 5.2:
+    // The old memory, read from the file as Python reads 5.0 to 5.2:
     // the entry that is not one left out.
     REQUIRE(s.project.model_review.size() == all["memory"].size());
     for (size_t i = 0; i < s.project.model_review.size(); ++i) {

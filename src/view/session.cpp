@@ -778,27 +778,31 @@ void Session::remove_nodes(const std::vector<TreeNode*>& nodes) {
     }
     // A group's Display Settings go with it - once no image is left under
     // it: one filed there and shown elsewhere goes on being drawn as it
-    // was.
+    // was. Its train / validate / test set goes the same way.
     bool settings_dropped = false;
-    for (auto entry = project_.display_settings.begin();
-         entry != project_.display_settings.end();) {
-        const std::string& key = entry->first;
-        const bool removed = std::any_of(
-            groups.begin(), groups.end(),
-            [&](const std::string& group) { return at_or_under(key, group); });
-        const bool in_use =
-            removed && std::any_of(project_.images().begin(),
-                                   project_.images().end(),
-                                   [&](const std::unique_ptr<ImageEntry>& image) {
-                                       return at_or_under(image->group, key);
-                                   });
-        if (removed && !in_use) {
-            entry = project_.display_settings.erase(entry);
-            settings_dropped = true;
-        } else {
-            ++entry;
+    const auto drop_entries = [&](auto& by_group) {
+        for (auto entry = by_group.begin(); entry != by_group.end();) {
+            const std::string& key = entry->first;
+            const bool removed = std::any_of(
+                groups.begin(), groups.end(), [&](const std::string& group) {
+                    return at_or_under(key, group);
+                });
+            const bool in_use =
+                removed &&
+                std::any_of(project_.images().begin(), project_.images().end(),
+                            [&](const std::unique_ptr<ImageEntry>& image) {
+                                return at_or_under(image->group, key);
+                            });
+            if (removed && !in_use) {
+                entry = by_group.erase(entry);
+                settings_dropped = true;
+            } else {
+                ++entry;
+            }
         }
-    }
+    };
+    drop_entries(project_.display_settings);
+    drop_entries(project_.group_splits);
     if (paths.empty()) {
         if (settings_dropped) {
             changed_outside_history_ = true;
@@ -847,15 +851,16 @@ void Session::move_node(TreeNode* node, TreeNode* new_parent,
         const std::string new_path = tree_.project_group(node);
         if (new_path != old_path && !old_path.empty()) {
             moves.emplace_back(old_path, new_path);
-            move_groups(project_.display_settings, moves,
-                        [&](const std::string& path) {
-                            for (const auto& image : project_.images()) {
-                                if (at_or_under(image->group, path)) {
-                                    return true;
-                                }
-                            }
-                            return false;
-                        });
+            // What the project keeps by group path goes with the group:
+            // its Display Settings and its train / validate / test set.
+            const auto still_filed = [&](const std::string& path) {
+                for (const auto& image : project_.images()) {
+                    if (at_or_under(image->group, path)) return true;
+                }
+                return false;
+            };
+            move_groups(project_.display_settings, moves, still_filed);
+            move_groups(project_.group_splits, moves, still_filed);
         }
     }
     // Another group may draw with other bands or another stretch.
@@ -932,6 +937,15 @@ void Session::set_group_display(
     }
     changed_outside_history_ = true;
     edited();
+}
+
+bool Session::set_group_split(std::string_view group_path,
+                              std::string_view split) {
+    if (!set_split(project_.group_splits, group_path, split)) return false;
+    changed_outside_history_ = true;
+    edited();
+    say(describe_split(group_path, split), 5000);
+    return true;
 }
 
 std::string Session::group_reference(std::string_view group_path) const {
