@@ -4,6 +4,32 @@ Newest first. Before 3.0.0 this program was the C++ draft of GeoLabeller.
 Versions 3.0.0 to 3.0.3 carried the number of the release of GeoLabeller
 (the Python app) they went out with; from 3.0.4 the numbers are Slim's own.
 
+## 3.1.0 (2026-12-19) - Train, validate and test sets by group
+
+- Right-click a group in the Layers panel > Train / Validate / Test, and
+  pick Train, Validate, Test or None: the set the group's images are for
+  when a classifier is trained on the project's labels. The tick is on the
+  set the group is in, and the group's row ends with it: harbour (2/4)
+  [Train].
+- The groups inside a group are in the same set. One of them can be given
+  another set of its own, or None to be in no set while the group above it
+  is in one. While it only follows the group above, its menu names that
+  group: Set by "survey".
+- A set goes with its group when the group is dragged elsewhere in the
+  panel, and is dropped when the group is removed. Combine Projects keeps
+  the first project's set where both give a group one. Giving a set is not
+  undone by Ctrl+Z; the menu changes it back.
+- The sets are saved in the project file, where the training software
+  reads them: a new `group_splits` field, group path to "train",
+  "validate", "test" or "none". The ICD (Help > ICD) describes it in
+  section 3.13 and prints a short reader. A ground truth export carries it
+  too. The HDF5 export is unchanged and still asks for the split of its
+  own batch.
+- The project file format is now 5.4, as in GeoLabeller (the Python app)
+  3.1.0, which has the same menu. Projects of format 5.3 open as before
+  and are saved as 5.4. GeoLabeller Slim 3.0.5 and earlier do not open a
+  5.4 project: install this version on every machine that shares one.
+
 ## 3.0.5 (2026-12-17) - A package for Linux
 
 - GeoLabeller Slim now comes for Linux as well as Windows. The release
