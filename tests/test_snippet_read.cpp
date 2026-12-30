@@ -2,6 +2,8 @@
 // from the same images (tests/oracle/make_snippet_read_fixtures.py). The
 // images are written here from the fixture's recipes; a picture is told by
 // its shape, the SHA-256 of its bytes and a few of its pixels.
+#include <algorithm>
+#include <array>
 #include <cmath>
 #include <fstream>
 #include <limits>
@@ -12,11 +14,14 @@
 #include <vector>
 
 #include <catch2/catch_test_macros.hpp>
+#include <gdal_priv.h>
+#include <ogr_spatialref.h>
 
 #include "core/display_settings.h"
 #include "core/paths.h"
 #include "core/sha256.h"
 #include "json_compare.h"
+#include "raster/affine.h"
 #include "raster/hover_snippet.h"
 #include "raster/snippet_read.h"
 #include "raster/source.h"
@@ -153,6 +158,148 @@ double number_of(const Json& value) {
 
 bool same_number(double mine, double theirs) {
     return (std::isnan(mine) && std::isnan(theirs)) || mine == theirs;
+}
+
+// What is wrong with a bilinear hover snippet, "" when it is the image
+// turned onto the map: every pixel worked out here from its place in the
+// file, not by GDAL's warp.
+//
+// The Python app's pictures cannot tell for an image that lies at an angle.
+// Its GDAL (3.12) takes the turn for a shrinking, by the upright box around
+// the turned square, and averages over more pixels than it should; 3.13
+// does not, and its picture is the sharper one.
+//
+// The warp may place a pixel an eighth of a pixel off (kWarpTolerance in
+// raster/hover_snippet.cpp), so a value is right when it lies between those
+// found that far around its place, give or take one for the rounding.
+std::string wrong_turn(Source& source, const std::string& path,
+                       const Json& entry, const RgbImage& picture) {
+    const raster::MapOrientedPlan plan = raster::plan_map_oriented_snippet(
+        source, entry["x"].get<double>(), entry["y"].get<double>(),
+        entry["size"].get<int>());
+    if (plan.as_it_lies) return "is not turned";
+    if (picture.width != plan.size || picture.height != plan.size) {
+        return "has not the planned size";
+    }
+    RgbImage part;
+    if (raster::read_display_window(
+            source, plan.window, DisplaySettings::from_json(entry["settings"]),
+            part) != ReadResult::Drawn) {
+        return "its part of the file cannot be read";
+    }
+    GDALDatasetUniquePtr file(
+        GDALDataset::Open(path.c_str(), GDAL_OF_RASTER));
+    if (!file || file->GetSpatialRef() == nullptr) return "no system";
+    OGRSpatialReference own(*file->GetSpatialRef());
+    OGRSpatialReference map;
+    if (map.importFromEPSG(3857) != OGRERR_NONE) return "no map system";
+    own.SetAxisMappingStrategy(OAMS_TRADITIONAL_GIS_ORDER);
+    map.SetAxisMappingStrategy(OAMS_TRADITIONAL_GIS_ORDER);
+    const std::unique_ptr<OGRCoordinateTransformation> to_file(
+        OGRCreateCoordinateTransformation(&map, &own));
+    const auto to_part = raster::affine_inverse(plan.source_transform);
+    if (!to_file || !to_part) return "no way back to the file";
+    // Where a place in the picture is in the part, in pixels counted from
+    // the middle of the first one.
+    const auto place = [&](double column, double row, double& x, double& y) {
+        double east = 0.0;
+        double north = 0.0;
+        raster::affine_apply(plan.output_transform, column, row, east, north);
+        if (!to_file->Transform(1, &east, &north)) return false;
+        // A file may be written across 180 degrees, on either side of it.
+        if (own.IsGeographic()) {
+            east += 360.0 *
+                    std::round((plan.source_transform[2] - east) / 360.0);
+        }
+        raster::affine_apply(*to_part, east, north, x, y);
+        x -= 0.5;
+        y -= 0.5;
+        return true;
+    };
+    // Pixels that are longer one way than the other are shrunk that way:
+    // from two to one on, the read averages over what goes into a pixel.
+    double at[3][2];
+    const double middle = plan.size / 2.0;
+    if (!place(middle, middle, at[0][0], at[0][1]) ||
+        !place(middle + 1.0, middle, at[1][0], at[1][1]) ||
+        !place(middle, middle + 1.0, at[2][0], at[2][1])) {
+        return "its middle has no place in the file";
+    }
+    double across = std::hypot(at[1][0] - at[0][0], at[1][1] - at[0][1]);
+    double down = std::hypot(at[2][0] - at[0][0], at[2][1] - at[0][1]);
+    if (across < 2.0 && down < 2.0) across = down = 1.0;
+    across = std::max(1.0, across);
+    down = std::max(1.0, down);
+    // How wide it averages GDAL measures all over the picture, not in the
+    // middle alone: one more for that.
+    const double slack = across > 1.0 || down > 1.0 ? 2.0 : 1.0;
+    const auto value = [&](double x, double y, int band) {
+        double sum = 0.0;
+        double weights = 0.0;
+        const int last_row = std::min(
+            part.height - 1, static_cast<int>(std::floor(y + down)));
+        const int last_column = std::min(
+            part.width - 1, static_cast<int>(std::floor(x + across)));
+        for (int r = std::max(0, static_cast<int>(std::ceil(y - down)));
+             r <= last_row; ++r) {
+            for (int c = std::max(0, static_cast<int>(std::ceil(x - across)));
+                 c <= last_column; ++c) {
+                const double weight = (1.0 - std::abs(c - x) / across) *
+                                      (1.0 - std::abs(r - y) / down);
+                sum += weight * part.at(c, r)[band];
+                weights += weight;
+            }
+        }
+        return weights > 0.0 ? sum / weights : 0.0;
+    };
+    constexpr double kOff = 0.125;
+    // The places to look at one way: as far off as may be, and the middle of
+    // a pixel in between, where the values have their peaks.
+    const auto around = [](double where) {
+        return std::array<double, 3>{
+            where - kOff, where + kOff,
+            std::clamp(std::round(where), where - kOff, where + kOff)};
+    };
+    int looked_at = 0;
+    for (int row = 0; row < plan.size; ++row) {
+        for (int column = 0; column < plan.size; ++column) {
+            double x = 0.0;
+            double y = 0.0;
+            if (!place(column + 0.5, row + 0.5, x, y)) continue;
+            const std::uint8_t* pixel = picture.at(column, row);
+            const bool beyond = x < -1.0 || y < -1.0 || x > part.width ||
+                                y > part.height;
+            // On the edge itself it is GDAL's to say what is inside.
+            if (!beyond && (x < kOff || y < kOff ||
+                            x > part.width - 1 - kOff ||
+                            y > part.height - 1 - kOff)) {
+                continue;
+            }
+            ++looked_at;
+            for (int band = 0; band < 3; ++band) {
+                double low = beyond ? 0.0 : 255.0;
+                double high = 0.0;
+                if (!beyond) {
+                    for (const double near_x : around(x)) {
+                        for (const double near_y : around(y)) {
+                            const double found = value(near_x, near_y, band);
+                            low = std::min(low, found);
+                            high = std::max(high, found);
+                        }
+                    }
+                }
+                if (pixel[band] < low - slack || pixel[band] > high + slack) {
+                    return "row " + std::to_string(row) + ", column " +
+                           std::to_string(column) + ", band " +
+                           std::to_string(band) + " is " +
+                           std::to_string(pixel[band]) + ", not " +
+                           std::to_string(low) + " to " +
+                           std::to_string(high);
+                }
+            }
+        }
+    }
+    return looked_at > 0 ? "" : "nothing of it could be looked at";
 }
 
 // GDAL's name for numpy's.
@@ -315,7 +462,17 @@ TEST_CASE("The reads by path use the thread's own handle on the file",
               hover["size"].get<int>(),
               DisplaySettings::from_json(hover["settings"]), true,
               picture) == ReadResult::Drawn);
-    CHECK(wrong_with(ReadResult::Drawn, picture, hover) == "");
+    Sources sources;
+    RgbImage by_source;
+    CHECK(raster::read_hover_snippet(
+              *sources.get(hover["image"].get<std::string>()),
+              hover["x"].get<double>(), hover["y"].get<double>(),
+              hover["size"].get<int>(),
+              DisplaySettings::from_json(hover["settings"]), true,
+              by_source) == ReadResult::Drawn);
+    CHECK(picture.width == by_source.width);
+    CHECK(picture.height == by_source.height);
+    CHECK(picture.rgb == by_source.rgb);
 
     // The handles go before the images do.
     raster::release_thread_sources();
@@ -436,10 +593,11 @@ TEST_CASE("The hover snippet is planned as the Python app plans it",
     CHECK(planned > 30);
 }
 
-TEST_CASE("The hover snippet is the picture the Python app shows",
+TEST_CASE("The hover snippet is the Python app's, or the exact turn",
           "[snippet_read][hover]") {
     Sources sources;
     int warped = 0;
+    int same = 0;
     for (const Json& entry : cases()["hover"]) {
         INFO(title(entry));
         const DisplaySettings settings =
@@ -453,7 +611,15 @@ TEST_CASE("The hover snippet is the picture the Python app shows",
                 entry["size"].get<int>(), settings, picture);
         }
         const std::string wrong = wrong_with(result, picture, entry);
-        if (wrong == "pixels differ" && entry.contains("offset")) {
+        const bool bilinear =
+            !entry["resampling"].is_null() && entry["resampling"] == "bilinear";
+        same += wrong.empty();
+        if (!wrong.empty() && bilinear && result == ReadResult::Drawn) {
+            INFO("Python's: " << wrong);
+            CHECK(wrong_turn(*source,
+                             path_of(entry["image"].get<std::string>()),
+                             entry, picture) == "");
+        } else if (wrong == "pixels differ" && entry.contains("offset")) {
             // How far apart, for the reader of a failure.
             const std::string_view theirs =
                 std::string_view(expected_bytes())
@@ -483,6 +649,20 @@ TEST_CASE("The hover snippet is the picture the Python app shows",
         }
     }
     CHECK(warped > 30);
+    // Most are the Python app's to the byte: what is not turned.
+    CHECK(same > 25);
+
+    // The check is a sharp one: the Python app's own picture of a turned
+    // image, averaged over too much, does not pass it.
+    const Json& turned = cases()["hover"][0];
+    RgbImage theirs;
+    theirs.width = turned["shape"][1].get<int>();
+    theirs.height = turned["shape"][0].get<int>();
+    const std::string bytes = expected_bytes().substr(
+        turned["offset"].get<size_t>(), turned["length"].get<size_t>());
+    theirs.rgb.assign(bytes.begin(), bytes.end());
+    const std::string name = turned["image"].get<std::string>();
+    CHECK(wrong_turn(*sources.get(name), path_of(name), turned, theirs) != "");
 }
 
 TEST_CASE("The hover window is put beside the cursor, on the screen",
@@ -524,7 +704,19 @@ TEST_CASE("The hover snippet follows the switch and Waterfall",
         RgbImage picture;
         const ReadResult result = raster::read_hover_snippet(
             source, 70.0, 60.0, 40, DisplaySettings(), oriented, picture);
-        CHECK(wrong_with(result, picture, look) == "");
+        if (oriented) {
+            // The turned picture itself is looked at in the test above.
+            RgbImage map_oriented;
+            CHECK(result == ReadResult::Drawn);
+            CHECK(raster::read_map_oriented_snippet(
+                      source, 70.0, 60.0, 40, DisplaySettings(),
+                      map_oriented) == ReadResult::Drawn);
+            CHECK(picture.width == look["shape"][1].get<int>());
+            CHECK(picture.height == look["shape"][0].get<int>());
+            CHECK(picture.rgb == map_oriented.rgb);
+        } else {
+            CHECK(wrong_with(result, picture, look) == "");
+        }
         turned += oriented;
     }
     CHECK(turned == 1);

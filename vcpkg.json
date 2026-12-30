@@ -1,7 +1,7 @@
 {
   "name": "geolabeller",
   "version-string": "0.1.0",
-  "builtin-baseline": "a06f181f28277b10436c3d239af078d6d0c1bc32",
+  "builtin-baseline": "f27598cc25b09b2f9c5d04505be11eee416fc9eb",
   "dependencies": [
     "glfw3",
     { "name": "glad", "features": ["gl-api-33"] },

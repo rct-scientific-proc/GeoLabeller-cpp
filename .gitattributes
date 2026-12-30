@@ -6,3 +6,5 @@
 # Read on Linux, by Linux tools: LF whatever the checkout otherwise does.
 *.sh text eol=lf
 packaging/linux/README.txt text eol=lf
+# Patches are applied to sources with LF line ends.
+ports/gdal/** text eol=lf

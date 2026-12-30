@@ -133,9 +133,9 @@ void flatten(const std::vector<raster::PreviewNode>& nodes, int depth,
     }
 }
 
-// The one place the two programs' GDAL do not agree: the Python app's
-// (3.12.2) and this build's (3.12.4) give different cubic overviews beside
-// NaN no-data. Measured on f32.tif, LZW, cubic, levels 2 and 4:
+// The Python app's GDAL (3.12.2) and this build's give different cubic
+// overviews beside NaN no-data. Measured with 3.12.4, and 3.13.4 differs by
+// no more, on f32.tif, LZW, cubic, levels 2 and 4:
 //
 //   level 2 (95 x 75): 76 cells are no data in Python's copy and numbers
 //     here, all within 2 cells of the no-data patch; every other cell is

@@ -694,6 +694,9 @@ Json describe(const std::string& path) {
     out["mask_flags"] = flags;
     out["blocks"] = blocks;
     out["structure"] = tags_of(dataset.get(), "IMAGE_STRUCTURE");
+    // GDAL 3.13 says LAYOUT=COG of any file laid out as one; the Python
+    // app's GDAL (3.12), which described these images, does not.
+    out["structure"].erase("LAYOUT");
     out["tags"] = tags_of(dataset.get());
     out["band_tags"] = band_tags;
     out["rio_overview"] = tags_of(dataset.get(), "rio_overview");

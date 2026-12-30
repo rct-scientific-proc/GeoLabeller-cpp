@@ -65,7 +65,7 @@ concurrency:
 env:
   PYTHON_REPOSITORY: rct-scientific-proc/GeoLabeller
   # vcpkg.json's builtin-baseline: the ports it is built and tested with.
-  VCPKG_COMMIT: a06f181f28277b10436c3d239af078d6d0c1bc32
+  VCPKG_COMMIT: f27598cc25b09b2f9c5d04505be11eee416fc9eb
 
 jobs:
   windows-msi:
@@ -137,7 +137,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: ${{ runner.temp }}/vcpkg-binary-cache
-          key: vcpkg-${{ env.VCPKG_COMMIT }}-${{ hashFiles('cpp/vcpkg.json', 'cpp/triplets/**') }}
+          key: vcpkg-${{ env.VCPKG_COMMIT }}-${{ hashFiles('cpp/vcpkg.json', 'cpp/triplets/**', 'cpp/ports/**') }}
           restore-keys: vcpkg-${{ env.VCPKG_COMMIT }}-
 
       # The configure step is where vcpkg builds (or restores) every library.
@@ -153,7 +153,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: ${{ runner.temp }}/vcpkg-binary-cache
-          key: vcpkg-${{ env.VCPKG_COMMIT }}-${{ hashFiles('cpp/vcpkg.json', 'cpp/triplets/**') }}
+          key: vcpkg-${{ env.VCPKG_COMMIT }}-${{ hashFiles('cpp/vcpkg.json', 'cpp/triplets/**', 'cpp/ports/**') }}
 
       # The tests as they are run at the desk (RelWithDebInfo), first: no
       # installer from a build that fails them.
@@ -262,7 +262,7 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: vcpkg-binary-cache
-          key: vcpkg-linux-${{ env.VCPKG_COMMIT }}-${{ hashFiles('cpp/vcpkg.json', 'cpp/triplets/**') }}
+          key: vcpkg-linux-${{ env.VCPKG_COMMIT }}-${{ hashFiles('cpp/vcpkg.json', 'cpp/triplets/**', 'cpp/ports/**') }}
           restore-keys: vcpkg-linux-${{ env.VCPKG_COMMIT }}-
 
       # The configure step is where vcpkg builds (or restores) every library.
@@ -275,7 +275,7 @@ jobs:
         uses: actions/cache/save@v4
         with:
           path: vcpkg-binary-cache
-          key: vcpkg-linux-${{ env.VCPKG_COMMIT }}-${{ hashFiles('cpp/vcpkg.json', 'cpp/triplets/**') }}
+          key: vcpkg-linux-${{ env.VCPKG_COMMIT }}-${{ hashFiles('cpp/vcpkg.json', 'cpp/triplets/**', 'cpp/ports/**') }}
 
       # The tests of the configuration that is packaged, first: no archive
       # from a build that fails them. They are given settings of their own.

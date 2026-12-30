@@ -1,11 +1,25 @@
-# Ports of our own (Linux)
+# Ports of our own
 
-vcpkg builds a port from here instead of its own of the same name. The
-`linux` preset points it at this folder (`VCPKG_OVERLAY_PORTS`); the
-Windows build does not use it.
+vcpkg builds a port from here instead of its own of the same name. Both
+presets point it at this folder (`VCPKG_OVERLAY_PORTS`).
+
+## gdal
+
+GDAL 3.13.4, while vcpkg's own port is still at 3.12.4. It is vcpkg's port
+with:
+
+- the version, and the checksum of its source (`vcpkg.json`,
+  `portfile.cmake`);
+- `sqlite3.diff` for 3.13, and Python not looked for, both from vcpkg's
+  own update to 3.13, which is not merged yet
+  (https://github.com/microsoft/vcpkg/pull/51627).
+
+When `builtin-baseline` is moved on to a vcpkg that has this version or a
+newer one, `check.cmake` stops the build and says to delete the folder.
 
 ## nativefiledialog-extended
 
+Of use on Linux only; on Windows it builds what vcpkg's own does. It is
 vcpkg's own port, with one line added to its `vcpkg.json`: it asks for
 `dbus` with `"default-features": false`. `portfile.cmake` is vcpkg's,
 unchanged.

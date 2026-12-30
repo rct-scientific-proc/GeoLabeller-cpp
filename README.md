@@ -161,9 +161,9 @@ out/build-linux/bin/RelWithDebInfo/geolabeller_tests
 The build is tested on Ubuntu 26.04 with GCC 15, on Fedora 45 with GCC 16
 and on AlmaLinux 8 with GCC 14.
 
-- The `linux` preset has vcpkg build one port from [ports/](ports/README.md)
-  instead of its own, so the file dialogs' D-Bus library is built without
-  libsystemd.
+- vcpkg builds two ports from [ports/](ports/README.md) instead of its own.
+  One of them matters on Linux only: with it the file dialogs' D-Bus
+  library is built without libsystemd.
 - Under WSL, keep the Windows folders out of `PATH` for the configure
   (`PATH=/usr/local/bin:/usr/bin:/bin cmake --preset linux`). CMake searches
   every `PATH` folder for each library, and the Windows ones are slow to
@@ -326,7 +326,7 @@ everything except publish.
 CMakeLists.txt, CMakePresets.json
 vcpkg.json        the dependencies
 triplets/         how the dependencies are built
-ports/            one vcpkg port with a change of our own (Linux)
+ports/            two vcpkg ports with changes of our own
 src/
   core/           no OpenGL, no ImGui, no GDAL
   raster/         the only code that includes GDAL or PROJ
