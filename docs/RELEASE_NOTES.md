@@ -4,6 +4,21 @@ Newest first. Before 3.0.0 this program was the C++ draft of GeoLabeller.
 Versions 3.0.0 to 3.0.3 carried the number of the release of GeoLabeller
 (the Python app) they went out with; from 3.0.4 the numbers are Slim's own.
 
+## 3.1.1 (2026-12-29) - Newer HDF5 and GDAL
+
+- HDF5, which reads and writes the .h5 files, is now version 2.3.1. It
+  fixes ten security faults of 2.3.0, among them errors in reading damaged
+  or malformed files. Installing this version is advised, above all where
+  .h5 files come from other people.
+- GDAL, which reads the imagery, is now version 3.13.4 (it was 3.12.4),
+  with its fixes for damaged image files. PROJ is now 9.9.1.
+- The hover snippet (Ctrl held on a label) is sharper for an image that
+  lies at an angle on the map: turning it no longer blurs it. It can
+  therefore look a little different from the one GeoLabeller (the Python
+  app) shows. Exports and training sets are as they were.
+- The project file format is still 5.4: projects go to and from 3.1.0
+  unchanged.
+
 ## 3.1.0 (2026-12-19) - Train, validate and test sets by group
 
 - Right-click a group in the Layers panel > Train / Validate / Test, and

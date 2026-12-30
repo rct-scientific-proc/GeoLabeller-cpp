@@ -9,7 +9,7 @@ set(CMAKE_CONFIGURATION_TYPES "RelWithDebInfo;Release" CACHE STRING "" FORCE)
 # Python release it matched, and both installers went on one release page;
 # from 3.0.4 Slim is released from its own repository, when it is ready.
 # docs/RELEASE_NOTES.md must name it (a test, and the release workflow).
-project(GeoLabeller VERSION 3.1.0 LANGUAGES C CXX)
+project(GeoLabeller VERSION 3.1.1 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -73,8 +73,8 @@ else()
     endif()
 endif()
 
-# ports/ holds one of vcpkg's ports with a line of our own (Linux): it is
-# compared with vcpkg's at every configure, so it cannot fall behind.
+# ports/ holds two of vcpkg's ports with changes of our own: they are
+# compared with vcpkg's at every configure, so they cannot fall behind.
 include(ports/check.cmake)
 
 find_package(glfw3 CONFIG REQUIRED)
